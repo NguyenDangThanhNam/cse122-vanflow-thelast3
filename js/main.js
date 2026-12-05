@@ -1,46 +1,103 @@
 /**
- * VănFlow Shared UI Shell & Demo State Switcher (js/main.js)
- * - Auto-renders consistent Header/Navigation and Footer based on role & data-base-path
- * - Manages Dark/Light Sepia theme toggle
- * - Provides Toast notifications and Loading/Empty/Error state helpers
- * - Provides bottom-right Demo State Switcher for testing & video walkthroughs
+ * VănFlow Shared UI Shell, Left Sidebar Architecture, Role-Strict Notifications & Literature AI (js/main.js)
  */
 (function (global) {
   'use strict';
 
   const THEME_STORAGE_KEY = 'vanflow_theme';
-  let currentPageState = 'normal'; // 'normal' | 'loading' | 'empty' | 'error'
+  const READ_NOTIFS_STORAGE_KEY = 'vanflow_read_notifications';
+  const NOTIF_PREFS_STORAGE_KEY = 'vanflow_notif_prefs';
+  const LOCAL_AI_MODEL_STORAGE_KEY = 'vanflow_local_llm_model';
+  let currentPageState = 'normal';
   let originalContentHtml = null;
 
-const NAV_BY_ROLE = {
-    guest: [
-      { label: 'Trang chủ', href: 'index.html' },
-      { label: 'Kho tác phẩm', href: 'pages/visitor-preview.html' },
-      { label: 'Đăng nhập', href: 'pages/login.html' }
-    ],
+const SIDEBAR_GROUPS_BY_ROLE = {
     student: [
-      { label: 'Tổng quan', href: 'pages/student-dashboard.html' },
-      { label: 'Kho tác phẩm', href: 'pages/student-work-view.html' },
-      { label: 'Lập dàn ý', href: 'pages/student-outline.html' },
-      { label: 'Luyện viết', href: 'pages/student-writing.html' },
-      { label: 'Trắc nghiệm', href: 'pages/student-quiz.html' },
-      { label: 'Hồ sơ', href: 'pages/profile.html' }
+      {
+        heading: 'Học tập & Rèn luyện',
+        items: [
+          { icon: '&#8962;', label: 'Trang chủ', href: 'index.html' },
+          { icon: '&#9783;', label: 'Tổng quan học tập', href: 'pages/student-dashboard.html' },
+          { icon: '&#128214;', label: 'Học tác phẩm', href: 'pages/student-work-view.html' },
+          { icon: '&#9998;', label: 'Lập dàn ý 3 phần', href: 'pages/student-outline.html' },
+          { icon: '&#128221;', label: 'Luyện viết & Nộp bài', href: 'pages/student-writing.html', badgeKey: 'openTasks' },
+          { icon: '&#9201;', label: 'Kiểm tra Giữa & Cuối kì', href: 'pages/student-exam.html', badgeKey: 'openExams' },
+          { icon: '&#10004;', label: 'Luyện tập trắc nghiệm', href: 'pages/student-quiz.html' },
+          { icon: '&#128200;', label: 'Tiến trình học tập', href: 'pages/student-progress.html' }
+        ]
+      },
+      {
+        heading: 'Công cụ & Cá nhân',
+        items: [
+          { icon: '&#128276;', label: 'Thông báo', href: 'pages/notifications.html', badgeKey: 'unreadNotifs' },
+          { icon: '&#128100;', label: 'Hồ sơ & Mã lớp', href: 'pages/profile.html' },
+          { icon: '&#9881;', label: 'Cài đặt hiển thị', href: 'pages/settings.html' }
+        ]
+      }
     ],
     teacher: [
-      { label: 'Thống kê lớp', href: 'pages/teacher-dashboard.html' },
-      { label: 'Kho tác phẩm', href: 'pages/teacher-work-manage.html' },
-      { label: 'Ngân hàng dàn ý', href: 'pages/teacher-outline-build.html' },
-      { label: 'Giao bài', href: 'pages/teacher-assignment.html' },
-      { label: 'Chấm bài', href: 'pages/teacher-grading.html' }
+      {
+        heading: 'Giảng dạy & Quản lý lớp',
+        items: [
+          { icon: '&#8962;', label: 'Trang chủ', href: 'index.html' },
+          { icon: '&#128200;', label: 'Tiến trình lớp học', href: 'pages/teacher-dashboard.html' },
+          { icon: '&#128218;', label: 'Tác phẩm & Sơ đồ SVG', href: 'pages/teacher-work-manage.html' },
+          { icon: '&#128209;', label: 'Khung dàn ý mẫu', href: 'pages/teacher-outline-build.html' },
+          { icon: '&#128228;', label: 'Giao bài & Kiểm tra định kì', href: 'pages/teacher-assignment.html' },
+          { icon: '&#9997;', label: 'Chấm bài & Rubric', href: 'pages/teacher-grading.html', badgeKey: 'pendingSubmissions' }
+        ]
+      },
+      {
+        heading: 'Công cụ & Cá nhân',
+        items: [
+          { icon: '&#128276;', label: 'Thông báo', href: 'pages/notifications.html', badgeKey: 'unreadNotifs' },
+          { icon: '&#128100;', label: 'Hồ sơ giáo viên', href: 'pages/profile.html' },
+          { icon: '&#9881;', label: 'Cài đặt hiển thị', href: 'pages/settings.html' }
+        ]
+      }
     ],
     admin: [
-      { label: 'Trang chủ', href: 'index.html' },
-      { label: 'Quản trị', href: 'pages/admin-dashboard.html' },
-      { label: 'Kho tác phẩm', href: 'pages/visitor-preview.html' },
-      { label: 'Thể loại', href: 'pages/admin-config.html' },
-      { label: 'Người dùng', href: 'pages/admin-user-management.html' }
+      {
+        heading: 'Quản trị hệ thống',
+        items: [
+          { icon: '&#8962;', label: 'Trang chủ', href: 'index.html' },
+          { icon: '&#128202;', label: 'Tổng quan & Tiến trình', href: 'pages/admin-dashboard.html' },
+          { icon: '&#128101;', label: 'Tài khoản & Hồ sơ', href: 'pages/admin-user-management.html' },
+          { icon: '&#9881;', label: 'Thể loại & Cập nhật Web', href: 'pages/admin-config.html' },
+          { icon: '&#128214;', label: 'Kho tác phẩm mẫu', href: 'pages/visitor-preview.html' }
+        ]
+      },
+      {
+        heading: 'Tài khoản cá nhân',
+        items: [
+          { icon: '&#128276;', label: 'Thông báo', href: 'pages/notifications.html', badgeKey: 'unreadNotifs' },
+          { icon: '&#128100;', label: 'Hồ sơ cá nhân', href: 'pages/profile.html' },
+          { icon: '&#128736;', label: 'Cài đặt giao diện', href: 'pages/settings.html' }
+        ]
+      }
+    ],
+    guest: [
+      {
+        heading: 'Khám phá VănFlow',
+        items: [
+          { icon: '&#8962;', label: 'Trang chủ', href: 'index.html' },
+          { icon: '&#128214;', label: 'Xem thử tác phẩm', href: 'pages/visitor-preview.html' },
+          { icon: '&#128273;', label: 'Đăng nhập', href: 'pages/login.html' },
+          { icon: '&#10133;', label: 'Đăng ký tài khoản', href: 'pages/register.html' }
+        ]
+      }
     ]
   };
+
+  const AUTH_ONLY_PAGES = ['login.html', 'register.html', 'forgot-password.html'];
+  const PUBLIC_PAGES = [
+    'login.html',
+    'register.html',
+    'forgot-password.html',
+    'visitor-preview.html',
+    '403.html',
+    '404.html'
+  ];
 
   function getBasePath() {
     if (document.body && document.body.dataset && document.body.dataset.basePath) {
@@ -53,6 +110,11 @@ const NAV_BY_ROLE = {
     const base = getBasePath();
     const clean = String(relativePath || '').replace(/^\/+/, '');
     return base + '/' + clean;
+  }
+
+  function getCurrentFileName() {
+    const path = (global.location && global.location.pathname) || '';
+    return path.split('/').pop() || 'index.html';
   }
 
   function isCurrentRoute(relativePath) {
@@ -73,8 +135,54 @@ const NAV_BY_ROLE = {
       .replace(/'/g, '&#39;');
   }
 
+  function formatDateVN(isoStr) {
+    if (!isoStr) return 'Chưa cập nhật';
+    const d = new Date(isoStr);
+    if (isNaN(d.getTime())) return String(isoStr);
+    return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  }
+  function parseDeadlineMs(deadlineStr) {
+    if (!deadlineStr) return NaN;
+    const raw = String(deadlineStr).trim();
+    // Nếu dữ liệu cũ chỉ có YYYY-MM-DD (chưa có giờ phút) thì mặc định cuối ngày 23:59:59
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+      return new Date(raw + 'T23:59:59').getTime();
+    }
+    return new Date(raw).getTime();
+  }
+
+  function formatDateTimeVN(isoStr) {
+    if (!isoStr) return 'Chưa cập nhật';
+    const ms = parseDeadlineMs(isoStr);
+    if (isNaN(ms)) return String(isoStr);
+    const d = new Date(ms);
+    const pad = function (n) { return String(n).padStart(2, '0'); };
+    return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' • ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
+  }
+
   /* ------------------------------------------------------------------------
-     Theme Management (Light Warm Paper <-> Dark Sepia)
+     Default Login Gate Enforcement
+     ------------------------------------------------------------------------ */
+  function enforceDefaultLoginGate() {
+    const auth = global.VanFlowAuth;
+    if (!auth) return true;
+
+    const user = auth.getCurrentUser();
+    const search = (global.location && global.location.search) || '';
+    const currentFile = getCurrentFileName();
+
+    if (PUBLIC_PAGES.indexOf(currentFile) !== -1) return true;
+    if (isCurrentRoute('index.html') && search.indexOf('preview=1') !== -1) return true;
+
+    if (!user) {
+      global.location.href = resolveUrl('pages/login.html');
+      return false;
+    }
+    return true;
+  }
+
+  /* ------------------------------------------------------------------------
+     Theme Management
      ------------------------------------------------------------------------ */
   function getTheme() {
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -89,9 +197,7 @@ const NAV_BY_ROLE = {
     }
     try {
       global.localStorage.setItem(THEME_STORAGE_KEY, next);
-    } catch (_) {
-      // Ignore storage failures
-    }
+    } catch (_) {}
     updateThemeToggleLabels();
     return next;
   }
@@ -117,7 +223,7 @@ const NAV_BY_ROLE = {
     const isDark = getTheme() === 'dark';
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(isDark));
-      btn.innerHTML = isDark ? '☀ Sáng' : '☾ Tối';
+      btn.innerHTML = isDark ? '&#9728;' : '&#9790;';
       btn.title = isDark ? 'Chuyển sang giao diện Giấy ấm' : 'Chuyển sang giao diện Dark Sepia';
     });
   }
@@ -171,14 +277,586 @@ const NAV_BY_ROLE = {
   }
 
   /* ------------------------------------------------------------------------
-     Header & Footer Rendering
+     Role-Strict & Class-Scoped Notifications + Per-Account Channel Preferences
      ------------------------------------------------------------------------ */
-  function getInitials(name) {
-    const parts = String(name || 'K').trim().split(/\s+/);
-    return parts[parts.length - 1].charAt(0).toUpperCase();
+  function getDefaultNotificationPrefs(role) {
+    if (role === 'teacher') {
+      return { grading: true, system: true };
+    }
+    if (role === 'admin') {
+      return { system: true, security: true };
+    }
+    return { deadline: true, grade: true, system: true };
   }
 
-  function renderHeader() {
+  function getNotificationPreferences(targetUser) {
+    const auth = global.VanFlowAuth;
+    const user = targetUser || (auth ? auth.getCurrentUser() : null);
+    const role = (user && user.role) || 'student';
+    const defaults = getDefaultNotificationPrefs(role);
+    if (!user) return defaults;
+
+    try {
+      const raw = global.localStorage.getItem(NOTIF_PREFS_STORAGE_KEY + '_' + user.id);
+      if (!raw) return defaults;
+      const parsed = JSON.parse(raw);
+      return Object.assign({}, defaults, parsed);
+    } catch (_) {
+      return defaults;
+    }
+  }
+
+  function saveNotificationPreferences(nextPrefs, targetUser) {
+    const auth = global.VanFlowAuth;
+    const user = targetUser || (auth ? auth.getCurrentUser() : null);
+    if (!user) return;
+    const merged = Object.assign({}, getNotificationPreferences(user), nextPrefs);
+    try {
+      global.localStorage.setItem(NOTIF_PREFS_STORAGE_KEY + '_' + user.id, JSON.stringify(merged));
+    } catch (_) {}
+    global.dispatchEvent(new CustomEvent('vanflow:notifications-updated'));
+    return merged;
+  }
+
+  function getLocalReadIds(userId) {
+    try {
+      const raw = global.localStorage.getItem(READ_NOTIFS_STORAGE_KEY + '_' + (userId || 'guest'));
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveLocalReadIds(userId, ids) {
+    try {
+      global.localStorage.setItem(READ_NOTIFS_STORAGE_KEY + '_' + (userId || 'guest'), JSON.stringify(ids));
+    } catch (_) {}
+  }
+
+  function isNotificationAllowedForRole(user, notif) {
+    if (!user || !notif) return false;
+    const role = user.role;
+    const type = String(notif.type || 'system').toLowerCase();
+
+    if (notif.targetRole && notif.targetRole !== 'all' && notif.targetRole !== role) {
+      return false;
+    }
+
+    if (role === 'admin') {
+      if (type === 'deadline' || type === 'assignment' || type === 'grade' || type === 'grading') {
+        return false;
+      }
+      return true;
+    }
+
+    if (role === 'teacher') {
+      if (type === 'deadline' || type === 'assignment' || type === 'grade') {
+        return false;
+      }
+      return true;
+    }
+
+    if (role === 'student') {
+      if (type === 'grading' || type === 'security') {
+        return false;
+      }
+      if (notif.classCode) {
+        const studentCodes = Array.isArray(user.classCodes)
+          ? user.classCodes.map(function (c) { return String(c).trim().toUpperCase(); })
+          : [];
+        const requiredCodes = String(notif.classCode).split(',').map(function (c) { return c.trim().toUpperCase(); });
+        const hasClass = requiredCodes.some(function (rc) { return studentCodes.indexOf(rc) !== -1; });
+        if (!hasClass) return false;
+      }
+      return true;
+    }
+
+    return false;
+  }
+
+  function isNotificationAllowedByUserPrefs(prefs, notif) {
+    const type = String(notif.type || 'system').toLowerCase();
+    if (type === 'deadline' || type === 'assignment') return prefs.deadline !== false;
+    if (type === 'grade') return prefs.grade !== false;
+    if (type === 'grading') return prefs.grading !== false;
+    if (type === 'security') return prefs.security !== false;
+    return prefs.system !== false;
+  }
+
+  async function getUnifiedNotifications() {
+    const auth = global.VanFlowAuth;
+    const user = auth ? auth.getCurrentUser() : null;
+    if (!user) return [];
+
+    let rawNotifs = [];
+    let tasks = [];
+    let submissions = [];
+    let users = [];
+
+    if (global.VanFlowAPI && typeof global.VanFlowAPI.getAll === 'function') {
+      try {
+        rawNotifs = await global.VanFlowAPI.getAll('notifications');
+        tasks = await global.VanFlowAPI.getAll('writingTasks');
+        submissions = await global.VanFlowAPI.getAll('submissions');
+        users = await global.VanFlowAPI.getAll('users');
+      } catch (_) {}
+    }
+
+    const prefs = getNotificationPreferences(user);
+    const readIds = getLocalReadIds(user.id);
+    const merged = [];
+    const seenIds = {};
+
+    function pushUnique(item) {
+      if (!item || seenIds[item.id]) return;
+      if (!isNotificationAllowedForRole(user, item)) return;
+      if (!isNotificationAllowedByUserPrefs(prefs, item)) return;
+      seenIds[item.id] = true;
+      merged.push(Object.assign({}, item, {
+        isRead: Boolean(item.isRead) || readIds.indexOf(item.id) !== -1
+      }));
+    }
+
+    rawNotifs.forEach(function (n) {
+      if (n.userId === user.id || n.userId === 'all') {
+        pushUnique(n);
+      }
+    });
+
+    if (user.role === 'student') {
+      const studentCodes = Array.isArray(user.classCodes)
+        ? user.classCodes.map(function (c) { return String(c).trim().toUpperCase(); })
+        : [];
+      const studentClassName = String(user.class || '').trim().toUpperCase();
+
+      tasks.forEach(function (t) {
+        if (t.status !== 'open') return;
+        const taskCodes = String(t.classCode || '')
+          .split(',')
+          .map(function (s) { return s.trim().toUpperCase(); })
+          .filter(Boolean);
+
+        let isEnrolledInTaskClass = false;
+        if (taskCodes.length > 0) {
+          isEnrolledInTaskClass = studentCodes.some(function (c) {
+            return taskCodes.indexOf(c) !== -1;
+          });
+        } else if (studentClassName) {
+          const targets = String(t.classTarget || '')
+            .split(',')
+            .map(function (s) { return s.trim().toUpperCase(); })
+            .filter(Boolean);
+          isEnrolledInTaskClass = targets.indexOf('ALL') !== -1 || targets.indexOf(studentClassName) !== -1;
+        }
+
+       if (isEnrolledInTaskClass) {
+          const isExam = t.taskType === 'midterm' || t.taskType === 'final';
+          const examPrefix = t.taskType === 'midterm' ? '[Kiểm tra Giữa kì] ' : (t.taskType === 'final' ? '[Kiểm tra Cuối kì] ' : 'Bài tập lớp ' + t.classTarget + ': ');
+          pushUnique({
+            id: 'auto-dl-' + t.id,
+            userId: user.id,
+            targetRole: 'student',
+            classCode: t.classCode || '',
+            type: 'deadline',
+            title: examPrefix + t.title,
+            message: 'Hạn nộp: ' + formatDateTimeVN(t.deadline) + (isExam && t.durationMinutes ? ' • Thời lượng: ' + t.durationMinutes + ' phút' : '') + ' • Nhấn để mở.',
+            link: isExam ? 'pages/student-exam.html' : 'pages/student-writing.html',
+            isRead: false,
+            createdAt: t.deadline
+          });
+        }
+      });
+
+      submissions.forEach(function (s) {
+        if (s.studentId === user.id && s.status === 'graded') {
+          const task = tasks.find(function (t) { return t.id === s.taskId; });
+          pushUnique({
+            id: 'auto-grade-' + s.id,
+            userId: user.id,
+            targetRole: 'student',
+            type: 'grade',
+            title: 'Đã có điểm chấm: ' + (task ? task.title : 'Bài nghị luận'),
+            message: 'Điểm tổng kết: ' + (s.score != null ? s.score : '—') + '/10. Xem nhận xét chi tiết của giáo viên.',
+            link: 'pages/student-writing.html',
+            isRead: false,
+            createdAt: s.gradedAt || new Date().toISOString()
+          });
+        }
+      });
+    } else if (user.role === 'teacher') {
+      const myTaskIds = tasks
+        .filter(function (t) { return !t.teacherId || t.teacherId === user.id; })
+        .map(function (t) { return t.id; });
+      const pendingCount = submissions.filter(function (s) {
+        return s.status === 'submitted' && myTaskIds.indexOf(s.taskId) !== -1;
+      }).length;
+
+      if (pendingCount > 0) {
+        pushUnique({
+          id: 'auto-teacher-pending-' + pendingCount,
+          userId: user.id,
+          targetRole: 'teacher',
+          type: 'grading',
+          title: 'Có ' + pendingCount + ' bài viết của học sinh chờ chấm Rubric',
+          message: 'Học sinh thuộc lớp bạn phụ trách vừa nộp bài mới. Nhấn để mở phiếu chấm điểm.',
+          link: 'pages/teacher-grading.html',
+          isRead: false,
+          createdAt: new Date().toISOString()
+        });
+      }
+    } else if (user.role === 'admin') {
+      const lockedUsersCount = users.filter(function (u) { return u.status === 'locked'; }).length;
+      if (lockedUsersCount > 0) {
+        pushUnique({
+          id: 'auto-admin-locked-' + lockedUsersCount,
+          userId: user.id,
+          targetRole: 'admin',
+          type: 'security',
+          title: 'Kiểm soát tài khoản: ' + lockedUsersCount + ' tài khoản đang bị khóa',
+          message: 'Kiểm tra danh sách người dùng bị hạn chế truy cập trong mục Quản trị tài khoản.',
+          link: 'pages/admin-user-management.html',
+          isRead: false,
+          createdAt: new Date().toISOString()
+        });
+      }
+
+      pushUnique({
+        id: 'auto-admin-overview',
+        userId: user.id,
+        targetRole: 'admin',
+        type: 'system',
+        title: 'Báo cáo vận hành hệ thống VănFlow',
+        message: 'Hệ thống đang lưu trữ ' + users.length + ' tài khoản, ' + tasks.length + ' đề bài và ' + submissions.length + ' bài nộp.',
+        link: 'pages/admin-dashboard.html',
+        isRead: false,
+        createdAt: new Date().toISOString()
+      });
+    }
+
+    return merged;
+  }
+
+  async function markNotificationAsRead(notifId) {
+    const auth = global.VanFlowAuth;
+    const user = auth ? auth.getCurrentUser() : null;
+    const uid = user ? user.id : 'guest';
+    const readIds = getLocalReadIds(uid);
+    if (readIds.indexOf(notifId) === -1) {
+      readIds.push(notifId);
+      saveLocalReadIds(uid, readIds);
+    }
+    if (global.VanFlowAPI && typeof global.VanFlowAPI.update === 'function' && String(notifId).indexOf('auto-') !== 0) {
+      try {
+        await global.VanFlowAPI.update('notifications', notifId, { isRead: true });
+      } catch (_) {}
+    }
+    global.dispatchEvent(new CustomEvent('vanflow:notifications-updated'));
+  }
+
+  async function markAllNotificationsAsRead(notifications) {
+    const list = Array.isArray(notifications) ? notifications : await getUnifiedNotifications();
+    const auth = global.VanFlowAuth;
+    const user = auth ? auth.getCurrentUser() : null;
+    const uid = user ? user.id : 'guest';
+    const readIds = getLocalReadIds(uid);
+
+    for (let i = 0; i < list.length; i++) {
+      const n = list[i];
+      if (readIds.indexOf(n.id) === -1) {
+        readIds.push(n.id);
+      }
+      if (!n.isRead && global.VanFlowAPI && typeof global.VanFlowAPI.update === 'function' && String(n.id).indexOf('auto-') !== 0) {
+        try {
+          await global.VanFlowAPI.update('notifications', n.id, { isRead: true });
+        } catch (_) {}
+      }
+    }
+    saveLocalReadIds(uid, readIds);
+    global.dispatchEvent(new CustomEvent('vanflow:notifications-updated'));
+  }
+
+  /* ------------------------------------------------------------------------
+     Web Version & Real Changelog System
+     ------------------------------------------------------------------------ */
+  async function getSystemUpdates() {
+    if (!global.VanFlowAPI || typeof global.VanFlowAPI.getAll !== 'function') {
+      return [{
+        id: 'upd-210',
+        version: 'v2.1.0',
+        releaseDate: '2026-12-05',
+        title: 'Trợ lý AI Ngữ văn thông minh & Phân quyền Hồ sơ, Thông báo theo Vai trò',
+        highlights: [
+          'Tích hợp Trợ lý AI Ngữ văn hội thoại nhiều lượt, hỗ trợ phân tích tác phẩm, gợi ý mở bài và lập dàn ý.',
+          'Phân tách rạch ròi thông báo và sổ tay ghi chú riêng cho từng vai trò Học sinh, Giáo viên và Quản trị viên.',
+          'Cho phép từng tài khoản tự bật/tắt kênh thông báo muốn nhận trên trang Thông báo.'
+        ],
+        isLatest: true
+      }];
+    }
+    try {
+      const list = await global.VanFlowAPI.getAll('systemUpdates');
+      return Array.isArray(list) && list.length > 0 ? list : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function openChangelogModal(updates, markSeenVersion) {
+    const existing = document.getElementById('vf-changelog-modal');
+    if (existing) existing.remove();
+
+    const latest = updates[0] || { version: 'v2.1.0', title: 'Cập nhật hệ thống', highlights: [] };
+    const auth = global.VanFlowAuth;
+    const user = auth ? auth.getCurrentUser() : null;
+    const seenKey = 'vanflow_seen_version_' + (user ? user.id : 'guest');
+
+    const historyHtml = updates.map(function (u, idx) {
+      const itemsHtml = (u.highlights || []).map(function (h) {
+        return '<li style="margin-bottom:0.35rem;">' + escapeHtml(h) + '</li>';
+      }).join('');
+      return (
+        '<div style="padding:1rem;border-radius:var(--radius-md);background:var(--bg-surface-alt);border:1px solid var(--border-subtle);margin-bottom:0.85rem;">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.4rem;">' +
+            '<span class="badge ' + (idx === 0 ? 'badge-active' : 'badge-info') + '">' + escapeHtml(u.version) + (idx === 0 ? ' • Mới nhất' : '') + '</span>' +
+            '<span style="font-size:0.75rem;color:var(--text-muted);">Phát hành: ' + escapeHtml(formatDateVN(u.releaseDate)) + '</span>' +
+          '</div>' +
+          '<h4 style="margin:0.25rem 0 0.5rem;">' + escapeHtml(u.title) + '</h4>' +
+          '<ul style="margin:0;padding-left:1.25rem;font-size:0.85rem;color:var(--text-secondary);">' + itemsHtml + '</ul>' +
+        '</div>'
+      );
+    }).join('');
+
+    const backdrop = document.createElement('div');
+    backdrop.id = 'vf-changelog-modal';
+    backdrop.className = 'modal-backdrop is-open';
+    backdrop.innerHTML =
+      '<div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="vf-changelog-title">' +
+        '<div class="modal-header">' +
+          '<div>' +
+            '<span class="page-kicker" style="margin-bottom:0;">Nhật ký cập nhật VănFlow</span>' +
+            '<h3 class="modal-title" id="vf-changelog-title">Có gì mới ở phiên bản ' + escapeHtml(latest.version) + '?</h3>' +
+          '</div>' +
+          '<button type="button" class="modal-close" id="vf-changelog-close">&times;</button>' +
+        '</div>' +
+        '<div class="modal-body">' + historyHtml + '</div>' +
+        '<div class="modal-footer">' +
+          '<button type="button" class="btn btn-primary" id="vf-changelog-ok">Đã hiểu & Tiếp tục</button>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(backdrop);
+
+    function closeAndMark() {
+      if (markSeenVersion) {
+        try {
+          global.localStorage.setItem(seenKey, markSeenVersion);
+        } catch (_) {}
+      }
+      backdrop.remove();
+    }
+
+    document.getElementById('vf-changelog-close').addEventListener('click', closeAndMark);
+    document.getElementById('vf-changelog-ok').addEventListener('click', closeAndMark);
+  }
+
+  async function checkAndAnnounceUpdate() {
+    const updates = await getSystemUpdates();
+    if (!updates.length) return;
+    const latest = updates[0];
+    const auth = global.VanFlowAuth;
+    const user = auth ? auth.getCurrentUser() : null;
+    if (!user) return;
+
+    const seenKey = 'vanflow_seen_version_' + user.id;
+    let seenVer = null;
+    try {
+      seenVer = global.localStorage.getItem(seenKey);
+    } catch (_) {}
+
+    if (seenVer !== latest.version) {
+      openChangelogModal(updates, latest.version);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Load Workspace Context (Genres, Works, Unified Notifications, Badge Counts)
+     ------------------------------------------------------------------------ */
+  async function loadWorkspaceShellData() {
+    let genres = [];
+    let works = [];
+    let tasks = [];
+    let submissions = [];
+
+    const auth = global.VanFlowAuth;
+    const user = auth ? auth.getCurrentUser() : null;
+
+    if (global.VanFlowAPI && typeof global.VanFlowAPI.getAll === 'function') {
+      try {
+        genres = await global.VanFlowAPI.getAll('genres');
+        works = await global.VanFlowAPI.getAll('works');
+        tasks = await global.VanFlowAPI.getAll('writingTasks');
+        submissions = await global.VanFlowAPI.getAll('submissions');
+      } catch (_) {}
+    }
+
+    const mergedNotifs = await getUnifiedNotifications();
+
+    let openTasksCount = 0;
+    let openExamsCount = 0;
+    if (user && user.role === 'student') {
+      const studentCodes = Array.isArray(user.classCodes)
+        ? user.classCodes.map(function (c) { return String(c).trim().toUpperCase(); })
+        : [];
+      const studentClass = String(user.class || '').trim().toUpperCase();
+      const nowMs = Date.now();
+
+      tasks.forEach(function (t) {
+        if (t.status !== 'open') return;
+        const dlMs = parseDeadlineMs(t.deadline);
+        if (!isNaN(dlMs) && dlMs <= nowMs) return; // Quá hạn thì không đếm badge đang mở nữa
+
+        const taskCodes = String(t.classCode || '').split(',').map(function (s) { return s.trim().toUpperCase(); }).filter(Boolean);
+        const matched = taskCodes.length > 0
+          ? studentCodes.some(function (c) { return taskCodes.indexOf(c) !== -1; })
+          : (Boolean(studentClass) && String(t.classTarget || '').toUpperCase().indexOf(studentClass) !== -1);
+
+        if (matched) {
+          if (t.taskType === 'midterm' || t.taskType === 'final') {
+            openExamsCount++;
+          } else {
+            openTasksCount++;
+          }
+        }
+      });
+    }
+
+    const pendingSubmissionsCount = submissions.filter(function (s) { return s.status === 'submitted'; }).length;
+    const unreadNotifsCount = mergedNotifs.filter(function (n) { return !n.isRead; }).length;
+
+    return {
+      genres: genres,
+      works: works,
+      notifications: mergedNotifs,
+      badges: {
+        openTasks: openTasksCount,
+        openExams: openExamsCount,
+        pendingSubmissions: pendingSubmissionsCount,
+        unreadNotifs: unreadNotifsCount
+      }
+    };
+  }
+
+  function getGenreDestinationUrl(genreId) {
+    const role = global.VanFlowAuth ? global.VanFlowAuth.getCurrentRole() : 'guest';
+    if (role === 'student') return resolveUrl('pages/student-work-view.html?genre=' + encodeURIComponent(genreId));
+    if (role === 'teacher') return resolveUrl('pages/teacher-work-manage.html?genre=' + encodeURIComponent(genreId));
+    return resolveUrl('pages/visitor-preview.html?genre=' + encodeURIComponent(genreId));
+  }
+
+  /* ------------------------------------------------------------------------
+     Render Full-Height Left Sidebar
+     ------------------------------------------------------------------------ */
+  function renderLeftSidebar(updates, currentVersion, badges) {
+    const currentFile = getCurrentFileName();
+    const isAuthOnlyPage = AUTH_ONLY_PAGES.indexOf(currentFile) !== -1;
+    const auth = global.VanFlowAuth;
+    const user = auth ? auth.getCurrentUser() : null;
+    const role = auth ? auth.getCurrentRole() : 'guest';
+
+    document.querySelectorAll('.app-sidebar').forEach(function (oldSb) {
+      oldSb.style.display = 'none';
+    });
+
+    const existingSidebar = document.getElementById('vf-left-sidebar');
+    if (isAuthOnlyPage || !user) {
+      document.body.classList.remove('has-left-sidebar');
+      if (existingSidebar) existingSidebar.remove();
+      return;
+    }
+
+    document.body.classList.add('has-left-sidebar');
+
+    let sidebar = existingSidebar;
+    if (!sidebar) {
+      sidebar = document.createElement('aside');
+      sidebar.id = 'vf-left-sidebar';
+      sidebar.className = 'vf-left-sidebar';
+      sidebar.setAttribute('aria-label', 'Điều hướng bên trái');
+      document.body.insertBefore(sidebar, document.body.firstChild);
+    }
+
+    let backdrop = document.getElementById('vf-left-backdrop');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.id = 'vf-left-backdrop';
+      backdrop.className = 'vf-left-backdrop';
+      backdrop.addEventListener('click', toggleMobileSidebar);
+      document.body.appendChild(backdrop);
+    }
+
+    const groups = SIDEBAR_GROUPS_BY_ROLE[role] || SIDEBAR_GROUPS_BY_ROLE.guest;
+    const groupsHtml = groups.map(function (grp) {
+      const linksHtml = grp.items.map(function (item) {
+        const active = isCurrentRoute(item.href) ? ' is-active' : '';
+        const countVal = item.badgeKey && badges && badges[item.badgeKey] > 0 ? badges[item.badgeKey] : 0;
+        const badgeHtml = countVal > 0 ? '<span class="vf-side-count">' + countVal + '</span>' : '';
+        return (
+          '<a class="vf-side-link' + active + '" href="' + escapeHtml(resolveUrl(item.href)) + '">' +
+            '<span class="vf-side-link-left">' +
+              '<span class="vf-side-icon" aria-hidden="true">' + item.icon + '</span>' +
+              '<span>' + escapeHtml(item.label) + '</span>' +
+            '</span>' +
+            badgeHtml +
+          '</a>'
+        );
+      }).join('');
+
+      return (
+        '<div class="vf-sidebar-section">' +
+          '<div class="vf-sidebar-label">' + escapeHtml(grp.heading) + '</div>' +
+          '<nav class="vf-sidebar-nav">' + linksHtml + '</nav>' +
+        '</div>'
+      );
+    }).join('');
+
+    sidebar.innerHTML =
+      '<div class="vf-sidebar-brand">' +
+        '<a class="brand-logo" href="' + escapeHtml(resolveUrl('index.html')) + '">' +
+          '<span class="brand-mark">V</span>' +
+          '<span>VănFlow<span class="brand-subtitle">Ngữ văn THPT</span></span>' +
+        '</a>' +
+        '<button type="button" class="version-pill" id="vf-sidebar-version" title="Xem nhật ký cập nhật">' + escapeHtml(currentVersion) + '</button>' +
+      '</div>' +
+      '<div class="vf-sidebar-scroll">' + groupsHtml + '</div>' +
+      '<div class="vf-sidebar-footer">' +
+        '<div class="sidebar-ai-card">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.3rem;">' +
+            '<span style="font-size:0.75rem;font-weight:700;color:var(--accent-secondary);">&#10024; Trợ lý AI Ngữ văn</span>' +
+            '<span style="font-size:0.65rem;color:var(--text-muted);">Hỗ trợ 24/7</span>' +
+          '</div>' +
+          '<p style="font-size:0.72rem;color:var(--text-secondary);margin-bottom:0.6rem;line-height:1.4;">Phân tích tác phẩm, gợi ý mở bài &amp; lập dàn ý nghị luận.</p>' +
+          '<button type="button" class="btn btn-secondary btn-sm" style="width:100%;" id="vf-open-ai-sidebar">Mở Trợ lý AI Ngữ văn</button>' +
+        '</div>' +
+      '</div>';
+
+    const verBtn = document.getElementById('vf-sidebar-version');
+    if (verBtn) {
+      verBtn.addEventListener('click', function () {
+        openChangelogModal(updates, currentVersion);
+      });
+    }
+
+    const aiBtn = document.getElementById('vf-open-ai-sidebar');
+    if (aiBtn) {
+      aiBtn.addEventListener('click', toggleAIDrawer);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Top Utility Bar & Footer Rendering
+     ------------------------------------------------------------------------ */
+  async function renderHeader() {
     const headerHost = document.getElementById('app-header') || document.querySelector('header.app-header');
     if (!headerHost) return;
 
@@ -186,50 +864,191 @@ const NAV_BY_ROLE = {
     const user = auth ? auth.getCurrentUser() : null;
     const role = auth ? auth.getCurrentRole() : 'guest';
     const roleLabel = auth ? auth.getRoleLabel(role) : 'Khách';
-    const navItems = NAV_BY_ROLE[role] || NAV_BY_ROLE.guest;
 
-    const navHtml = navItems.map(function (item) {
-      const activeClass = isCurrentRoute(item.href) ? ' is-active' : '';
-      return '<a class="nav-link' + activeClass + '" href="' + escapeHtml(resolveUrl(item.href)) + '">' +
-        escapeHtml(item.label) + '</a>';
-    }).join('');
+    const updates = await getSystemUpdates();
+    const currentVersion = (updates[0] && updates[0].version) || 'v2.1.0';
+    const data = await loadWorkspaceShellData();
 
-    const userActionHtml = user
-      ? '<div class="user-chip" title="' + escapeHtml(user.email || '') + '">' +
-      '<span class="user-avatar">' + escapeHtml(getInitials(user.name)) + '</span>' +
-      '<span class="user-chip-name">' + escapeHtml(user.name) + '</span>' +
-      '<span class="badge badge-' + escapeHtml(role) + '">' + escapeHtml(roleLabel) + '</span>' +
-      '</div>' +
-      '<button type="button" class="btn btn-outline btn-sm" id="vf-logout-btn">Đăng xuất</button>'
-      : '<span class="badge badge-guest">Khách</span>' +
-      '<a class="btn btn-primary btn-sm" href="' + escapeHtml(resolveUrl('pages/login.html')) + '">Đăng nhập</a>';
+    renderLeftSidebar(updates, currentVersion, data.badges);
 
-    const hasSidebar = Boolean(document.querySelector('.app-sidebar'));
-    const mobileMenuHtml = hasSidebar
+    const hasLeftSidebar = document.body.classList.contains('has-left-sidebar');
+    const unreadCount = data.badges.unreadNotifs;
+
+    const leftBrandOrMenuHtml = hasLeftSidebar
       ? '<button type="button" class="btn btn-outline btn-icon mobile-menu-btn" id="vf-sidebar-toggle" aria-label="Mở menu bên">&#9776;</button>'
+      : '<a class="brand-logo" href="' + escapeHtml(resolveUrl('pages/login.html')) + '">' +
+          '<span class="brand-mark">V</span>' +
+          '<span>VănFlow<span class="brand-subtitle">Ngữ văn THPT <button type="button" class="version-pill" id="vf-header-version">' + escapeHtml(currentVersion) + '</button></span></span>' +
+        '</a>';
+
+    const searchHtml =
+      '<div class="vf-search-box" id="vf-genre-search-box">' +
+        '<div class="vf-search-input-wrap">' +
+          '<span class="vf-search-icon" aria-hidden="true">&#128269;</span>' +
+          '<input type="text" class="vf-search-input" id="vf-genre-search-input" placeholder="Tìm kiếm theo thể loại..." autocomplete="off" aria-label="Tìm kiếm theo thể loại" />' +
+          '<span class="vf-search-kbd">Ctrl K</span>' +
+        '</div>' +
+        '<div class="vf-search-dropdown" id="vf-genre-search-dropdown"></div>' +
+      '</div>';
+
+    const bellHtml = user
+      ? '<div class="vf-popover-wrap" id="vf-notif-wrap">' +
+          '<button type="button" class="vf-bell-btn" id="vf-bell-btn" aria-label="Thông báo" title="Thông báo theo vai trò">' +
+            '&#128276;' +
+            (unreadCount > 0 ? '<span class="vf-bell-badge" id="vf-bell-badge">' + unreadCount + '</span>' : '') +
+          '</button>' +
+          '<div class="vf-popover-menu" id="vf-notif-menu">' +
+            '<div class="vf-popover-header">' +
+              '<span>Thông báo (' + unreadCount + ' mới)</span>' +
+              (unreadCount > 0
+                ? '<button type="button" class="vf-mark-all-btn" id="vf-mark-all-read-btn">&#10003; Đánh dấu tất cả đã đọc</button>'
+                : '<span style="font-size:0.7rem;color:var(--text-muted);font-weight:500;">Đã đọc hết</span>') +
+            '</div>' +
+            '<div class="vf-notif-list">' +
+              (data.notifications.length === 0
+                ? '<div style="padding:1.25rem;text-align:center;font-size:0.8rem;color:var(--text-muted);">Chưa có thông báo mới.</div>'
+                : data.notifications.slice(0, 6).map(function (n) {
+                    return (
+                      '<div class="vf-notif-item ' + (n.isRead ? '' : 'is-unread') + '">' +
+                        '<a class="vf-notif-main" href="' + escapeHtml(resolveUrl(n.link || 'pages/notifications.html')) + '">' +
+                          '<div style="font-size:0.8rem;font-weight:700;margin-bottom:0.2rem;">' + escapeHtml(n.title) + '</div>' +
+                          '<div style="font-size:0.75rem;color:var(--text-secondary);line-height:1.4;">' + escapeHtml(n.message) + '</div>' +
+                        '</a>' +
+                        (!n.isRead
+                          ? '<button type="button" class="vf-notif-read-btn" data-mark-read-id="' + escapeHtml(n.id) + '" title="Đánh dấu đã đọc">Đã đọc</button>'
+                          : '<span style="font-size:0.68rem;color:var(--text-muted);white-space:nowrap;">&#10003;</span>') +
+                      '</div>'
+                    );
+                  }).join('')) +
+            '</div>' +
+            '<div class="vf-popover-footer">' +
+              '<a href="' + escapeHtml(resolveUrl('pages/notifications.html')) + '">Xem &amp; cài đặt thông báo &rarr;</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
       : '';
+
+    const avatarHtml = user && auth && typeof auth.renderAvatarHTML === 'function'
+      ? auth.renderAvatarHTML(user, 30)
+      : '<span class="user-avatar">VF</span>';
+
+    const presence = (user && user.presence) || 'online';
+    const userActionHtml = user
+      ? '<div class="vf-popover-wrap" id="vf-account-wrap">' +
+          '<button type="button" class="user-chip" id="vf-account-btn" title="' + escapeHtml(user.email || '') + '">' +
+            avatarHtml +
+            '<span class="user-chip-name" style="font-weight:600;">' + escapeHtml(user.name) + '</span>' +
+            '<span class="badge badge-' + escapeHtml(role) + '">' + escapeHtml(roleLabel) + '</span>' +
+            '<span style="font-size:0.7rem;color:var(--text-muted);">&#9662;</span>' +
+          '</button>' +
+          '<div class="vf-popover-menu" id="vf-account-menu">' +
+            '<div class="vf-account-summary">' +
+              '<div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.45rem;">' +
+                (auth && auth.renderAvatarHTML ? auth.renderAvatarHTML(user, 40) : '') +
+                '<div style="min-width:0;">' +
+                  '<div style="font-weight:700;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(user.name) + '</div>' +
+                  '<div style="font-size:0.75rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(user.email || '') + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:0.35rem;font-size:0.72rem;color:var(--text-secondary);">' +
+                '<span class="badge badge-' + escapeHtml(role) + '">' + escapeHtml(roleLabel) + '</span>' +
+                (user.class ? '<span class="badge badge-info">Lớp / Đơn vị: ' + escapeHtml(user.class) + '</span>' : '') +
+                '<span style="width:100%;margin-top:0.25rem;color:var(--text-muted);">Ngày tạo TK: <strong>' + escapeHtml(formatDateVN(user.createdAt)) + '</strong></span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="vf-presence-switcher">' +
+              '<button type="button" class="vf-presence-opt ' + (presence === 'online' ? 'is-active' : '') + '" data-set-presence="online"><span style="color:var(--presence-online);">&#9679;</span> Online</button>' +
+              '<button type="button" class="vf-presence-opt ' + (presence === 'busy' ? 'is-active' : '') + '" data-set-presence="busy"><span style="color:var(--presence-busy);">&#9679;</span> Bận</button>' +
+              '<button type="button" class="vf-presence-opt ' + (presence === 'offline' ? 'is-active' : '') + '" data-set-presence="offline"><span style="color:var(--presence-offline);">&#9679;</span> Ẩn</button>' +
+            '</div>' +
+            '<div class="vf-dropdown-links">' +
+              '<a class="vf-dropdown-link" href="' + escapeHtml(resolveUrl('pages/profile.html')) + '"><span>Hồ sơ cá nhân &amp; Đổi Avatar</span><span>&rarr;</span></a>' +
+              '<a class="vf-dropdown-link" href="' + escapeHtml(resolveUrl('pages/notifications.html')) + '"><span>Cài đặt nhận thông báo</span><span>&rarr;</span></a>' +
+              '<a class="vf-dropdown-link" href="' + escapeHtml(resolveUrl('pages/settings.html')) + '"><span>Cài đặt giao diện</span><span>&rarr;</span></a>' +
+              '<button type="button" class="vf-dropdown-link" id="vf-menu-changelog"><span>Phiên bản &amp; Cập nhật</span><span class="version-pill">' + escapeHtml(currentVersion) + '</span></button>' +
+              '<button type="button" class="vf-dropdown-link" id="vf-logout-btn" style="color:var(--status-danger);font-weight:600;"><span>Đăng xuất</span><span>&#9211;</span></button>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      : '<div style="display:flex;align-items:center;gap:0.5rem;">' +
+          '<a class="btn btn-outline btn-sm" href="' + escapeHtml(resolveUrl('pages/visitor-preview.html')) + '">Xem thử tác phẩm</a>' +
+          '<a class="btn btn-primary btn-sm" href="' + escapeHtml(resolveUrl('pages/login.html')) + '">Đăng nhập</a>' +
+        '</div>';
 
     headerHost.className = 'app-header';
     headerHost.innerHTML =
       '<div class="header-inner">' +
-      '<div style="display:flex;align-items:center;gap:0.65rem;">' +
-      mobileMenuHtml +
-      '<a class="brand-logo" href="' + escapeHtml(resolveUrl('index.html')) + '">' +
-      '<span class="brand-mark">V</span>' +
-      '<span>VănFlow<span class="brand-subtitle">Ngữ văn THPT • CSE122</span></span>' +
-      '</a>' +
-      '</div>' +
-      '<nav class="header-nav" aria-label="Điều hướng chính">' + navHtml + '</nav>' +
-      '<div class="header-actions">' +
-      '<button type="button" class="btn btn-ghost btn-sm" data-theme-toggle></button>' +
-      userActionHtml +
-      '</div>' +
+        '<div class="header-left-slot">' +
+          leftBrandOrMenuHtml +
+          (user ? searchHtml : '') +
+        '</div>' +
+        '<div class="header-actions">' +
+          '<button type="button" class="btn btn-ghost btn-icon" data-theme-toggle></button>' +
+          bellHtml +
+          userActionHtml +
+        '</div>' +
       '</div>';
 
-    const themeBtn = headerHost.querySelector('[data-theme-toggle]');
-    if (themeBtn) {
-      themeBtn.addEventListener('click', toggleTheme);
+    const headerVerBtn = document.getElementById('vf-header-version');
+    if (headerVerBtn) {
+      headerVerBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openChangelogModal(updates, currentVersion);
+      });
     }
+
+    const menuVerBtn = document.getElementById('vf-menu-changelog');
+    if (menuVerBtn) {
+      menuVerBtn.addEventListener('click', function () {
+        openChangelogModal(updates, currentVersion);
+      });
+    }
+
+    if (user) {
+      setupGenreSearch(data.genres, data.works);
+      setupPopover('vf-bell-btn', 'vf-notif-menu');
+      setupPopover('vf-account-btn', 'vf-account-menu');
+
+      headerHost.querySelectorAll('[data-mark-read-id]').forEach(function (btn) {
+        btn.addEventListener('click', async function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const nid = btn.getAttribute('data-mark-read-id');
+          await markNotificationAsRead(nid);
+          toast('Đã đánh dấu thông báo là đã đọc.', 'info', 1800);
+          await renderHeader();
+          const notifMenu = document.getElementById('vf-notif-menu');
+          if (notifMenu) notifMenu.classList.add('is-open');
+        });
+      });
+
+      const markAllBtn = document.getElementById('vf-mark-all-read-btn');
+      if (markAllBtn) {
+        markAllBtn.addEventListener('click', async function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          await markAllNotificationsAsRead(data.notifications);
+          toast('Đã đánh dấu tất cả thông báo là đã đọc.', 'success', 2000);
+          await renderHeader();
+          const notifMenu = document.getElementById('vf-notif-menu');
+          if (notifMenu) notifMenu.classList.add('is-open');
+        });
+      }
+
+      headerHost.querySelectorAll('[data-set-presence]').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          const nextP = btn.getAttribute('data-set-presence');
+          if (auth && typeof auth.setPresence === 'function') {
+            await auth.setPresence(nextP);
+            toast('Trạng thái hoạt động: ' + auth.getPresenceLabel(nextP), 'info', 2000);
+            renderHeader();
+          }
+        });
+      });
+    }
+
+    const themeBtn = headerHost.querySelector('[data-theme-toggle]');
+    if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
     updateThemeToggleLabels();
 
     const logoutBtn = document.getElementById('vf-logout-btn');
@@ -237,9 +1056,7 @@ const NAV_BY_ROLE = {
       logoutBtn.addEventListener('click', function () {
         auth.logout();
         toast('Bạn đã đăng xuất khỏi hệ thống.', 'info');
-        renderHeader();
-        renderFooter();
-        syncSwitcherState();
+        global.location.href = resolveUrl('pages/login.html');
       });
     }
 
@@ -248,6 +1065,104 @@ const NAV_BY_ROLE = {
       sidebarToggle.addEventListener('click', toggleMobileSidebar);
     }
   }
+
+  function setupPopover(btnId, menuId) {
+    const btn = document.getElementById(btnId);
+    const menu = document.getElementById(menuId);
+    if (!btn || !menu) return;
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      document.querySelectorAll('.vf-popover-menu.is-open').forEach(function (m) {
+        if (m !== menu) m.classList.remove('is-open');
+      });
+      menu.classList.toggle('is-open');
+    });
+  }
+
+  function setupGenreSearch(genres, works) {
+    const input = document.getElementById('vf-genre-search-input');
+    const dropdown = document.getElementById('vf-genre-search-dropdown');
+    if (!input || !dropdown) return;
+
+    const activeGenres = (genres || []).filter(function (g) { return g.status !== 'archived'; });
+
+    function renderGenreSuggestions(keyword) {
+      const q = String(keyword || '').trim().toLowerCase();
+      const matchedGenres = activeGenres.filter(function (g) {
+        return !q || g.name.toLowerCase().indexOf(q) !== -1 || (g.description || '').toLowerCase().indexOf(q) !== -1;
+      });
+
+      const matchedHiddenWork = q.length >= 2
+        ? (works || []).find(function (w) { return w.title.toLowerCase().indexOf(q) !== -1; })
+        : null;
+
+      let html = '';
+      if (matchedHiddenWork && matchedGenres.length === 0) {
+        const parentGenre = activeGenres.find(function (g) { return g.id === matchedHiddenWork.genreId; });
+        html +=
+          '<div class="vf-search-notice">' +
+            '<strong>Phạm vi tìm kiếm khóa theo Thể loại:</strong> Hệ thống chỉ cho phép lọc theo <strong>Thể loại văn học</strong>.' +
+            (parentGenre ? ' Gợi ý thể loại: <strong>' + escapeHtml(parentGenre.name) + '</strong>.' : '') +
+          '</div>';
+      } else {
+        html += '<div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:0.45rem;">Gợi ý thể loại văn học</div>';
+      }
+
+      const listToRender = matchedGenres.length > 0 ? matchedGenres : activeGenres;
+      html += '<div class="vf-genre-chip-list">' +
+        listToRender.map(function (g) {
+          const count = (works || []).filter(function (w) { return w.genreId === g.id && w.status === 'published'; }).length;
+          return (
+            '<button type="button" class="vf-genre-chip-item" data-genre-id="' + escapeHtml(g.id) + '">' +
+              '<div>' +
+                '<div style="font-weight:700;color:var(--text-primary);">' + escapeHtml(g.name) + '</div>' +
+                '<div style="font-size:0.7rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px;">' + escapeHtml(g.description || '') + '</div>' +
+              '</div>' +
+              '<span class="badge badge-info">' + count + ' bài</span>' +
+            '</button>'
+          );
+        }).join('') +
+      '</div>';
+
+      dropdown.innerHTML = html;
+      dropdown.querySelectorAll('[data-genre-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const gid = btn.getAttribute('data-genre-id');
+          global.location.href = getGenreDestinationUrl(gid);
+        });
+      });
+    }
+
+    input.addEventListener('focus', function () {
+      renderGenreSuggestions(input.value);
+      dropdown.classList.add('is-open');
+    });
+
+    input.addEventListener('input', function () {
+      renderGenreSuggestions(input.value);
+      dropdown.classList.add('is-open');
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        input.focus();
+      }
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('#vf-genre-search-box')) {
+      const dd = document.getElementById('vf-genre-search-dropdown');
+      if (dd) dd.classList.remove('is-open');
+    }
+    if (!e.target.closest('.vf-popover-wrap')) {
+      document.querySelectorAll('.vf-popover-menu.is-open').forEach(function (m) {
+        m.classList.remove('is-open');
+      });
+    }
+  });
 
   function renderFooter() {
     const footerHost = document.getElementById('app-footer') || document.querySelector('footer.app-footer');
@@ -260,27 +1175,492 @@ const NAV_BY_ROLE = {
     footerHost.className = 'app-footer';
     footerHost.innerHTML =
       '<div class="container footer-inner">' +
-      '<div><strong>VănFlow</strong> — Hệ thống hỗ trợ dạy và học Ngữ văn THPT (CSE122)</div>' +
-      '<div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">' +
-      '<span class="badge badge-info">Chế độ dữ liệu: ' + escapeHtml(modeLabel) + '</span>' +
-      '<span class="badge badge-empty">Vai trò: ' + escapeHtml(role) + '</span>' +
-      '</div>' +
+        '<div><strong>VănFlow</strong> — Nền tảng hỗ trợ dạy và học Ngữ văn THPT (CSE122)</div>' +
+        '<div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">' +
+          '<button type="button" class="btn btn-secondary btn-sm" id="vf-footer-ai-btn">&#10024; Trợ lý AI Ngữ văn</button>' +
+          '<span class="badge badge-info">Dữ liệu: ' + escapeHtml(modeLabel) + '</span>' +
+          '<span class="badge badge-empty">Vai trò: ' + escapeHtml(role) + '</span>' +
+        '</div>' +
       '</div>';
+
+    const aiBtn = document.getElementById('vf-footer-ai-btn');
+    if (aiBtn) aiBtn.addEventListener('click', toggleAIDrawer);
   }
 
   function toggleMobileSidebar() {
-    const sidebar = document.querySelector('.app-sidebar');
+    const sidebar = document.getElementById('vf-left-sidebar');
+    const backdrop = document.getElementById('vf-left-backdrop');
     if (!sidebar) return;
-    let backdrop = document.querySelector('.sidebar-backdrop');
-    if (!backdrop) {
-      backdrop = document.createElement('div');
-      backdrop.className = 'sidebar-backdrop';
-      backdrop.addEventListener('click', toggleMobileSidebar);
-      document.body.appendChild(backdrop);
-    }
     sidebar.classList.toggle('is-open');
-    backdrop.classList.toggle('is-open');
+    if (backdrop) backdrop.classList.toggle('is-open');
   }
+
+/* ------------------------------------------------------------------------
+     Literature AI Assistant (Gemini via Puter.js + Instant DB RAG Engine)
+     ------------------------------------------------------------------------ */
+  const AI_MODE_STORAGE_KEY = 'vanflow_ai_mode';
+  const AI_MODES = {
+    'auto-hybrid': {
+      label: 'Tự động (Gemini AI + Ngữ liệu VănFlow)'
+    },
+    'offline-rag': {
+      label: 'Tra cứu chuẩn SGK (Siêu nhanh, 0 cần mạng)'
+    }
+  };
+
+  let puterLoadPromise = null;
+  const aiChatHistory = [];
+
+  function getSelectedAIMode() {
+    try {
+      const saved = global.localStorage.getItem(AI_MODE_STORAGE_KEY);
+      if (saved && AI_MODES[saved]) return saved;
+    } catch (_) {}
+    return 'auto-hybrid';
+  }
+
+  function setSelectedAIMode(mode) {
+    if (!AI_MODES[mode]) return;
+    try {
+      global.localStorage.setItem(AI_MODE_STORAGE_KEY, mode);
+    } catch (_) {}
+  }
+
+  function updateAIStatusText(text) {
+    const el = document.getElementById('vf-local-ai-status');
+    if (el && text) el.textContent = text;
+  }
+
+  function ensurePuterSDK() {
+    if (global.puter && global.puter.ai && typeof global.puter.ai.chat === 'function') {
+      return Promise.resolve(global.puter);
+    }
+    if (puterLoadPromise) return puterLoadPromise;
+
+    puterLoadPromise = new Promise(function (resolve, reject) {
+      const script = document.createElement('script');
+      script.src = 'https://js.puter.com/v2/';
+      script.async = true;
+      script.onload = function () {
+        if (global.puter && global.puter.ai) resolve(global.puter);
+        else reject(new Error('Không khởi tạo được Puter AI.'));
+      };
+      script.onerror = function () {
+        puterLoadPromise = null;
+        reject(new Error('Không tải được SDK Puter.'));
+      };
+      document.head.appendChild(script);
+    });
+
+    return puterLoadPromise;
+  }
+
+  function normalizeVietnamese(str) {
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .trim();
+  }
+
+  function detectActivePageLiteraryContext() {
+    const page = (document.body && document.body.dataset && document.body.dataset.page) || '';
+    if (page === 'home') return '';
+    const lines = [];
+    const titleEl = document.querySelector('#vf-work-title, #wr-task-title, #se-exam-title');
+    if (titleEl && titleEl.textContent.trim() && titleEl.textContent.trim() !== 'Đề bài') {
+      lines.push('Tác phẩm/Đề bài đang mở: ' + titleEl.textContent.trim());
+    }
+    const promptEl = document.querySelector('#wr-task-prompt, #se-prompt-box, #ol-topic');
+    if (promptEl) {
+      const val = (promptEl.value || promptEl.textContent || '').trim();
+      if (val && val.length < 600) lines.push('Nội dung đề: ' + val);
+    }
+    return lines.join('\n');
+  }
+
+  async function findRelevantLiteratureData(userMessage) {
+    const normQ = normalizeVietnamese(userMessage);
+    const matchedWorks = [];
+    const matchedOutlines = [];
+
+    if (!global.VanFlowAPI || typeof global.VanFlowAPI.getAll !== 'function') {
+      return { works: matchedWorks, outlines: matchedOutlines };
+    }
+
+    try {
+      const works = await global.VanFlowAPI.getAll('works');
+      const outlines = await global.VanFlowAPI.getAll('outlines');
+
+      const aliasTable = [
+        { keys: ['mi', 'a phu', 'to hoai', 'hong ngai', 'dem tinh mua xuan'], workHint: 'vo chong a phu' },
+        { keys: ['trang', 'thi', 'ba cu tu', 'kim lan', 'nan doi'], workHint: 'vo nhat' },
+        { keys: ['song', 'xuan quynh'], workHint: 'song' },
+        { keys: ['tay tien', 'quang dung', 'song ma'], workHint: 'tay tien' },
+        { keys: ['viet bac', 'to huu'], workHint: 'viet bac' },
+        { keys: ['dat nuoc', 'nguyen khoa diem'], workHint: 'dat nuoc' },
+        { keys: ['song da', 'nguoi lai do', 'nguyen tuan'], workHint: 'nguoi lai do song da' },
+        { keys: ['chiec thuyen', 'phung', 'dau', 'nguyen minh chau'], workHint: 'chiec thuyen ngoai xa' },
+        { keys: ['hon truong ba', 'da hang thit', 'luu quang vu'], workHint: 'hon truong ba' }
+      ];
+
+      let hint = '';
+      for (let i = 0; i < aliasTable.length; i++) {
+        if (aliasTable[i].keys.some(function (k) { return normQ.indexOf(k) !== -1; })) {
+          hint = aliasTable[i].workHint;
+          break;
+        }
+      }
+
+      works.forEach(function (w) {
+        const wNorm = normalizeVietnamese(w.title);
+        const aNorm = normalizeVietnamese(w.author || '');
+        if (
+          (wNorm && normQ.indexOf(wNorm) !== -1) ||
+          (aNorm && normQ.indexOf(aNorm) !== -1) ||
+          (hint && wNorm.indexOf(hint) !== -1)
+        ) {
+          matchedWorks.push(w);
+        }
+      });
+
+      const workIds = matchedWorks.map(function (w) { return w.id; });
+      outlines.forEach(function (ol) {
+        const olNorm = normalizeVietnamese(ol.title || '');
+        if (workIds.indexOf(ol.workId) !== -1 || (hint && olNorm.indexOf(hint) !== -1)) {
+          matchedOutlines.push(ol);
+        }
+      });
+    } catch (_) {}
+
+    return { works: matchedWorks, outlines: matchedOutlines };
+  }
+
+  async function buildDeterministicLiteratureReply(userMessage) {
+    const raw = String(userMessage || '').trim();
+    const norm = normalizeVietnamese(raw);
+    const currentUser = (global.VanFlowAuth && typeof global.VanFlowAuth.getCurrentUser === 'function')
+      ? global.VanFlowAuth.getCurrentUser()
+      : null;
+    const userName = currentUser && currentUser.name ? currentUser.name : 'bạn';
+
+    // 1. Chào hỏi / Xã giao (tuyệt đối không để model tự bịa)
+    if (/^(xin chao|chao|hello|hi|hey|alo|chao ban|chao ad|chao tro ly)[!.?\s]*$/.test(norm)) {
+      return (
+        'Chào ' + userName + '! Mình có thể hỗ trợ ngay các việc sau:\n' +
+        '• Phân tích tác phẩm & nhân vật trong chương trình Ngữ văn THPT (VD: Vợ chồng A Phủ, Vợ nhặt, Tây Tiến, Sóng, Đất Nước...)\n' +
+        '• Lập dàn ý chi tiết 3 phần (Mở bài – Thân bài – Kết bài)\n' +
+        '• Gợi ý mở bài gián tiếp, kết bài nâng cao và công thức trả lời câu hỏi Đọc hiểu – Biện pháp tu từ.\n\n' +
+        'Bạn đang cần làm đề bài hay tác phẩm nào?'
+      );
+    }
+
+    if (norm.indexOf('ban la ai') !== -1 || norm.indexOf('lam duoc gi') !== -1) {
+      return (
+        'Mình là Trợ lý AI Ngữ văn tích hợp trên VănFlow. ' +
+        'Bạn chỉ cần gõ tên tác phẩm, tên nhân vật hoặc dán trực tiếp đề bài, mình sẽ trích xuất luận điểm, dẫn chứng và dàn ý chuẩn để bạn chèn thẳng vào bài viết.'
+      );
+    }
+
+    // 2. Mẹo mở bài / kết bài
+    if (norm.indexOf('mo bai') !== -1) {
+      return (
+        '2 mẫu Mở bài gián tiếp dễ áp dụng cho mọi đề Nghị luận văn học:\n\n' +
+        '1. Đi từ quy luật sáng tạo nghệ thuật:\n' +
+        '"Văn học chân chính không bao giờ là những trang giấy vô hồn mà luôn là tiếng nói thiết tha cất lên từ nhịp đập trái tim người nghệ sĩ trước cuộc đời. Với ngòi bút giàu tính nhân văn, [Tên tác giả] đã khắc họa thành công [Vấn đề nghị luận] trong tác phẩm [Tên tác phẩm], để lại dư âm sâu lắng trong lòng người đọc."\n\n' +
+        '2. Đi từ đề tài / sức sống tác phẩm:\n' +
+        '"Thời gian có thể phủ bụi lên nhiều giá trị, nhưng những tác phẩm viết về con người và khát vọng sống thì luôn giữ nguyên sức lay động. Tiêu biểu cho mạch nguồn ấy là [Tên tác phẩm] của [Tên tác giả], đặc biệt qua [Vấn đề nghị luận]."'
+      );
+    }
+
+    // 3. Mẹo câu hỏi biện pháp tu từ
+    if (norm.indexOf('tu tu') !== -1 || norm.indexOf('doc hieu') !== -1) {
+      return (
+        'Công thức 3 bước ăn trọn điểm câu hỏi Biện pháp tu từ (Đọc hiểu):\n\n' +
+        '• Bước 1 — Gọi tên & Chỉ rõ từ ngữ/hình ảnh: Nêu chính xác biện pháp (so sánh, ẩn dụ, điệp ngữ, liệt kê, nhân hóa...) kèm trích dẫn từ ngữ trong ngữ liệu.\n' +
+        '• Bước 2 — Tác dụng nghệ thuật (Hình thức): Làm câu thơ/câu văn giàu hình ảnh, sinh động, tạo nhịp điệu hài hòa, tăng sức gợi hình gợi cảm.\n' +
+        '• Bước 3 — Tác dụng nội dung (Chủ đề & Thái độ tác giả): Nhấn mạnh điều gì? Qua đó thể hiện tình cảm, thái độ gì của tác giả (trân trọng, ngợi ca, xót xa hay phê phán)?'
+      );
+    }
+
+    // 4. Phân tích chuyên sâu nhân vật Mị (nếu hỏi trực tiếp)
+    if (norm.indexOf('mi') !== -1 && (norm.indexOf('mua xuan') !== -1 || norm.indexOf('tam ly') !== -1 || norm.indexOf('vo chong a phu') !== -1)) {
+      return (
+        'Dàn ý phân tích diễn biến tâm lý nhân vật Mị trong đêm tình mùa xuân ("Vợ chồng A Phủ" — Tô Hoài):\n\n' +
+        '1. Mở bài:\n' +
+        '• Giới thiệu Tô Hoài (nhà văn có vốn hiểu biết sâu sắc về phong tục tập quán miền núi Tây Bắc) và truyện ngắn "Vợ chồng A Phủ" (1952).\n' +
+        '• Nêu vấn đề: Sức sống tiềm tàng và khát vọng tự do mãnh liệt của Mị trong đêm tình mùa xuân ở Hồng Ngài.\n\n' +
+        '2. Thân bài:\n' +
+        '• Khái quát hoàn cảnh trước đêm tình: Mị bị bắt về làm dâu gạt nợ, sống lùi lũi như con rùa nuôi trong xó cửa, tê liệt ý thức về thời gian.\n' +
+        '• Tác nhân đánh thức tâm hồn Mị: Không khí mùa xuân rực rỡ sắc màu (váy hoa phơi trên mỏm đá), men rượu ngày Tết uống ực từng bát và tiếng sáo gọi bạn tình thiết tha ngoài đầu núi.\n' +
+        '• Diễn biến tâm lý & hành động: Mị nhớ lại quá khứ tươi đẹp, ý thức mình vẫn còn trẻ ("Mị trẻ lắm. Mị vẫn còn trẻ. Mị muốn đi chơi"), xắn mỡ bỏ thêm vào đĩa đèn cho sáng, quấn lại tóc và với tay lấy chiếc váy hoa.\n' +
+        '• Bi kịch bị trói đứng & sự phản kháng âm thầm: Bị A Sử trói đứng vào cột nhà bằng cả thúng sợi đay nhưng tâm hồn Mị vẫn bay theo tiếng sáo ("Mị vùng bước đi").\n\n' +
+        '3. Kết bài:\n' +
+        '• Khẳng định nghệ thuật miêu tả tâm lý tinh tế của Tô Hoài và giá trị nhân đạo sâu sắc của tác phẩm.'
+      );
+    }
+
+    // 5. Tra cứu dữ liệu thật từ db.json (works & outlines)
+    const rag = await findRelevantLiteratureData(raw);
+    if (rag.works.length > 0) {
+      const parts = rag.works.map(function (w) {
+        let block =
+          'Tác phẩm: ' + w.title + ' — Tác giả: ' + (w.author || 'SGK Ngữ văn') + '\n' +
+          '• Giá trị nội dung & nghệ thuật: ' + (w.summary || 'Đang cập nhật');
+        if (w.excerpt) {
+          block += '\n• Ngữ liệu tiêu biểu: "' + String(w.excerpt).slice(0, 320) + (String(w.excerpt).length > 320 ? '...' : '') + '"';
+        }
+        return block;
+      });
+
+      if (rag.outlines.length > 0) {
+        rag.outlines.forEach(function (ol) {
+          parts.push('Gợi ý dàn ý từ hệ thống (' + (ol.title || '') + '):\n' + (ol.body || JSON.stringify(ol.sections || '')));
+        });
+      }
+
+      return parts.join('\n\n') + '\n\nBạn muốn mình triển khai chi tiết luận điểm nào từ tác phẩm trên?';
+    }
+
+    // 6. Không khớp từ khóa nào -> Hướng dẫn rõ ràng, tuyệt đối không bịa chữ
+    return (
+      'Mình chưa tìm thấy từ khóa tác phẩm cụ thể trong câu hỏi của bạn. ' +
+      'Hãy thử gõ tên tác phẩm hoặc nhân vật (ví dụ: "Phân tích nhân vật Tràng trong Vợ nhặt", "Lập dàn ý bài thơ Sóng", "Gợi ý mở bài hay") để mình hỗ trợ chính xác nhé!'
+    );
+  }
+
+  async function askLiteratureAI(userMessage, onStreamToken) {
+    const mode = getSelectedAIMode();
+    const norm = normalizeVietnamese(userMessage);
+
+    // Câu chào đơn giản luôn trả lời tức thì, không tốn lượt gọi AI
+    if (/^(xin chao|chao|hello|hi|hey|alo|chao ban|chao tro ly)[!.?\s]*$/.test(norm)) {
+      return await buildDeterministicLiteratureReply(userMessage);
+    }
+
+    aiChatHistory.push({ role: 'user', content: userMessage });
+    if (aiChatHistory.length > 8) aiChatHistory.splice(0, aiChatHistory.length - 8);
+
+    if (mode === 'auto-hybrid' && typeof navigator !== 'undefined' && navigator.onLine !== false) {
+      try {
+        updateAIStatusText('Đang kết nối Gemini AI...');
+        const puter = await ensurePuterSDK();
+        const rag = await findRelevantLiteratureData(userMessage);
+        const pageCtx = detectActivePageLiteraryContext();
+
+        let ragText = '';
+        if (rag.works.length > 0) {
+          ragText = '\nDữ liệu chuẩn từ kho tác phẩm VănFlow:\n' + rag.works.map(function (w) {
+            return '- ' + w.title + ' (' + (w.author || '') + '): ' + (w.summary || '');
+          }).join('\n');
+        }
+
+        const systemInstruction =
+          'Bạn là Trợ lý AI Ngữ văn THPT trên nền tảng VănFlow. ' +
+          'Trả lời bằng tiếng Việt tự nhiên, mạch lạc, đúng kiến thức Ngữ văn Việt Nam, trình bày rõ ý bằng gạch đầu dòng. Tuyệt đối không bịa đặt.' +
+          ragText +
+          (pageCtx ? '\nNgữ cảnh bài đang mở:\n' + pageCtx : '');
+
+        const promptPayload =
+          systemInstruction + '\n\n' +
+          aiChatHistory.map(function (m) {
+            return (m.role === 'user' ? 'Học sinh: ' : 'Trợ lý VănFlow: ') + m.content;
+          }).join('\n') +
+          '\nTrợ lý VănFlow:';
+
+        const response = await puter.ai.chat(promptPayload, {
+          model: 'gemini-2.5-flash',
+          stream: true
+        });
+
+        let fullText = '';
+        if (response && typeof response[Symbol.asyncIterator] === 'function') {
+          for await (const part of response) {
+            const piece = (part && part.text) ? part.text : (typeof part === 'string' ? part : '');
+            if (piece) {
+              fullText += piece;
+              if (typeof onStreamToken === 'function') onStreamToken(fullText);
+            }
+          }
+        } else if (response && response.message && response.message.content) {
+          fullText = String(response.message.content);
+        } else if (typeof response === 'string') {
+          fullText = response;
+        }
+
+        if (fullText.trim()) {
+          updateAIStatusText('Gemini AI • Sẵn sàng');
+          aiChatHistory.push({ role: 'assistant', content: fullText.trim() });
+          return fullText.trim();
+        }
+      } catch (_) {
+        updateAIStatusText('Chế độ tra cứu ngữ liệu chuẩn');
+      }
+    }
+
+    const fallbackReply = await buildDeterministicLiteratureReply(userMessage);
+    aiChatHistory.push({ role: 'assistant', content: fallbackReply });
+    return fallbackReply;
+  }
+
+  function ensureAIDrawer() {
+    let drawer = document.getElementById('vf-ai-drawer');
+    if (drawer) return drawer;
+
+    const currentMode = getSelectedAIMode();
+    const modeOptionsHtml = Object.keys(AI_MODES).map(function (id) {
+      return '<option value="' + escapeHtml(id) + '"' + (id === currentMode ? ' selected' : '') + '>' + escapeHtml(AI_MODES[id].label) + '</option>';
+    }).join('');
+
+    drawer = document.createElement('aside');
+    drawer.id = 'vf-ai-drawer';
+    drawer.className = 'vf-ai-drawer';
+    drawer.setAttribute('aria-label', 'Trợ lý AI Ngữ văn');
+    drawer.style.cssText = 'position:fixed;top:0;right:0;bottom:0;height:100dvh;max-height:100dvh;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;z-index:1200;';
+
+    drawer.innerHTML =
+      '<div class="vf-ai-header" style="flex-shrink:0;padding:0.85rem 1rem;flex-direction:column;align-items:stretch;gap:0.45rem;">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">' +
+          '<div style="min-width:0;">' +
+            '<div style="font-weight:700;font-size:0.95rem;line-height:1.3;">&#10024; Trợ lý AI Ngữ văn VănFlow</div>' +
+            '<div style="font-size:0.72rem;opacity:0.92;" id="vf-local-ai-status">Sẵn sàng hỗ trợ phân tích &amp; lập dàn ý</div>' +
+          '</div>' +
+          '<button type="button" class="modal-close" id="vf-ai-close" style="color:#fff;flex-shrink:0;">&times;</button>' +
+        '</div>' +
+        '<div style="display:flex;gap:0.35rem;align-items:center;">' +
+          '<select id="vf-local-ai-model-select" style="flex:1;min-width:0;padding:0.28rem 0.45rem;border-radius:6px;border:1px solid rgba(255,255,255,0.35);background:rgba(0,0,0,0.22);color:#fff;font-size:0.74rem;">' +
+            modeOptionsHtml +
+          '</select>' +
+          '<button type="button" class="btn btn-outline btn-sm" id="vf-local-ai-clear" style="color:#fff;border-color:rgba(255,255,255,0.45);font-size:0.72rem;padding:0.22rem 0.55rem;white-space:nowrap;">Làm mới</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="vf-ai-messages" id="vf-ai-messages" style="flex:1;min-height:0;overflow-y:auto;">' +
+        '<div class="vf-ai-msg is-bot">Chào bạn! Mình là Trợ lý AI Ngữ văn của VănFlow. Bạn cần mình phân tích tác phẩm, giải mã nhân vật hay lập dàn ý cho đề văn nào hôm nay?</div>' +
+      '</div>' +
+      '<div class="vf-ai-chips" style="flex-shrink:0;">' +
+        '<button type="button" class="vf-ai-chip" data-ai-prompt="Phân tích diễn biến tâm lý nhân vật Mị trong đêm tình mùa xuân">Phân tích nhân vật Mị</button>' +
+        '<button type="button" class="vf-ai-chip" data-ai-prompt="Gợi ý 2 cách mở bài gián tiếp hay cho bài nghị luận văn học">Gợi ý mở bài hay</button>' +
+        '<button type="button" class="vf-ai-chip" data-ai-prompt="Hướng dẫn cách trả lời câu hỏi biện pháp tu từ đạt điểm tối đa">Mẹo làm câu tu từ</button>' +
+      '</div>' +
+      '<form class="vf-ai-form" id="vf-ai-form" style="flex-shrink:0;">' +
+        '<input type="text" class="form-control" id="vf-ai-input" placeholder="Nhập câu hỏi Ngữ văn hoặc dán đề bài..." autocomplete="off" />' +
+        '<button type="submit" class="btn btn-primary btn-sm" id="vf-ai-send">Gửi</button>' +
+      '</form>';
+
+    document.body.appendChild(drawer);
+
+    document.getElementById('vf-ai-close').addEventListener('click', toggleAIDrawer);
+
+    document.getElementById('vf-local-ai-model-select').addEventListener('change', function (e) {
+      setSelectedAIMode(e.target.value);
+      updateAIStatusText(e.target.value === 'offline-rag' ? 'Tra cứu chuẩn SGK' : 'Tự động (Gemini + RAG)');
+    });
+
+    document.getElementById('vf-local-ai-clear').addEventListener('click', function () {
+      aiChatHistory.length = 0;
+      const msgs = document.getElementById('vf-ai-messages');
+      if (msgs) {
+        msgs.innerHTML = '<div class="vf-ai-msg is-bot">Đã làm mới cuộc trò chuyện. Bạn muốn hỏi tiếp về tác phẩm hay đề bài nào?</div>';
+      }
+    });
+
+    drawer.querySelectorAll('[data-ai-prompt]').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        const input = document.getElementById('vf-ai-input');
+        input.value = chip.getAttribute('data-ai-prompt');
+        document.getElementById('vf-ai-form').dispatchEvent(new Event('submit'));
+      });
+    });
+
+    document.getElementById('vf-ai-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const input = document.getElementById('vf-ai-input');
+      const sendBtn = document.getElementById('vf-ai-send');
+      const msgs = document.getElementById('vf-ai-messages');
+      const q = input.value.trim();
+      if (!q) return;
+
+      const userBubble = document.createElement('div');
+      userBubble.className = 'vf-ai-msg is-user';
+      userBubble.textContent = q;
+      msgs.appendChild(userBubble);
+      input.value = '';
+      msgs.scrollTop = msgs.scrollHeight;
+
+      const botBubble = document.createElement('div');
+      botBubble.className = 'vf-ai-msg is-bot';
+      botBubble.textContent = 'Đang soạn gợi ý...';
+      msgs.appendChild(botBubble);
+      msgs.scrollTop = msgs.scrollHeight;
+      sendBtn.disabled = true;
+
+      try {
+        const reply = await askLiteratureAI(q, function (partialText) {
+          botBubble.textContent = partialText;
+          msgs.scrollTop = msgs.scrollHeight;
+        });
+        botBubble.textContent = reply;
+
+        const outlineEditor = document.getElementById('outline-body-input') || document.querySelector('main textarea:not([disabled])');
+        if (outlineEditor && reply.length > 90) {
+          const injectBtn = document.createElement('button');
+          injectBtn.type = 'button';
+          injectBtn.className = 'btn btn-outline btn-sm';
+          injectBtn.style.marginTop = '0.5rem';
+          injectBtn.textContent = 'Chèn nội dung này vào khung soạn thảo';
+          injectBtn.addEventListener('click', function () {
+            outlineEditor.value = (outlineEditor.value ? outlineEditor.value + '\n\n' : '') + reply;
+            outlineEditor.dispatchEvent(new Event('input'));
+            toast('Đã chèn gợi ý từ AI vào khung bài làm.', 'success');
+          });
+          botBubble.appendChild(document.createElement('br'));
+          botBubble.appendChild(injectBtn);
+        }
+      } finally {
+        sendBtn.disabled = false;
+        msgs.scrollTop = msgs.scrollHeight;
+      }
+    });
+
+    return drawer;
+  }
+
+  function toggleAIDrawer() {
+    const drawer = ensureAIDrawer();
+    drawer.classList.toggle('is-open');
+    if (drawer.classList.contains('is-open')) {
+      const inp = document.getElementById('vf-ai-input');
+      if (inp) inp.focus();
+    }
+  }
+  function openAIDrawer() {
+    const drawer = ensureAIDrawer();
+    drawer.classList.add('is-open');
+    const inp = document.getElementById('vf-ai-input');
+    if (inp) inp.focus();
+  }
+
+  // Giữ tương thích với mọi tên hàm cũ mà index.html có thể đang gọi
+  global.toggleAIDrawer = toggleAIDrawer;
+  global.openAIDrawer = openAIDrawer;
+  if (global.VanFlowUI) {
+    global.VanFlowUI.toggleAIDrawer = toggleAIDrawer;
+    global.VanFlowUI.openAIDrawer = openAIDrawer;
+  }
+
+  // Bắt sự kiện click cho nút "Hỏi Trợ lý AI Ngữ văn" trên Hero dù được render trước hay sau
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('button, a');
+    if (!btn) return;
+    if (
+      btn.matches('[data-open-ai], [data-ai-trigger], #vf-hero-ai-btn, #hero-ai-btn') ||
+      (btn.closest('.app-main') && btn.textContent.indexOf('Hỏi Trợ lý AI') !== -1)
+    ) {
+      e.preventDefault();
+      openAIDrawer();
+    }
+  });
 
   /* ------------------------------------------------------------------------
      Page State Switcher (Normal / Loading / Empty / Error)
@@ -293,16 +1673,10 @@ const NAV_BY_ROLE = {
     if (state === 'loading') {
       return (
         '<div class="state-panel state-loading" data-vf-state-overlay>' +
-        '<div class="state-panel-icon"><div class="spinner" aria-hidden="true"></div></div>' +
-        '<span class="badge badge-loading" style="margin-bottom:0.75rem;">Đang tải dữ liệu</span>' +
-        '<h3>Đang nạp ngữ liệu VănFlow...</h3>' +
-        '<p class="page-desc">' + escapeHtml(customMessage || 'Hệ thống đang đồng bộ dữ liệu tác phẩm và bài viết từ máy chủ.') + '</p>' +
-        '<div style="width:100%;max-width:560px;margin-top:1.5rem;text-align:left;">' +
-        '<div class="skeleton skeleton-title"></div>' +
-        '<div class="skeleton skeleton-text"></div>' +
-        '<div class="skeleton skeleton-text short"></div>' +
-        '<div class="skeleton skeleton-card" style="margin-top:1rem;"></div>' +
-        '</div>' +
+          '<div class="state-panel-icon"><div class="spinner" aria-hidden="true"></div></div>' +
+          '<span class="badge badge-loading" style="margin-bottom:0.75rem;">Đang tải dữ liệu</span>' +
+          '<h3>Đang nạp ngữ liệu VănFlow...</h3>' +
+          '<p class="page-desc">' + escapeHtml(customMessage || 'Hệ thống đang đồng bộ dữ liệu từ máy chủ.') + '</p>' +
         '</div>'
       );
     }
@@ -310,26 +1684,26 @@ const NAV_BY_ROLE = {
     if (state === 'empty') {
       return (
         '<div class="state-panel state-empty" data-vf-state-overlay>' +
-        '<div class="state-panel-icon" aria-hidden="true">&#128214;</div>' +
-        '<span class="badge badge-empty" style="margin-bottom:0.75rem;">Không có dữ liệu</span>' +
-        '<h3>Chưa có dữ liệu hiển thị</h3>' +
-        '<p class="page-desc">' + escapeHtml(customMessage || 'Hiện tại chưa có tác phẩm, dàn ý hoặc bài viết nào khớp với bộ lọc hiện tại.') + '</p>' +
-        '<div style="margin-top:1.25rem;">' +
-        '<button type="button" class="btn btn-outline btn-sm" data-vf-restore-normal>Khôi phục hiển thị</button>' +
-        '</div>' +
+          '<div class="state-panel-icon" aria-hidden="true">&#128214;</div>' +
+          '<span class="badge badge-empty" style="margin-bottom:0.75rem;">Không có dữ liệu</span>' +
+          '<h3>Chưa có dữ liệu hiển thị</h3>' +
+          '<p class="page-desc">' + escapeHtml(customMessage || 'Hiện tại chưa có dữ liệu khớp với bộ lọc hiện tại.') + '</p>' +
+          '<div style="margin-top:1.25rem;">' +
+            '<button type="button" class="btn btn-outline btn-sm" data-vf-restore-normal>Khôi phục hiển thị</button>' +
+          '</div>' +
         '</div>'
       );
     }
 
     return (
       '<div class="state-panel state-error" data-vf-state-overlay>' +
-      '<div class="state-panel-icon" aria-hidden="true">&#9888;</div>' +
-      '<span class="badge badge-error" style="margin-bottom:0.75rem;">Lỗi kết nối</span>' +
-      '<h3>Không thể tải dữ liệu</h3>' +
-      '<p class="page-desc">' + escapeHtml(customMessage || 'Đã xảy ra sự cố khi truy vấn dữ liệu. Vui lòng thử tải lại hoặc chuyển về chế độ dự phòng.') + '</p>' +
-      '<div style="margin-top:1.25rem;display:flex;gap:0.5rem;">' +
-      '<button type="button" class="btn btn-primary btn-sm" data-vf-restore-normal>Thử lại</button>' +
-      '</div>' +
+        '<div class="state-panel-icon" aria-hidden="true">&#9888;</div>' +
+        '<span class="badge badge-error" style="margin-bottom:0.75rem;">Lỗi kết nối</span>' +
+        '<h3>Không thể tải dữ liệu</h3>' +
+        '<p class="page-desc">' + escapeHtml(customMessage || 'Đã xảy ra sự cố khi truy vấn dữ liệu.') + '</p>' +
+        '<div style="margin-top:1.25rem;display:flex;gap:0.5rem;">' +
+          '<button type="button" class="btn btn-primary btn-sm" data-vf-restore-normal>Thử lại</button>' +
+        '</div>' +
       '</div>'
     );
   }
@@ -345,9 +1719,7 @@ const NAV_BY_ROLE = {
     }
 
     const existingOverlay = container.querySelector('[data-vf-state-overlay]');
-    if (existingOverlay) {
-      existingOverlay.remove();
-    }
+    if (existingOverlay) existingOverlay.remove();
 
     if (nextState === 'normal') {
       if (originalContentHtml !== null) {
@@ -385,7 +1757,7 @@ const NAV_BY_ROLE = {
   }
 
   /* ------------------------------------------------------------------------
-     Demo State Switcher (Floating Bottom-Right Toolbar)
+     Demo State Switcher (Floating Bottom Toolbar)
      ------------------------------------------------------------------------ */
   function renderDemoSwitcher() {
     if (document.getElementById('vf-demo-switcher')) return;
@@ -397,36 +1769,36 @@ const NAV_BY_ROLE = {
 
     root.innerHTML =
       '<div class="demo-switcher-panel">' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">' +
-      '<strong>Demo State Switcher</strong>' +
-      '<button type="button" class="toast-close" id="vf-switcher-close" aria-label="Thu gọn">&times;</button>' +
-      '</div>' +
-      '<div class="demo-switcher-section">' +
-      '<div class="demo-switcher-title">Chuyển nhanh vai trò (1-Click)</div>' +
-      '<div class="demo-pill-group">' +
-      '<button type="button" class="demo-pill" data-demo-role="guest">Khách</button>' +
-      '<button type="button" class="demo-pill" data-demo-role="student">Học sinh</button>' +
-      '<button type="button" class="demo-pill" data-demo-role="teacher">Giáo viên</button>' +
-      '<button type="button" class="demo-pill" data-demo-role="admin">Admin</button>' +
-      '</div>' +
-      '</div>' +
-      '<div class="demo-switcher-section">' +
-      '<div class="demo-switcher-title">Ép trạng thái giao diện</div>' +
-      '<div class="demo-pill-group">' +
-      '<button type="button" class="demo-pill" data-demo-state="normal">Normal</button>' +
-      '<button type="button" class="demo-pill" data-demo-state="loading">Loading</button>' +
-      '<button type="button" class="demo-pill" data-demo-state="empty">Empty</button>' +
-      '<button type="button" class="demo-pill" data-demo-state="error">Error</button>' +
-      '</div>' +
-      '</div>' +
-      '<div class="demo-switcher-section" style="display:flex;gap:0.4rem;flex-wrap:wrap;padding-top:0.4rem;border-top:1px solid var(--border-subtle);">' +
-      '<button type="button" class="btn btn-outline btn-sm" id="vf-switcher-theme">Đổi Sáng/Tối</button>' +
-      '<button type="button" class="btn btn-outline btn-sm" id="vf-switcher-reset">Reset dữ liệu</button>' +
-      '</div>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">' +
+          '<strong>Demo State Switcher</strong>' +
+          '<button type="button" class="toast-close" id="vf-switcher-close" aria-label="Thu gọn">&times;</button>' +
+        '</div>' +
+        '<div class="demo-switcher-section">' +
+          '<div class="demo-switcher-title">Chuyển nhanh vai trò (1-Click)</div>' +
+          '<div class="demo-pill-group">' +
+            '<button type="button" class="demo-pill" data-demo-role="guest">Khách</button>' +
+            '<button type="button" class="demo-pill" data-demo-role="student">Học sinh</button>' +
+            '<button type="button" class="demo-pill" data-demo-role="teacher">Giáo viên</button>' +
+            '<button type="button" class="demo-pill" data-demo-role="admin">Admin</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="demo-switcher-section">' +
+          '<div class="demo-switcher-title">Ép trạng thái giao diện</div>' +
+          '<div class="demo-pill-group">' +
+            '<button type="button" class="demo-pill" data-demo-state="normal">Normal</button>' +
+            '<button type="button" class="demo-pill" data-demo-state="loading">Loading</button>' +
+            '<button type="button" class="demo-pill" data-demo-state="empty">Empty</button>' +
+            '<button type="button" class="demo-pill" data-demo-state="error">Error</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="demo-switcher-section" style="display:flex;gap:0.4rem;flex-wrap:wrap;padding-top:0.4rem;border-top:1px solid var(--border-subtle);">' +
+          '<button type="button" class="btn btn-outline btn-sm" id="vf-switcher-theme">Đổi Sáng/Tối</button>' +
+          '<button type="button" class="btn btn-outline btn-sm" id="vf-switcher-reset">Reset dữ liệu</button>' +
+        '</div>' +
       '</div>' +
       '<button type="button" class="demo-switcher-toggle" id="vf-switcher-toggle">' +
-      '<span>&#9881; Demo Tools</span>' +
-      '<span class="badge badge-empty" id="vf-switcher-badge">Khách</span>' +
+        '<span>&#9881; Demo Tools</span>' +
+        '<span class="badge badge-empty" id="vf-switcher-badge">Khách</span>' +
       '</button>';
 
     document.body.appendChild(root);
@@ -452,7 +1824,7 @@ const NAV_BY_ROLE = {
         if (!global.VanFlowAuth) return;
         try {
           const user = await global.VanFlowAuth.quickLogin(role);
-          renderHeader();
+          await renderHeader();
           renderFooter();
           syncSwitcherState();
           toast(
@@ -484,9 +1856,7 @@ const NAV_BY_ROLE = {
     const roleLabel = global.VanFlowAuth ? global.VanFlowAuth.getRoleLabel(role) : 'Khách';
 
     const badge = document.getElementById('vf-switcher-badge');
-    if (badge) {
-      badge.textContent = roleLabel;
-    }
+    if (badge) badge.textContent = roleLabel;
 
     document.querySelectorAll('[data-demo-role]').forEach(function (btn) {
       btn.classList.toggle('is-active', btn.getAttribute('data-demo-role') === role);
@@ -502,12 +1872,15 @@ const NAV_BY_ROLE = {
      ------------------------------------------------------------------------ */
   async function initAppShell() {
     initTheme();
+    if (!enforceDefaultLoginGate()) return;
+
     if (global.VanFlowAPI && typeof global.VanFlowAPI.detectServer === 'function') {
       await global.VanFlowAPI.detectServer();
     }
-    renderHeader();
+    await renderHeader();
     renderFooter();
     renderDemoSwitcher();
+    await checkAndAnnounceUpdate();
   }
 
   global.addEventListener('vanflow:auth-changed', function () {
@@ -531,6 +1904,15 @@ const NAV_BY_ROLE = {
     renderHeader: renderHeader,
     renderFooter: renderFooter,
     setPageState: setPageState,
+    openChangelogModal: openChangelogModal,
+    toggleAIDrawer: toggleAIDrawer,
+    ensureLocalModelLoaded: ensureLocalModelLoaded,
+    askLiteratureAI: askLiteratureAI,
+    getUnifiedNotifications: getUnifiedNotifications,
+    markNotificationAsRead: markNotificationAsRead,
+    markAllNotificationsAsRead: markAllNotificationsAsRead,
+    getNotificationPreferences: getNotificationPreferences,
+    saveNotificationPreferences: saveNotificationPreferences,
     escapeHtml: escapeHtml
   };
 })(window);

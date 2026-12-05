@@ -2,202 +2,537 @@
 <html lang="vi">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giao bài tập &amp; Theo dõi lớp — VănFlow</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/tokens.css">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
-    <style>
-        .teacher-subnav {
-            display: flex;
-            gap: var(--space-2);
-            flex-wrap: wrap;
-            margin-bottom: var(--space-6);
-            padding: var(--space-2);
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giao bài &amp; Kiểm tra định kì — VănFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .teacher-subnav {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-5);
+      padding: var(--space-2);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+
+    .ta-mode-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: var(--space-5);
+    }
+
+    .ta-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-5);
+      align-items: start;
+    }
+
+    .ta-item-card {
+      padding: 0.95rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 0.75rem;
+    }
+
+    .ta-item-card.is-expired {
+      border-color: var(--status-danger);
+      opacity: 0.88;
+    }
+
+    @media (max-width: 1024px) {
+      .ta-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
 </head>
 
 <body data-base-path="../" data-page="teacher-assignment">
-    <div class="app-shell">
-        <header id="app-header" class="app-header"></header>
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
 
-        <main class="app-main container" data-state-container>
-            <nav class="teacher-subnav" aria-label="Điều hướng phân hệ Giáo viên">
-                <a class="btn btn-ghost btn-sm" href="./teacher-dashboard.html">Tổng quan lớp</a>
-                <a class="btn btn-ghost btn-sm" href="./teacher-work-manage.html">Tác phẩm &amp; Sơ đồ SVG</a>
-                <a class="btn btn-ghost btn-sm" href="./teacher-outline-build.html">Dàn ý mẫu</a>
-                <a class="btn btn-primary btn-sm" href="./teacher-assignment.html">Giao bài &amp; Theo dõi</a>
-                <a class="btn btn-ghost btn-sm" href="./teacher-grading.html">Chấm bài viết</a>
-            </nav>
+    <main class="app-main container" data-state-container>
+      <nav class="teacher-subnav" aria-label="Điều hướng phân hệ Giáo viên">
+        <a class="btn btn-ghost btn-sm" href="./teacher-dashboard.html">Tổng quan lớp</a>
+        <a class="btn btn-ghost btn-sm" href="./teacher-work-manage.html">Tác phẩm &amp; Sơ đồ SVG</a>
+        <a class="btn btn-ghost btn-sm" href="./teacher-outline-build.html">Dàn ý mẫu</a>
+        <a class="btn btn-primary btn-sm" href="./teacher-assignment.html">Giao bài &amp; Kiểm tra định kì</a>
+        <a class="btn btn-ghost btn-sm" href="./teacher-grading.html">Chấm bài viết</a>
+      </nav>
 
-            <div class="page-header">
-                <div>
-                    <span class="page-kicker">Quản lý bài tập viết nghị luận</span>
-                    <h1>Giao bài &amp; Theo dõi Tiến độ Lớp</h1>
-                    <p class="page-desc">Tạo đề bài viết cho từng lớp, đóng/mở hạn nộp và kiểm tra trạng thái hoàn thành
-                        của từng học sinh.</p>
-                </div>
-                <button id="vf-as-add-btn" type="button" class="btn btn-primary">+ Giao bài tập mới</button>
-            </div>
-
-            <!-- Writing Tasks Table -->
-            <section class="card" style="margin-bottom:var(--space-8);">
-                <div class="card-header">
-                    <h2 class="card-title">Danh sách đề bài đã giao</h2>
-                    <span class="badge badge-info">Ngữ văn THPT</span>
-                </div>
-                <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Đề bài / Tác phẩm</th>
-                                <th>Lớp giao</th>
-                                <th>Hạn nộp</th>
-                                <th>Trạng thái</th>
-                                <th>Thao tác</th>
-                            </tr>
-                        </thead>
-                        <tbody id="vf-as-tasks-body">
-                            <tr>
-                                <td colspan="5">
-                                    <div class="skeleton skeleton-row"></div>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <!-- Per-student Tracking Table -->
-            <section id="vf-tracking-section" class="card">
-                <div class="card-header" style="flex-wrap:wrap;">
-                    <div>
-                        <h2 class="card-title">Bảng theo dõi nộp bài theo học sinh</h2>
-                        <div id="vf-track-summary" style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.35rem;">
-                        </div>
-                    </div>
-                    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                        <select id="vf-track-task-select" class="form-select" style="min-width:250px;"></select>
-                        <select id="vf-track-class-filter" class="form-select" style="width:140px;">
-                            <option value="">Tất cả lớp</option>
-                        </select>
-                        <select id="vf-track-status-filter" class="form-select" style="width:165px;">
-                            <option value="all">Tất cả trạng thái</option>
-                            <option value="unsubmitted">Chưa nộp</option>
-                            <option value="submitted">Đã nộp (chờ chấm)</option>
-                            <option value="graded">Đã chấm</option>
-                        </select>
-                        <input id="vf-track-search" type="search" class="form-control" placeholder="Tìm học sinh..."
-                            style="width:175px;">
-                    </div>
-                </div>
-                <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Học sinh</th>
-                                <th>Lớp</th>
-                                <th>Trạng thái</th>
-                                <th>Số từ / Thời gian nộp</th>
-                                <th>Điểm số</th>
-                                <th>Thao tác</th>
-                            </tr>
-                        </thead>
-                        <tbody id="vf-track-students-body">
-                            <tr>
-                                <td colspan="6">
-                                    <div class="skeleton skeleton-row"></div>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-        </main>
-
-        <footer id="app-footer" class="app-footer"></footer>
-    </div>
-
-    <!-- Create / Edit Assignment Modal -->
-    <div id="vf-task-modal" class="modal-backdrop" role="dialog" aria-modal="true"
-        aria-labelledby="vf-task-modal-title">
-        <div class="modal modal-lg">
-            <div class="modal-header">
-                <h2 id="vf-task-modal-title" class="modal-title">Giao bài tập viết mới</h2>
-                <button type="button" class="modal-close" data-close-task-modal aria-label="Đóng">&times;</button>
-            </div>
-            <form id="vf-task-form" novalidate>
-                <div class="modal-body">
-                    <input type="hidden" id="tsk-id">
-
-                    <div class="grid grid-2" style="gap:var(--space-3);">
-                        <div class="form-group">
-                            <label class="form-label" for="tsk-work">Tác phẩm ngữ liệu *</label>
-                            <select id="tsk-work" class="form-select"></select>
-                            <span id="err-tsk-work" class="form-error"></span>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="tsk-class">Lớp giao bài * (cách nhau dấu phẩy)</label>
-                            <input id="tsk-class" type="text" class="form-control" placeholder="Ví dụ: 12A1, 12A2"
-                                required>
-                            <span id="err-tsk-class" class="form-error"></span>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="tsk-title">Tiêu đề đề bài *</label>
-                        <input id="tsk-title" type="text" class="form-control"
-                            placeholder="Ví dụ: Nghị luận về vẻ đẹp khuất lấp của người đàn bà hàng chài" required>
-                        <span id="err-tsk-title" class="form-error"></span>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="tsk-prompt">Hướng dẫn &amp; Yêu cầu chi tiết *</label>
-                        <textarea id="tsk-prompt" class="form-textarea"
-                            placeholder="Nêu rõ yêu cầu dung lượng, trọng tâm phân tích và tiêu chí chấm..."
-                            required></textarea>
-                        <span id="err-tsk-prompt" class="form-error"></span>
-                    </div>
-
-                    <div class="grid grid-3" style="gap:var(--space-3);">
-                        <div class="form-group">
-                            <label class="form-label" for="tsk-deadline">Hạn nộp bài *</label>
-                            <input id="tsk-deadline" type="datetime-local" class="form-control" required>
-                            <span id="err-tsk-deadline" class="form-error"></span>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="tsk-max-score">Thang điểm</label>
-                            <input id="tsk-max-score" type="number" min="1" max="100" value="10" class="form-control">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="tsk-status">Trạng thái mở đề</label>
-                            <select id="tsk-status" class="form-select">
-                                <option value="open">Đang mở (Open)</option>
-                                <option value="closed">Đã đóng (Closed)</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline" data-close-task-modal>Hủy</button>
-                    <button type="submit" class="btn btn-primary">Lưu &amp; Giao bài</button>
-                </div>
-            </form>
+      <div class="page-header">
+        <div>
+          <span class="page-kicker">Quản lý lớp học &amp; Đánh giá định kì</span>
+          <h1>Giao bài tập &amp; Kiểm tra Giữa / Cuối kì</h1>
+          <p class="page-desc">Thiết lập đề kiểm tra định kì có thời lượng làm bài và hạn nộp chính xác đến từng phút; hệ thống tự động khóa khi quá hạn.</p>
         </div>
-    </div>
+        <div id="ta-clock-pill" class="badge badge-info" style="font-variant-numeric:tabular-nums;">--:--:--</div>
+      </div>
 
-    <script src="../js/api.js"></script>
-    <script src="../js/auth.js"></script>
-    <script src="../js/main.js"></script>
-    <script src="../js/modules/teacher-manage.js"></script>
+      <!-- Mode Switch Tabs -->
+      <div class="ta-mode-tabs" role="tablist">
+        <button type="button" class="btn btn-primary" data-ta-tab="exam">&#9201; Tạo bài kiểm tra Giữa / Cuối kì</button>
+        <button type="button" class="btn btn-outline" data-ta-tab="assignment">&#128221; Giao bài luyện viết thường</button>
+      </div>
+
+      <!-- TAB 1: MIDTERM / FINAL EXAMS -->
+      <section id="panel-exam" class="ta-workspace">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Tạo đề kiểm tra định kì (Giữa / Cuối kì)</h2>
+            <span class="badge badge-teacher">Tự khóa khi quá hạn</span>
+          </div>
+          <div class="card-body">
+            <form id="form-create-exam" novalidate>
+              <div class="grid grid-2" style="gap:var(--space-3);">
+                <div class="form-group">
+                  <label class="form-label" for="ex-term">Kỳ kiểm tra</label>
+                  <select id="ex-term" class="form-select">
+                    <option value="midterm">Kiểm tra Giữa kì</option>
+                    <option value="final">Kiểm tra Cuối kì</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ex-duration">Thời lượng làm bài (phút)</label>
+                  <input id="ex-duration" type="number" min="5" max="240" value="60" class="form-control" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ex-title">Tên bài kiểm tra</label>
+                <input id="ex-title" type="text" class="form-control" placeholder="VD: Kiểm tra Giữa kì I — Phân tích nhân vật Mị trong đêm tình mùa xuân" required>
+              </div>
+
+              <div class="grid grid-2" style="gap:var(--space-3);">
+                <div class="form-group">
+                  <label class="form-label" for="ex-class-target">Lớp áp dụng</label>
+                  <input id="ex-class-target" type="text" class="form-control" value="12A1" placeholder="VD: 12A1, 12A2" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ex-class-code">Mã mời lớp (nếu có)</label>
+                  <input id="ex-class-code" type="text" class="form-control" placeholder="VD: VF-12A1-2026" style="text-transform:uppercase;">
+                </div>
+              </div>
+
+              <div class="grid grid-2" style="gap:var(--space-3);">
+                <div class="form-group">
+                  <label class="form-label" for="ex-deadline">Hạn nộp bài (Ngày + Giờ : Phút)</label>
+                  <input id="ex-deadline" type="datetime-local" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ex-max-score">Thang điểm</label>
+                  <input id="ex-max-score" type="number" min="1" max="100" value="10" class="form-control">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ex-work-id">Tác phẩm liên kết (tùy chọn)</label>
+                <select id="ex-work-id" class="form-select">
+                  <option value="">-- Không gắn cố định tác phẩm --</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ex-prompt">Nội dung đề kiểm tra &amp; Yêu cầu làm bài</label>
+                <textarea id="ex-prompt" class="form-textarea" style="min-height:130px;" placeholder="Nhập ngữ liệu đọc hiểu và câu lệnh nghị luận văn học..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Đăng bài kiểm tra lên lớp ngay</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Danh sách bài kiểm tra đã đăng</h2>
+            <span id="ex-list-count" class="badge badge-info">0 đề</span>
+          </div>
+          <div class="card-body" id="ex-published-list">
+            <div class="skeleton skeleton-row"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: REGULAR WRITING ASSIGNMENTS -->
+      <section id="panel-assignment" class="ta-workspace" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Giao bài luyện viết thường</h2>
+            <span class="badge badge-open">Hạn theo giờ:phút</span>
+          </div>
+          <div class="card-body">
+            <form id="form-create-assignment" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="as-title">Tiêu đề bài tập</label>
+                <input id="as-title" type="text" class="form-control" placeholder="VD: Viết đoạn văn cảm nhận khổ thơ đầu bài Sóng" required>
+              </div>
+
+              <div class="grid grid-2" style="gap:var(--space-3);">
+                <div class="form-group">
+                  <label class="form-label" for="as-class-target">Lớp giao bài</label>
+                  <input id="as-class-target" type="text" class="form-control" value="12A1" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="as-class-code">Mã lớp (tùy chọn)</label>
+                  <input id="as-class-code" type="text" class="form-control" placeholder="VD: VF-12A1-2026" style="text-transform:uppercase;">
+                </div>
+              </div>
+
+              <div class="grid grid-2" style="gap:var(--space-3);">
+                <div class="form-group">
+                  <label class="form-label" for="as-deadline">Hạn nộp (Ngày + Giờ : Phút)</label>
+                  <input id="as-deadline" type="datetime-local" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="as-work-id">Tác phẩm tham chiếu</label>
+                  <select id="as-work-id" class="form-select">
+                    <option value="">-- Chọn tác phẩm --</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="as-prompt">Đề bài &amp; Gợi ý triển khai</label>
+                <textarea id="as-prompt" class="form-textarea" style="min-height:120px;" placeholder="Nhập đề bài chi tiết..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Giao bài tập cho lớp</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Bài tập luyện viết đang quản lý</h2>
+            <span id="as-list-count" class="badge badge-info">0 bài</span>
+          </div>
+          <div class="card-body" id="as-published-list">
+            <div class="skeleton skeleton-row"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function toDatetimeLocalValue(dateObj) {
+        return (
+          dateObj.getFullYear() + '-' +
+          pad(dateObj.getMonth() + 1) + '-' +
+          pad(dateObj.getDate()) + 'T' +
+          pad(dateObj.getHours()) + ':' +
+          pad(dateObj.getMinutes())
+        );
+      }
+
+      function parseDeadlineMs(str) {
+        if (window.VanFlowUI && typeof window.VanFlowUI.parseDeadlineMs === 'function') {
+          return window.VanFlowUI.parseDeadlineMs(str);
+        }
+        if (!str) return NaN;
+        const raw = String(str).trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return new Date(raw + 'T23:59:59').getTime();
+        return new Date(raw).getTime();
+      }
+
+      function formatDateTimeVN(str) {
+        if (window.VanFlowUI && typeof window.VanFlowUI.formatDateTimeVN === 'function') {
+          return window.VanFlowUI.formatDateTimeVN(str);
+        }
+        const ms = parseDeadlineMs(str);
+        if (isNaN(ms)) return String(str || '');
+        const d = new Date(ms);
+        return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' • ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
+      }
+
+      function formatCountdown(deadlineMs) {
+        const diff = deadlineMs - Date.now();
+        if (isNaN(deadlineMs)) return 'Không giới hạn';
+        if (diff <= 0) return 'Đã quá hạn (Tự khóa)';
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        return 'Còn ' + (days > 0 ? days + ' ngày ' : '') + pad(hours) + ':' + pad(mins) + ':' + pad(secs);
+      }
+
+      async function pushStudentNotification(title, message, link, classCode) {
+        const api = window.VanFlowAPI;
+        if (!api || typeof api.create !== 'function') return;
+        try {
+          await api.create('notifications', {
+            id: 'notif-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+            userId: 'all',
+            targetRole: 'student',
+            classCode: classCode || '',
+            type: 'deadline',
+            title: title,
+            message: message,
+            link: link,
+            isRead: false,
+            createdAt: new Date().toISOString()
+          });
+        } catch (_) {}
+      }
+
+      async function initTeacherAssignmentPage() {
+        const auth = window.VanFlowAuth;
+        const api = window.VanFlowAPI;
+        const ui = window.VanFlowUI;
+        const user = auth ? auth.getCurrentUser() : null;
+        if (!user) return;
+
+        // Default datetime-local inputs
+        const now = new Date();
+        document.getElementById('ex-deadline').value = toDatetimeLocalValue(new Date(now.getTime() + 2 * 3600000));
+        document.getElementById('as-deadline').value = toDatetimeLocalValue(new Date(now.getTime() + 48 * 3600000));
+
+        // Live clock header & countdown badges
+        setInterval(function () {
+          const d = new Date();
+          const el = document.getElementById('ta-clock-pill');
+          if (el) {
+            el.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + ' • ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
+          }
+          document.querySelectorAll('[data-live-countdown]').forEach(function (span) {
+            const ms = Number(span.getAttribute('data-live-countdown'));
+            span.textContent = formatCountdown(ms);
+            if (ms <= Date.now()) {
+              span.className = 'badge badge-error';
+            }
+          });
+        }, 1000);
+
+        // Tab Switching
+        document.querySelectorAll('[data-ta-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const tab = btn.getAttribute('data-ta-tab');
+            document.querySelectorAll('[data-ta-tab]').forEach(function (b) {
+              b.className = b === btn ? 'btn btn-primary' : 'btn btn-outline';
+            });
+            document.getElementById('panel-exam').style.display = tab === 'exam' ? 'grid' : 'none';
+            document.getElementById('panel-assignment').style.display = tab === 'assignment' ? 'grid' : 'none';
+          });
+        });
+
+        // Populate works dropdowns
+        if (api && typeof api.getAll === 'function') {
+          try {
+            const works = await api.getAll('works');
+            const optionsHtml = works.map(function (w) {
+              return '<option value="' + ui.escapeHtml(w.id) + '">' + ui.escapeHtml(w.title) + ' (' + ui.escapeHtml(w.author || '') + ')</option>';
+            }).join('');
+            document.getElementById('ex-work-id').insertAdjacentHTML('beforeend', optionsHtml);
+            document.getElementById('as-work-id').insertAdjacentHTML('beforeend', optionsHtml);
+          } catch (_) {}
+        }
+
+        async function renderTasksAndExams() {
+          if (!api || typeof api.getAll !== 'function') return;
+          const tasks = await api.getAll('writingTasks');
+          const submissions = await api.getAll('submissions');
+
+          const exams = tasks.filter(function (t) { return t.taskType === 'midterm' || t.taskType === 'final'; });
+          const regularTasks = tasks.filter(function (t) { return t.taskType !== 'midterm' && t.taskType !== 'final'; });
+
+          document.getElementById('ex-list-count').textContent = exams.length + ' đề';
+          document.getElementById('as-list-count').textContent = regularTasks.length + ' bài';
+
+          function buildTaskCardHtml(t, isExam) {
+            const dlMs = parseDeadlineMs(t.deadline);
+            const expired = (!isNaN(dlMs) && dlMs <= Date.now()) || t.status === 'closed';
+            const subCount = submissions.filter(function (s) { return s.taskId === t.id && s.status !== 'draft'; }).length;
+            const termBadge = t.taskType === 'midterm'
+              ? '<span class="badge badge-teacher">Giữa kì</span>'
+              : (t.taskType === 'final' ? '<span class="badge badge-admin">Cuối kì</span>' : '<span class="badge badge-info">Luyện viết</span>');
+
+            return (
+              '<div class="ta-item-card ' + (expired ? 'is-expired' : '') + '">' +
+                '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">' +
+                  '<div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">' +
+                    termBadge +
+                    '<span class="badge ' + (expired ? 'badge-error' : 'badge-active') + '">' + (expired ? 'Đã quá hạn (Tự khóa)' : 'Đang mở') + '</span>' +
+                    (isExam && t.durationMinutes ? '<span class="badge badge-info">&#9201; ' + t.durationMinutes + ' phút</span>' : '') +
+                  '</div>' +
+                  '<span class="badge ' + (expired ? 'badge-error' : 'badge-open') + '" data-live-countdown="' + dlMs + '">' + formatCountdown(dlMs) + '</span>' +
+                '</div>' +
+                '<h3 style="font-size:0.98rem;margin:0.25rem 0;">' + ui.escapeHtml(t.title) + '</h3>' +
+                '<div style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:0.5rem;">' +
+                  'Lớp: <strong>' + ui.escapeHtml(t.classTarget || 'Tất cả') + '</strong>' +
+                  (t.classCode ? ' (Mã: <code>' + ui.escapeHtml(t.classCode) + '</code>)' : '') +
+                  ' • Hạn nộp: <strong>' + ui.escapeHtml(formatDateTimeVN(t.deadline)) + '</strong>' +
+                  ' • Đã nộp: <strong>' + subCount + ' bài</strong>' +
+                '</div>' +
+                '<div style="display:flex;gap:0.45rem;flex-wrap:wrap;">' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-extend-task="' + ui.escapeHtml(t.id) + '">+ Gia hạn thêm 30 phút</button>' +
+                  (!expired ? '<button type="button" class="btn btn-ghost btn-sm" style="color:var(--status-danger);" data-close-task="' + ui.escapeHtml(t.id) + '">Khóa nộp bài ngay</button>' : '') +
+                  '<a href="./teacher-grading.html" class="btn btn-secondary btn-sm">Chấm bài (' + subCount + ') &rarr;</a>' +
+                '</div>' +
+              '</div>'
+            );
+          }
+
+          const exHost = document.getElementById('ex-published-list');
+          exHost.innerHTML = !exams.length
+            ? '<div style="font-size:0.86rem;color:var(--text-muted);text-align:center;padding:1.5rem;">Chưa có bài kiểm tra giữa kì hoặc cuối kì nào.</div>'
+            : exams.map(function (t) { return buildTaskCardHtml(t, true); }).join('');
+
+          const asHost = document.getElementById('as-published-list');
+          asHost.innerHTML = !regularTasks.length
+            ? '<div style="font-size:0.86rem;color:var(--text-muted);text-align:center;padding:1.5rem;">Chưa có bài tập luyện viết nào.</div>'
+            : regularTasks.map(function (t) { return buildTaskCardHtml(t, false); }).join('');
+
+          document.querySelectorAll('[data-extend-task]').forEach(function (btn) {
+            btn.addEventListener('click', async function () {
+              const id = btn.getAttribute('data-extend-task');
+              const task = tasks.find(function (x) { return x.id === id; });
+              if (!task) return;
+              const baseMs = Math.max(Date.now(), parseDeadlineMs(task.deadline) || Date.now());
+              const nextIso = toDatetimeLocalValue(new Date(baseMs + 30 * 60000));
+              await api.update('writingTasks', id, { deadline: nextIso, status: 'open' });
+              ui.toast('Đã gia hạn thêm 30 phút (Hạn mới: ' + formatDateTimeVN(nextIso) + ').', 'success');
+              await renderTasksAndExams();
+              await ui.renderHeader();
+            });
+          });
+
+          document.querySelectorAll('[data-close-task]').forEach(function (btn) {
+            btn.addEventListener('click', async function () {
+              const id = btn.getAttribute('data-close-task');
+              await api.update('writingTasks', id, { status: 'closed', deadline: toDatetimeLocalValue(new Date(Date.now() - 60000)) });
+              ui.toast('Đã khóa nhận bài nộp cho đề này.', 'info');
+              await renderTasksAndExams();
+              await ui.renderHeader();
+            });
+          });
+        }
+
+        // Submit Create Exam (Midterm / Final)
+        document.getElementById('form-create-exam').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const term = document.getElementById('ex-term').value;
+          const duration = Math.max(5, Number(document.getElementById('ex-duration').value) || 60);
+          const title = document.getElementById('ex-title').value.trim();
+          const classTarget = document.getElementById('ex-class-target').value.trim();
+          const classCode = document.getElementById('ex-class-code').value.trim().toUpperCase();
+          const deadline = document.getElementById('ex-deadline').value;
+          const maxScore = Number(document.getElementById('ex-max-score').value) || 10;
+          const workId = document.getElementById('ex-work-id').value;
+          const promptText = document.getElementById('ex-prompt').value.trim();
+
+          if (!title || !classTarget || !deadline || !promptText) {
+            ui.toast('Vui lòng nhập đầy đủ Tên đề, Lớp, Hạn nộp (ngày giờ phút) và Nội dung đề.', 'warning');
+            return;
+          }
+
+          const newExam = {
+            id: 'exam-' + Date.now(),
+            teacherId: user.id,
+            taskType: term,
+            durationMinutes: duration,
+            title: title,
+            classTarget: classTarget,
+            classCode: classCode,
+            deadline: deadline,
+            maxScore: maxScore,
+            workId: workId,
+            prompt: promptText,
+            status: 'open',
+            createdAt: new Date().toISOString()
+          };
+
+          await api.create('writingTasks', newExam);
+          const termLabel = term === 'midterm' ? 'Kiểm tra Giữa kì' : 'Kiểm tra Cuối kì';
+          await pushStudentNotification(
+            '[' + termLabel + '] ' + title,
+            'Thời lượng: ' + duration + ' phút • Hạn chót: ' + formatDateTimeVN(deadline) + '. Nhấn để vào phòng thi.',
+            'pages/student-exam.html',
+            classCode
+          );
+
+          document.getElementById('ex-title').value = '';
+          document.getElementById('ex-prompt').value = '';
+          ui.toast('Đã đăng ' + termLabel + ' thành công! Học sinh đã thấy đề kèm bộ đếm thời gian.', 'success');
+          await renderTasksAndExams();
+          await ui.renderHeader();
+        });
+
+        // Submit Create Regular Assignment
+        document.getElementById('form-create-assignment').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const title = document.getElementById('as-title').value.trim();
+          const classTarget = document.getElementById('as-class-target').value.trim();
+          const classCode = document.getElementById('as-class-code').value.trim().toUpperCase();
+          const deadline = document.getElementById('as-deadline').value;
+          const workId = document.getElementById('as-work-id').value;
+          const promptText = document.getElementById('as-prompt').value.trim();
+
+          if (!title || !classTarget || !deadline || !promptText) {
+            ui.toast('Vui lòng điền đủ thông tin bài tập và hạn nộp theo ngày giờ phút.', 'warning');
+            return;
+          }
+
+          const newTask = {
+            id: 'task-' + Date.now(),
+            teacherId: user.id,
+            taskType: 'regular',
+            title: title,
+            classTarget: classTarget,
+            classCode: classCode,
+            deadline: deadline,
+            maxScore: 10,
+            workId: workId,
+            prompt: promptText,
+            status: 'open',
+            createdAt: new Date().toISOString()
+          };
+
+          await api.create('writingTasks', newTask);
+          await pushStudentNotification(
+            'Bài tập mới lớp ' + classTarget + ': ' + title,
+            'Hạn nộp chính xác: ' + formatDateTimeVN(deadline) + '. Quá hạn hệ thống tự khóa nộp bài.',
+            'pages/student-writing.html',
+            classCode
+          );
+
+          document.getElementById('as-title').value = '';
+          document.getElementById('as-prompt').value = '';
+          ui.toast('Đã giao bài tập với hạn nộp ' + formatDateTimeVN(deadline) + '.', 'success');
+          await renderTasksAndExams();
+          await ui.renderHeader();
+        });
+
+        await renderTasksAndExams();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTeacherAssignmentPage);
+      } else {
+        initTeacherAssignmentPage();
+      }
+    })();
+  </script>
 </body>
 
 </html>

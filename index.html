@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VănFlow — Học Ngữ văn THPT Trực Quan</title>
+  <title>Trang chủ — VănFlow Ngữ văn THPT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
@@ -18,82 +18,137 @@
     <header id="app-header" class="app-header"></header>
 
     <main class="app-main container" data-state-container>
-      <!-- Hero Section -->
-      <section class="card"
-        style="margin-bottom:var(--space-8);background:linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-alt) 100%);">
-        <div class="card-body" style="padding:var(--space-8) var(--space-6);">
-          <span class="page-kicker">Nền tảng Ngữ văn THPT • CSE122</span>
-          <h1 style="max-width:24ch;">Đọc sâu tác phẩm, vẽ mạch tư duy &amp; rèn bút nghị luận</h1>
-          <p class="page-desc" style="margin-bottom:var(--space-5);">
-            VănFlow kết hợp ngữ liệu văn học chọn lọc với bản đồ nhân vật SVG tương tác, hệ thống lập dàn ý theo cấu
-            trúc 3 phần và chấm bài viết chi tiết cho học sinh THPT.
-          </p>
-          <div id="vf-hero-actions" style="display:flex;gap:var(--space-3);flex-wrap:wrap;">
-            <a id="vf-hero-primary-btn" class="btn btn-primary" href="./pages/visitor-preview.html">Xem thử bản đồ tác phẩm</a>
-            <a id="vf-hero-register-btn" class="btn btn-outline" href="./pages/register.html">Đăng ký tài khoản miễn phí</a>
+      <!-- Welcome Hero Banner (Workspace Hub) -->
+      <section class="card" style="margin-bottom:var(--space-6);background:linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-alt) 100%);">
+        <div class="card-body" style="padding:var(--space-8);display:flex;align-items:center;justify-content:space-between;gap:var(--space-6);flex-wrap:wrap;">
+          <div style="max-width:640px;">
+            <span class="page-kicker" id="home-date-kicker">NỀN TẢNG DẠY &amp; HỌC NGỮ VĂN THPT • CSE122</span>
+            <h1 id="home-welcome-title" style="font-size:2.05rem;margin-bottom:var(--space-3);">Chào mừng trở lại với VănFlow</h1>
+            <p id="home-welcome-desc" class="page-desc" style="margin-bottom:var(--space-5);">
+              Không gian rèn luyện tư duy nghị luận văn học, lập dàn ý 3 phần chuẩn cấu trúc, theo dõi tiến trình học tập theo lớp mã mời và tra cứu cùng Trợ lý AI Ngữ văn.
+            </p>
+            <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;">
+              <a id="home-primary-cta" href="./pages/student-dashboard.html" class="btn btn-primary">Vào không gian làm việc &rarr;</a>
+              <button type="button" id="home-ai-cta" class="btn btn-secondary">&#10024; Hỏi Trợ lý AI Ngữ văn</button>
+              <a id="home-secondary-cta" href="./pages/profile.html" class="btn btn-outline">Hồ sơ &amp; Mã lớp</a>
+            </div>
+          </div>
+
+          <div style="min-width:260px;flex:1;max-width:340px;padding:var(--space-5);border-radius:var(--radius-lg);background:var(--bg-surface);border:1px solid var(--border-subtle);">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);">Tiến trình hoạt động</span>
+              <span id="home-progress-pct" class="badge badge-active">0%</span>
+            </div>
+            <div id="home-progress-caption" style="font-weight:700;font-size:0.95rem;margin-bottom:0.65rem;">Đang đồng bộ dữ liệu...</div>
+            <div class="progress-track" style="margin-bottom:0.65rem;">
+              <div id="home-progress-bar" class="progress-fill" style="width:0%;"></div>
+            </div>
+            <div id="home-progress-sub" style="font-size:0.78rem;color:var(--text-secondary);"></div>
           </div>
         </div>
       </section>
 
-      <!-- Highlights -->
-      <section style="margin-bottom:var(--space-8);">
-        <div class="grid grid-3">
-          <div class="stat-card">
-            <div class="stat-label">Đọc &amp; Đối chiếu SVG</div>
-            <div class="stat-value" style="font-size:1.35rem;">Bản đồ nhân vật</div>
-            <p class="stat-meta" style="margin:0;">Chạm vào dẫn chứng trong văn bản để định vị ngay sự kiện trên sơ đồ
-              tư duy.</p>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Tư duy nghị luận</div>
-            <div class="stat-value" style="font-size:1.35rem;">Lập dàn ý 3 phần</div>
-            <p class="stat-meta" style="margin:0;">Tổ chức luận điểm Mở – Thân – Kết kèm trích dẫn chuẩn xác từ tác
-              phẩm.</p>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Theo dõi tiến bộ</div>
-            <div class="stat-value" style="font-size:1.35rem;">Chấm bài &amp; Phản hồi</div>
-            <p class="stat-meta" style="margin:0;">Giáo viên chấm điểm theo rubric Nội dung – Bố cục – Diễn đạt.</p>
-          </div>
+      <!-- 4 Core KPI Overview Cards -->
+      <section class="grid grid-4" style="margin-bottom:var(--space-6);">
+        <div class="stat-card">
+          <div class="stat-label">Vai trò hiện tại</div>
+          <div class="stat-value" id="home-kpi-role" style="font-size:1.45rem;">—</div>
+          <div class="stat-meta" id="home-kpi-class">Đang tải thông tin lớp...</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" id="home-kpi-2-label">Bài tập đang mở</div>
+          <div class="stat-value" id="home-kpi-2-val">0</div>
+          <div class="stat-meta" id="home-kpi-2-meta">Trong các lớp đã tham gia</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" id="home-kpi-3-label">Bài viết / Dàn ý</div>
+          <div class="stat-value" id="home-kpi-3-val">0</div>
+          <div class="stat-meta" id="home-kpi-3-meta">Đã lưu trên hệ thống</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Phiên bản nền tảng</div>
+          <div class="stat-value" id="home-kpi-ver" style="font-size:1.45rem;">v2.1.0</div>
+          <div class="stat-meta"><a href="#" id="home-open-changelog">Xem nhật ký cập nhật &rarr;</a></div>
         </div>
       </section>
 
-      <!-- Genres -->
-      <section style="margin-bottom:var(--space-8);">
-        <div class="page-header">
+      <!-- Methodological 4-Step Workflow -->
+      <section style="margin-bottom:var(--space-6);">
+        <div class="page-header" style="margin-bottom:var(--space-4);">
           <div>
-            <span class="page-kicker">Khám phá theo thể loại</span>
-            <h2>Danh mục thể loại Ngữ văn</h2>
+            <span class="page-kicker">Quy trình rèn luyện chuẩn THPT</span>
+            <h2 style="margin:0;">4 Bước Làm Chủ Tư Duy Nghị Luận</h2>
           </div>
+          <a id="home-progress-link" href="./pages/student-progress.html" class="btn btn-outline btn-sm">Xem chi tiết tiến trình &rarr;</a>
         </div>
-        <div id="vf-genre-list" class="grid grid-3">
-          <div class="skeleton skeleton-card"></div>
-          <div class="skeleton skeleton-card"></div>
-          <div class="skeleton skeleton-card"></div>
+
+        <div class="grid grid-4">
+          <article class="card">
+            <div class="card-body">
+              <span class="badge badge-info" style="margin-bottom:0.65rem;">Bước 01</span>
+              <h3 style="font-size:1.05rem;">Đọc hiểu &amp; Sơ đồ SVG</h3>
+              <p class="page-desc" style="font-size:0.84rem;">Khám phá ngữ liệu trong kho tác phẩm theo thể loại, đối chiếu dẫn chứng trực tiếp lên sơ đồ nhân vật.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-body">
+              <span class="badge badge-submitted" style="margin-bottom:0.65rem;">Bước 02</span>
+              <h3 style="font-size:1.05rem;">Lập dàn ý 3 phần</h3>
+              <p class="page-desc" style="font-size:0.84rem;">Xây dựng luận điểm Mở bài – Thân bài – Kết bài có sự hỗ trợ gợi ý cấu trúc từ Trợ lý AI Ngữ văn.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-body">
+              <span class="badge badge-draft" style="margin-bottom:0.65rem;">Bước 03</span>
+              <h3 style="font-size:1.05rem;">Viết bài theo lớp mã mời</h3>
+              <p class="page-desc" style="font-size:0.84rem;">Nhận đề bài riêng từ giáo viên bộ môn thông qua mã lớp khép kín, soạn thảo và kiểm đếm số từ tự động.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-body">
+              <span class="badge badge-graded" style="margin-bottom:0.65rem;">Bước 04</span>
+              <h3 style="font-size:1.05rem;">Chấm Rubric &amp; Tiến trình</h3>
+              <p class="page-desc" style="font-size:0.84rem;">Nhận điểm số chi tiết 3 tiêu chí Nội dung – Bố cục – Diễn đạt và theo dõi biểu đồ tiến bộ cá nhân.</p>
+            </div>
+          </article>
         </div>
       </section>
 
-      <!-- Featured Works with Search & Filter -->
-      <section>
-        <div class="page-header">
-          <div>
-            <span class="page-kicker">Kho ngữ liệu trọng tâm</span>
-            <h2>Tác phẩm nổi bật <span id="vf-works-count" class="badge badge-info" style="vertical-align:middle;">0 tác
-                phẩm</span></h2>
+      <!-- Bottom Split: Recent Notifications & Platform Rules -->
+      <section class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Thông báo &amp; Nhắc việc gần đây</h2>
+            <a href="./pages/notifications.html" class="btn btn-ghost btn-sm">Xem tất cả &rarr;</a>
           </div>
-          <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;width:100%;max-width:520px;">
-            <input id="vf-work-search" type="search" class="form-control" placeholder="Tìm tên tác phẩm, tác giả..."
-              aria-label="Tìm kiếm tác phẩm" style="flex:1;min-width:200px;">
-            <select id="vf-genre-filter" class="form-select" aria-label="Lọc theo thể loại"
-              style="width:auto;min-width:170px;">
-              <option value="">Tất cả thể loại</option>
-            </select>
+          <div class="card-body" id="home-recent-notifs">
+            <div class="skeleton skeleton-row"></div>
+            <div class="skeleton skeleton-row"></div>
           </div>
         </div>
-        <div id="vf-works-grid" class="grid grid-3">
-          <div class="skeleton skeleton-card"></div>
-          <div class="skeleton skeleton-card"></div>
-          <div class="skeleton skeleton-card"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Quy chuẩn vận hành VănFlow</h2>
+            <span class="badge badge-active">Bảo mật lớp học</span>
+          </div>
+          <div class="card-body" style="font-size:0.88rem;color:var(--text-secondary);">
+            <div style="margin-bottom:0.85rem;padding-bottom:0.85rem;border-bottom:1px solid var(--border-subtle);">
+              <strong style="color:var(--text-primary);display:block;margin-bottom:0.2rem;">1. Lớp học khép kín bằng Mã mời</strong>
+              Học sinh nhập mã lớp do giáo viên cung cấp trong trang Hồ sơ để mở khóa đúng đề bài của lớp mình.
+            </div>
+            <div style="margin-bottom:0.85rem;padding-bottom:0.85rem;border-bottom:1px solid var(--border-subtle);">
+              <strong style="color:var(--text-primary);display:block;margin-bottom:0.2rem;">2. Tra cứu khóa theo Thể loại văn học</strong>
+              Thanh tìm kiếm nhanh (<code>Ctrl + K</code>) chỉ gợi ý và lọc theo Thể loại để đảm bảo lộ trình tiếp cận ngữ liệu.
+            </div>
+            <div>
+              <strong style="color:var(--text-primary);display:block;margin-bottom:0.2rem;">3. Trợ lý AI chuyên biệt Ngữ văn</strong>
+              Hỗ trợ giải thích biện pháp tu từ, định hướng phân tích đề mở của giáo viên và từ chối các câu hỏi ngoài môn Ngữ văn.
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -104,7 +159,213 @@
   <script src="./js/api.js"></script>
   <script src="./js/auth.js"></script>
   <script src="./js/main.js"></script>
-  <script src="./js/modules/visitor-auth.js"></script>
+  <script>
+    (function () {
+      const ROLE_HERO_CONFIG = {
+        student: {
+          title: function (name) {
+            return 'Chào ' + name + ', sẵn sàng chinh phục bài văn hôm nay chưa?';
+          },
+          desc: 'Không gian rèn luyện tư duy nghị luận văn học, lập dàn ý 3 phần chuẩn cấu trúc, làm bài kiểm tra định kì theo lớp mã mời và tra cứu cùng Trợ lý AI Ngữ văn.',
+          primaryText: 'Vào Không gian học tập →',
+          primaryHref: './pages/student-dashboard.html',
+          secondaryText: 'Hồ sơ & Mã lớp',
+          secondaryHref: './pages/profile.html',
+          progressHref: './pages/student-progress.html',
+          kpi2Label: 'Bài tập & Kiểm tra mở',
+          kpi2Meta: 'Trong các lớp đã tham gia',
+          kpi3Label: 'Bài viết / Dàn ý',
+          kpi3Meta: 'Đã lưu trên hệ thống'
+        },
+        teacher: {
+          title: function (name) {
+            return 'Chào ' + name + ', chúc buổi giảng dạy và chấm bài hiệu quả!';
+          },
+          desc: 'Không gian quản lý học liệu tác phẩm, thiết kế khung dàn ý mẫu, giao bài kiểm tra giữa/cuối kì và chấm điểm Rubric chi tiết cho từng lớp.',
+          primaryText: 'Vào Tiến trình lớp học →',
+          primaryHref: './pages/teacher-dashboard.html',
+          secondaryText: 'Hồ sơ & Mã mời lớp',
+          secondaryHref: './pages/profile.html',
+          progressHref: './pages/teacher-dashboard.html',
+          kpi2Label: 'Đề bài & Kiểm tra đã giao',
+          kpi2Meta: 'Đang quản lý trên hệ thống',
+          kpi3Label: 'Bài đã chấm Rubric',
+          kpi3Meta: 'Tiến độ phản hồi học sinh'
+        },
+        admin: {
+          title: function (name) {
+            return 'Chào Quản trị viên ' + name + ', hệ thống đã sẵn sàng vận hành!';
+          },
+          desc: 'Trung tâm giám sát toàn bộ tài khoản người dùng, phân quyền vai trò, kiểm duyệt kho tác phẩm và phát hành phiên bản cập nhật nền tảng VănFlow.',
+          primaryText: 'Vào Bảng điều khiển Quản trị →',
+          primaryHref: './pages/admin-dashboard.html',
+          secondaryText: 'Hồ sơ Quản trị viên',
+          secondaryHref: './pages/profile.html',
+          progressHref: './pages/admin-dashboard.html',
+          kpi2Label: 'Tổng đề bài hệ thống',
+          kpi2Meta: 'Trên toàn bộ các lớp',
+          kpi3Label: 'Tổng bài nộp',
+          kpi3Meta: 'Dữ liệu lưu trữ hệ thống'
+        },
+        guest: {
+          title: function () {
+            return 'Chào mừng đến với VănFlow — Học Ngữ văn trực quan & có cấu trúc';
+          },
+          desc: 'Khám phá sơ đồ tư duy tác phẩm, luyện lập dàn ý 3 phần chuẩn thang điểm và trải nghiệm Trợ lý AI Ngữ văn THPT.',
+          primaryText: 'Khám phá kho tác phẩm →',
+          primaryHref: './pages/visitor-preview.html',
+          secondaryText: 'Đăng nhập tài khoản',
+          secondaryHref: './pages/login.html',
+          progressHref: './pages/visitor-preview.html',
+          kpi2Label: 'Tác phẩm mẫu',
+          kpi2Meta: 'Mở xem công khai',
+          kpi3Label: 'Chế độ truy cập',
+          kpi3Meta: 'Đăng nhập để lưu bài làm'
+        }
+      };
+
+      async function initHomeHub() {
+        const auth = window.VanFlowAuth;
+        const api = window.VanFlowAPI;
+        const ui = window.VanFlowUI;
+        const user = auth ? auth.getCurrentUser() : null;
+
+        const role = user && user.role ? user.role : 'guest';
+        const displayName = user && user.name ? user.name : 'bạn';
+        const cfg = ROLE_HERO_CONFIG[role] || ROLE_HERO_CONFIG.guest;
+
+        const nowStr = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+        document.getElementById('home-date-kicker').textContent = nowStr.toUpperCase() + ' • VĂNFLOW CSE122';
+        document.getElementById('home-welcome-title').textContent = cfg.title(displayName);
+        document.getElementById('home-welcome-desc').textContent = cfg.desc;
+
+        const cta = document.getElementById('home-primary-cta');
+        const secCta = document.getElementById('home-secondary-cta');
+        const progLink = document.getElementById('home-progress-link');
+        cta.href = cfg.primaryHref;
+        cta.textContent = cfg.primaryText;
+        secCta.href = cfg.secondaryHref;
+        secCta.textContent = cfg.secondaryText;
+        progLink.href = cfg.progressHref;
+
+        document.getElementById('home-kpi-2-label').textContent = cfg.kpi2Label;
+        document.getElementById('home-kpi-2-meta').textContent = cfg.kpi2Meta;
+        document.getElementById('home-kpi-3-label').textContent = cfg.kpi3Label;
+        document.getElementById('home-kpi-3-meta').textContent = cfg.kpi3Meta;
+
+        // Bind AI button reliably (works with both VanFlowUI and global toggleAIDrawer)
+        const aiBtn = document.getElementById('home-ai-cta');
+        if (aiBtn) {
+          aiBtn.onclick = function (e) {
+            e.preventDefault();
+            if (ui && typeof ui.toggleAIDrawer === 'function') {
+              ui.toggleAIDrawer();
+            } else if (typeof window.openAIDrawer === 'function') {
+              window.openAIDrawer();
+            } else if (typeof window.toggleAIDrawer === 'function') {
+              window.toggleAIDrawer();
+            }
+          };
+        }
+
+        if (!user) {
+          document.getElementById('home-kpi-role').textContent = 'Khách tham quan';
+          document.getElementById('home-kpi-class').textContent = 'Chưa đăng nhập tài khoản';
+          document.getElementById('home-progress-pct').textContent = 'Xem thử';
+          document.getElementById('home-progress-caption').textContent = 'Đăng nhập để theo dõi tiến trình cá nhân';
+          return;
+        }
+
+        const roleLabel = auth.getRoleLabel(user.role);
+        document.getElementById('home-kpi-role').textContent = roleLabel;
+        document.getElementById('home-kpi-class').textContent = user.class ? 'Đơn vị / Lớp: ' + user.class : 'Tài khoản hệ thống';
+
+        let tasks = [];
+        let submissions = [];
+        let outlines = [];
+        let updates = [];
+
+        if (api && api.getAll) {
+          try {
+            tasks = await api.getAll('writingTasks');
+            submissions = await api.getAll('submissions');
+            outlines = await api.getAll('outlines');
+            updates = await api.getAll('systemUpdates');
+          } catch (_) {}
+        }
+
+        if (updates[0]) {
+          document.getElementById('home-kpi-ver').textContent = updates[0].version;
+        }
+        document.getElementById('home-open-changelog').onclick = function (e) {
+          e.preventDefault();
+          if (ui && ui.openChangelogModal) ui.openChangelogModal(updates, (updates[0] && updates[0].version) || 'v2.1.0');
+        };
+
+        if (user.role === 'student') {
+          const mySubs = submissions.filter(function (s) { return s.studentId === user.id && s.status !== 'draft'; });
+          const myOutlines = outlines.filter(function (o) { return o.studentId === user.id; });
+          const openTasks = tasks.filter(function (t) { return t.status === 'open'; });
+          const pct = openTasks.length > 0 ? Math.min(100, Math.round((mySubs.length / openTasks.length) * 100)) : 100;
+
+          document.getElementById('home-kpi-2-val').textContent = openTasks.length;
+          document.getElementById('home-kpi-3-val').textContent = mySubs.length + myOutlines.length;
+          document.getElementById('home-progress-pct').textContent = pct + '%';
+          document.getElementById('home-progress-bar').style.width = pct + '%';
+          document.getElementById('home-progress-caption').textContent = 'Hoàn thành ' + mySubs.length + '/' + openTasks.length + ' bài viết được giao';
+          document.getElementById('home-progress-sub').textContent = 'Đã lưu ' + myOutlines.length + ' dàn ý cá nhân trên hệ thống.';
+        } else if (user.role === 'teacher') {
+          const submittedOnly = submissions.filter(function (s) { return s.status !== 'draft'; });
+          const graded = submittedOnly.filter(function (s) { return s.status === 'graded'; }).length;
+          const pct = submittedOnly.length > 0 ? Math.round((graded / submittedOnly.length) * 100) : 100;
+
+          document.getElementById('home-kpi-2-val').textContent = tasks.length;
+          document.getElementById('home-kpi-3-val').textContent = graded + '/' + submittedOnly.length;
+          document.getElementById('home-progress-pct').textContent = pct + '%';
+          document.getElementById('home-progress-bar').style.width = pct + '%';
+          document.getElementById('home-progress-caption').textContent = 'Tiến độ chấm bài toàn khối: ' + graded + '/' + submittedOnly.length;
+          document.getElementById('home-progress-sub').textContent = (submittedOnly.length - graded) + ' bài đang chờ giáo viên phản hồi.';
+        } else {
+          document.getElementById('home-kpi-2-val').textContent = tasks.length;
+          document.getElementById('home-kpi-3-val').textContent = submissions.length;
+          document.getElementById('home-progress-pct').textContent = 'Ổn định';
+          document.getElementById('home-progress-bar').style.width = '100%';
+          document.getElementById('home-progress-caption').textContent = 'Hệ thống vận hành bình thường';
+          document.getElementById('home-progress-sub').textContent = 'Đã đồng bộ dữ liệu phân quyền & danh mục thể loại.';
+        }
+
+        let myNotifs = [];
+        if (ui && typeof ui.getUnifiedNotifications === 'function') {
+          myNotifs = (await ui.getUnifiedNotifications()).slice(0, 3);
+        } else if (api && api.getAll) {
+          const rawNotifs = await api.getAll('notifications');
+          myNotifs = rawNotifs.filter(function (n) { return n.userId === user.id || n.userId === 'all'; }).slice(0, 3);
+        }
+
+        const notifBox = document.getElementById('home-recent-notifs');
+        if (!myNotifs.length) {
+          notifBox.innerHTML = '<p class="page-desc" style="font-size:0.85rem;">Hiện chưa có thông báo mới nào dành cho tài khoản của bạn.</p>';
+        } else {
+          notifBox.innerHTML = myNotifs.map(function (n) {
+            return (
+              '<div style="padding:0.75rem;border-radius:var(--radius-md);background:var(--bg-surface-alt);border:1px solid var(--border-subtle);margin-bottom:0.65rem;">' +
+                '<div style="font-weight:700;font-size:0.86rem;margin-bottom:0.2rem;">' + ui.escapeHtml(n.title) + '</div>' +
+                '<div style="font-size:0.8rem;color:var(--text-secondary);">' + ui.escapeHtml(n.message) + '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initHomeHub);
+      } else {
+        initHomeHub();
+      }
+
+      window.addEventListener('vanflow:role-switched', initHomeHub);
+    })();
+  </script>
 </body>
 
 </html>

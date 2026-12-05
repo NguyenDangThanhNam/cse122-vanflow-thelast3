@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,63 +12,138 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
+
 <body data-base-path="../" data-page="profile">
   <div class="app-shell">
     <header id="app-header" class="app-header"></header>
 
     <main class="app-main container" data-state-container>
-      <div style="max-width:620px;margin:0 auto;">
-        <div class="page-header">
-          <div>
-            <span class="page-kicker">Tài khoản của tôi</span>
-            <h1>Hồ sơ cá nhân</h1>
-          </div>
-          <span id="prof-role-badge" class="badge badge-student">Học sinh</span>
+      <div class="page-header">
+        <div>
+          <span class="page-kicker" id="prof-kicker">Tài khoản cá nhân</span>
+          <h1>Hồ sơ cá nhân</h1>
+          <p class="page-desc" id="prof-subtitle">Quản lý ảnh đại diện, trạng thái hoạt động, thông tin định danh và mật khẩu bảo mật.</p>
+        </div>
+        <span id="prof-role-badge" class="badge badge-student">Học sinh</span>
+      </div>
+
+      <div class="grid grid-2" style="align-items:start;">
+        <!-- Left Column: Identity, Avatar, Presence & Account Form -->
+        <div style="display:flex;flex-direction:column;gap:var(--space-5);">
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Định danh &amp; Ảnh đại diện</h2>
+              <span id="prof-created-at" class="badge badge-info">Ngày tạo TK: —</span>
+            </div>
+            <div class="card-body">
+              <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;flex-wrap:wrap;">
+                <div id="prof-avatar-preview"></div>
+                <div style="flex:1;min-width:200px;">
+                  <div id="prof-display-name" style="font-weight:700;font-size:1.1rem;margin-bottom:0.2rem;">—</div>
+                  <div id="prof-display-email" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.5rem;">—</div>
+                  <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                    <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                      Tải ảnh Avatar
+                      <input type="file" id="prof-avatar-file" accept="image/*" style="display:none;">
+                    </label>
+                    <button type="button" id="prof-avatar-reset" class="btn btn-ghost btn-sm">Dùng 2 chữ cái cuối</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Trạng thái hoạt động hiển thị</label>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;">
+                  <button type="button" class="vf-presence-opt" data-prof-presence="online" style="padding:0.5rem;">
+                    <span style="color:var(--presence-online);">&#9679;</span> Online
+                  </button>
+                  <button type="button" class="vf-presence-opt" data-prof-presence="busy" style="padding:0.5rem;">
+                    <span style="color:var(--presence-busy);">&#9679;</span> Bận học/dạy
+                  </button>
+                  <button type="button" class="vf-presence-opt" data-prof-presence="offline" style="padding:0.5rem;">
+                    <span style="color:var(--presence-offline);">&#9679;</span> Ẩn (Offline)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Thông tin cơ bản &amp; Mật khẩu</h2>
+            </div>
+            <div class="card-body">
+              <form id="vf-profile-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="prof-email">Email đăng nhập (cố định)</label>
+                  <input id="prof-email" type="email" class="form-control" disabled>
+                </div>
+
+                <div class="grid grid-2" style="gap:var(--space-3);">
+                  <div class="form-group">
+                    <label class="form-label" for="prof-name">Họ và tên</label>
+                    <input id="prof-name" type="text" class="form-control" required>
+                    <span id="err-prof-name" class="form-error"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="prof-class">Lớp học / Đơn vị công tác</label>
+                    <input id="prof-class" type="text" class="form-control" placeholder="12A1">
+                  </div>
+                </div>
+
+                <hr style="border:none;border-top:1px solid var(--border-subtle);margin:var(--space-4) 0;">
+
+                <h3 style="font-size:1rem;margin-bottom:var(--space-3);">Đổi mật khẩu (tùy chọn)</h3>
+                <div class="grid grid-2" style="gap:var(--space-3);">
+                  <div class="form-group">
+                    <label class="form-label" for="prof-new-pass">Mật khẩu mới</label>
+                    <input id="prof-new-pass" type="password" class="form-control" placeholder="Để trống nếu giữ nguyên">
+                    <span id="err-prof-pass" class="form-error"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="prof-confirm-pass">Xác nhận mật khẩu mới</label>
+                    <input id="prof-confirm-pass" type="password" class="form-control" placeholder="Nhập lại mật khẩu mới">
+                    <span id="err-prof-confirm" class="form-error"></span>
+                  </div>
+                </div>
+
+                <div style="display:flex;justify-content:flex-end;gap:var(--space-3);margin-top:var(--space-3);">
+                  <a class="btn btn-outline" href="./settings.html">Cài đặt giao diện</a>
+                  <button type="submit" class="btn btn-primary">Lưu thay đổi hồ sơ</button>
+                </div>
+              </form>
+            </div>
+          </section>
         </div>
 
-        <section class="card">
-          <div class="card-body">
-            <form id="vf-profile-form" novalidate>
-              <div class="form-group">
-                <label class="form-label" for="prof-email">Email (không thể đổi)</label>
-                <input id="prof-email" type="email" class="form-control" disabled>
-              </div>
+        <!-- Right Column: Dynamically Rendered Per Role (Student / Teacher / Admin) -->
+        <div style="display:flex;flex-direction:column;gap:var(--space-5);">
+          <section class="card" id="prof-role-context-card">
+            <div class="card-header">
+              <h2 class="card-title" id="prof-role-card-title">Lớp học &amp; Mã mời</h2>
+              <span class="badge badge-active" id="prof-role-card-badge">Đang tải</span>
+            </div>
+            <div class="card-body" id="prof-role-card-body">
+              <div class="skeleton skeleton-row"></div>
+            </div>
+          </section>
 
-              <div class="grid grid-2" style="gap:var(--space-3);">
-                <div class="form-group">
-                  <label class="form-label" for="prof-name">Họ và tên</label>
-                  <input id="prof-name" type="text" class="form-control" required>
-                  <span id="err-prof-name" class="form-error"></span>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="prof-class">Lớp học / Tổ bộ môn</label>
-                  <input id="prof-class" type="text" class="form-control" placeholder="12A1">
-                </div>
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title" id="prof-notebook-title">Sổ tay cá nhân</h2>
+              <span class="badge badge-info" id="prof-notebook-badge">Ghi nhớ nhanh</span>
+            </div>
+            <div class="card-body">
+              <div class="form-group" style="margin-bottom:0.65rem;">
+                <textarea id="prof-note-input" class="form-textarea" style="min-height:84px;" placeholder="Nhập nội dung ghi chú..."></textarea>
               </div>
-
-              <hr style="border:none;border-top:1px solid var(--border-subtle);margin:var(--space-5) 0;">
-
-              <h3 style="font-size:1.05rem;margin-bottom:var(--space-3);">Đổi mật khẩu (tùy chọn)</h3>
-              <div class="grid grid-2" style="gap:var(--space-3);">
-                <div class="form-group">
-                  <label class="form-label" for="prof-new-pass">Mật khẩu mới</label>
-                  <input id="prof-new-pass" type="password" class="form-control" placeholder="Để trống nếu giữ nguyên">
-                  <span id="err-prof-pass" class="form-error"></span>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="prof-confirm-pass">Xác nhận mật khẩu mới</label>
-                  <input id="prof-confirm-pass" type="password" class="form-control" placeholder="Nhập lại mật khẩu mới">
-                  <span id="err-prof-confirm" class="form-error"></span>
-                </div>
+              <div style="display:flex;justify-content:flex-end;margin-bottom:1rem;">
+                <button type="button" id="prof-add-note-btn" class="btn btn-primary btn-sm">+ Lưu ghi chú</button>
               </div>
-
-              <div style="display:flex;justify-content:flex-end;gap:var(--space-3);margin-top:var(--space-3);">
-                <a class="btn btn-outline" href="./settings.html">Cài đặt hiển thị</a>
-                <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
-              </div>
-            </form>
-          </div>
-        </section>
+              <div id="prof-notes-list" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
+            </div>
+          </section>
+        </div>
       </div>
     </main>
 
@@ -78,5 +154,430 @@
   <script src="../js/auth.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/modules/student-basic.js"></script>
+  <script>
+    (function () {
+      const NOTEBOOK_CONFIG_BY_ROLE = {
+        student: {
+          title: 'Sổ tay dẫn chứng văn học cá nhân',
+          badge: 'Học tập & Dàn ý',
+          placeholder: 'Ghi lại nhận định lý luận văn học, câu thơ hay hoặc dẫn chứng tâm đắc để dùng khi lập dàn ý...',
+          btnText: '+ Lưu dẫn chứng',
+          emptyText: 'Chưa có dẫn chứng văn học nào được lưu.',
+          savedToast: 'Đã lưu dẫn chứng vào sổ tay học tập.'
+        },
+        teacher: {
+          title: 'Sổ tay chuyên môn & Ghi chú giảng dạy',
+          badge: 'Giáo án & Lớp học',
+          placeholder: 'Ghi chú tiến độ giảng dạy các lớp, lưu ý chấm bài Rubric hoặc ý tưởng ra đề kiểm tra...',
+          btnText: '+ Lưu ghi chú giảng dạy',
+          emptyText: 'Chưa có ghi chú giảng dạy nào.',
+          savedToast: 'Đã lưu ghi chú vào sổ tay giáo viên.'
+        },
+        admin: {
+          title: 'Nhật ký vận hành & Kiểm duyệt hệ thống',
+          badge: 'Quản trị viên',
+          placeholder: 'Ghi lại lịch bảo trì hệ thống, theo dõi tài khoản vi phạm hoặc kế hoạch cập nhật phiên bản mới...',
+          btnText: '+ Lưu nhật ký quản trị',
+          emptyText: 'Chưa có nhật ký vận hành nào.',
+          savedToast: 'Đã lưu vào nhật ký vận hành quản trị.'
+        }
+      };
+
+      async function initEnhancedProfile() {
+        const auth = window.VanFlowAuth;
+        const api = window.VanFlowAPI;
+        const ui = window.VanFlowUI;
+        const user = auth ? auth.getCurrentUser() : null;
+        if (!user) return;
+
+        function renderAvatarImgOrInitials(targetUser, sizePx) {
+          const pic = targetUser && (targetUser.avatar || targetUser.avatarUrl);
+          if (pic && (String(pic).indexOf('data:image') === 0 || String(pic).indexOf('http') === 0)) {
+            return (
+              '<img src="' + ui.escapeHtml(pic) + '" alt="' + ui.escapeHtml(targetUser.name || 'Avatar') + '" ' +
+              'style="width:' + sizePx + 'px;height:' + sizePx + 'px;border-radius:50%;object-fit:cover;display:block;flex-shrink:0;border:2px solid var(--border-strong);" />'
+            );
+          }
+          return auth.renderAvatarHTML(targetUser, sizePx);
+        }
+
+        function compressImageToDataURL(file, maxSize) {
+          return new Promise(function (resolve, reject) {
+            const reader = new FileReader();
+            reader.onerror = function () { reject(new Error('Không đọc được file ảnh.')); };
+            reader.onload = function (ev) {
+              const img = new Image();
+              img.onerror = function () { reject(new Error('Định dạng ảnh không hợp lệ.')); };
+              img.onload = function () {
+                const canvas = document.createElement('canvas');
+                canvas.width = maxSize;
+                canvas.height = maxSize;
+                const ctx = canvas.getContext('2d');
+                const minSide = Math.min(img.width, img.height);
+                const sx = (img.width - minSide) / 2;
+                const sy = (img.height - minSide) / 2;
+                ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, maxSize, maxSize);
+                resolve(canvas.toDataURL('image/jpeg', 0.82));
+              };
+              img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        async function persistUserAvatar(dataUrl) {
+          const freshUser = auth.getCurrentUser() || user;
+          freshUser.avatar = dataUrl;
+          freshUser.avatarUrl = dataUrl;
+
+          if (typeof auth.updateAvatar === 'function') {
+            try { await auth.updateAvatar(dataUrl); } catch (_) {}
+          }
+
+          // Đồng bộ thẳng vào session và kho dữ liệu localStorage để reload không mất
+          ['vanflow_current_user', 'vanflow_user', 'vanflow_session'].forEach(function (k) {
+            try {
+              const raw = localStorage.getItem(k);
+              if (raw) {
+                const obj = JSON.parse(raw);
+                if (obj && obj.id === freshUser.id) {
+                  obj.avatar = dataUrl;
+                  obj.avatarUrl = dataUrl;
+                  localStorage.setItem(k, JSON.stringify(obj));
+                }
+              }
+            } catch (_) {}
+          });
+
+          try {
+            const rawDb = localStorage.getItem('vanflow_db');
+            if (rawDb) {
+              const db = JSON.parse(rawDb);
+              if (db && Array.isArray(db.users)) {
+                const idx = db.users.findIndex(function (u) { return u.id === freshUser.id; });
+                if (idx !== -1) {
+                  db.users[idx].avatar = dataUrl;
+                  db.users[idx].avatarUrl = dataUrl;
+                  localStorage.setItem('vanflow_db', JSON.stringify(db));
+                }
+              }
+            }
+          } catch (_) {}
+
+          if (api && typeof api.update === 'function') {
+            try { await api.update('users', freshUser.id, { avatar: dataUrl, avatarUrl: dataUrl }); } catch (_) {}
+          }
+        }
+
+        function syncHeaderChipAvatar(freshUser) {
+          const chipBtn = document.getElementById('vf-account-btn');
+          if (!chipBtn) return;
+          const oldAvatarEl = chipBtn.querySelector('.user-avatar, img');
+          if (!oldAvatarEl || !oldAvatarEl.parentNode) return;
+          const temp = document.createElement('div');
+          temp.innerHTML = renderAvatarImgOrInitials(freshUser, 30);
+          if (temp.firstElementChild) {
+            oldAvatarEl.parentNode.replaceChild(temp.firstElementChild, oldAvatarEl);
+          }
+        }
+
+        function refreshProfileVisuals() {
+          const freshUser = auth.getCurrentUser() || user;
+          document.getElementById('prof-display-name').textContent = freshUser.name;
+          document.getElementById('prof-display-email').textContent = freshUser.email;
+          document.getElementById('prof-avatar-preview').innerHTML = renderAvatarImgOrInitials(freshUser, 64);
+          syncHeaderChipAvatar(freshUser);
+
+          const emailInp = document.getElementById('prof-email');
+          const nameInp = document.getElementById('prof-name');
+          const classInp = document.getElementById('prof-class');
+          if (emailInp) emailInp.value = freshUser.email || '';
+          if (nameInp) nameInp.value = freshUser.name || '';
+          if (classInp) classInp.value = freshUser.class || '';
+
+          const roleBadge = document.getElementById('prof-role-badge');
+          if (roleBadge) {
+            roleBadge.className = 'badge badge-' + freshUser.role;
+            roleBadge.textContent = auth.getRoleLabel(freshUser.role);
+          }
+
+          if (freshUser.createdAt) {
+            const d = new Date(freshUser.createdAt);
+            document.getElementById('prof-created-at').textContent = 'Ngày tạo TK: ' + (isNaN(d.getTime()) ? freshUser.createdAt : d.toLocaleDateString('vi-VN'));
+          }
+          document.querySelectorAll('[data-prof-presence]').forEach(function (btn) {
+            btn.classList.toggle('is-active', btn.getAttribute('data-prof-presence') === (freshUser.presence || 'online'));
+          });
+        }
+
+        refreshProfileVisuals();
+
+        // Avatar upload & reset
+        document.getElementById('prof-avatar-file').addEventListener('change', async function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            const compressedDataUrl = await compressImageToDataURL(file, 160);
+            await persistUserAvatar(compressedDataUrl);
+            refreshProfileVisuals();
+            if (ui) ui.toast('Đã cập nhật ảnh đại diện mới.', 'success');
+          } catch (err) {
+            if (ui) ui.toast(err.message || 'Không thể tải ảnh đại diện.', 'error');
+          } finally {
+            e.target.value = '';
+          }
+        });
+
+        document.getElementById('prof-avatar-reset').addEventListener('click', async function () {
+          await persistUserAvatar('');
+          refreshProfileVisuals();
+          if (ui) {
+            ui.toast('Đã khôi phục Avatar 2 chữ cái đầu của 2 từ cuối.', 'info');
+            await ui.renderHeader();
+            refreshProfileVisuals();
+          }
+        });
+
+        // Presence toggle
+        document.querySelectorAll('[data-prof-presence]').forEach(function (btn) {
+          btn.addEventListener('click', async function () {
+            const p = btn.getAttribute('data-prof-presence');
+            await auth.setPresence(p);
+            refreshProfileVisuals();
+            if (ui) {
+              ui.toast('Đã đổi trạng thái sang: ' + auth.getPresenceLabel(p), 'info', 2000);
+              await ui.renderHeader();
+              refreshProfileVisuals();
+            }
+          });
+        });
+
+        // Role-specific Right Top Card
+        async function renderRoleContextCard() {
+          const freshUser = auth.getCurrentUser() || user;
+          const cardTitle = document.getElementById('prof-role-card-title');
+          const cardBadge = document.getElementById('prof-role-card-badge');
+          const cardBody = document.getElementById('prof-role-card-body');
+
+          let classrooms = [];
+          let users = [];
+          let works = [];
+          if (api && api.getAll) {
+            try {
+              classrooms = await api.getAll('classrooms');
+              users = await api.getAll('users');
+              works = await api.getAll('works');
+            } catch (_) {}
+          }
+
+          // CASE 1: ADMIN
+          if (freshUser.role === 'admin') {
+            document.getElementById('prof-kicker').textContent = 'Hồ sơ Quản trị viên hệ thống';
+            document.getElementById('prof-subtitle').textContent = 'Quản lý thông tin định danh Quản trị viên, quyền kiểm soát toàn hệ thống và nhật ký vận hành.';
+            cardTitle.textContent = 'Quyền hạn & Tổng quan Quản trị';
+            cardBadge.className = 'badge badge-admin';
+            cardBadge.textContent = 'Toàn quyền hệ thống';
+
+            cardBody.innerHTML =
+              '<p class="page-desc" style="font-size:0.85rem;margin-bottom:1rem;">' +
+                'Tài khoản Quản trị viên có quyền kiểm tra hồ sơ người dùng, khóa/mở tài khoản, quản trị danh mục thể loại và phát hành phiên bản cập nhật.' +
+              '</p>' +
+              '<div class="grid grid-3" style="gap:0.65rem;margin-bottom:1rem;">' +
+                '<div style="padding:0.75rem;border-radius:var(--radius-md);background:var(--bg-surface-alt);border:1px solid var(--border-subtle);text-align:center;">' +
+                  '<div style="font-size:1.25rem;font-weight:700;font-family:var(--font-serif);">' + users.length + '</div>' +
+                  '<div style="font-size:0.72rem;color:var(--text-muted);">Tài khoản</div>' +
+                '</div>' +
+                '<div style="padding:0.75rem;border-radius:var(--radius-md);background:var(--bg-surface-alt);border:1px solid var(--border-subtle);text-align:center;">' +
+                  '<div style="font-size:1.25rem;font-weight:700;font-family:var(--font-serif);">' + classrooms.length + '</div>' +
+                  '<div style="font-size:0.72rem;color:var(--text-muted);">Lớp mã mời</div>' +
+                '</div>' +
+                '<div style="padding:0.75rem;border-radius:var(--radius-md);background:var(--bg-surface-alt);border:1px solid var(--border-subtle);text-align:center;">' +
+                  '<div style="font-size:1.25rem;font-weight:700;font-family:var(--font-serif);">' + works.length + '</div>' +
+                  '<div style="font-size:0.72rem;color:var(--text-muted);">Tác phẩm</div>' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;">' +
+                '<a href="./admin-user-management.html" class="btn btn-primary btn-sm">Quản lý tài khoản &amp; Hồ sơ &rarr;</a>' +
+                '<a href="./admin-config.html" class="btn btn-outline btn-sm">Thể loại &amp; Cập nhật Web</a>' +
+              '</div>';
+            return;
+          }
+
+          // CASE 2: TEACHER
+          if (freshUser.role === 'teacher') {
+            document.getElementById('prof-kicker').textContent = 'Hồ sơ Giáo viên bộ môn';
+            document.getElementById('prof-subtitle').textContent = 'Quản lý thông tin giảng viên, danh sách lớp phụ trách và mã mời cấp cho học sinh.';
+            cardTitle.textContent = 'Lớp học phụ trách & Mã mời';
+            cardBadge.className = 'badge badge-teacher';
+            cardBadge.textContent = 'Giáo viên chủ quản';
+
+            const myClasses = classrooms.filter(function (c) { return c.teacherId === freshUser.id; });
+            const listHtml = !myClasses.length
+              ? '<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.85rem;">Bạn chưa tạo mã lớp riêng nào. Nhấn nút bên dưới để tạo lớp và cấp mã cho học sinh.</div>'
+              : myClasses.map(function (c) {
+                  const memberCount = users.filter(function (u) {
+                    return u.role === 'student' && Array.isArray(u.classCodes) && u.classCodes.indexOf(c.inviteCode) !== -1;
+                  }).length;
+                  return (
+                    '<div style="padding:0.7rem 0.85rem;border-radius:var(--radius-md);background:var(--bg-surface-alt);border:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">' +
+                      '<div>' +
+                        '<strong>' + ui.escapeHtml(c.name) + '</strong>' +
+                        '<div style="font-size:0.75rem;color:var(--text-muted);">Mã mời: <code>' + ui.escapeHtml(c.inviteCode) + '</code> • ' + memberCount + ' học sinh</div>' +
+                      '</div>' +
+                      '<button type="button" class="btn btn-outline btn-sm" data-copy-invite="' + ui.escapeHtml(c.inviteCode) + '">Sao chép mã</button>' +
+                    '</div>'
+                  );
+                }).join('');
+
+            cardBody.innerHTML =
+              '<p class="page-desc" style="font-size:0.84rem;margin-bottom:0.85rem;">' +
+                'Chia sẻ <strong>Mã mời lớp học</strong> bên dưới để học sinh nhập vào hồ sơ và mở khóa bài tập riêng của lớp.' +
+              '</p>' +
+              listHtml +
+              '<div style="margin-top:0.75rem;">' +
+                '<a href="./teacher-assignment.html" class="btn btn-secondary btn-sm">+ Tạo lớp mới &amp; Giao bài tập &rarr;</a>' +
+              '</div>';
+
+            cardBody.querySelectorAll('[data-copy-invite]').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                const code = btn.getAttribute('data-copy-invite');
+                if (navigator.clipboard) navigator.clipboard.writeText(code);
+                if (ui) ui.toast('Đã sao chép mã mời lớp: ' + code, 'success', 2000);
+              });
+            });
+            return;
+          }
+
+          // CASE 3: STUDENT
+          document.getElementById('prof-kicker').textContent = 'Tài khoản & Lớp học của tôi';
+          document.getElementById('prof-subtitle').textContent = 'Quản lý ảnh đại diện, trạng thái hoạt động, thông tin định danh và mật khẩu bảo mật.';
+          cardTitle.textContent = 'Lớp học & Mã mời tham gia';
+          cardBadge.className = 'badge badge-active';
+          cardBadge.textContent = 'Bảo mật đề bài';
+
+          const codes = Array.isArray(freshUser.classCodes) ? freshUser.classCodes : [];
+          const joinedListHtml = !codes.length
+            ? '<div style="font-size:0.84rem;color:var(--text-muted);">Chưa tham gia lớp nào. Hãy nhập mã mời phía trên (VD: <code>VF-12A1-2026</code>).</div>'
+            : codes.map(function (code) {
+                const cls = classrooms.find(function (c) { return c.inviteCode === code; });
+                return (
+                  '<div style="padding:0.7rem 0.85rem;border-radius:var(--radius-md);background:var(--bg-surface-alt);border:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">' +
+                    '<div><strong>' + ui.escapeHtml(cls ? cls.name : 'Lớp ' + code) + '</strong><div style="font-size:0.75rem;color:var(--text-muted);">Mã lớp: <code>' + ui.escapeHtml(code) + '</code></div></div>' +
+                    '<span class="badge badge-active">Đã tham gia</span>' +
+                  '</div>'
+                );
+              }).join('');
+
+          cardBody.innerHTML =
+            '<p class="page-desc" style="font-size:0.85rem;margin-bottom:1rem;">' +
+              'Nhập <strong>Mã mời lớp học</strong> do giáo viên cung cấp để đồng bộ danh sách bài tập và đề kiểm tra riêng của lớp.' +
+            '</p>' +
+            '<div style="display:flex;gap:0.5rem;margin-bottom:1rem;">' +
+              '<input type="text" id="prof-invite-code-input" class="form-control" placeholder="Ví dụ: VF-12A1-2026" style="text-transform:uppercase;">' +
+              '<button type="button" id="prof-join-class-btn" class="btn btn-secondary" style="white-space:nowrap;">Tham gia lớp</button>' +
+            '</div>' +
+            '<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.5rem;">Danh sách lớp đã kết nối</div>' +
+            '<div>' + joinedListHtml + '</div>';
+
+          document.getElementById('prof-join-class-btn').addEventListener('click', async function () {
+            const inp = document.getElementById('prof-invite-code-input');
+            const code = inp.value.trim().toUpperCase();
+            if (!code) {
+              if (ui) ui.toast('Vui lòng nhập mã mời lớp học.', 'warning');
+              return;
+            }
+            try {
+              if (auth && typeof auth.joinClassByCode === 'function') {
+                await auth.joinClassByCode(code);
+                inp.value = '';
+                await renderRoleContextCard();
+                if (ui) ui.toast('Đã tham gia lớp học mã ' + code + ' thành công!', 'success');
+              }
+            } catch (err) {
+              if (ui) ui.toast(err.message || 'Mã lớp không hợp lệ.', 'error');
+            }
+          });
+        }
+
+        // Role-Specific Notebook (Separate Title, Placeholder, Button & Storage Key per Role)
+        function getActiveNotebookMeta() {
+          const freshUser = auth.getCurrentUser() || user;
+          const role = freshUser.role || 'student';
+          const cfg = NOTEBOOK_CONFIG_BY_ROLE[role] || NOTEBOOK_CONFIG_BY_ROLE.student;
+          return {
+            user: freshUser,
+            role: role,
+            cfg: cfg,
+            storageKey: 'vanflow_notes_' + role + '_' + freshUser.id
+          };
+        }
+
+        function getNotes(storageKey) {
+          try { return JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch (_) { return []; }
+        }
+
+        function renderRoleNotebook() {
+          const meta = getActiveNotebookMeta();
+          document.getElementById('prof-notebook-title').textContent = meta.cfg.title;
+          document.getElementById('prof-notebook-badge').textContent = meta.cfg.badge;
+          document.getElementById('prof-note-input').placeholder = meta.cfg.placeholder;
+          document.getElementById('prof-add-note-btn').textContent = meta.cfg.btnText;
+
+          const notes = getNotes(meta.storageKey);
+          const listEl = document.getElementById('prof-notes-list');
+          if (!notes.length) {
+            listEl.innerHTML = '<div style="font-size:0.82rem;color:var(--text-muted);">' + ui.escapeHtml(meta.cfg.emptyText) + '</div>';
+            return;
+          }
+          listEl.innerHTML = notes.map(function (item, idx) {
+            return (
+              '<div style="padding:0.65rem 0.8rem;border-radius:var(--radius-md);background:var(--bg-surface-alt);border:1px solid var(--border-subtle);display:flex;justify-content:space-between;gap:0.5rem;align-items:flex-start;">' +
+                '<div style="font-size:0.84rem;line-height:1.45;">' + ui.escapeHtml(item) + '</div>' +
+                '<button type="button" class="toast-close" data-del-note="' + idx + '" title="Xóa mục này">&times;</button>' +
+              '</div>'
+            );
+          }).join('');
+          listEl.querySelectorAll('[data-del-note]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const i = Number(btn.getAttribute('data-del-note'));
+              const arr = getNotes(meta.storageKey);
+              arr.splice(i, 1);
+              localStorage.setItem(meta.storageKey, JSON.stringify(arr));
+              renderRoleNotebook();
+            });
+          });
+        }
+
+        document.getElementById('prof-add-note-btn').addEventListener('click', function () {
+          const meta = getActiveNotebookMeta();
+          const ta = document.getElementById('prof-note-input');
+          const text = ta.value.trim();
+          if (!text) return;
+          const arr = getNotes(meta.storageKey);
+          arr.unshift(text);
+          localStorage.setItem(meta.storageKey, JSON.stringify(arr));
+          ta.value = '';
+          renderRoleNotebook();
+          if (ui) ui.toast(meta.cfg.savedToast, 'success', 2000);
+        });
+
+        await renderRoleContextCard();
+        renderRoleNotebook();
+
+        window.addEventListener('vanflow:role-switched', async function () {
+          refreshProfileVisuals();
+          await renderRoleContextCard();
+          renderRoleNotebook();
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initEnhancedProfile);
+      } else {
+        initEnhancedProfile();
+      }
+    })();
+  </script>
 </body>
+
 </html>

@@ -7,9 +7,21 @@
       "password": "123456",
       "role": "admin",
       "class": "Ban Quản Trị",
+      "classCodes": [],
       "status": "active",
+      "presence": "online",
+      "avatar": null,
+      "phone": "0901234567",
+      "dob": "1995-04-12",
+      "gender": "Nam",
+      "school": "Hệ thống Giáo dục VănFlow",
+      "bio": "Quản trị viên kỹ thuật và điều phối kho học liệu Ngữ văn THPT.",
       "essayAvg": null,
-      "createdAt": "2026-08-15T08:00:00Z"
+      "studyMinutes": 420,
+      "streakDays": 15,
+      "savedQuotes": [],
+      "createdAt": "2026-08-15T08:00:00Z",
+      "lastLoginAt": "2026-12-05T14:00:00Z"
     },
     {
       "id": "usr-teacher-1",
@@ -18,9 +30,21 @@
       "password": "123456",
       "role": "teacher",
       "class": "12A1, 12A2",
+      "classCodes": ["VF-12A1", "VF-12A2"],
       "status": "active",
+      "presence": "online",
+      "avatar": null,
+      "phone": "0912345678",
+      "dob": "1988-11-20",
+      "gender": "Nữ",
+      "school": "THPT Chuyên Chu Văn An",
+      "bio": "Tổ trưởng chuyên môn Ngữ văn khối 12. Đam mê khơi gợi tư duy phản biện văn học.",
       "essayAvg": null,
-      "createdAt": "2026-08-20T08:30:00Z"
+      "studyMinutes": 960,
+      "streakDays": 22,
+      "savedQuotes": [],
+      "createdAt": "2026-08-20T08:30:00Z",
+      "lastLoginAt": "2026-12-05T13:30:00Z"
     },
     {
       "id": "usr-teacher-2",
@@ -29,9 +53,21 @@
       "password": "123456",
       "role": "teacher",
       "class": "12A3, 11A1",
+      "classCodes": ["VF-12A3", "VF-11A1"],
       "status": "active",
+      "presence": "offline",
+      "avatar": null,
+      "phone": "0987654321",
+      "dob": "1990-06-15",
+      "gender": "Nam",
+      "school": "THPT Phan Đình Phùng",
+      "bio": "Giáo viên Ngữ văn THPT. Chuyên đề Văn học hiện đại và Nghị luận xã hội.",
       "essayAvg": null,
-      "createdAt": "2026-08-22T09:15:00Z"
+      "studyMinutes": 740,
+      "streakDays": 9,
+      "savedQuotes": [],
+      "createdAt": "2026-08-22T09:15:00Z",
+      "lastLoginAt": "2026-12-04T21:15:00Z"
     },
     {
       "id": "usr-student-1",
@@ -40,9 +76,34 @@
       "password": "123456",
       "role": "student",
       "class": "12A1",
+      "classCodes": ["VF-12A1"],
       "status": "active",
+      "presence": "online",
+      "avatar": null,
+      "phone": "0356789123",
+      "dob": "2008-03-18",
+      "gender": "Nữ",
+      "school": "THPT Chuyên Chu Văn An",
+      "bio": "Mục tiêu 9+ Ngữ văn kỳ thi Tốt nghiệp THPT 2026.",
       "essayAvg": 8.75,
-      "createdAt": "2026-09-01T07:45:00Z"
+      "studyMinutes": 750,
+      "streakDays": 12,
+      "savedQuotes": [
+        {
+          "workId": "wk-1",
+          "workTitle": "Vợ chồng A Phủ",
+          "quote": "Lòng Mị đang sống về ngày trước, trẻ trung và khao khát tự do.",
+          "note": "Dẫn chứng sức sống tiềm tàng đêm tình mùa xuân."
+        },
+        {
+          "workId": "wk-4",
+          "workTitle": "Sóng",
+          "quote": "Làm sao được tan ra / Thành trăm con sóng nhỏ / Giữa biển lớn tình yêu / Để ngàn năm còn vỗ",
+          "note": "Khổ cuối thể hiện khát vọng bất tử hóa tình yêu."
+        }
+      ],
+      "createdAt": "2026-09-01T07:45:00Z",
+      "lastLoginAt": "2026-12-05T14:10:00Z"
     },
     {
       "id": "usr-student-2",
@@ -51,9 +112,28 @@
       "password": "123456",
       "role": "student",
       "class": "12A1",
+      "classCodes": ["VF-12A1"],
       "status": "active",
+      "presence": "busy",
+      "avatar": null,
+      "phone": "0367891234",
+      "dob": "2008-07-25",
+      "gender": "Nam",
+      "school": "THPT Chuyên Chu Văn An",
+      "bio": "Học khối D01, đang rèn kỹ năng lập dàn ý và phân tích nhân vật.",
       "essayAvg": 7.5,
-      "createdAt": "2026-09-01T08:00:00Z"
+      "studyMinutes": 480,
+      "streakDays": 5,
+      "savedQuotes": [
+        {
+          "workId": "wk-3",
+          "workTitle": "Tây Tiến",
+          "quote": "Tây Tiến đoàn binh không mọc tóc / Quân xanh màu lá dữ oai hùm",
+          "note": "Bút pháp hiện thực kết hợp cảm hứng bi tráng."
+        }
+      ],
+      "createdAt": "2026-09-01T08:00:00Z",
+      "lastLoginAt": "2026-12-05T12:40:00Z"
     },
     {
       "id": "usr-student-3",
@@ -62,9 +142,21 @@
       "password": "123456",
       "role": "student",
       "class": "12A2",
+      "classCodes": ["VF-12A2"],
       "status": "active",
+      "presence": "online",
+      "avatar": null,
+      "phone": "0378912345",
+      "dob": "2008-09-09",
+      "gender": "Nữ",
+      "school": "THPT Chuyên Chu Văn An",
+      "bio": "Yêu thích thơ Xuân Quỳnh và tùy bút Nguyễn Tuân.",
       "essayAvg": 9.0,
-      "createdAt": "2026-09-02T10:10:00Z"
+      "studyMinutes": 890,
+      "streakDays": 19,
+      "savedQuotes": [],
+      "createdAt": "2026-09-02T10:10:00Z",
+      "lastLoginAt": "2026-12-05T14:05:00Z"
     },
     {
       "id": "usr-student-4",
@@ -73,9 +165,21 @@
       "password": "123456",
       "role": "student",
       "class": "12A3",
+      "classCodes": ["VF-12A3"],
       "status": "active",
+      "presence": "offline",
+      "avatar": null,
+      "phone": "0389123456",
+      "dob": "2008-01-30",
+      "gender": "Nam",
+      "school": "THPT Phan Đình Phùng",
+      "bio": "Cần cải thiện cách diễn đạt và mở rộng dẫn chứng văn học.",
       "essayAvg": 6.8,
-      "createdAt": "2026-09-03T14:20:00Z"
+      "studyMinutes": 310,
+      "streakDays": 2,
+      "savedQuotes": [],
+      "createdAt": "2026-09-03T14:20:00Z",
+      "lastLoginAt": "2026-12-03T18:50:00Z"
     },
     {
       "id": "usr-student-5",
@@ -84,9 +188,258 @@
       "password": "123456",
       "role": "student",
       "class": "12A3",
+      "classCodes": ["VF-12A3"],
       "status": "disabled",
+      "presence": "offline",
+      "avatar": null,
+      "phone": "0391234567",
+      "dob": "2008-12-11",
+      "gender": "Nam",
+      "school": "THPT Phan Đình Phùng",
+      "bio": "Tài khoản tạm khóa do vi phạm quy chế nộp bài.",
       "essayAvg": 5.5,
-      "createdAt": "2026-09-05T11:00:00Z"
+      "studyMinutes": 120,
+      "streakDays": 0,
+      "savedQuotes": [],
+      "createdAt": "2026-09-05T11:00:00Z",
+      "lastLoginAt": "2026-11-15T09:00:00Z"
+    }
+  ],
+  "classes": [
+    {
+      "id": "cls-1",
+      "code": "VF-12A1",
+      "name": "Lớp 12A1 - Chuyên Văn & D01",
+      "teacherId": "usr-teacher-1",
+      "teacherName": "Cô Trần Thị Thanh Mai",
+      "description": "Lớp ôn luyện chuyên sâu Ngữ văn 12 học kỳ I.",
+      "status": "active",
+      "createdAt": "2026-08-25T08:00:00Z"
+    },
+    {
+      "id": "cls-2",
+      "code": "VF-12A2",
+      "name": "Lớp 12A2 - Bồi dưỡng Nghị luận",
+      "teacherId": "usr-teacher-1",
+      "teacherName": "Cô Trần Thị Thanh Mai",
+      "description": "Rèn kỹ năng lập dàn ý và phân tích tác phẩm trọng tâm.",
+      "status": "active",
+      "createdAt": "2026-08-26T08:00:00Z"
+    },
+    {
+      "id": "cls-3",
+      "code": "VF-12A3",
+      "name": "Lớp 12A3 - Ngữ văn Cơ bản",
+      "teacherId": "usr-teacher-2",
+      "teacherName": "Thầy Lê Hoàng Nam",
+      "description": "Hệ thống hóa kiến thức tác phẩm và luyện đề trắc nghiệm.",
+      "status": "active",
+      "createdAt": "2026-08-27T08:00:00Z"
+    },
+    {
+      "id": "cls-4",
+      "code": "VF-11A1",
+      "name": "Lớp 11A1 - Nền tảng Văn học",
+      "teacherId": "usr-teacher-2",
+      "teacherName": "Thầy Lê Hoàng Nam",
+      "description": "Tiếp cận văn học trung đại và ký hiện đại.",
+      "status": "active",
+      "createdAt": "2026-08-28T08:00:00Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "ntf-1",
+      "userId": "usr-student-1",
+      "type": "deadline",
+      "title": "Sắp đến hạn nộp bài: Sức sống tiềm tàng của Mị",
+      "message": "Bài tập lớp 12A1 sẽ đóng cổng nộp vào 23:59 ngày 15/12/2026.",
+      "link": "pages/student-writing.html",
+      "isRead": false,
+      "createdAt": "2026-12-05T08:00:00Z"
+    },
+    {
+      "id": "ntf-2",
+      "userId": "usr-student-1",
+      "type": "assignment",
+      "title": "Cô Trần Thị Thanh Mai vừa giao bài tập mới",
+      "message": "Đề bài: Phân tích lời tự bạch của người đàn bà hàng chài tại tòa án huyện (Lớp 12A1).",
+      "link": "pages/student-writing.html",
+      "isRead": false,
+      "createdAt": "2026-12-04T15:30:00Z"
+    },
+    {
+      "id": "ntf-3",
+      "userId": "usr-student-1",
+      "type": "graded",
+      "title": "Bài viết của bạn đã được chấm: 9.0 / 10 điểm",
+      "message": "Cô Trần Thị Thanh Mai đã nhận xét bài Nghị luận về nhân vật Mị.",
+      "link": "pages/student-dashboard.html",
+      "isRead": true,
+      "createdAt": "2026-11-22T10:00:00Z"
+    },
+    {
+      "id": "ntf-4",
+      "userId": "usr-teacher-1",
+      "type": "submission",
+      "title": "Học sinh Đặng Đức Huy vừa nộp bài",
+      "message": "Bài nộp cho đề 'Nghị luận: Sức sống tiềm tàng của nhân vật Mị' đang chờ chấm.",
+      "link": "pages/teacher-grading.html",
+      "isRead": false,
+      "createdAt": "2026-12-05T09:15:00Z"
+    },
+    {
+      "id": "ntf-5",
+      "userId": "all",
+      "type": "system",
+      "title": "Cập nhật hệ thống VănFlow v2.1.0",
+      "message": "Ra mắt Trợ lý AI Ngữ văn, bộ đếm thời gian học 5 chặng và quản lý lớp học theo mã mời.",
+      "link": "pages/notifications.html",
+      "isRead": false,
+      "createdAt": "2026-12-05T07:00:00Z"
+    }
+  ],
+  "systemUpdates": [
+    {
+      "id": "upd-210",
+      "version": "v2.1.0",
+      "releaseDate": "2026-12-05",
+      "title": "Nâng cấp Không gian học tập Editorial, Trợ lý AI & Lớp học Mã mời",
+      "highlights": [
+        "Giao diện Sidebar + Topbar chuẩn hiện đại, hỗ trợ chuyển đổi Sáng (Giấy ấm) và Tối (Dark Sepia).",
+        "Quản lý lớp học khép kín theo mã mời (VD: VF-12A1); giáo viên chỉ quản lý học sinh thuộc lớp mình tạo.",
+        "Trợ lý AI Ngữ văn hỗ trợ hỏi đáp bài tập và tự động dựng dàn ý chi tiết đẩy thẳng vào trình soạn thảo.",
+        "Đa dạng hóa bài tập (Viết luận, Lập dàn ý, Trắc nghiệm, Điền khuyết, Nối nhân vật) kèm bộ đếm thời gian.",
+        "Nâng cấp Hồ sơ cá nhân: đổi ảnh đại diện, tự động tạo avatar 2 chữ cái cuối, theo dõi trạng thái Online/Offline."
+      ],
+      "isLatest": true
+    },
+    {
+      "id": "upd-200",
+      "version": "v2.0.0",
+      "releaseDate": "2026-11-20",
+      "title": "Tích hợp Sơ đồ nhân vật SVG tương tác & Ngân hàng 13 tác phẩm THPT",
+      "highlights": [
+        "Bổ sung 13 tác phẩm trọng tâm thuộc 6 thể loại Ngữ văn THPT.",
+        "Tích hợp neo chú thích nghệ thuật trực tiếp trong văn bản tác phẩm."
+      ],
+      "isLatest": false
+    }
+  ],
+  "learningProgress": [
+    {
+      "id": "prg-1",
+      "studentId": "usr-student-1",
+      "workId": "wk-1",
+      "completedStages": ["read", "map", "quiz", "outline", "essay"],
+      "percent": 100,
+      "timeSpentMinutes": 215,
+      "lastStudiedAt": "2026-12-04T20:30:00Z"
+    },
+    {
+      "id": "prg-2",
+      "studentId": "usr-student-1",
+      "workId": "wk-2",
+      "completedStages": ["read", "map", "quiz", "outline"],
+      "percent": 80,
+      "timeSpentMinutes": 160,
+      "lastStudiedAt": "2026-12-05T10:15:00Z"
+    },
+    {
+      "id": "prg-3",
+      "studentId": "usr-student-1",
+      "workId": "wk-4",
+      "completedStages": ["read", "map"],
+      "percent": 40,
+      "timeSpentMinutes": 85,
+      "lastStudiedAt": "2026-12-03T19:00:00Z"
+    },
+    {
+      "id": "prg-4",
+      "studentId": "usr-student-2",
+      "workId": "wk-1",
+      "completedStages": ["read", "map", "quiz"],
+      "percent": 60,
+      "timeSpentMinutes": 130,
+      "lastStudiedAt": "2026-12-04T21:00:00Z"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "qitem-1",
+      "workId": "wk-1",
+      "type": "multiple_choice",
+      "difficulty": "Nhận biết",
+      "question": "Tác phẩm 'Vợ chồng A Phủ' được nhà văn Tô Hoài sáng tác năm 1952, in trong tập truyện nào?",
+      "options": [
+        "Truyện Tây Bắc",
+        "Vang bóng một thời",
+        "Con trâu",
+        "Dế Mèn phiêu lưu ký"
+      ],
+      "answerIndex": 0,
+      "explanation": "'Vợ chồng A Phủ' là kết quả chuyến đi thực tế 8 tháng cùng bộ đội vào giải phóng Tây Bắc năm 1952, in trong tập 'Truyện Tây Bắc' (1953)."
+    },
+    {
+      "id": "qitem-2",
+      "workId": "wk-1",
+      "type": "fill_blank",
+      "difficulty": "Thông hiểu",
+      "question": "Điền từ còn thiếu vào câu văn miêu tả Mị ở nhà thống lý Pá Tra: 'Mỗi ngày Mị càng không nói, lùi lũi như con ______ nuôi trong xó cửa.'",
+      "correctText": "rùa",
+      "explanation": "Hình ảnh so sánh 'lùi lũi như con rùa nuôi trong xó cửa' khắc họa sự tê liệt tinh thần và thân phận nô lệ cam chịu của Mị."
+    },
+    {
+      "id": "qitem-3",
+      "workId": "wk-1",
+      "type": "matching",
+      "difficulty": "Vận dụng",
+      "question": "Nối chi tiết nghệ thuật với ý nghĩa biểu tượng tương ứng trong 'Vợ chồng A Phủ':",
+      "pairs": [
+        { "left": "Tiếng sáo đêm tình mùa xuân", "right": "Đánh thức ký ức thanh xuân và khát vọng tự do" },
+        { "left": "Giọt nước mắt của A Phủ", "right": "Khơi dậy lòng đồng cảm giai cấp khiến Mị cắt dây trói" },
+        { "left": "Thúng sợi đay trói đứng Mị", "right": "Sự tàn bạo của cường quyền và thần quyền" }
+      ],
+      "explanation": "Mỗi chi tiết đều đóng vai trò mắt xích tâm lý thúc đẩy hành động phản kháng của Mị."
+    },
+    {
+      "id": "qitem-4",
+      "workId": "wk-2",
+      "type": "multiple_choice",
+      "difficulty": "Thông hiểu",
+      "question": "Vì sao người đàn bà hàng chài kiên quyết từ chối lời khuyên ly hôn của chánh án Đẩu và nghệ sĩ Phùng?",
+      "options": [
+        "Vì chị vẫn còn tình cảm sâu nặng với người chồng vũ phu",
+        "Vì trên thuyền cần có người đàn ông chèo chống khi biển động để nuôi các con",
+        "Vì chị sợ dư luận làng chài chê cười",
+        "Vì chị không có nơi nương tựa trên bờ"
+      ],
+      "answerIndex": 1,
+      "explanation": "Chị chấp nhận chịu đựng nỗi đau cá nhân vì tình mẫu tử thiêng liêng và sự từng trải sâu sắc trước cuộc sống mưu sinh khắc nghiệt trên biển."
+    },
+    {
+      "id": "qitem-5",
+      "workId": "wk-3",
+      "type": "fill_blank",
+      "difficulty": "Nhận biết",
+      "question": "Hoàn thiện câu thơ trong bài 'Tây Tiến': 'Áo bào thay chiếu anh về đất / Sông Mã gầm lên khúc ______.'",
+      "correctText": "độc hành",
+      "explanation": "Âm hưởng bi tráng của thiên nhiên như tấu lên khúc tráng ca tiễn đưa người lính về với đất mẹ."
+    },
+    {
+      "id": "qitem-6",
+      "workId": "wk-4",
+      "type": "multiple_choice",
+      "difficulty": "Vận dụng",
+      "question": "Hình tượng 'sóng' và 'em' trong bài thơ 'Sóng' của Xuân Quỳnh có mối quan hệ nghệ thuật như thế nào?",
+      "options": [
+        "Đối lập hoàn toàn giữa thiên nhiên và con người",
+        "Song hành, hô ứng và có lúc hòa nhập làm một để bộc lộ tâm trạng",
+        "Chỉ dùng sóng làm nền tả cảnh biển Diêm Điền",
+        "Sóng tượng trưng cho người con trai, em tượng trưng cho nỗi nhớ"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sóng là ẩn dụ cho tâm hồn người phụ nữ đang yêu; hai hình tượng tuy hai mà một, soi chiếu lẫn nhau suốt bài thơ."
     }
   ],
   "genres": [
@@ -1198,9 +1551,12 @@
       "id": "tsk-1",
       "workId": "wk-1",
       "teacherId": "usr-teacher-1",
+      "taskType": "essay",
       "title": "Nghị luận: Sức sống tiềm tàng của nhân vật Mị trong đêm mùa xuân",
       "promptDetail": "Anh/chị hãy viết bài văn khoảng 600–800 chữ phân tích diễn biến tâm trạng và hành động của Mị trong đêm tình mùa xuân ở Hồng Ngài (Vợ chồng A Phủ - Tô Hoài).",
       "classTarget": "12A1",
+      "classCode": "VF-12A1",
+      "durationMinutes": 60,
       "deadline": "2026-12-15T23:59:00Z",
       "maxScore": 10,
       "status": "open"
@@ -1209,9 +1565,12 @@
       "id": "tsk-2",
       "workId": "wk-2",
       "teacherId": "usr-teacher-1",
+      "taskType": "excerpt_analysis",
       "title": "Phân tích lời tự bạch của người đàn bà hàng chài tại tòa án huyện",
       "promptDetail": "Làm rõ vẻ đẹp khuất lấp của người đàn bà hàng chài và thông điệp nghệ thuật Nguyễn Minh Châu gửi gắm qua đoạn đối thoại tại tòa án huyện.",
       "classTarget": "12A1, 12A2",
+      "classCode": "VF-12A1, VF-12A2",
+      "durationMinutes": 45,
       "deadline": "2026-12-20T23:59:00Z",
       "maxScore": 10,
       "status": "open"
@@ -1220,9 +1579,12 @@
       "id": "tsk-3",
       "workId": "wk-3",
       "teacherId": "usr-teacher-2",
-      "title": "Cảm nhận bức tranh thiên nhiên Tây Bắc trong 14 câu thơ đầu Tây Tiến",
-      "promptDetail": "Phân tích sự kết hợp hài hòa giữa nét vẽ gân guốc, dữ dội và nét bút mềm mại, thơ mộng trong đoạn mở đầu bài thơ Tây Tiến.",
+      "taskType": "outline",
+      "title": "Lập dàn ý chi tiết: Bức tranh thiên nhiên Tây Bắc trong 14 câu đầu Tây Tiến",
+      "promptDetail": "Xây dựng dàn ý 3 phần phân tích sự kết hợp hài hòa giữa nét vẽ gân guốc, dữ dội và nét bút mềm mại, thơ mộng trong đoạn mở đầu bài thơ Tây Tiến.",
       "classTarget": "12A3",
+      "classCode": "VF-12A3",
+      "durationMinutes": 30,
       "deadline": "2026-12-18T23:59:00Z",
       "maxScore": 10,
       "status": "open"
@@ -1231,9 +1593,12 @@
       "id": "tsk-4",
       "workId": "wk-4",
       "teacherId": "usr-teacher-1",
+      "taskType": "essay",
       "title": "Nghị luận về khát vọng tình yêu vĩnh cửu trong 3 khổ cuối bài Sóng",
       "promptDetail": "Từ hình tượng 'sóng' và 'biển lớn tình yêu', hãy bình luận quan niệm sống và yêu tích cực của nhà thơ Xuân Quỳnh.",
       "classTarget": "12A2",
+      "classCode": "VF-12A2",
+      "durationMinutes": 60,
       "deadline": "2026-12-22T23:59:00Z",
       "maxScore": 10,
       "status": "open"
@@ -1242,9 +1607,12 @@
       "id": "tsk-5",
       "workId": "wk-5",
       "teacherId": "usr-teacher-2",
-      "title": "Phân tích tình huống 'nhặt vợ' đầy nghịch lý trong truyện ngắn Vợ nhặt",
-      "promptDetail": "Giải thích vì sao tác giả Kim Lân đặt tên tác phẩm là 'Vợ nhặt' và nêu ý nghĩa nhân đạo toát ra từ tình huống ấy.",
+      "taskType": "quiz",
+      "title": "Luyện tập tổng hợp: Tình huống truyện & Nhân vật trong Vợ nhặt",
+      "promptDetail": "Hoàn thành bộ câu hỏi trắc nghiệm, điền khuyết dẫn chứng và giải thích ý nghĩa chi tiết bữa cơm ngày đói.",
       "classTarget": "12A3",
+      "classCode": "VF-12A3",
+      "durationMinutes": 20,
       "deadline": "2026-11-28T23:59:00Z",
       "maxScore": 10,
       "status": "closed"
@@ -1253,9 +1621,12 @@
       "id": "tsk-6",
       "workId": "wk-6",
       "teacherId": "usr-teacher-2",
+      "taskType": "excerpt_analysis",
       "title": "Vẻ đẹp trữ tình của dòng sông Đà qua góc nhìn tài hoa Nguyễn Tuân",
       "promptDetail": "Viết đoạn văn nghị luận (400 chữ) phân tích hình ảnh Sông Đà như một cố nhân đầy chất thơ ở phần cuối thiên tùy bút.",
       "classTarget": "11A1",
+      "classCode": "VF-11A1",
+      "durationMinutes": 40,
       "deadline": "2026-11-25T23:59:00Z",
       "maxScore": 10,
       "status": "closed"

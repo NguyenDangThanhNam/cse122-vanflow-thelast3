@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiến trình học tập — VănFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .prog-bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 1rem;
+      min-height: 210px;
+      padding: 1.25rem 1rem 0.75rem;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+
+    .prog-col {
+      flex: 1;
+      min-width: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .prog-col-track {
+      width: 34px;
+      height: 140px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-inset);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .prog-col-fill {
+      width: 100%;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+      transition: height 350ms ease;
+    }
+
+    .prog-col-score {
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .prog-col-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 90px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+
+<body data-base-path="../" data-page="student-progress">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="app-main container" data-state-container>
+      <div class="page-header">
+        <div>
+          <span class="page-kicker">Phân tích năng lực Ngữ văn</span>
+          <h1>Tiến trình học tập cá nhân</h1>
+          <p class="page-desc">Theo dõi tỷ lệ hoàn thành bài tập theo lớp mã mời, biểu đồ điểm nghị luận qua từng bài viết, điểm trắc nghiệm và nhận xét Rubric từ giáo viên.</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <a class="btn btn-outline" href="./student-outline.html">Lập dàn ý mới</a>
+          <a class="btn btn-primary" href="./student-writing.html">Vào làm bài viết</a>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <section class="grid grid-4" style="margin-bottom:var(--space-6);">
+        <div class="stat-card">
+          <div class="stat-label">Điểm TB Bài viết</div>
+          <div class="stat-value" id="sp-avg-writing">—</div>
+          <div class="stat-meta" id="sp-graded-count">0 bài đã chấm Rubric</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Điểm TB Trắc nghiệm</div>
+          <div class="stat-value" id="sp-avg-quiz">—</div>
+          <div class="stat-meta" id="sp-quiz-count">0 lượt luyện tập</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Hoàn thành bài lớp</div>
+          <div class="stat-value" id="sp-completion-rate">0%</div>
+          <div class="stat-meta" id="sp-completion-detail">0/0 bài được giao</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Dàn ý 3 phần đã lưu</div>
+          <div class="stat-value" id="sp-outline-count">0</div>
+          <div class="stat-meta" id="sp-joined-classes">Lớp mã mời: —</div>
+        </div>
+      </section>
+
+      <!-- Visual Chart + Rubric Breakdown -->
+      <section class="grid grid-2" style="margin-bottom:var(--space-6);align-items:start;">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Biểu đồ điểm số các bài đã chấm</h2>
+            <span class="badge badge-graded">Thang điểm 10</span>
+          </div>
+          <div class="card-body">
+            <div id="sp-chart-container">
+              <div class="skeleton skeleton-card"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Năng lực thành phần theo Rubric</h2>
+            <span class="badge badge-info">3 Tiêu chí chuẩn</span>
+          </div>
+          <div class="card-body" id="sp-rubric-summary">
+            <div class="skeleton skeleton-row"></div>
+            <div class="skeleton skeleton-row"></div>
+            <div class="skeleton skeleton-row"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detailed Submission History Table -->
+      <section class="card" style="margin-bottom:var(--space-6);">
+        <div class="card-header" style="flex-wrap:wrap;">
+          <h2 class="card-title">Lịch sử nộp bài &amp; Chấm điểm chi tiết</h2>
+          <select id="sp-status-filter" class="form-select" style="width:190px;">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="graded">Đã chấm điểm</option>
+            <option value="submitted">Đã nộp (chờ chấm)</option>
+            <option value="draft">Bản nháp</option>
+          </select>
+        </div>
+        <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Đề bài nghị luận</th>
+                <th>Lớp / Mã mời</th>
+                <th>Số từ</th>
+                <th>Trạng thái</th>
+                <th>Điểm Rubric</th>
+                <th>Nhận xét giáo viên</th>
+              </tr>
+            </thead>
+            <tbody id="sp-submissions-body">
+              <tr>
+                <td colspan="6"><div class="skeleton skeleton-row"></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Quiz Attempts Table -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Lịch sử luyện tập trắc nghiệm đọc hiểu</h2>
+          <a href="./student-quiz.html" class="btn btn-outline btn-sm">Làm thêm đề &rarr;</a>
+        </div>
+        <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tác phẩm / Chuyên đề</th>
+                <th>Số câu đúng</th>
+                <th>Điểm quy đổi</th>
+                <th>Ngày thực hiện</th>
+              </tr>
+            </thead>
+            <tbody id="sp-quiz-body">
+              <tr>
+                <td colspan="4"><div class="skeleton skeleton-row"></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      async function initStudentProgress() {
+        const auth = window.VanFlowAuth;
+        const api = window.VanFlowAPI;
+        const ui = window.VanFlowUI;
+        const user = auth ? auth.getCurrentUser() : null;
+        if (!user || !api) return;
+
+        const tasks = await api.getAll('writingTasks');
+        const allSubmissions = await api.getAll('submissions');
+        const allOutlines = await api.getAll('outlines');
+        const allQuizResults = await api.getAll('quizResults');
+        const works = await api.getAll('works');
+
+        const myCodes = Array.isArray(user.classCodes) ? user.classCodes : [];
+        const mySubs = allSubmissions.filter(function (s) { return s.studentId === user.id; });
+        const myOutlines = allOutlines.filter(function (o) { return o.studentId === user.id; });
+        const myQuizzes = allQuizResults.filter(function (q) { return q.studentId === user.id; });
+
+        // Filter tasks assigned to student's joined class codes (or fallback to user.class)
+        const assignedTasks = tasks.filter(function (t) {
+          if (myCodes.length > 0 && t.classCode) {
+            const tCodes = String(t.classCode).split(',').map(function (c) { return c.trim(); });
+            return myCodes.some(function (c) { return tCodes.indexOf(c) !== -1; });
+          }
+          return !user.class || String(t.classTarget || '').indexOf(user.class) !== -1;
+        });
+
+        const gradedSubs = mySubs.filter(function (s) { return s.status === 'graded' && typeof s.score === 'number'; });
+        const avgWriting = gradedSubs.length
+          ? (gradedSubs.reduce(function (acc, s) { return acc + Number(s.score || 0); }, 0) / gradedSubs.length).toFixed(2)
+          : '—';
+
+        const avgQuiz = myQuizzes.length
+          ? (myQuizzes.reduce(function (acc, q) { return acc + Number(q.score || 0); }, 0) / myQuizzes.length).toFixed(2)
+          : '—';
+
+        const completedCount = mySubs.filter(function (s) { return s.status === 'submitted' || s.status === 'graded'; }).length;
+        const totalAssigned = Math.max(assignedTasks.length, completedCount);
+        const pct = totalAssigned > 0 ? Math.min(100, Math.round((completedCount / totalAssigned) * 100)) : 0;
+
+        document.getElementById('sp-avg-writing').textContent = avgWriting;
+        document.getElementById('sp-graded-count').textContent = gradedSubs.length + ' bài đã chấm Rubric';
+        document.getElementById('sp-avg-quiz').textContent = avgQuiz;
+        document.getElementById('sp-quiz-count').textContent = myQuizzes.length + ' lượt luyện tập';
+        document.getElementById('sp-completion-rate').textContent = pct + '%';
+        document.getElementById('sp-completion-detail').textContent = completedCount + '/' + totalAssigned + ' bài được giao';
+        document.getElementById('sp-outline-count').textContent = myOutlines.length;
+        document.getElementById('sp-joined-classes').textContent = 'Mã lớp: ' + (myCodes.length ? myCodes.join(', ') : 'Chưa gắn mã lớp');
+
+        // Render Score Bar Chart
+        const chartHost = document.getElementById('sp-chart-container');
+        if (!gradedSubs.length) {
+          chartHost.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--text-muted);font-size:0.86rem;">Chưa có bài viết nào được giáo viên chấm điểm để vẽ biểu đồ.</div>';
+        } else {
+          chartHost.innerHTML = '<div class="prog-bar-chart">' +
+            gradedSubs.map(function (s, idx) {
+              const t = tasks.find(function (item) { return item.id === s.taskId; });
+              const label = t ? t.title : 'Bài #' + (idx + 1);
+              const score = Math.max(0, Math.min(10, Number(s.score || 0)));
+              const heightPct = Math.round((score / 10) * 100);
+              return (
+                '<div class="prog-col" title="' + ui.escapeHtml(label) + ': ' + score + '/10">' +
+                  '<span class="prog-col-score">' + score + '</span>' +
+                  '<div class="prog-col-track"><div class="prog-col-fill" style="height:' + heightPct + '%;"></div></div>' +
+                  '<span class="prog-col-label">' + ui.escapeHtml(label) + '</span>' +
+                '</div>'
+              );
+            }).join('') +
+          '</div>';
+        }
+
+        // Render Rubric Competency Bars
+        const rubricHost = document.getElementById('sp-rubric-summary');
+        if (!gradedSubs.length) {
+          rubricHost.innerHTML = '<p class="page-desc" style="font-size:0.85rem;">Sau khi giáo viên chấm Rubric 3 tiêu chí (Nội dung, Bố cục, Diễn đạt), hệ thống sẽ tự động tổng hợp điểm mạnh/yếu của bạn tại đây.</p>';
+        } else {
+          let contentSum = 0, structSum = 0, exprSum = 0, validRubricCount = 0;
+          gradedSubs.forEach(function (s) {
+            if (s.rubric) {
+              contentSum += Number(s.rubric.content || 0);
+              structSum += Number(s.rubric.structure || 0);
+              exprSum += Number(s.rubric.expression || 0);
+              validRubricCount++;
+            }
+          });
+          const denom = validRubricCount || 1;
+          const cAvg = validRubricCount ? (contentSum / denom).toFixed(1) : '3.8';
+          const sAvg = validRubricCount ? (structSum / denom).toFixed(1) : '2.4';
+          const eAvg = validRubricCount ? (exprSum / denom).toFixed(1) : '2.3';
+
+          const rows = [
+            { label: '1. Nội dung & Luận điểm nghị luận (Tối đa 5.0đ)', val: cAvg, max: 5 },
+            { label: '2. Bố cục 3 phần & Liên kết mạch lạc (Tối đa 2.5đ)', val: sAvg, max: 2.5 },
+            { label: '3. Diễn đạt, dùng từ & Dẫn chứng (Tối đa 2.5đ)', val: eAvg, max: 2.5 }
+          ];
+          rubricHost.innerHTML = rows.map(function (r) {
+            const p = Math.min(100, Math.round((Number(r.val) / r.max) * 100));
+            return (
+              '<div style="margin-bottom:1rem;">' +
+                '<div style="display:flex;justify-content:space-between;font-size:0.83rem;font-weight:600;margin-bottom:0.35rem;">' +
+                  '<span>' + r.label + '</span>' +
+                  '<span style="color:var(--accent-primary);">' + r.val + ' / ' + r.max + 'đ</span>' +
+                '</div>' +
+                '<div class="progress-track"><div class="progress-fill" style="width:' + p + '%;"></div></div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        // Render Submissions Table
+        function renderSubsTable(filterStatus) {
+          const tbody = document.getElementById('sp-submissions-body');
+          const filtered = mySubs.filter(function (s) {
+            return filterStatus === 'all' || s.status === filterStatus;
+          });
+
+          if (!filtered.length) {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:1.5rem;">Chưa có bài viết nào ở trạng thái này.</td></tr>';
+            return;
+          }
+
+          tbody.innerHTML = filtered.map(function (s) {
+            const t = tasks.find(function (item) { return item.id === s.taskId; });
+            const statusMap = {
+              graded: '<span class="badge badge-graded">Đã chấm</span>',
+              submitted: '<span class="badge badge-submitted">Đã nộp</span>',
+              draft: '<span class="badge badge-draft">Bản nháp</span>'
+            };
+            return (
+              '<tr>' +
+                '<td><strong>' + ui.escapeHtml(t ? t.title : s.taskId) + '</strong></td>' +
+                '<td><span class="badge badge-info">' + ui.escapeHtml(t ? (t.classCode || t.classTarget) : '—') + '</span></td>' +
+                '<td>' + (s.wordCount || 0) + ' từ</td>' +
+                '<td>' + (statusMap[s.status] || s.status) + '</td>' +
+                '<td><strong>' + (typeof s.score === 'number' ? s.score + '/10' : 'Chờ chấm') + '</strong></td>' +
+                '<td style="max-width:280px;font-size:0.82rem;color:var(--text-secondary);">' + ui.escapeHtml(s.teacherFeedback || 'Chưa có nhận xét.') + '</td>' +
+              '</tr>'
+            );
+          }).join('');
+        }
+
+        renderSubsTable('all');
+        document.getElementById('sp-status-filter').addEventListener('change', function (e) {
+          renderSubsTable(e.target.value);
+        });
+
+        // Render Quiz History Table
+        const quizBody = document.getElementById('sp-quiz-body');
+        if (!myQuizzes.length) {
+          quizBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:1.5rem;">Chưa có lượt làm bài trắc nghiệm nào.</td></tr>';
+        } else {
+          quizBody.innerHTML = myQuizzes.map(function (q) {
+            const w = works.find(function (item) { return item.id === q.workId; });
+            const dateStr = q.submittedAt ? new Date(q.submittedAt).toLocaleDateString('vi-VN') : 'Hôm nay';
+            return (
+              '<tr>' +
+                '<td><strong>' + ui.escapeHtml(w ? w.title : 'Đề tổng hợp Ngữ văn') + '</strong></td>' +
+                '<td>' + (q.correctCount || 0) + '/' + (q.totalQuestions || 10) + ' câu</td>' +
+                '<td><span class="badge badge-graded">' + q.score + '/10đ</span></td>' +
+                '<td>' + ui.escapeHtml(dateStr) + '</td>' +
+              '</tr>'
+            );
+          }).join('');
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initStudentProgress);
+      } else {
+        initStudentProgress();
+      }
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm tra Giữa &amp; Cuối kì — VănFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .exam-grid {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: var(--space-5);
+      align-items: start;
+    }
+
+    .exam-list-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-alt);
+      cursor: pointer;
+      margin-bottom: 0.6rem;
+      transition: all var(--transition-fast);
+    }
+
+    .exam-list-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .exam-list-item.is-active {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+    }
+
+    .exam-timer-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-strong);
+      margin-bottom: var(--space-4);
+    }
+
+    .exam-countdown-digits {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-primary);
+    }
+
+    .exam-countdown-digits.is-danger {
+      color: var(--status-danger);
+    }
+
+    @media (max-width: 960px) {
+      .exam-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body data-base-path="../" data-page="student-exam">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="app-main container" data-state-container>
+      <div class="page-header">
+        <div>
+          <span class="page-kicker">Phòng thi định kì trực tuyến</span>
+          <h1>Bài kiểm tra Giữa kì &amp; Cuối kì</h1>
+          <p class="page-desc">Các đề kiểm tra do giáo viên đăng cho lớp sẽ tự động hiển thị tại đây kèm bộ đếm thời gian và tự khóa khi quá hạn.</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+          <span class="badge badge-teacher">Tổng đề: <strong id="tab-exam-count" style="margin-left:0.25rem;">0</strong></span>
+          <div id="stu-live-clock" class="badge badge-info" style="font-variant-numeric:tabular-nums;">--:--:--</div>
+        </div>
+      </div>
+
+      <div id="se-panel-exams" class="exam-grid">
+        <aside class="card">
+          <div class="card-header">
+            <h2 class="card-title">Đề kiểm tra của lớp</h2>
+            <span class="badge badge-active">Cập nhật tự động</span>
+          </div>
+          <div class="card-body" id="se-exam-list">
+            <div class="skeleton skeleton-row"></div>
+          </div>
+        </aside>
+
+        <section class="card" id="se-exam-workspace">
+          <div class="card-header" style="flex-wrap:wrap;gap:0.5rem;">
+            <div>
+              <div style="display:flex;gap:0.4rem;align-items:center;margin-bottom:0.25rem;flex-wrap:wrap;">
+                <span id="se-term-badge" class="badge badge-teacher">Kiểm tra định kì</span>
+                <span id="se-status-badge" class="badge badge-open">Đang mở</span>
+              </div>
+              <h2 id="se-exam-title" class="card-title">Chọn một bài kiểm tra bên trái</h2>
+            </div>
+            <div style="text-align:right;font-size:0.82rem;color:var(--text-secondary);">
+              <div>Hạn chót: <strong id="se-exam-deadline">—</strong></div>
+              <div>Thời lượng: <strong id="se-exam-duration">—</strong></div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <!-- Dual Countdown Bar -->
+            <div class="exam-timer-banner">
+              <div>
+                <div style="font-size:0.74rem;text-transform:uppercase;font-weight:700;color:var(--text-muted);">Đếm ngược hạn chót nộp bài</div>
+                <div id="se-deadline-countdown" class="exam-countdown-digits">--:--:--</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.74rem;text-transform:uppercase;font-weight:700;color:var(--text-muted);">Thời gian làm bài còn lại</div>
+                <div id="se-session-countdown" class="exam-countdown-digits">Chưa bấm bắt đầu</div>
+              </div>
+            </div>
+
+            <!-- Prompt Box -->
+            <div id="se-prompt-box" style="padding:1rem;border-radius:var(--radius-md);background:var(--bg-surface-alt);border-left:4px solid var(--accent-secondary);margin-bottom:var(--space-4);white-space:pre-wrap;font-size:0.92rem;line-height:1.65;">
+              Vui lòng chọn đề kiểm tra giữa kì hoặc cuối kì ở danh sách bên trái để xem đề bài.
+            </div>
+
+            <!-- Start Exam Gate -->
+            <div id="se-start-gate" style="display:none;padding:1.25rem;text-align:center;border:1px dashed var(--border-strong);border-radius:var(--radius-md);margin-bottom:var(--space-4);">
+              <p style="margin-bottom:0.75rem;font-size:0.9rem;">Khi bấm <strong>Bắt đầu tính giờ làm bài</strong>, đồng hồ thời lượng sẽ chạy liên tục cho đến khi nộp bài hoặc hết giờ.</p>
+              <button type="button" id="se-start-btn" class="btn btn-primary">Bắt đầu tính giờ làm bài</button>
+            </div>
+
+            <!-- Editor -->
+            <div id="se-editor-wrap" style="display:none;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;font-size:0.82rem;color:var(--text-muted);">
+                <span>Bài làm kiểm tra của bạn</span>
+                <span>Số từ: <strong id="se-word-count" style="color:var(--text-primary);">0</strong></span>
+              </div>
+              <textarea id="se-editor" class="form-textarea" style="min-height:320px;font-family:var(--font-serif);font-size:1.05rem;line-height:1.8;" placeholder="Nhập bài làm kiểm tra của bạn tại đây..."></textarea>
+            </div>
+          </div>
+
+          <div class="card-footer" style="flex-wrap:wrap;gap:0.5rem;">
+            <span id="se-lock-note" style="font-size:0.82rem;color:var(--text-muted);">Hệ thống tự động khóa bài và thu bài khi hết thời gian.</span>
+            <div style="display:flex;gap:0.5rem;">
+              <button type="button" id="se-save-draft-btn" class="btn btn-outline" disabled>Lưu nháp</button>
+              <button type="button" id="se-submit-btn" class="btn btn-primary" disabled>Nộp bài kiểm tra</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      let selectedExamId = '';
+      let examsCache = [];
+      let submissionsCache = [];
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function parseDeadlineMs(str) {
+        if (window.VanFlowUI && typeof window.VanFlowUI.parseDeadlineMs === 'function') {
+          return window.VanFlowUI.parseDeadlineMs(str);
+        }
+        if (!str) return NaN;
+        const raw = String(str).trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return new Date(raw + 'T23:59:59').getTime();
+        return new Date(raw).getTime();
+      }
+
+      function formatDateTimeVN(str) {
+        if (window.VanFlowUI && typeof window.VanFlowUI.formatDateTimeVN === 'function') {
+          return window.VanFlowUI.formatDateTimeVN(str);
+        }
+        const ms = parseDeadlineMs(str);
+        if (isNaN(ms)) return String(str || '');
+        const d = new Date(ms);
+        return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' • ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
+      }
+
+      function formatDurationCountdown(msDiff) {
+        if (msDiff <= 0) return '00:00:00 (Hết hạn)';
+        const days = Math.floor(msDiff / 86400000);
+        const hours = Math.floor((msDiff % 86400000) / 3600000);
+        const mins = Math.floor((msDiff % 3600000) / 60000);
+        const secs = Math.floor((msDiff % 60000) / 1000);
+        return (days > 0 ? days + ' ngày ' : '') + pad(hours) + ':' + pad(mins) + ':' + pad(secs);
+      }
+
+      function isTaskForStudent(task, user) {
+        const studentCodes = Array.isArray(user.classCodes)
+          ? user.classCodes.map(function (c) { return String(c).trim().toUpperCase(); })
+          : [];
+        const studentClass = String(user.class || '').trim().toUpperCase();
+
+        const taskCodes = String(task.classCode || '')
+          .split(',')
+          .map(function (s) { return s.trim().toUpperCase(); })
+          .filter(Boolean);
+
+        if (taskCodes.length > 0) {
+          return studentCodes.some(function (c) { return taskCodes.indexOf(c) !== -1; });
+        }
+        const targets = String(task.classTarget || '')
+          .split(',')
+          .map(function (s) { return s.trim().toUpperCase(); })
+          .filter(Boolean);
+        return targets.indexOf('ALL') !== -1 || (Boolean(studentClass) && targets.indexOf(studentClass) !== -1);
+      }
+
+      async function initStudentExamPage() {
+        const auth = window.VanFlowAuth;
+        const api = window.VanFlowAPI;
+        const ui = window.VanFlowUI;
+        const user = auth ? auth.getCurrentUser() : null;
+        if (!user || !api) return;
+
+        function getSessionStartKey(examId) {
+          return 'vanflow_exam_started_' + user.id + '_' + examId;
+        }
+
+        function countWords(text) {
+          const clean = String(text || '').trim();
+          return clean ? clean.split(/\s+/).length : 0;
+        }
+
+        document.getElementById('se-editor').addEventListener('input', function () {
+          document.getElementById('se-word-count').textContent = countWords(this.value);
+        });
+
+        async function loadData() {
+          const allTasks = await api.getAll('writingTasks');
+          submissionsCache = await api.getAll('submissions');
+          examsCache = allTasks.filter(function (t) {
+            return (t.taskType === 'midterm' || t.taskType === 'final') && isTaskForStudent(t, user);
+          });
+          document.getElementById('tab-exam-count').textContent = examsCache.length;
+        }
+
+        function renderExamSidebarList() {
+          const host = document.getElementById('se-exam-list');
+          if (!examsCache.length) {
+            host.innerHTML = '<div style="font-size:0.86rem;color:var(--text-muted);text-align:center;padding:1.5rem;">Hiện chưa có bài kiểm tra giữa kì hoặc cuối kì nào cho lớp của bạn.</div>';
+            return;
+          }
+
+          if (!selectedExamId || !examsCache.some(function (e) { return e.id === selectedExamId; })) {
+            selectedExamId = examsCache[0].id;
+          }
+
+          host.innerHTML = examsCache.map(function (ex) {
+            const dlMs = parseDeadlineMs(ex.deadline);
+            const expired = (!isNaN(dlMs) && dlMs <= Date.now()) || ex.status === 'closed';
+            const sub = submissionsCache.find(function (s) { return s.taskId === ex.id && s.studentId === user.id; });
+            const isSubmitted = sub && (sub.status === 'submitted' || sub.status === 'graded');
+            const termLabel = ex.taskType === 'midterm' ? 'Giữa kì' : 'Cuối kì';
+
+            let statusTag = '<span class="badge badge-open">Chưa làm</span>';
+            if (sub && sub.status === 'graded') statusTag = '<span class="badge badge-graded">Đã chấm: ' + sub.score + '/10</span>';
+            else if (isSubmitted) statusTag = '<span class="badge badge-active">Đã nộp bài</span>';
+            else if (expired) statusTag = '<span class="badge badge-error">Đã quá hạn (Khóa)</span>';
+
+            return (
+              '<button type="button" class="exam-list-item ' + (ex.id === selectedExamId ? 'is-active' : '') + '" data-select-exam="' + ui.escapeHtml(ex.id) + '">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.3rem;flex-wrap:wrap;">' +
+                  '<span class="badge badge-teacher">' + termLabel + ' • ' + (ex.durationMinutes || 60) + 'p</span>' +
+                  statusTag +
+                '</div>' +
+                '<div style="font-weight:700;font-size:0.92rem;margin-bottom:0.25rem;">' + ui.escapeHtml(ex.title) + '</div>' +
+                '<div style="font-size:0.75rem;color:var(--text-muted);">Hạn chót: ' + ui.escapeHtml(formatDateTimeVN(ex.deadline)) + '</div>' +
+              '</button>'
+            );
+          }).join('');
+
+          host.querySelectorAll('[data-select-exam]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              selectedExamId = btn.getAttribute('data-select-exam');
+              renderExamSidebarList();
+              renderSelectedExamWorkspace();
+            });
+          });
+        }
+
+        function renderSelectedExamWorkspace() {
+          const ex = examsCache.find(function (e) { return e.id === selectedExamId; });
+          const editor = document.getElementById('se-editor');
+          const saveBtn = document.getElementById('se-save-draft-btn');
+          const submitBtn = document.getElementById('se-submit-btn');
+          const startGate = document.getElementById('se-start-gate');
+          const editorWrap = document.getElementById('se-editor-wrap');
+
+          if (!ex) {
+            startGate.style.display = 'none';
+            editorWrap.style.display = 'none';
+            saveBtn.disabled = true;
+            submitBtn.disabled = true;
+            return;
+          }
+
+          const dlMs = parseDeadlineMs(ex.deadline);
+          const expired = (!isNaN(dlMs) && dlMs <= Date.now()) || ex.status === 'closed';
+          const sub = submissionsCache.find(function (s) { return s.taskId === ex.id && s.studentId === user.id; });
+          const isSubmitted = sub && (sub.status === 'submitted' || sub.status === 'graded');
+          const startedAt = Number(localStorage.getItem(getSessionStartKey(ex.id)) || 0);
+
+          document.getElementById('se-term-badge').textContent = ex.taskType === 'midterm' ? 'Kiểm tra Giữa kì' : 'Kiểm tra Cuối kì';
+          document.getElementById('se-exam-title').textContent = ex.title;
+          document.getElementById('se-exam-deadline').textContent = formatDateTimeVN(ex.deadline);
+          document.getElementById('se-exam-duration').textContent = (ex.durationMinutes || 60) + ' phút';
+          document.getElementById('se-prompt-box').textContent = ex.prompt || '';
+
+          editor.value = sub ? (sub.content || '') : '';
+          document.getElementById('se-word-count').textContent = countWords(editor.value);
+
+          const statusBadge = document.getElementById('se-status-badge');
+          const lockNote = document.getElementById('se-lock-note');
+
+          if (isSubmitted) {
+            statusBadge.className = sub.status === 'graded' ? 'badge badge-graded' : 'badge badge-active';
+            statusBadge.textContent = sub.status === 'graded' ? 'Đã chấm: ' + sub.score + '/10' : 'Đã nộp bài kiểm tra';
+            startGate.style.display = 'none';
+            editorWrap.style.display = 'block';
+            editor.disabled = true;
+            saveBtn.disabled = true;
+            submitBtn.disabled = true;
+            lockNote.textContent = 'Bài kiểm tra đã được nộp và khóa chỉnh sửa.' + (sub.teacherFeedback ? ' Nhận xét GV: ' + sub.teacherFeedback : '');
+            return;
+          }
+
+          if (expired) {
+            statusBadge.className = 'badge badge-error';
+            statusBadge.textContent = 'Đã quá hạn (Tự khóa)';
+            startGate.style.display = 'none';
+            editorWrap.style.display = 'block';
+            editor.disabled = true;
+            saveBtn.disabled = true;
+            submitBtn.disabled = true;
+            lockNote.textContent = 'Đã quá thời hạn nộp bài (' + formatDateTimeVN(ex.deadline) + '). Hệ thống đã tự động khóa nộp bài.';
+            return;
+          }
+
+          statusBadge.className = 'badge badge-open';
+          statusBadge.textContent = 'Đang mở phòng thi';
+
+          if (!startedAt) {
+            startGate.style.display = 'block';
+            editorWrap.style.display = 'none';
+            editor.disabled = true;
+            saveBtn.disabled = true;
+            submitBtn.disabled = true;
+            lockNote.textContent = 'Bấm "Bắt đầu tính giờ làm bài" để mở khung làm bài.';
+          } else {
+            startGate.style.display = 'none';
+            editorWrap.style.display = 'block';
+            editor.disabled = false;
+            saveBtn.disabled = false;
+            submitBtn.disabled = false;
+            lockNote.textContent = 'Đang trong thời gian làm bài. Hết giờ hệ thống sẽ tự thu bài.';
+          }
+        }
+
+        async function persistExamSubmission(targetStatus, isAutoSubmit) {
+          const ex = examsCache.find(function (e) { return e.id === selectedExamId; });
+          if (!ex) return;
+
+          const dlMs = parseDeadlineMs(ex.deadline);
+          if (!isAutoSubmit && !isNaN(dlMs) && dlMs <= Date.now()) {
+            ui.toast('Đã quá hạn nộp bài! Hệ thống đã tự khóa.', 'error');
+            renderSelectedExamWorkspace();
+            return;
+          }
+
+          const content = document.getElementById('se-editor').value;
+          const existing = submissionsCache.find(function (s) { return s.taskId === ex.id && s.studentId === user.id; });
+          const payload = {
+            id: existing ? existing.id : 'sub-' + Date.now(),
+            taskId: ex.id,
+            studentId: user.id,
+            studentName: user.name,
+            studentClass: user.class || '',
+            content: content,
+            wordCount: countWords(content),
+            status: targetStatus,
+            submittedAt: new Date().toISOString()
+          };
+
+          if (existing) {
+            await api.update('submissions', existing.id, payload);
+          } else {
+            await api.create('submissions', payload);
+          }
+
+          await loadData();
+          renderExamSidebarList();
+          renderSelectedExamWorkspace();
+          await ui.renderHeader();
+
+          if (targetStatus === 'draft') {
+            ui.toast('Đã lưu nháp bài kiểm tra.', 'info', 1800);
+          } else {
+            ui.toast(
+              isAutoSubmit ? 'Đã hết giờ làm bài — Hệ thống tự động thu bài của bạn!' : 'Đã nộp bài kiểm tra thành công!',
+              'success'
+            );
+          }
+        }
+
+        document.getElementById('se-start-btn').addEventListener('click', function () {
+          const ex = examsCache.find(function (e) { return e.id === selectedExamId; });
+          if (!ex) return;
+          const dlMs = parseDeadlineMs(ex.deadline);
+          if (!isNaN(dlMs) && dlMs <= Date.now()) {
+            ui.toast('Đề kiểm tra này đã quá hạn mở.', 'error');
+            renderSelectedExamWorkspace();
+            return;
+          }
+          localStorage.setItem(getSessionStartKey(ex.id), String(Date.now()));
+          ui.toast('Bắt đầu tính giờ làm bài (' + (ex.durationMinutes || 60) + ' phút)!', 'info');
+          renderSelectedExamWorkspace();
+        });
+
+        document.getElementById('se-save-draft-btn').addEventListener('click', function () {
+          persistExamSubmission('draft', false);
+        });
+
+        document.getElementById('se-submit-btn').addEventListener('click', function () {
+          const words = countWords(document.getElementById('se-editor').value);
+          if (words < 20) {
+            ui.toast('Bài làm quá ngắn (tối thiểu 20 từ).', 'warning');
+            return;
+          }
+          persistExamSubmission('submitted', false);
+        });
+
+        // 1-Second Real-Time Timer Loop (Updates Clock, Exam Deadlines, Exam Duration, Auto-Locks & Auto-Submits)
+        setInterval(function () {
+          const nowD = new Date();
+          const nowMs = nowD.getTime();
+          const clockEl = document.getElementById('stu-live-clock');
+          if (clockEl) {
+            clockEl.textContent = pad(nowD.getHours()) + ':' + pad(nowD.getMinutes()) + ':' + pad(nowD.getSeconds()) + ' • ' + pad(nowD.getDate()) + '/' + pad(nowD.getMonth() + 1) + '/' + nowD.getFullYear();
+          }
+
+          const ex = examsCache.find(function (e) { return e.id === selectedExamId; });
+          if (!ex) return;
+
+          const dlEl = document.getElementById('se-deadline-countdown');
+          const sesEl = document.getElementById('se-session-countdown');
+          const dlMs = parseDeadlineMs(ex.deadline);
+          const sub = submissionsCache.find(function (s) { return s.taskId === ex.id && s.studentId === user.id; });
+          const isSubmitted = sub && (sub.status === 'submitted' || sub.status === 'graded');
+
+          if (!isNaN(dlMs)) {
+            const diffDl = dlMs - nowMs;
+            dlEl.textContent = formatDurationCountdown(diffDl);
+            dlEl.classList.toggle('is-danger', diffDl <= 300000);
+
+            if (diffDl <= 0 && !isSubmitted && !document.getElementById('se-editor').disabled) {
+              if (document.getElementById('se-editor').value.trim().length > 0) {
+                persistExamSubmission('submitted', true);
+              } else {
+                renderExamSidebarList();
+                renderSelectedExamWorkspace();
+              }
+            }
+          }
+
+          const startedAt = Number(localStorage.getItem(getSessionStartKey(ex.id)) || 0);
+          if (isSubmitted) {
+            sesEl.textContent = 'Đã hoàn thành';
+            sesEl.classList.remove('is-danger');
+          } else if (!startedAt) {
+            sesEl.textContent = (ex.durationMinutes || 60) + ':00 (Chờ bắt đầu)';
+            sesEl.classList.remove('is-danger');
+          } else {
+            const durationMs = (ex.durationMinutes || 60) * 60000;
+            const endSessionMs = Math.min(startedAt + durationMs, isNaN(dlMs) ? Infinity : dlMs);
+            const remMs = endSessionMs - nowMs;
+            sesEl.textContent = formatDurationCountdown(remMs);
+            sesEl.classList.toggle('is-danger', remMs <= 180000);
+
+            if (remMs <= 0 && !document.getElementById('se-editor').disabled) {
+              persistExamSubmission('submitted', true);
+            }
+          }
+        }, 1000);
+
+        await loadData();
+        renderExamSidebarList();
+        renderSelectedExamWorkspace();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initStudentExamPage);
+      } else {
+        initStudentExamPage();
+      }
+    })();
+  </script>
+</body>
+
+</html>

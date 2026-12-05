@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VănFlow Design Tokens — Modern Literary Editorial
+   VănFlow Design Tokens — Modern Literary Editorial (v2.1)
    Supports Light (Warm Paper) and [data-theme="dark"] (Dark Sepia)
    ========================================================================== */
 
@@ -42,6 +42,11 @@
   --status-danger-bg: #FEE2E2;
   --status-neutral: #475569;
   --status-neutral-bg: #E2E8F0;
+
+  /* Account Presence Dots */
+  --presence-online: #16A34A;
+  --presence-busy: #D97706;
+  --presence-offline: #94A3B8;
 
   /* Typography */
   --font-serif: "Newsreader", "Lora", "Merriweather", Georgia, "Times New Roman", serif;
@@ -96,6 +101,7 @@
   /* Z-index Layers */
   --z-sidebar: 40;
   --z-header: 50;
+  --z-dropdown: 65;
   --z-switcher: 70;
   --z-modal: 90;
   --z-toast: 100;
@@ -140,6 +146,10 @@
   --status-danger-bg: rgba(248, 113, 113, 0.16);
   --status-neutral: #CBD5E1;
   --status-neutral-bg: rgba(148, 163, 184, 0.16);
+
+  --presence-online: #22C55E;
+  --presence-busy: #F59E0B;
+  --presence-offline: #64748B;
 
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.42);

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bảng điều khiển Học sinh — VănFlow</title>
+  <title>Tổng quan Học tập — VănFlow</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
@@ -19,11 +19,13 @@
       <div class="page-header">
         <div>
           <span class="page-kicker">Không gian học tập</span>
-          <h1>Bảng điều khiển Học sinh</h1>
-          <p class="page-desc">Theo dõi tiến độ bài viết nghị luận, điểm trắc nghiệm và truy cập nhanh kho tác phẩm.</p>
+          <h1>Tổng quan Học tập</h1>
+          <p class="page-desc">Theo dõi bài tập viết theo lớp mã mời, điểm trắc nghiệm và truy cập nhanh kho tác phẩm Ngữ văn.</p>
+          <div id="vf-student-class-banner" style="margin-top:0.5rem;display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;"></div>
         </div>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-          <a class="btn btn-outline" href="./visitor-preview.html">Kho tác phẩm</a>
+          <a class="btn btn-outline" href="./student-progress.html">Xem tiến trình chi tiết</a>
+          <a class="btn btn-outline" href="./student-work-view.html">Kho tác phẩm</a>
           <a class="btn btn-primary" href="./student-quiz.html">Làm trắc nghiệm</a>
         </div>
       </div>
@@ -41,7 +43,7 @@
         <section class="card">
           <div class="card-header">
             <h2 class="card-title">Bài tập viết được giao</h2>
-            <span class="badge badge-info">Ngữ văn 12</span>
+            <span class="badge badge-info">Theo mã lớp</span>
           </div>
           <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
             <table class="data-table">
@@ -64,7 +66,7 @@
         <section class="card">
           <div class="card-header">
             <h2 class="card-title">Tiến độ điểm viết gần đây</h2>
-            <span class="badge badge-graded">Thang 10</span>
+            <a href="./student-progress.html" class="btn btn-ghost btn-sm">Chi tiết &rarr;</a>
           </div>
           <div class="card-body">
             <div id="vf-score-chart">
@@ -82,5 +84,33 @@
   <script src="../js/auth.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/modules/student-basic.js"></script>
+  <script>
+    (function () {
+      function renderStudentClassBadges() {
+        const auth = window.VanFlowAuth;
+        const ui = window.VanFlowUI;
+        const user = auth ? auth.getCurrentUser() : null;
+        const host = document.getElementById('vf-student-class-banner');
+        if (!user || !host) return;
+        const codes = Array.isArray(user.classCodes) ? user.classCodes : [];
+        if (!codes.length) {
+          host.innerHTML =
+            '<span class="badge badge-warning">Chưa tham gia lớp mã mời</span>' +
+            '<a href="./profile.html" style="font-size:0.78rem;font-weight:600;">+ Nhập mã lớp ngay &rarr;</a>';
+        } else {
+          host.innerHTML =
+            '<span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Lớp đã tham gia:</span>' +
+            codes.map(function (c) {
+              return '<span class="badge badge-active">' + ui.escapeHtml(c) + '</span>';
+            }).join('');
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderStudentClassBadges);
+      } else {
+        renderStudentClassBadges();
+      }
+    })();
+  </script>
 </body>
 </html>

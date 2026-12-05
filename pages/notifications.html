@@ -1,37 +1,185 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thông báo — VănFlow</title>
+  <title>Thông báo &amp; Cài đặt kênh nhận — VănFlow</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .notif-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-5);
+      align-items: start;
+    }
+
+    .notif-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .notif-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .notif-card-item {
+      padding: 0.95rem 1.05rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-alt);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.85rem;
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .notif-card-item.is-unread {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+    }
+
+    .notif-card-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .notif-pref-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.8rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+    }
+
+    .notif-pref-row:hover {
+      border-color: var(--border-strong);
+    }
+
+    @media (max-width: 960px) {
+      .notif-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
 </head>
+
 <body data-base-path="../" data-page="notifications">
   <div class="app-shell">
     <header id="app-header" class="app-header"></header>
 
     <main class="app-main container" data-state-container>
-      <div style="max-width:780px;margin:0 auto;">
-        <div class="page-header">
-          <div>
-            <span class="page-kicker">Cập nhật học tập</span>
-            <h1>Thông báo</h1>
-          </div>
-          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-            <button id="notif-filter-all" type="button" class="btn btn-outline btn-sm is-active">Tất cả</button>
-            <button id="notif-filter-unread" type="button" class="btn btn-outline btn-sm">Chưa đọc</button>
-            <button id="notif-mark-all" type="button" class="btn btn-primary btn-sm">Đánh dấu tất cả đã đọc</button>
+      <div class="page-header">
+        <div>
+          <span class="page-kicker" id="notif-role-kicker">Trung tâm thông báo</span>
+          <h1>Thông báo &amp; Cài đặt kênh nhận</h1>
+          <p class="page-desc" id="notif-role-desc">Theo dõi bài tập được giao, kết quả chấm điểm Rubric và cập nhật hệ thống theo đúng vai trò của bạn.</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+          <span id="notif-role-badge" class="badge badge-student">Học sinh</span>
+          <button type="button" class="btn btn-primary btn-sm" id="notif-mark-all-btn">&#10003; Đánh dấu tất cả đã đọc</button>
+        </div>
+      </div>
+
+      <!-- Summary KPIs -->
+      <div class="grid grid-4" style="margin-bottom:var(--space-5);">
+        <div class="card">
+          <div class="card-body" style="padding:1rem 1.15rem;">
+            <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:700;">Tổng thông báo</div>
+            <div id="stat-notif-total" style="font-size:1.5rem;font-weight:700;font-family:var(--font-serif);margin-top:0.2rem;">0</div>
           </div>
         </div>
+        <div class="card">
+          <div class="card-body" style="padding:1rem 1.15rem;">
+            <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:700;">Chưa đọc</div>
+            <div id="stat-notif-unread" style="font-size:1.5rem;font-weight:700;font-family:var(--font-serif);color:var(--accent-primary);margin-top:0.2rem;">0</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body" style="padding:1rem 1.15rem;">
+            <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:700;">Đã đọc</div>
+            <div id="stat-notif-read" style="font-size:1.5rem;font-weight:700;font-family:var(--font-serif);color:var(--status-success);margin-top:0.2rem;">0</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body" style="padding:1rem 1.15rem;">
+            <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:700;">Kênh thông báo bật</div>
+            <div id="stat-notif-channels" style="font-size:1.5rem;font-weight:700;font-family:var(--font-serif);color:var(--accent-secondary);margin-top:0.2rem;">0 / 0</div>
+          </div>
+        </div>
+      </div>
 
-        <div id="vf-notif-list" class="grid" style="gap:var(--space-3);">
-          <div class="skeleton skeleton-card"></div>
-          <div class="skeleton skeleton-card"></div>
+      <div class="notif-layout">
+        <!-- Left Column: Notification Feed with Filters & Search -->
+        <section class="card">
+          <div class="card-header" style="flex-wrap:wrap;gap:0.5rem;">
+            <h2 class="card-title">Danh sách thông báo</h2>
+            <span class="badge badge-info" id="notif-scope-badge">Theo lớp &amp; vai trò</span>
+          </div>
+          <div class="card-body">
+            <div class="notif-toolbar">
+              <div class="notif-filter-pills">
+                <button type="button" class="btn btn-primary btn-sm" data-status-filter="all">Tất cả (<span id="pill-count-all">0</span>)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-status-filter="unread">Chưa đọc (<span id="pill-count-unread">0</span>)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-status-filter="read">Đã đọc (<span id="pill-count-read">0</span>)</button>
+              </div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;flex:1;justify-content:flex-end;min-width:240px;">
+                <select id="notif-type-filter" class="form-select" style="max-width:190px;padding:0.35rem 0.65rem;font-size:0.82rem;">
+                  <option value="all">Tất cả phân loại</option>
+                </select>
+                <input id="notif-search-input" type="search" class="form-control" placeholder="Tìm tiêu đề, nội dung..." style="max-width:210px;padding:0.35rem 0.65rem;font-size:0.82rem;">
+              </div>
+            </div>
+
+            <div id="notif-feed-list" style="display:flex;flex-direction:column;gap:0.65rem;">
+              <div class="skeleton skeleton-row"></div>
+              <div class="skeleton skeleton-row"></div>
+              <div class="skeleton skeleton-row"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: Channel Preferences + Role Scope Details -->
+        <div style="display:flex;flex-direction:column;gap:var(--space-5);">
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Tùy chọn nhận thông báo</h2>
+              <button type="button" class="btn btn-ghost btn-sm" id="notif-reset-prefs-btn">Mặc định</button>
+            </div>
+            <div class="card-body">
+              <p class="page-desc" style="font-size:0.84rem;margin-bottom:1rem;">
+                Cài đặt được lưu riêng cho tài khoản hiện tại. Tắt kênh nào thì chuông và danh sách sẽ tự ẩn loại tin đó.
+              </p>
+              <div id="notif-prefs-container" style="display:flex;flex-direction:column;gap:0.65rem;"></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Phạm vi lọc thông báo</h2>
+              <span class="badge badge-active">Bảo mật vai trò</span>
+            </div>
+            <div class="card-body" id="notif-scope-detail" style="font-size:0.84rem;color:var(--text-secondary);line-height:1.55;">
+              Đang kiểm tra phạm vi tài khoản...
+            </div>
+          </section>
         </div>
       </div>
     </main>
@@ -42,6 +190,305 @@
   <script src="../js/api.js"></script>
   <script src="../js/auth.js"></script>
   <script src="../js/main.js"></script>
-  <script src="../js/modules/student-basic.js"></script>
+  <script>
+    (function () {
+      let statusFilter = 'all';
+      let typeFilter = 'all';
+      let searchKeyword = '';
+
+      const ROLE_NOTIFICATION_CONFIG = {
+        student: {
+          kicker: 'Trung tâm thông báo Học sinh',
+          desc: 'Chỉ hiển thị bài tập thuộc các lớp bạn đã tham gia bằng mã mời, kết quả chấm điểm và thông báo hệ thống.',
+          channels: [
+            { key: 'deadline', label: 'Bài tập mới & Hạn nộp', desc: 'Nhắc khi giáo viên giao đề mới hoặc sắp đến hạn nộp bài của lớp.' },
+            { key: 'grade', label: 'Điểm số & Nhận xét Rubric', desc: 'Báo ngay khi bài nghị luận của bạn được giáo viên chấm điểm.' },
+            { key: 'system', label: 'Cập nhật nền tảng VănFlow', desc: 'Thông báo tính năng mới và thay đổi hệ thống.' }
+          ],
+          typeOptions: [
+            { value: 'all', label: 'Tất cả phân loại' },
+            { value: 'deadline', label: 'Bài tập & Hạn nộp' },
+            { value: 'grade', label: 'Kết quả chấm điểm' },
+            { value: 'system', label: 'Hệ thống' }
+          ]
+        },
+        teacher: {
+          kicker: 'Trung tâm thông báo Giáo viên',
+          desc: 'Theo dõi số lượng bài viết học sinh mới nộp chờ chấm Rubric và các cập nhật công cụ giảng dạy.',
+          channels: [
+            { key: 'grading', label: 'Bài nộp mới chờ chấm', desc: 'Thông báo khi học sinh trong các lớp bạn phụ trách nộp bài.' },
+            { key: 'system', label: 'Cập nhật nền tảng VănFlow', desc: 'Thông báo tính năng mới dành cho phân hệ giáo viên.' }
+          ],
+          typeOptions: [
+            { value: 'all', label: 'Tất cả phân loại' },
+            { value: 'grading', label: 'Bài chờ chấm Rubric' },
+            { value: 'system', label: 'Hệ thống' }
+          ]
+        },
+        admin: {
+          kicker: 'Trung tâm thông báo Quản trị viên',
+          desc: 'Giám sát trạng thái khóa/mở tài khoản người dùng và báo cáo vận hành tổng thể trên hệ thống.',
+          channels: [
+            { key: 'security', label: 'Kiểm soát & Bảo mật tài khoản', desc: 'Cảnh báo tài khoản bị khóa hoặc thay đổi trạng thái truy cập.' },
+            { key: 'system', label: 'Báo cáo vận hành hệ thống', desc: 'Thống kê tài khoản, kho tác phẩm và phiên bản cập nhật.' }
+          ],
+          typeOptions: [
+            { value: 'all', label: 'Tất cả phân loại' },
+            { value: 'security', label: 'Kiểm soát tài khoản' },
+            { value: 'system', label: 'Vận hành hệ thống' }
+          ]
+        }
+      };
+
+      const TYPE_BADGE_MAP = {
+        deadline: { text: 'Bài tập & Hạn nộp', cls: 'badge-open' },
+        assignment: { text: 'Giao bài', cls: 'badge-open' },
+        grade: { text: 'Kết quả điểm', cls: 'badge-graded' },
+        grading: { text: 'Chờ chấm bài', cls: 'badge-teacher' },
+        security: { text: 'Kiểm soát TK', cls: 'badge-error' },
+        system: { text: 'Hệ thống', cls: 'badge-info' }
+      };
+
+      function formatTimeLabel(isoStr) {
+        if (!isoStr) return '';
+        const d = new Date(isoStr);
+        if (isNaN(d.getTime())) return String(isoStr);
+        return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      }
+
+      function populateTypeSelect(roleCfg) {
+        const selectEl = document.getElementById('notif-type-filter');
+        if (!selectEl) return;
+        const prev = typeFilter;
+        selectEl.innerHTML = roleCfg.typeOptions.map(function (opt) {
+          return '<option value="' + opt.value + '">' + opt.label + '</option>';
+        }).join('');
+        const stillValid = roleCfg.typeOptions.some(function (o) { return o.value === prev; });
+        typeFilter = stillValid ? prev : 'all';
+        selectEl.value = typeFilter;
+      }
+
+      async function renderNotificationPage() {
+        const ui = window.VanFlowUI;
+        const auth = window.VanFlowAuth;
+        const user = auth ? auth.getCurrentUser() : null;
+        if (!ui || !user) return;
+
+        const role = user.role || 'student';
+        const roleLabel = auth.getRoleLabel(role);
+        const roleCfg = ROLE_NOTIFICATION_CONFIG[role] || ROLE_NOTIFICATION_CONFIG.student;
+
+        document.getElementById('notif-role-kicker').textContent = roleCfg.kicker;
+        document.getElementById('notif-role-desc').textContent = roleCfg.desc;
+
+        const roleBadge = document.getElementById('notif-role-badge');
+        if (roleBadge) {
+          roleBadge.className = 'badge badge-' + role;
+          roleBadge.textContent = roleLabel;
+        }
+
+        populateTypeSelect(roleCfg);
+
+        // Render channel preferences
+        const prefs = ui.getNotificationPreferences(user);
+        const enabledCount = roleCfg.channels.filter(function (ch) { return prefs[ch.key] !== false; }).length;
+        document.getElementById('stat-notif-channels').textContent = enabledCount + ' / ' + roleCfg.channels.length;
+
+        const prefsContainer = document.getElementById('notif-prefs-container');
+        prefsContainer.innerHTML = roleCfg.channels.map(function (ch) {
+          const isChecked = prefs[ch.key] !== false;
+          return (
+            '<label class="notif-pref-row">' +
+              '<div style="flex:1;min-width:0;">' +
+                '<div style="font-weight:700;font-size:0.86rem;margin-bottom:0.2rem;">' + ui.escapeHtml(ch.label) + '</div>' +
+                '<div style="font-size:0.76rem;color:var(--text-secondary);line-height:1.4;">' + ui.escapeHtml(ch.desc) + '</div>' +
+              '</div>' +
+              '<input type="checkbox" data-channel-key="' + ui.escapeHtml(ch.key) + '" ' + (isChecked ? 'checked' : '') + ' style="width:18px;height:18px;margin-top:0.2rem;accent-color:var(--accent-primary);cursor:pointer;">' +
+            '</label>'
+          );
+        }).join('');
+
+        prefsContainer.querySelectorAll('[data-channel-key]').forEach(function (chk) {
+          chk.addEventListener('change', async function () {
+            const key = chk.getAttribute('data-channel-key');
+            const patch = {};
+            patch[key] = chk.checked;
+            ui.saveNotificationPreferences(patch, user);
+            ui.toast('Đã lưu cài đặt kênh thông báo.', 'info', 1800);
+            await ui.renderHeader();
+            await renderNotificationPage();
+          });
+        });
+
+        // Render role scope info card
+        const scopeBadge = document.getElementById('notif-scope-badge');
+        const scopeDetail = document.getElementById('notif-scope-detail');
+        if (role === 'student') {
+          const codes = Array.isArray(user.classCodes) ? user.classCodes : [];
+          scopeBadge.textContent = codes.length ? 'Lớp: ' + codes.join(', ') : 'Chưa gắn mã lớp';
+          scopeDetail.innerHTML =
+            '<p style="margin-bottom:0.5rem;">Tài khoản <strong>' + ui.escapeHtml(user.name) + '</strong> đang nhận thông báo bài tập theo danh sách mã lớp đã tham gia:</p>' +
+            (codes.length
+              ? '<div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.6rem;">' + codes.map(function (c) { return '<span class="badge badge-active">' + ui.escapeHtml(c) + '</span>'; }).join('') + '</div>'
+              : '<div style="color:var(--status-warning);margin-bottom:0.6rem;">Bạn chưa nhập mã lớp nào. Vào trang Hồ sơ để tham gia lớp học.</div>') +
+            '<a href="./profile.html" class="btn btn-outline btn-sm">Quản lý mã lớp trong Hồ sơ &rarr;</a>';
+        } else if (role === 'teacher') {
+          scopeBadge.textContent = 'Phân hệ Giáo viên';
+          scopeDetail.innerHTML =
+            '<p style="margin-bottom:0.5rem;">Giáo viên <strong>' + ui.escapeHtml(user.name) + '</strong> chỉ nhận thông báo liên quan đến bài nộp của học sinh thuộc đề bài bạn phụ trách và cập nhật hệ thống.</p>' +
+            '<a href="./teacher-grading.html" class="btn btn-outline btn-sm">Mở khu vực Chấm bài Rubric &rarr;</a>';
+        } else {
+          scopeBadge.textContent = 'Phân hệ Quản trị';
+          scopeDetail.innerHTML =
+            '<p style="margin-bottom:0.5rem;">Quản trị viên <strong>' + ui.escapeHtml(user.name) + '</strong> nhận cảnh báo bảo mật tài khoản và báo cáo vận hành toàn hệ thống (tự động ẩn thông báo bài tập học sinh).</p>' +
+            '<a href="./admin-user-management.html" class="btn btn-outline btn-sm">Kiểm tra danh sách tài khoản &rarr;</a>';
+        }
+
+        // Load and filter notifications
+        const allNotifs = await ui.getUnifiedNotifications();
+        const unreadNotifs = allNotifs.filter(function (n) { return !n.isRead; });
+        const readNotifs = allNotifs.filter(function (n) { return Boolean(n.isRead); });
+
+        document.getElementById('stat-notif-total').textContent = allNotifs.length;
+        document.getElementById('stat-notif-unread').textContent = unreadNotifs.length;
+        document.getElementById('stat-notif-read').textContent = readNotifs.length;
+
+        document.getElementById('pill-count-all').textContent = allNotifs.length;
+        document.getElementById('pill-count-unread').textContent = unreadNotifs.length;
+        document.getElementById('pill-count-read').textContent = readNotifs.length;
+
+        const q = searchKeyword.trim().toLowerCase();
+        const filtered = allNotifs.filter(function (n) {
+          if (statusFilter === 'unread' && n.isRead) return false;
+          if (statusFilter === 'read' && !n.isRead) return false;
+          const nType = String(n.type || 'system').toLowerCase();
+          if (typeFilter !== 'all' && nType !== typeFilter) return false;
+          if (q) {
+            const hay = (String(n.title || '') + ' ' + String(n.message || '')).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        const feedList = document.getElementById('notif-feed-list');
+        if (!filtered.length) {
+          feedList.innerHTML =
+            '<div style="padding:2.25rem 1rem;text-align:center;background:var(--bg-surface-alt);border-radius:var(--radius-md);border:1px dashed var(--border-subtle);">' +
+              '<div style="font-weight:700;margin-bottom:0.35rem;">Không có thông báo nào khớp bộ lọc</div>' +
+              '<p class="page-desc" style="font-size:0.84rem;margin-bottom:0.85rem;">Thử đổi bộ lọc trạng thái hoặc bật thêm kênh nhận thông báo ở cột bên phải.</p>' +
+              '<button type="button" class="btn btn-outline btn-sm" id="notif-clear-filters-btn">Đặt lại bộ lọc</button>' +
+            '</div>';
+          const resetBtn = document.getElementById('notif-clear-filters-btn');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', function () {
+              statusFilter = 'all';
+              typeFilter = 'all';
+              searchKeyword = '';
+              document.getElementById('notif-search-input').value = '';
+              syncStatusPills();
+              renderNotificationPage();
+            });
+          }
+          return;
+        }
+
+        const base = (document.body.dataset.basePath || '../').replace(/\/+$/, '');
+        feedList.innerHTML = filtered.map(function (n) {
+          const nType = String(n.type || 'system').toLowerCase();
+          const meta = TYPE_BADGE_MAP[nType] || TYPE_BADGE_MAP.system;
+          const targetHref = base + '/' + String(n.link || 'index.html').replace(/^\/+/, '');
+          const dateLabel = formatTimeLabel(n.createdAt);
+
+          return (
+            '<article class="notif-card-item ' + (n.isRead ? '' : 'is-unread') + '">' +
+              '<div style="flex:1;min-width:0;">' +
+                '<div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.35rem;">' +
+                  (!n.isRead ? '<span class="badge badge-active">Mới</span>' : '<span class="badge badge-empty">Đã đọc</span>') +
+                  '<span class="badge ' + meta.cls + '">' + meta.text + '</span>' +
+                  (dateLabel ? '<span style="font-size:0.74rem;color:var(--text-muted);">' + ui.escapeHtml(dateLabel) + '</span>' : '') +
+                '</div>' +
+                '<h3 style="font-size:0.96rem;margin:0 0 0.3rem;">' + ui.escapeHtml(n.title) + '</h3>' +
+                '<p style="margin:0 0 0.65rem;font-size:0.84rem;color:var(--text-secondary);line-height:1.5;">' + ui.escapeHtml(n.message) + '</p>' +
+                '<a href="' + ui.escapeHtml(targetHref) + '" class="btn btn-ghost btn-sm" style="padding-left:0;color:var(--accent-primary);font-weight:600;">Đi tới mục liên quan &rarr;</a>' +
+              '</div>' +
+              '<div style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:0.4rem;">' +
+                (!n.isRead
+                  ? '<button type="button" class="btn btn-outline btn-sm" data-read-one="' + ui.escapeHtml(n.id) + '">Đánh dấu đã đọc</button>'
+                  : '<span style="font-size:0.76rem;color:var(--text-muted);font-weight:600;">&#10003; Đã xem</span>') +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        feedList.querySelectorAll('[data-read-one]').forEach(function (btn) {
+          btn.addEventListener('click', async function () {
+            const id = btn.getAttribute('data-read-one');
+            await ui.markNotificationAsRead(id);
+            ui.toast('Đã đánh dấu thông báo là đã đọc.', 'info', 1600);
+            await ui.renderHeader();
+            await renderNotificationPage();
+          });
+        });
+      }
+
+      function syncStatusPills() {
+        document.querySelectorAll('[data-status-filter]').forEach(function (btn) {
+          const active = btn.getAttribute('data-status-filter') === statusFilter;
+          btn.className = active ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('[data-status-filter]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            statusFilter = btn.getAttribute('data-status-filter');
+            syncStatusPills();
+            renderNotificationPage();
+          });
+        });
+
+        document.getElementById('notif-type-filter').addEventListener('change', function (e) {
+          typeFilter = e.target.value;
+          renderNotificationPage();
+        });
+
+        document.getElementById('notif-search-input').addEventListener('input', function (e) {
+          searchKeyword = e.target.value;
+          renderNotificationPage();
+        });
+
+        document.getElementById('notif-mark-all-btn').addEventListener('click', async function () {
+          const ui = window.VanFlowUI;
+          if (!ui) return;
+          await ui.markAllNotificationsAsRead();
+          ui.toast('Đã đánh dấu tất cả thông báo là đã đọc.', 'success', 2000);
+          await ui.renderHeader();
+          await renderNotificationPage();
+        });
+
+        document.getElementById('notif-reset-prefs-btn').addEventListener('click', async function () {
+          const ui = window.VanFlowUI;
+          const auth = window.VanFlowAuth;
+          const user = auth ? auth.getCurrentUser() : null;
+          if (!ui || !user) return;
+          ui.saveNotificationPreferences({
+            deadline: true,
+            grade: true,
+            grading: true,
+            security: true,
+            system: true
+          }, user);
+          ui.toast('Đã bật lại toàn bộ kênh thông báo mặc định.', 'info', 2000);
+          await ui.renderHeader();
+          await renderNotificationPage();
+        });
+
+        window.addEventListener('vanflow:role-switched', renderNotificationPage);
+        window.addEventListener('vanflow:notifications-updated', renderNotificationPage);
+        renderNotificationPage();
+      });
+    })();
+  </script>
 </body>
+
 </html>

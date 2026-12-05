@@ -4,25 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản lý Người dùng — VănFlow</title>
+    <title>Quản lý Người dùng &amp; Hồ sơ — VănFlow</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/tokens.css">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/responsive.css">
-    <style>
-        .admin-subnav {
-            display: flex;
-            gap: var(--space-2);
-            flex-wrap: wrap;
-            margin-bottom: var(--space-6);
-            padding: var(--space-2);
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-        }
-    </style>
 </head>
 
 <body data-base-path="../" data-page="admin-user-management">
@@ -30,20 +18,16 @@
         <header id="app-header" class="app-header"></header>
 
         <main class="app-main container" data-state-container>
-            <nav class="admin-subnav" aria-label="Điều hướng Quản trị viên">
-                <a class="btn btn-ghost btn-sm" href="./admin-dashboard.html">Tổng quan hệ thống</a>
-                <a class="btn btn-primary btn-sm" href="./admin-user-management.html">Quản lý người dùng</a>
-                <a class="btn btn-ghost btn-sm" href="./admin-config.html">Thể loại &amp; Cấu hình</a>
-            </nav>
-
             <div class="page-header">
                 <div>
-                    <span class="page-kicker">Phân quyền &amp; Tài khoản</span>
-                    <h1>Quản Lý Tài Khoản Người Dùng</h1>
-                    <p class="page-desc">Tạo tài khoản mới, phân bổ vai trò (Học sinh, Giáo viên, Admin), cập nhật lớp
-                        học và vô hiệu hóa/kích hoạt lại tài khoản an toàn.</p>
+                    <span class="page-kicker">Phân quyền &amp; Kiểm tra hồ sơ</span>
+                    <h1>Quản Lý Tài Khoản &amp; Hồ Sơ Người Dùng</h1>
+                    <p class="page-desc">Tạo tài khoản mới, phân bổ vai trò (Học sinh, Giáo viên, Admin), xem chi tiết hồ sơ cá nhân từng người dùng và vô hiệu hóa/kích hoạt lại tài khoản.</p>
                 </div>
-                <button id="vf-au-add-btn" type="button" class="btn btn-primary">+ Tạo tài khoản mới</button>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                    <button id="vf-au-inspect-select-btn" type="button" class="btn btn-outline">Xem hồ sơ chi tiết</button>
+                    <button id="vf-au-add-btn" type="button" class="btn btn-primary">+ Tạo tài khoản mới</button>
+                </div>
             </div>
 
             <section class="card">
@@ -94,6 +78,20 @@
         </main>
 
         <footer id="app-footer" class="app-footer"></footer>
+    </div>
+
+    <!-- Admin Full User Profile Inspector Modal -->
+    <div id="vf-user-detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="vf-user-detail-title">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2 id="vf-user-detail-title" class="modal-title">Hồ sơ chi tiết người dùng</h2>
+                <button type="button" class="modal-close" id="vf-close-detail-modal" aria-label="Đóng">&times;</button>
+            </div>
+            <div class="modal-body" id="vf-user-detail-body"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="vf-ok-detail-modal">Đóng hồ sơ</button>
+            </div>
+        </div>
     </div>
 
     <!-- Create / Edit User Modal -->
@@ -175,6 +173,69 @@
     <script src="../js/auth.js"></script>
     <script src="../js/main.js"></script>
     <script src="../js/modules/admin.js"></script>
+    <script>
+      (function () {
+        async function showAllUserProfilesModal(filterEmail) {
+          const api = window.VanFlowAPI;
+          const auth = window.VanFlowAuth;
+          const ui = window.VanFlowUI;
+          if (!api || !auth) return;
+
+          const users = await api.getAll('users');
+          const submissions = await api.getAll('submissions');
+          const works = await api.getAll('works');
+          const list = filterEmail
+            ? users.filter(function (u) { return u.email === filterEmail; })
+            : users;
+
+          const bodyEl = document.getElementById('vf-user-detail-body');
+          bodyEl.innerHTML = list.map(function (u) {
+            const subCount = submissions.filter(function (s) { return s.studentId === u.id; }).length;
+            const workCount = works.filter(function (w) { return w.createdBy === u.id; }).length;
+            const createdStr = u.createdAt ? new Date(u.createdAt).toLocaleDateString('vi-VN') : 'Chưa cập nhật';
+            const codes = Array.isArray(u.classCodes) && u.classCodes.length ? u.classCodes.join(', ') : 'Chưa gắn mã lớp';
+
+            return (
+              '<div style="padding:1rem;border-radius:var(--radius-lg);background:var(--bg-surface-alt);border:1px solid var(--border-subtle);margin-bottom:0.85rem;">' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:0.75rem;">' +
+                  '<div style="display:flex;align-items:center;gap:0.75rem;">' +
+                    auth.renderAvatarHTML(u, 46) +
+                    '<div>' +
+                      '<div style="font-weight:700;font-size:1rem;">' + ui.escapeHtml(u.name) + '</div>' +
+                      '<div style="font-size:0.8rem;color:var(--text-muted);">' + ui.escapeHtml(u.email) + '</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div style="display:flex;gap:0.4rem;flex-wrap:wrap;">' +
+                    '<span class="badge badge-' + ui.escapeHtml(u.role) + '">' + ui.escapeHtml(auth.getRoleLabel(u.role)) + '</span>' +
+                    '<span class="badge ' + (u.status === 'disabled' ? 'badge-disabled' : 'badge-active') + '">' + (u.status === 'disabled' ? 'Đã khóa' : 'Hoạt động') + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="grid grid-2" style="gap:0.5rem;font-size:0.82rem;color:var(--text-secondary);">' +
+                  '<div><strong>Ngày tạo TK:</strong> ' + ui.escapeHtml(createdStr) + '</div>' +
+                  '<div><strong>Trạng thái hiện tại:</strong> ' + ui.escapeHtml(auth.getPresenceLabel(u.presence || 'online')) + '</div>' +
+                  '<div><strong>Lớp / Đơn vị:</strong> ' + ui.escapeHtml(u.class || '—') + '</div>' +
+                  '<div><strong>Mã mời lớp:</strong> <code>' + ui.escapeHtml(codes) + '</code></div>' +
+                  '<div><strong>Mật khẩu đăng nhập:</strong> <code>' + ui.escapeHtml(u.password || '123456') + '</code></div>' +
+                  '<div><strong>Hoạt động học thuật:</strong> ' + subCount + ' bài nộp • ' + workCount + ' ngữ liệu</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          document.getElementById('vf-user-detail-modal').classList.add('is-open');
+        }
+
+        document.getElementById('vf-au-inspect-select-btn').addEventListener('click', function () {
+          showAllUserProfilesModal('');
+        });
+        document.getElementById('vf-close-detail-modal').addEventListener('click', function () {
+          document.getElementById('vf-user-detail-modal').classList.remove('is-open');
+        });
+        document.getElementById('vf-ok-detail-modal').addEventListener('click', function () {
+          document.getElementById('vf-user-detail-modal').classList.remove('is-open');
+        });
+      })();
+    </script>
 </body>
 
 </html>

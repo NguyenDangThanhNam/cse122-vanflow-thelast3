@@ -57,9 +57,10 @@
         <div>
           <span class="page-kicker">Tư duy nghị luận 3 phần</span>
           <h1>Xây dựng Cây Dàn Ý</h1>
-          <p class="page-desc">Sắp xếp luận điểm Thân bài bằng kéo thả, gắn dẫn chứng văn bản và kiểm tra độ chặt chẽ realtime.</p>
+          <p class="page-desc">Sắp xếp luận điểm Thân bài bằng kéo thả, gắn dẫn chứng văn bản, hỏi Trợ lý AI Ngữ văn và kiểm tra độ chặt chẽ realtime.</p>
         </div>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button id="vf-outline-ai-tutor-btn" type="button" class="btn btn-outline">&#10024; Hỏi Trợ lý AI đề này</button>
           <button id="vf-ai1-btn" type="button" class="btn btn-secondary">AI Gợi ý dàn ý (AI-1)</button>
         </div>
       </div>
@@ -80,7 +81,7 @@
               <input id="ol-title" type="text" class="form-control" placeholder="Ví dụ: Sức sống tiềm tàng của Mị">
             </div>
             <div class="form-group">
-              <label class="form-label" for="ol-topic">Đề bài nghị luận</label>
+              <label class="form-label" for="ol-topic">Đề bài nghị luận (hoặc đề mở của giáo viên)</label>
               <textarea id="ol-topic" class="form-textarea" style="min-height:84px;" placeholder="Nhập đề bài cần lập dàn ý..."></textarea>
             </div>
 
@@ -165,5 +166,17 @@
   <script src="../js/auth.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/modules/outline-builder.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('vf-outline-ai-tutor-btn');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          if (window.VanFlowUI && window.VanFlowUI.toggleAIDrawer) {
+            window.VanFlowUI.toggleAIDrawer();
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

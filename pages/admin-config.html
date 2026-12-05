@@ -12,17 +12,6 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/responsive.css">
     <style>
-        .admin-subnav {
-            display: flex;
-            gap: var(--space-2);
-            flex-wrap: wrap;
-            margin-bottom: var(--space-6);
-            padding: var(--space-2);
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-        }
-
         .cfg-grid {
             display: grid;
             grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
@@ -62,50 +51,74 @@
         <header id="app-header" class="app-header"></header>
 
         <main class="app-main container" data-state-container>
-            <nav class="admin-subnav" aria-label="Điều hướng Quản trị viên">
-                <a class="btn btn-ghost btn-sm" href="./admin-dashboard.html">Tổng quan hệ thống</a>
-                <a class="btn btn-ghost btn-sm" href="./admin-user-management.html">Quản lý người dùng</a>
-                <a class="btn btn-primary btn-sm" href="./admin-config.html">Thể loại &amp; Cấu hình</a>
-            </nav>
-
             <div class="page-header">
                 <div>
-                    <span class="page-kicker">Thiết lập chuẩn mực &amp; Danh mục</span>
-                    <h1>Danh Mục Thể Loại &amp; Cấu Hình Hệ Thống</h1>
-                    <p class="page-desc">Quản trị danh mục thể loại văn học trên kho ngữ liệu và thiết lập tham số chấm
-                        bài, trợ lý AI toàn hệ thống.</p>
+                    <span class="page-kicker">Thiết lập chuẩn mực &amp; Phiên bản Web</span>
+                    <h1>Danh Mục Thể Loại, Cấu Hình &amp; Cập Nhật Phiên Bản</h1>
+                    <p class="page-desc">Quản trị danh mục thể loại văn học, thiết lập tham số hệ thống và phát hành thông báo phiên bản cập nhật mới tới toàn bộ người dùng.</p>
                 </div>
                 <button id="vf-gn-add-btn" type="button" class="btn btn-primary">+ Thêm thể loại mới</button>
             </div>
 
             <div class="cfg-grid">
-                <!-- Left: Literary Genres CRUD -->
-                <section class="card">
-                    <div class="card-header">
-                        <h2 class="card-title">Danh mục thể loại văn học</h2>
-                        <span id="vf-gn-count" class="badge badge-info">0 thể loại</span>
-                    </div>
-                    <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Tên thể loại</th>
-                                    <th>Mô tả chuyên môn</th>
-                                    <th>Số tác phẩm</th>
-                                    <th>Trạng thái</th>
-                                    <th>Thao tác</th>
-                                </tr>
-                            </thead>
-                            <tbody id="vf-gn-body">
-                                <tr>
-                                    <td colspan="5">
-                                        <div class="skeleton skeleton-row"></div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
+                <!-- Left Column: Literary Genres CRUD + Version Release Publisher -->
+                <div style="display:flex;flex-direction:column;gap:var(--space-5);">
+                    <section class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Danh mục thể loại văn học</h2>
+                            <span id="vf-gn-count" class="badge badge-info">0 thể loại</span>
+                        </div>
+                        <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tên thể loại</th>
+                                        <th>Mô tả chuyên môn</th>
+                                        <th>Số tác phẩm</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vf-gn-body">
+                                    <tr>
+                                        <td colspan="5">
+                                            <div class="skeleton skeleton-row"></div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Publish New Web Version & Changelog -->
+                    <section class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Phát hành phiên bản cập nhật Web mới</h2>
+                            <span class="badge badge-active">Thông báo toàn hệ thống</span>
+                        </div>
+                        <div class="card-body">
+                            <form id="vf-release-form">
+                                <div class="grid grid-2" style="gap:var(--space-3);">
+                                    <div class="form-group">
+                                        <label class="form-label" for="rel-version">Số phiên bản mới *</label>
+                                        <input id="rel-version" type="text" class="form-control" placeholder="Ví dụ: v2.2.0" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="rel-title">Tiêu đề bản cập nhật *</label>
+                                        <input id="rel-title" type="text" class="form-control" placeholder="Nâng cấp tính năng..." required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="rel-highlights">Nội dung thay đổi (mỗi dòng 1 ý) *</label>
+                                    <textarea id="rel-highlights" class="form-textarea" style="min-height:86px;" placeholder="Bổ sung ngân hàng đề luyện tập&#10;Tối ưu tốc độ tải sơ đồ nhân vật SVG" required></textarea>
+                                </div>
+                                <div style="display:flex;justify-content:flex-end;">
+                                    <button type="submit" class="btn btn-secondary">Phát hành phiên bản &amp; Gửi thông báo</button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                </div>
 
                 <!-- Right: System Parameters (localStorage) -->
                 <section class="card">
@@ -137,9 +150,8 @@
                                 <div>
                                     <label for="cfg-ai-enabled"
                                         style="font-weight:600;font-size:0.88rem;cursor:pointer;display:block;">Bật tính
-                                        năng AI mô phỏng toàn hệ thống</label>
-                                    <span style="font-size:0.76rem;color:var(--text-muted);">Cho phép dùng AI-1 Gợi ý
-                                        dàn ý &amp; AI-2 Chấm sơ bộ.</span>
+                                        năng AI toàn hệ thống</label>
+                                    <span style="font-size:0.76rem;color:var(--text-muted);">Cho phép dùng Trợ lý AI Ngữ văn &amp; Gợi ý dàn ý.</span>
                                 </div>
                                 <input id="cfg-ai-enabled" type="checkbox" checked>
                             </div>
@@ -148,7 +160,7 @@
                                 <div>
                                     <label for="cfg-ai-grading"
                                         style="font-weight:600;font-size:0.88rem;cursor:pointer;display:block;">Cho phép
-                                        AI-2 Chấm sơ bộ cho Giáo viên</label>
+                                        AI hỗ trợ chấm sơ bộ cho Giáo viên</label>
                                     <span style="font-size:0.76rem;color:var(--text-muted);">Hiển thị phân tích lặp từ
                                         và đề xuất điểm Rubric.</span>
                                 </div>
@@ -211,6 +223,50 @@
     <script src="../js/auth.js"></script>
     <script src="../js/main.js"></script>
     <script src="../js/modules/admin.js"></script>
+    <script>
+      (function () {
+        document.getElementById('vf-release-form').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const api = window.VanFlowAPI;
+          const ui = window.VanFlowUI;
+          const ver = document.getElementById('rel-version').value.trim();
+          const title = document.getElementById('rel-title').value.trim();
+          const lines = document.getElementById('rel-highlights').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+
+          if (!ver || !title || !lines.length) {
+            if (ui) ui.toast('Vui lòng nhập đủ số phiên bản, tiêu đề và nội dung cập nhật.', 'warning');
+            return;
+          }
+
+          if (api && api.create) {
+            await api.create('systemUpdates', {
+              id: 'upd-' + Date.now(),
+              version: ver,
+              releaseDate: new Date().toISOString().slice(0, 10),
+              title: title,
+              highlights: lines,
+              isLatest: true
+            });
+            await api.create('notifications', {
+              id: 'notif-' + Date.now(),
+              userId: 'all',
+              type: 'system',
+              title: 'Cập nhật phiên bản mới ' + ver,
+              message: title,
+              link: 'index.html',
+              isRead: false,
+              createdAt: new Date().toISOString()
+            });
+          }
+
+          e.target.reset();
+          if (ui) {
+            ui.toast('Đã phát hành phiên bản ' + ver + ' thành công!', 'success');
+            await ui.renderHeader();
+          }
+        });
+      })();
+    </script>
 </body>
 
 </html>
