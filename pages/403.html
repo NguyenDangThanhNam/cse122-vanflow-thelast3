@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>403 — Từ chối truy cập | VănFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body data-base-path="../" data-page="error-403">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="app-main container" data-state-container>
+      <div class="state-panel state-error" style="max-width:580px;margin:2rem auto;">
+        <div class="state-panel-icon" aria-hidden="true">&#128274;</div>
+        <span class="badge badge-error" style="margin-bottom:0.75rem;">Lỗi 403 • Không đủ quyền</span>
+        <h1>Truy cập bị từ chối</h1>
+        <p id="vf-403-desc" class="page-desc" style="margin-bottom:var(--space-5);">
+          Vai trò tài khoản hiện tại của bạn không có quyền truy cập trang này, hoặc tài khoản đã bị vô hiệu hóa.
+        </p>
+        <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;justify-content:center;">
+          <a id="vf-error-dashboard-btn" class="btn btn-primary" href="../index.html">Quay về trang chính</a>
+          <a class="btn btn-outline" href="./login.html">Đổi tài khoản khác</a>
+        </div>
+      </div>
+    </main>
+
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/visitor-auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh mục Thể loại &amp; Cấu hình Hệ thống — VănFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .admin-subnav {
+            display: flex;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-6);
+            padding: var(--space-2);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+        }
+
+        .cfg-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+            gap: var(--space-5);
+            align-items: start;
+        }
+
+        .switch-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-3);
+            padding: 0.75rem;
+            background: var(--bg-surface-alt);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            margin-bottom: 0.65rem;
+        }
+
+        .switch-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-primary);
+            cursor: pointer;
+        }
+
+        @media (max-width: 1024px) {
+            .cfg-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body data-base-path="../" data-page="admin-config">
+    <div class="app-shell">
+        <header id="app-header" class="app-header"></header>
+
+        <main class="app-main container" data-state-container>
+            <nav class="admin-subnav" aria-label="Điều hướng Quản trị viên">
+                <a class="btn btn-ghost btn-sm" href="./admin-dashboard.html">Tổng quan hệ thống</a>
+                <a class="btn btn-ghost btn-sm" href="./admin-user-management.html">Quản lý người dùng</a>
+                <a class="btn btn-primary btn-sm" href="./admin-config.html">Thể loại &amp; Cấu hình</a>
+            </nav>
+
+            <div class="page-header">
+                <div>
+                    <span class="page-kicker">Thiết lập chuẩn mực &amp; Danh mục</span>
+                    <h1>Danh Mục Thể Loại &amp; Cấu Hình Hệ Thống</h1>
+                    <p class="page-desc">Quản trị danh mục thể loại văn học trên kho ngữ liệu và thiết lập tham số chấm
+                        bài, trợ lý AI toàn hệ thống.</p>
+                </div>
+                <button id="vf-gn-add-btn" type="button" class="btn btn-primary">+ Thêm thể loại mới</button>
+            </div>
+
+            <div class="cfg-grid">
+                <!-- Left: Literary Genres CRUD -->
+                <section class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Danh mục thể loại văn học</h2>
+                        <span id="vf-gn-count" class="badge badge-info">0 thể loại</span>
+                    </div>
+                    <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Tên thể loại</th>
+                                    <th>Mô tả chuyên môn</th>
+                                    <th>Số tác phẩm</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vf-gn-body">
+                                <tr>
+                                    <td colspan="5">
+                                        <div class="skeleton skeleton-row"></div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Right: System Parameters (localStorage) -->
+                <section class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Tham số vận hành hệ thống</h2>
+                        <span class="badge badge-published">localStorage</span>
+                    </div>
+                    <div class="card-body">
+                        <form id="vf-sys-cfg-form" novalidate>
+                            <div class="form-group">
+                                <label class="form-label" for="cfg-min-words">Số từ tối thiểu bài viết nghị luận</label>
+                                <input id="cfg-min-words" type="number" min="50" max="5000" step="10"
+                                    class="form-control" value="300">
+                                <span class="form-hint">Áp dụng làm ngưỡng cảnh báo độ dài trong trình soạn bài và
+                                    AI-2.</span>
+                                <span id="err-cfg-words" class="form-error"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="cfg-max-score">Thang điểm mặc định</label>
+                                <select id="cfg-max-score" class="form-select">
+                                    <option value="10">Thang điểm 10 (Chuẩn THPT)</option>
+                                    <option value="20">Thang điểm 20</option>
+                                    <option value="100">Thang điểm 100</option>
+                                </select>
+                            </div>
+
+                            <div class="switch-row">
+                                <div>
+                                    <label for="cfg-ai-enabled"
+                                        style="font-weight:600;font-size:0.88rem;cursor:pointer;display:block;">Bật tính
+                                        năng AI mô phỏng toàn hệ thống</label>
+                                    <span style="font-size:0.76rem;color:var(--text-muted);">Cho phép dùng AI-1 Gợi ý
+                                        dàn ý &amp; AI-2 Chấm sơ bộ.</span>
+                                </div>
+                                <input id="cfg-ai-enabled" type="checkbox" checked>
+                            </div>
+
+                            <div class="switch-row">
+                                <div>
+                                    <label for="cfg-ai-grading"
+                                        style="font-weight:600;font-size:0.88rem;cursor:pointer;display:block;">Cho phép
+                                        AI-2 Chấm sơ bộ cho Giáo viên</label>
+                                    <span style="font-size:0.76rem;color:var(--text-muted);">Hiển thị phân tích lặp từ
+                                        và đề xuất điểm Rubric.</span>
+                                </div>
+                                <input id="cfg-ai-grading" type="checkbox" checked>
+                            </div>
+
+                            <p id="vf-cfg-saved-at"
+                                style="font-size:0.76rem;color:var(--text-muted);margin-bottom:var(--space-4);">Chưa có
+                                thay đổi mới.</p>
+
+                            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                                <button type="submit" class="btn btn-primary" style="flex:1;">Lưu cấu hình hệ
+                                    thống</button>
+                                <button id="vf-cfg-reset-btn" type="button" class="btn btn-outline">Khôi phục mặc
+                                    định</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer id="app-footer" class="app-footer"></footer>
+    </div>
+
+    <!-- Create / Edit Genre Modal -->
+    <div id="vf-genre-modal" class="modal-backdrop" role="dialog" aria-modal="true"
+        aria-labelledby="vf-genre-modal-title">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="vf-genre-modal-title" class="modal-title">Thêm thể loại văn học</h2>
+                <button type="button" class="modal-close" data-close-genre-modal aria-label="Đóng">&times;</button>
+            </div>
+            <form id="vf-genre-form" novalidate>
+                <div class="modal-body">
+                    <input type="hidden" id="gn-id">
+
+                    <div class="form-group">
+                        <label class="form-label" for="gn-name">Tên thể loại *</label>
+                        <input id="gn-name" type="text" class="form-control"
+                            placeholder="Ví dụ: Kịch hiện đại, Tùy bút - Bút ký..." required>
+                        <span id="err-gn-name" class="form-error"></span>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label class="form-label" for="gn-desc">Mô tả đặc trưng thể loại</label>
+                        <textarea id="gn-desc" class="form-textarea" style="min-height:92px;"
+                            placeholder="Nêu đặc điểm nghệ thuật, thi pháp của thể loại này..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-close-genre-modal>Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu thể loại</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/modules/admin.js"></script>
+</body>
+
+</html>

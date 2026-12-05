@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xem thử Tác phẩm &amp; Bản đồ SVG — VănFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body data-base-path="../" data-page="visitor-preview">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="app-main container" data-state-container>
+      <div class="page-header">
+        <div>
+          <span class="page-kicker">Trải nghiệm dành cho Khách</span>
+          <h1 id="vf-preview-title">Đọc trích đoạn &amp; Bản đồ SVG</h1>
+          <p id="vf-preview-meta" class="page-desc">Chọn tác phẩm mẫu để xem trích đoạn liên kết trực tiếp với sơ đồ
+            nhân vật/sự kiện.</p>
+        </div>
+        <div style="min-width:260px;">
+          <label for="vf-preview-work-select" class="form-label">Chọn tác phẩm xem thử</label>
+          <select id="vf-preview-work-select" class="form-select"></select>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="align-items:start;">
+        <!-- Left: Literary Excerpt -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Trích đoạn văn bản</h2>
+            <span class="badge badge-info">Nhấn cụm gạch chân</span>
+          </div>
+          <div class="card-body">
+            <div id="vf-preview-excerpt" class="literary-excerpt">
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text short"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Interactive SVG Map & Node Detail -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Sơ đồ nhân vật &amp; sự kiện (SVG)</h2>
+            <button type="button" id="vf-reset-demo-btn" class="btn btn-outline btn-sm"
+              style="white-space:nowrap;flex-shrink:0;" title="Đồng bộ lại dữ liệu mẫu mới nhất">Làm mới dữ liệu
+              mẫu</button>
+          </div>
+          <div class="card-body">
+            <div style="position:relative;">
+              <span id="vf-svg-tooltip" class="badge badge-warning"
+                style="display:none;position:absolute;top:12px;left:12px;z-index:2;pointer-events:none;">Hover
+                node</span>
+              <svg id="vf-preview-svg" viewBox="0 0 800 500"
+                style="width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--border-subtle);user-select:none;"
+                aria-label="Sơ đồ tác phẩm"></svg>
+            </div>
+            <div id="vf-node-detail"
+              style="margin-top:var(--space-4);padding:var(--space-4);background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-md);">
+              <p class="page-desc">Nhấn vào một node trên sơ đồ để xem chi tiết.</p>
+            </div>
+          </div>
+          <div class="card-footer" style="flex-wrap:wrap;">
+            <span style="font-size:0.85rem;color:var(--text-secondary);">Đăng nhập tài khoản <strong>Học sinh</strong>
+              để mở khóa lập dàn ý &amp; nộp bài viết.</span>
+            <a class="btn btn-primary btn-sm" href="./login.html">Đăng nhập ngay</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/visitor-auth.js"></script>
+</body>
+
+</html>

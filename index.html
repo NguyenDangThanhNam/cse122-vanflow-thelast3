@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VănFlow — Học Ngữ văn THPT Trực Quan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+
+<body data-base-path="./" data-page="home">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="app-main container" data-state-container>
+      <!-- Hero Section -->
+      <section class="card"
+        style="margin-bottom:var(--space-8);background:linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-alt) 100%);">
+        <div class="card-body" style="padding:var(--space-8) var(--space-6);">
+          <span class="page-kicker">Nền tảng Ngữ văn THPT • CSE122</span>
+          <h1 style="max-width:24ch;">Đọc sâu tác phẩm, vẽ mạch tư duy &amp; rèn bút nghị luận</h1>
+          <p class="page-desc" style="margin-bottom:var(--space-5);">
+            VănFlow kết hợp ngữ liệu văn học chọn lọc với bản đồ nhân vật SVG tương tác, hệ thống lập dàn ý theo cấu
+            trúc 3 phần và chấm bài viết chi tiết cho học sinh THPT.
+          </p>
+          <div id="vf-hero-actions" style="display:flex;gap:var(--space-3);flex-wrap:wrap;">
+            <a id="vf-hero-primary-btn" class="btn btn-primary" href="./pages/visitor-preview.html">Xem thử bản đồ tác phẩm</a>
+            <a id="vf-hero-register-btn" class="btn btn-outline" href="./pages/register.html">Đăng ký tài khoản miễn phí</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Highlights -->
+      <section style="margin-bottom:var(--space-8);">
+        <div class="grid grid-3">
+          <div class="stat-card">
+            <div class="stat-label">Đọc &amp; Đối chiếu SVG</div>
+            <div class="stat-value" style="font-size:1.35rem;">Bản đồ nhân vật</div>
+            <p class="stat-meta" style="margin:0;">Chạm vào dẫn chứng trong văn bản để định vị ngay sự kiện trên sơ đồ
+              tư duy.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Tư duy nghị luận</div>
+            <div class="stat-value" style="font-size:1.35rem;">Lập dàn ý 3 phần</div>
+            <p class="stat-meta" style="margin:0;">Tổ chức luận điểm Mở – Thân – Kết kèm trích dẫn chuẩn xác từ tác
+              phẩm.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Theo dõi tiến bộ</div>
+            <div class="stat-value" style="font-size:1.35rem;">Chấm bài &amp; Phản hồi</div>
+            <p class="stat-meta" style="margin:0;">Giáo viên chấm điểm theo rubric Nội dung – Bố cục – Diễn đạt.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Genres -->
+      <section style="margin-bottom:var(--space-8);">
+        <div class="page-header">
+          <div>
+            <span class="page-kicker">Khám phá theo thể loại</span>
+            <h2>Danh mục thể loại Ngữ văn</h2>
+          </div>
+        </div>
+        <div id="vf-genre-list" class="grid grid-3">
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </div>
+      </section>
+
+      <!-- Featured Works with Search & Filter -->
+      <section>
+        <div class="page-header">
+          <div>
+            <span class="page-kicker">Kho ngữ liệu trọng tâm</span>
+            <h2>Tác phẩm nổi bật <span id="vf-works-count" class="badge badge-info" style="vertical-align:middle;">0 tác
+                phẩm</span></h2>
+          </div>
+          <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;width:100%;max-width:520px;">
+            <input id="vf-work-search" type="search" class="form-control" placeholder="Tìm tên tác phẩm, tác giả..."
+              aria-label="Tìm kiếm tác phẩm" style="flex:1;min-width:200px;">
+            <select id="vf-genre-filter" class="form-select" aria-label="Lọc theo thể loại"
+              style="width:auto;min-width:170px;">
+              <option value="">Tất cả thể loại</option>
+            </select>
+          </div>
+        </div>
+        <div id="vf-works-grid" class="grid grid-3">
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/main.js"></script>
+  <script src="./js/modules/visitor-auth.js"></script>
+</body>
+
+</html>

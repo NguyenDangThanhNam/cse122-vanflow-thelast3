@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Người dùng — VănFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .admin-subnav {
+            display: flex;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-6);
+            padding: var(--space-2);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+        }
+    </style>
+</head>
+
+<body data-base-path="../" data-page="admin-user-management">
+    <div class="app-shell">
+        <header id="app-header" class="app-header"></header>
+
+        <main class="app-main container" data-state-container>
+            <nav class="admin-subnav" aria-label="Điều hướng Quản trị viên">
+                <a class="btn btn-ghost btn-sm" href="./admin-dashboard.html">Tổng quan hệ thống</a>
+                <a class="btn btn-primary btn-sm" href="./admin-user-management.html">Quản lý người dùng</a>
+                <a class="btn btn-ghost btn-sm" href="./admin-config.html">Thể loại &amp; Cấu hình</a>
+            </nav>
+
+            <div class="page-header">
+                <div>
+                    <span class="page-kicker">Phân quyền &amp; Tài khoản</span>
+                    <h1>Quản Lý Tài Khoản Người Dùng</h1>
+                    <p class="page-desc">Tạo tài khoản mới, phân bổ vai trò (Học sinh, Giáo viên, Admin), cập nhật lớp
+                        học và vô hiệu hóa/kích hoạt lại tài khoản an toàn.</p>
+                </div>
+                <button id="vf-au-add-btn" type="button" class="btn btn-primary">+ Tạo tài khoản mới</button>
+            </div>
+
+            <section class="card">
+                <div class="card-header" style="flex-wrap:wrap;">
+                    <div style="display:flex;align-items:center;gap:0.5rem;">
+                        <h2 class="card-title">Danh sách tài khoản</h2>
+                        <span id="vf-au-count-badge" class="badge badge-info">0 tài khoản</span>
+                    </div>
+                    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                        <input id="vf-au-search" type="search" class="form-control" placeholder="Tìm họ tên, email..."
+                            style="width:220px;">
+                        <select id="vf-au-role-filter" class="form-select" style="width:165px;">
+                            <option value="">Tất cả vai trò</option>
+                            <option value="student">Học sinh (Student)</option>
+                            <option value="teacher">Giáo viên (Teacher)</option>
+                            <option value="admin">Quản trị (Admin)</option>
+                        </select>
+                        <select id="vf-au-status-filter" class="form-select" style="width:170px;">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="active">Đang hoạt động</option>
+                            <option value="disabled">Đã vô hiệu hóa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Họ và tên</th>
+                                <th>Email đăng nhập</th>
+                                <th>Vai trò</th>
+                                <th>Lớp phụ trách / học</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vf-au-users-body">
+                            <tr>
+                                <td colspan="6">
+                                    <div class="skeleton skeleton-row"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer id="app-footer" class="app-footer"></footer>
+    </div>
+
+    <!-- Create / Edit User Modal -->
+    <div id="vf-user-modal" class="modal-backdrop" role="dialog" aria-modal="true"
+        aria-labelledby="vf-user-modal-title">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="vf-user-modal-title" class="modal-title">Tạo tài khoản mới</h2>
+                <button type="button" class="modal-close" data-close-user-modal aria-label="Đóng">&times;</button>
+            </div>
+            <form id="vf-user-form" novalidate>
+                <div class="modal-body">
+                    <input type="hidden" id="au-id">
+
+                    <div class="form-group">
+                        <label class="form-label" for="au-name">Họ và tên *</label>
+                        <input id="au-name" type="text" class="form-control" placeholder="Ví dụ: Nguyễn Văn A"
+                            required>
+                        <span id="err-au-name" class="form-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="au-email">Email *</label>
+                        <input id="au-email" type="email" class="form-control" placeholder="ten@vanflow.edu.vn"
+                            required>
+                        <span id="err-au-email" class="form-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="au-password">Mật khẩu *</label>
+                        <input id="au-password" type="text" class="form-control"
+                            placeholder="Nhập mật khẩu đăng nhập..." required>
+                        <span id="err-au-password" class="form-error"></span>
+                    </div>
+
+                    <div class="grid grid-2" style="gap:var(--space-3);">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label" for="au-role">Vai trò *</label>
+                            <select id="au-role" class="form-select">
+                                <option value="student">Học sinh (student)</option>
+                                <option value="teacher">Giáo viên (teacher)</option>
+                                <option value="admin">Quản trị viên (admin)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label" for="au-class">Lớp học / Lớp dạy</label>
+                            <input id="au-class" type="text" class="form-control"
+                                placeholder="Vd: 12A1 hoặc 12A1, 12A2">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-close-user-modal>Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu tài khoản</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Disable / Activate Dialog -->
+    <div id="vf-confirm-user-modal" class="modal-backdrop" role="dialog" aria-modal="true"
+        aria-labelledby="vf-confirm-user-title">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="vf-confirm-user-title" class="modal-title">Xác nhận thay đổi trạng thái</h2>
+                <button type="button" class="modal-close" data-close-confirm-modal aria-label="Đóng">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="vf-confirm-user-msg" style="margin:0;"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-close-confirm-modal>Hủy bỏ</button>
+                <button id="vf-confirm-user-exec" type="button" class="btn btn-danger">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/modules/admin.js"></script>
+</body>
+
+</html>

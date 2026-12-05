@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký tài khoản — VănFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-base-path="../" data-page="register">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="app-main container" data-state-container>
+      <div style="max-width:540px;margin:0 auto;">
+        <div class="card">
+          <div class="card-header">
+            <h1 class="card-title" style="font-size:1.45rem;">Đăng ký tài khoản VănFlow</h1>
+            <span class="badge badge-student">Mới</span>
+          </div>
+          <div class="card-body">
+            <form id="vf-register-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="reg-name">Họ và tên</label>
+                <input id="reg-name" type="text" class="form-control" placeholder="Ví dụ: Nguyễn Văn A" required>
+                <span id="err-reg-name" class="form-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reg-email">Email</label>
+                <input id="reg-email" type="email" class="form-control" placeholder="ten@vanflow.edu.vn" required>
+                <span id="err-reg-email" class="form-error"></span>
+              </div>
+
+              <div class="grid grid-2" style="gap:var(--space-3);">
+                <div class="form-group">
+                  <label class="form-label" for="reg-role">Vai trò</label>
+                  <select id="reg-role" class="form-select">
+                    <option value="student">Học sinh</option>
+                    <option value="teacher">Giáo viên</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-class">Lớp học / Phụ trách</label>
+                  <input id="reg-class" type="text" class="form-control" placeholder="Ví dụ: 12A1" required>
+                  <span id="err-reg-class" class="form-error"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reg-password">Mật khẩu</label>
+                <input id="reg-password" type="password" class="form-control" placeholder="Tối thiểu 6 ký tự" required>
+                <span id="err-reg-password" class="form-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reg-confirm">Xác nhận mật khẩu</label>
+                <input id="reg-confirm" type="password" class="form-control" placeholder="Nhập lại mật khẩu" required>
+                <span id="err-reg-confirm" class="form-error"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Tạo tài khoản</button>
+            </form>
+          </div>
+          <div class="card-footer">
+            <span style="font-size:0.85rem;color:var(--text-secondary);">Đã có tài khoản?</span>
+            <a href="./login.html" class="btn btn-ghost btn-sm">Đăng nhập ngay</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/visitor-auth.js"></script>
+</body>
+</html>

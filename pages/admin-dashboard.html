@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tổng quan Quản trị Hệ thống — VănFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .admin-subnav {
+            display: flex;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-6);
+            padding: var(--space-2);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+        }
+
+        .bar-chart-row {
+            margin-bottom: 0.85rem;
+        }
+
+        .bar-chart-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .bar-chart-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .bar-chart-track {
+            width: 100%;
+            height: 11px;
+            background: var(--bg-inset);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .bar-chart-fill {
+            height: 100%;
+            border-radius: var(--radius-full);
+            transition: width 350ms ease;
+        }
+
+        .role-split-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-3);
+            margin-top: var(--space-4);
+        }
+
+        .role-split-pill {
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface-alt);
+            border: 1px solid var(--border-subtle);
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body data-base-path="../" data-page="admin-dashboard">
+    <div class="app-shell">
+        <header id="app-header" class="app-header"></header>
+
+        <main class="app-main container" data-state-container>
+            <nav class="admin-subnav" aria-label="Điều hướng Quản trị viên">
+                <a class="btn btn-primary btn-sm" href="./admin-dashboard.html">Tổng quan hệ thống</a>
+                <a class="btn btn-ghost btn-sm" href="./admin-user-management.html">Quản lý người dùng</a>
+                <a class="btn btn-ghost btn-sm" href="./admin-config.html">Thể loại &amp; Cấu hình</a>
+            </nav>
+
+            <div class="page-header">
+                <div>
+                    <span class="page-kicker">Trung tâm điều hành VănFlow</span>
+                    <h1>Bảng Điều Khiển Quản Trị Hệ Thống</h1>
+                    <p class="page-desc">Giám sát quy mô người dùng, kho ngữ liệu tác phẩm, hoạt động nộp bài viết nghị
+                        luận và lượt luyện tập Quiz.</p>
+                </div>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                    <a class="btn btn-outline" href="./admin-user-management.html">Quản lý tài khoản</a>
+                    <a class="btn btn-primary" href="./admin-config.html">Cấu hình tham số</a>
+                </div>
+            </div>
+
+            <!-- 4 System KPI Cards -->
+            <section id="vf-ad-stats" class="grid grid-4" style="margin-bottom:var(--space-6);">
+                <div class="skeleton skeleton-card"></div>
+                <div class="skeleton skeleton-card"></div>
+                <div class="skeleton skeleton-card"></div>
+                <div class="skeleton skeleton-card"></div>
+            </section>
+
+            <!-- Distribution Charts -->
+            <section class="grid grid-2" style="margin-bottom:var(--space-6);align-items:start;">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Phân bổ người dùng theo vai trò</h2>
+                        <span id="vf-ad-user-active-badge" class="badge badge-active">0 hoạt động</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="vf-ad-role-chart">
+                            <div class="skeleton skeleton-row"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Phân bổ tác phẩm theo thể loại</h2>
+                        <span id="vf-ad-genre-total-badge" class="badge badge-info">0 thể loại</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="vf-ad-genre-chart">
+                            <div class="skeleton skeleton-row"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent System Activity Log -->
+            <section class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Nhật ký hoạt động gần đây của hệ thống</h2>
+                    <span class="badge badge-info">Thời gian thực</span>
+                </div>
+                <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Thời gian</th>
+                                <th>Loại sự kiện</th>
+                                <th>Chủ thể thực hiện</th>
+                                <th>Chi tiết hoạt động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vf-ad-activity-body">
+                            <tr>
+                                <td colspan="4">
+                                    <div class="skeleton skeleton-row"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer id="app-footer" class="app-footer"></footer>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/modules/admin.js"></script>
+</body>
+
+</html>

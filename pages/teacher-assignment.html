@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giao bài tập &amp; Theo dõi lớp — VănFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .teacher-subnav {
+            display: flex;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-6);
+            padding: var(--space-2);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+        }
+    </style>
+</head>
+
+<body data-base-path="../" data-page="teacher-assignment">
+    <div class="app-shell">
+        <header id="app-header" class="app-header"></header>
+
+        <main class="app-main container" data-state-container>
+            <nav class="teacher-subnav" aria-label="Điều hướng phân hệ Giáo viên">
+                <a class="btn btn-ghost btn-sm" href="./teacher-dashboard.html">Tổng quan lớp</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-work-manage.html">Tác phẩm &amp; Sơ đồ SVG</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-outline-build.html">Dàn ý mẫu</a>
+                <a class="btn btn-primary btn-sm" href="./teacher-assignment.html">Giao bài &amp; Theo dõi</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-grading.html">Chấm bài viết</a>
+            </nav>
+
+            <div class="page-header">
+                <div>
+                    <span class="page-kicker">Quản lý bài tập viết nghị luận</span>
+                    <h1>Giao bài &amp; Theo dõi Tiến độ Lớp</h1>
+                    <p class="page-desc">Tạo đề bài viết cho từng lớp, đóng/mở hạn nộp và kiểm tra trạng thái hoàn thành
+                        của từng học sinh.</p>
+                </div>
+                <button id="vf-as-add-btn" type="button" class="btn btn-primary">+ Giao bài tập mới</button>
+            </div>
+
+            <!-- Writing Tasks Table -->
+            <section class="card" style="margin-bottom:var(--space-8);">
+                <div class="card-header">
+                    <h2 class="card-title">Danh sách đề bài đã giao</h2>
+                    <span class="badge badge-info">Ngữ văn THPT</span>
+                </div>
+                <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Đề bài / Tác phẩm</th>
+                                <th>Lớp giao</th>
+                                <th>Hạn nộp</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vf-as-tasks-body">
+                            <tr>
+                                <td colspan="5">
+                                    <div class="skeleton skeleton-row"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Per-student Tracking Table -->
+            <section id="vf-tracking-section" class="card">
+                <div class="card-header" style="flex-wrap:wrap;">
+                    <div>
+                        <h2 class="card-title">Bảng theo dõi nộp bài theo học sinh</h2>
+                        <div id="vf-track-summary" style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.35rem;">
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                        <select id="vf-track-task-select" class="form-select" style="min-width:250px;"></select>
+                        <select id="vf-track-class-filter" class="form-select" style="width:140px;">
+                            <option value="">Tất cả lớp</option>
+                        </select>
+                        <select id="vf-track-status-filter" class="form-select" style="width:165px;">
+                            <option value="all">Tất cả trạng thái</option>
+                            <option value="unsubmitted">Chưa nộp</option>
+                            <option value="submitted">Đã nộp (chờ chấm)</option>
+                            <option value="graded">Đã chấm</option>
+                        </select>
+                        <input id="vf-track-search" type="search" class="form-control" placeholder="Tìm học sinh..."
+                            style="width:175px;">
+                    </div>
+                </div>
+                <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Học sinh</th>
+                                <th>Lớp</th>
+                                <th>Trạng thái</th>
+                                <th>Số từ / Thời gian nộp</th>
+                                <th>Điểm số</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vf-track-students-body">
+                            <tr>
+                                <td colspan="6">
+                                    <div class="skeleton skeleton-row"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer id="app-footer" class="app-footer"></footer>
+    </div>
+
+    <!-- Create / Edit Assignment Modal -->
+    <div id="vf-task-modal" class="modal-backdrop" role="dialog" aria-modal="true"
+        aria-labelledby="vf-task-modal-title">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2 id="vf-task-modal-title" class="modal-title">Giao bài tập viết mới</h2>
+                <button type="button" class="modal-close" data-close-task-modal aria-label="Đóng">&times;</button>
+            </div>
+            <form id="vf-task-form" novalidate>
+                <div class="modal-body">
+                    <input type="hidden" id="tsk-id">
+
+                    <div class="grid grid-2" style="gap:var(--space-3);">
+                        <div class="form-group">
+                            <label class="form-label" for="tsk-work">Tác phẩm ngữ liệu *</label>
+                            <select id="tsk-work" class="form-select"></select>
+                            <span id="err-tsk-work" class="form-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="tsk-class">Lớp giao bài * (cách nhau dấu phẩy)</label>
+                            <input id="tsk-class" type="text" class="form-control" placeholder="Ví dụ: 12A1, 12A2"
+                                required>
+                            <span id="err-tsk-class" class="form-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="tsk-title">Tiêu đề đề bài *</label>
+                        <input id="tsk-title" type="text" class="form-control"
+                            placeholder="Ví dụ: Nghị luận về vẻ đẹp khuất lấp của người đàn bà hàng chài" required>
+                        <span id="err-tsk-title" class="form-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="tsk-prompt">Hướng dẫn &amp; Yêu cầu chi tiết *</label>
+                        <textarea id="tsk-prompt" class="form-textarea"
+                            placeholder="Nêu rõ yêu cầu dung lượng, trọng tâm phân tích và tiêu chí chấm..."
+                            required></textarea>
+                        <span id="err-tsk-prompt" class="form-error"></span>
+                    </div>
+
+                    <div class="grid grid-3" style="gap:var(--space-3);">
+                        <div class="form-group">
+                            <label class="form-label" for="tsk-deadline">Hạn nộp bài *</label>
+                            <input id="tsk-deadline" type="datetime-local" class="form-control" required>
+                            <span id="err-tsk-deadline" class="form-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="tsk-max-score">Thang điểm</label>
+                            <input id="tsk-max-score" type="number" min="1" max="100" value="10" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="tsk-status">Trạng thái mở đề</label>
+                            <select id="tsk-status" class="form-select">
+                                <option value="open">Đang mở (Open)</option>
+                                <option value="closed">Đã đóng (Closed)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-close-task-modal>Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu &amp; Giao bài</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/modules/teacher-manage.js"></script>
+</body>
+
+</html>

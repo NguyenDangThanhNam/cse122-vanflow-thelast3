@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thông báo — VănFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-base-path="../" data-page="notifications">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="app-main container" data-state-container>
+      <div style="max-width:780px;margin:0 auto;">
+        <div class="page-header">
+          <div>
+            <span class="page-kicker">Cập nhật học tập</span>
+            <h1>Thông báo</h1>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button id="notif-filter-all" type="button" class="btn btn-outline btn-sm is-active">Tất cả</button>
+            <button id="notif-filter-unread" type="button" class="btn btn-outline btn-sm">Chưa đọc</button>
+            <button id="notif-mark-all" type="button" class="btn btn-primary btn-sm">Đánh dấu tất cả đã đọc</button>
+          </div>
+        </div>
+
+        <div id="vf-notif-list" class="grid" style="gap:var(--space-3);">
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/student-basic.js"></script>
+</body>
+</html>

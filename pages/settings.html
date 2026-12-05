@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cài đặt — VănFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-base-path="../" data-page="settings">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="app-main container" data-state-container>
+      <div style="max-width:640px;margin:0 auto;">
+        <div class="page-header">
+          <div>
+            <span class="page-kicker">Cá nhân hóa trải nghiệm</span>
+            <h1>Cài đặt hệ thống</h1>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="card-body">
+            <div class="form-group">
+              <label class="form-label" for="set-theme">Chế độ giao diện</label>
+              <select id="set-theme" class="form-select">
+                <option value="light">Giấy ấm ban ngày (Light Editorial)</option>
+                <option value="dark">Dark Sepia dịu mắt</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="set-font-size">Cỡ chữ đọc tác phẩm</label>
+              <select id="set-font-size" class="form-select">
+                <option value="small">Nhỏ (15px)</option>
+                <option value="medium">Vừa (18px - Khuyên dùng)</option>
+                <option value="large">Lớn (21px)</option>
+              </select>
+            </div>
+
+            <div id="set-font-preview" class="literary-excerpt" style="margin-bottom:var(--space-4);">
+              “Dữ dội và dịu êm, ồn ào và lặng lẽ. Sông không hiểu nổi mình, sóng tìm ra tận bể.”
+            </div>
+
+            <div class="form-group" style="display:flex;align-items:center;gap:0.65rem;">
+              <input id="set-deadline-reminder" type="checkbox" checked>
+              <label for="set-deadline-reminder" style="font-weight:500;cursor:pointer;">Nhận thông báo nhắc hạn nộp bài nghị luận trước 24 giờ</label>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;">
+              <button id="vf-save-settings" type="button" class="btn btn-primary">Lưu cài đặt</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/student-basic.js"></script>
+</body>
+</html>

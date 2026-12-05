@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Tác phẩm &amp; Dựng Sơ đồ SVG — VănFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .teacher-subnav {
+            display: flex;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-6);
+            padding: var(--space-2);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+        }
+
+        .svg-builder-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+            gap: var(--space-5);
+            align-items: start;
+        }
+
+        .svg-node-draggable {
+            cursor: grab;
+        }
+
+        .svg-node-draggable:active {
+            cursor: grabbing;
+        }
+
+        .conn-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.45rem 0.65rem;
+            background: var(--bg-surface-alt);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            font-size: var(--text-xs);
+            margin-bottom: 0.4rem;
+        }
+
+        @media (max-width: 1024px) {
+            .svg-builder-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body data-base-path="../" data-page="teacher-work-manage">
+    <div class="app-shell">
+        <header id="app-header" class="app-header"></header>
+
+        <main class="app-main container" data-state-container>
+            <nav class="teacher-subnav" aria-label="Điều hướng phân hệ Giáo viên">
+                <a class="btn btn-ghost btn-sm" href="./teacher-dashboard.html">Tổng quan lớp</a>
+                <a class="btn btn-primary btn-sm" href="./teacher-work-manage.html">Tác phẩm &amp; Sơ đồ SVG</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-outline-build.html">Dàn ý mẫu</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-assignment.html">Giao bài &amp; Theo dõi</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-grading.html">Chấm bài viết</a>
+            </nav>
+
+            <div class="page-header">
+                <div>
+                    <span class="page-kicker">Kho ngữ liệu &amp; Học liệu trực quan</span>
+                    <h1>Quản lý Tác phẩm &amp; Bản đồ SVG</h1>
+                    <p class="page-desc">Thêm mới, chỉnh sửa, lưu trữ tác phẩm và thiết kế mạng lưới nhân vật – sự kiện
+                        tương tác đồng bộ cho học sinh.</p>
+                </div>
+                <button id="vf-wm-add-btn" type="button" class="btn btn-primary">+ Thêm tác phẩm mới</button>
+            </div>
+
+            <!-- Works CRUD Section -->
+            <section class="card" style="margin-bottom:var(--space-8);">
+                <div class="card-header" style="flex-wrap:wrap;">
+                    <h2 class="card-title">Danh sách tác phẩm văn học</h2>
+                    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                        <input id="vf-wm-search" type="search" class="form-control"
+                            placeholder="Tìm tên tác phẩm, tác giả..." style="width:220px;">
+                        <select id="vf-wm-genre-filter" class="form-select" style="width:175px;">
+                            <option value="">Tất cả thể loại</option>
+                        </select>
+                        <select id="vf-wm-status-filter" class="form-select" style="width:165px;">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="published">Đang xuất bản</option>
+                            <option value="archived">Đã lưu trữ</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tác phẩm</th>
+                                <th>Thể loại</th>
+                                <th>Giai đoạn</th>
+                                <th>Số node SVG</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vf-wm-works-body">
+                            <tr>
+                                <td colspan="6">
+                                    <div class="skeleton skeleton-row"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Interactive SVG Node & Relation Builder -->
+            <section id="vf-svg-builder-section" class="card">
+                <div class="card-header" style="flex-wrap:wrap;">
+                    <div>
+                        <h2 class="card-title">Trình dựng Bản đồ Nhân vật &amp; Sự kiện (SVG)</h2>
+                        <span class="form-hint" style="margin:0;">Kéo thả trực tiếp các node trên khung SVG hoặc nhập
+                            tọa độ (x, y) để căn chỉnh.</span>
+                    </div>
+                    <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
+                        <select id="vf-map-work-select" class="form-select" style="min-width:250px;"></select>
+                        <button id="vf-map-add-node-btn" type="button" class="btn btn-secondary btn-sm">+ Thêm node
+                            mới</button>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="svg-builder-grid">
+                        <!-- Left: SVG Live Preview Canvas -->
+                        <div>
+                            <div
+                                style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.6rem;flex-wrap:wrap;">
+                                <div style="display:flex;gap:0.45rem;font-size:0.78rem;font-weight:600;">
+                                    <span style="color:var(--accent-primary);">● Nhân vật</span>
+                                    <span style="color:var(--accent-secondary);">● Sự kiện</span>
+                                    <span style="color:#B45309;">● Chủ đề</span>
+                                </div>
+                                <span id="vf-svg-drag-hint" class="badge badge-info">Khung tọa độ: 800 × 500</span>
+                            </div>
+                            <svg id="vf-teacher-svg" viewBox="0 0 800 500"
+                                style="width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--border-strong);user-select:none;"
+                                aria-label="Khung dựng sơ đồ SVG"></svg>
+                        </div>
+
+                        <!-- Right: Node & Connections Inspector -->
+                        <div
+                            style="background:var(--bg-surface-alt);padding:var(--space-4);border-radius:var(--radius-md);border:1px solid var(--border-subtle);">
+                            <div
+                                style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+                                <h3 id="vf-node-form-title" style="margin:0;font-size:1.05rem;">Thêm node mới</h3>
+                                <button id="vf-node-delete-btn" type="button" class="btn btn-danger btn-sm" hidden>Xóa
+                                    node</button>
+                            </div>
+
+                            <form id="vf-node-form" novalidate>
+                                <input type="hidden" id="nd-id">
+
+                                <div class="form-group" style="margin-bottom:0.65rem;">
+                                    <label class="form-label" for="nd-label">Nhãn hiển thị trên sơ đồ</label>
+                                    <input id="nd-label" type="text" class="form-control"
+                                        placeholder="Ví dụ: Nghệ sĩ Phùng" required>
+                                    <span id="err-nd-label" class="form-error"></span>
+                                </div>
+
+                                <div class="grid grid-3" style="gap:0.5rem;margin-bottom:0.65rem;">
+                                    <div>
+                                        <label class="form-label" for="nd-type">Loại node</label>
+                                        <select id="nd-type" class="form-select">
+                                            <option value="character">Nhân vật</option>
+                                            <option value="event">Sự kiện</option>
+                                            <option value="theme">Chủ đề</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="form-label" for="nd-x">Tọa độ X</label>
+                                        <input id="nd-x" type="number" min="45" max="755" class="form-control"
+                                            value="240">
+                                    </div>
+                                    <div>
+                                        <label class="form-label" for="nd-y">Tọa độ Y</label>
+                                        <input id="nd-y" type="number" min="45" max="445" class="form-control"
+                                            value="220">
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom:0.65rem;">
+                                    <label class="form-label" for="nd-detail">Phân tích ý nghĩa chi tiết</label>
+                                    <textarea id="nd-detail" class="form-textarea" style="min-height:76px;"
+                                        placeholder="Giải thích vai trò của nhân vật / sự kiện này..."></textarea>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom:0.85rem;">
+                                    <label class="form-label" for="nd-quote">Dẫn chứng nguyên văn</label>
+                                    <input id="nd-quote" type="text" class="form-control"
+                                        placeholder="Trích dẫn ngắn trong tác phẩm...">
+                                </div>
+
+                                <button type="submit" class="btn btn-primary" style="width:100%;">Lưu thông tin
+                                    node</button>
+                            </form>
+
+                            <!-- Connections Manager (visible when editing an existing node) -->
+                            <div id="vf-conn-panel"
+                                style="margin-top:var(--space-4);padding-top:var(--space-4);border-top:1px solid var(--border-strong);"
+                                hidden>
+                                <h4 style="font-size:0.92rem;margin-bottom:0.5rem;">Đường nối quan hệ từ node này</h4>
+                                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+                                    <select id="vf-conn-target-select" class="form-select"
+                                        style="flex:1;min-width:130px;"></select>
+                                    <input id="vf-conn-label-input" type="text" class="form-control"
+                                        placeholder="Nhãn quan hệ (vd: Đối đầu)" style="flex:1;min-width:130px;">
+                                    <button id="vf-conn-add-btn" type="button" class="btn btn-secondary btn-sm">+
+                                        Nối</button>
+                                </div>
+                                <div id="vf-conn-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer id="app-footer" class="app-footer"></footer>
+    </div>
+
+    <!-- Create / Edit Work Modal -->
+    <div id="vf-work-modal" class="modal-backdrop" role="dialog" aria-modal="true"
+        aria-labelledby="vf-work-modal-title">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2 id="vf-work-modal-title" class="modal-title">Thêm tác phẩm mới</h2>
+                <button type="button" class="modal-close" data-close-work-modal aria-label="Đóng">&times;</button>
+            </div>
+            <form id="vf-work-form" novalidate>
+                <div class="modal-body">
+                    <input type="hidden" id="wm-work-id">
+                    <div class="grid grid-2" style="gap:var(--space-3);">
+                        <div class="form-group">
+                            <label class="form-label" for="wm-work-title">Tên tác phẩm *</label>
+                            <input id="wm-work-title" type="text" class="form-control"
+                                placeholder="Ví dụ: Hồn Trương Ba, da hàng thịt" required>
+                            <span id="err-wm-title" class="form-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="wm-work-author">Tác giả *</label>
+                            <input id="wm-work-author" type="text" class="form-control"
+                                placeholder="Ví dụ: Lưu Quang Vũ" required>
+                            <span id="err-wm-author" class="form-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2" style="gap:var(--space-3);">
+                        <div class="form-group">
+                            <label class="form-label" for="wm-work-genre">Thể loại *</label>
+                            <select id="wm-work-genre" class="form-select"></select>
+                            <span id="err-wm-genre" class="form-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="wm-work-period">Giai đoạn / Năm sáng tác</label>
+                            <input id="wm-work-period" type="text" class="form-control"
+                                placeholder="Ví dụ: Kịch hiện đại sau 1975 (1984)">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="wm-work-summary">Tóm tắt tác phẩm</label>
+                        <textarea id="wm-work-summary" class="form-textarea" style="min-height:76px;"
+                            placeholder="Tóm lược nội dung chính và giá trị tác phẩm..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="wm-work-theme">Chủ đề tư tưởng</label>
+                        <input id="wm-work-theme" type="text" class="form-control"
+                            placeholder="Tư tưởng cốt lõi mà tác phẩm gửi gắm...">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:0;">
+                        <div
+                            style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
+                            <label class="form-label" for="wm-work-content" style="margin:0;">Trích đoạn ngữ liệu
+                                (HTML)</label>
+                            <div style="display:flex;gap:0.35rem;align-items:center;">
+                                <select id="vf-insert-anchor-select" class="form-select"
+                                    style="width:auto;padding:0.25rem 0.5rem;font-size:0.78rem;"></select>
+                                <button id="vf-insert-anchor-btn" type="button" class="btn btn-outline btn-sm">Gắn thẻ
+                                    node vào chữ bôi đen</button>
+                            </div>
+                        </div>
+                        <textarea id="wm-work-content" class="form-textarea"
+                            style="min-height:130px;font-family:var(--font-serif);"
+                            placeholder="<p>Nhập trích đoạn văn bản tác phẩm...</p>"></textarea>
+                        <span class="form-hint">Bôi đen một cụm từ trong trích đoạn rồi bấm “Gắn thẻ node” để tạo liên
+                            kết 2 chiều với sơ đồ SVG.</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-close-work-modal>Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu tác phẩm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/modules/teacher-manage.js"></script>
+</body>
+
+</html>

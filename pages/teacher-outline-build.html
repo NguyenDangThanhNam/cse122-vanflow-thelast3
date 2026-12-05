@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xây dựng Khung Dàn Ý Mẫu — VănFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .teacher-subnav {
+            display: flex;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-6);
+            padding: var(--space-2);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+        }
+
+        .ob-layout {
+            display: grid;
+            grid-template-columns: 320px minmax(0, 1fr);
+            gap: var(--space-5);
+            align-items: start;
+        }
+
+        .ob-list-item {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .ob-list-item:hover {
+            border-color: var(--border-strong);
+            background: var(--bg-surface-hover);
+        }
+
+        .ob-list-item.is-active {
+            border-color: var(--accent-primary);
+            background: var(--accent-primary-soft);
+        }
+
+        .ob-sec-card {
+            padding: var(--space-4);
+            background: var(--bg-surface-alt);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-3);
+        }
+
+        @media (max-width: 960px) {
+            .ob-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body data-base-path="../" data-page="teacher-outline-build">
+    <div class="app-shell">
+        <header id="app-header" class="app-header"></header>
+
+        <main class="app-main container" data-state-container>
+            <nav class="teacher-subnav" aria-label="Điều hướng phân hệ Giáo viên">
+                <a class="btn btn-ghost btn-sm" href="./teacher-dashboard.html">Tổng quan lớp</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-work-manage.html">Tác phẩm &amp; Sơ đồ SVG</a>
+                <a class="btn btn-primary btn-sm" href="./teacher-outline-build.html">Dàn ý mẫu</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-assignment.html">Giao bài &amp; Theo dõi</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-grading.html">Chấm bài viết</a>
+            </nav>
+
+            <div class="page-header">
+                <div>
+                    <span class="page-kicker">Ngân hàng học liệu nghị luận</span>
+                    <h1>Xây dựng Khung Dàn Ý Mẫu</h1>
+                    <p class="page-desc">Thiết kế hệ thống Mở – Thân – Kết kèm luận cứ và dẫn chứng chuẩn xác làm tài
+                        liệu tham khảo cho học sinh.</p>
+                </div>
+                <button id="vf-ob-new-btn" type="button" class="btn btn-primary">+ Tạo dàn ý mẫu mới</button>
+            </div>
+
+            <div class="ob-layout">
+                <!-- Left: Saved Outlines List -->
+                <aside class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Danh sách dàn ý</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label class="form-label" for="vf-ob-work-filter">Lọc theo tác phẩm</label>
+                            <select id="vf-ob-work-filter" class="form-select">
+                                <option value="">Tất cả tác phẩm</option>
+                            </select>
+                        </div>
+                        <div id="vf-ob-list">
+                            <div class="skeleton skeleton-card"></div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Right: Outline Builder Editor -->
+                <section class="card">
+                    <div class="card-header">
+                        <h2 id="vf-ob-editor-title" class="card-title">Soạn thảo dàn ý mẫu</h2>
+                        <div style="display:flex;gap:0.5rem;">
+                            <button id="vf-ob-delete-btn" type="button" class="btn btn-danger btn-sm" hidden>Xóa dàn
+                                ý</button>
+                            <button id="vf-ob-save-btn" type="button" class="btn btn-primary btn-sm">Lưu dàn ý
+                                mẫu</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="grid grid-2" style="gap:var(--space-3);">
+                            <div class="form-group">
+                                <label class="form-label" for="vf-ob-work-select">Tác phẩm áp dụng *</label>
+                                <select id="vf-ob-work-select" class="form-select"></select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="vf-ob-title">Tên khung dàn ý *</label>
+                                <input id="vf-ob-title" type="text" class="form-control"
+                                    placeholder="Ví dụ: Phân tích sức sống tiềm tàng của Mị">
+                                <span id="err-ob-title" class="form-error"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="vf-ob-topic">Đề văn nghị luận mẫu *</label>
+                            <textarea id="vf-ob-topic" class="form-textarea" style="min-height:76px;"
+                                placeholder="Nhập đề bài nghị luận văn học..."></textarea>
+                            <span id="err-ob-topic" class="form-error"></span>
+                        </div>
+
+                        <hr style="border:none;border-top:1px solid var(--border-subtle);margin:var(--space-5) 0;">
+
+                        <!-- Part 1: Intro -->
+                        <div style="margin-bottom:var(--space-5);">
+                            <div
+                                style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                                <h3 style="margin:0;font-size:1.05rem;color:var(--accent-secondary);">I. Mở bài</h3>
+                                <button type="button" class="btn btn-outline btn-sm" data-ob-add-part="intro">+ Thêm ý
+                                    Mở bài</button>
+                            </div>
+                            <div id="vf-ob-part-intro"></div>
+                        </div>
+
+                        <!-- Part 2: Body -->
+                        <div style="margin-bottom:var(--space-5);">
+                            <div
+                                style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                                <h3 style="margin:0;font-size:1.05rem;color:var(--accent-primary);">II. Thân bài (Luận
+                                    điểm → Luận cứ → Dẫn chứng)</h3>
+                                <button type="button" class="btn btn-outline btn-sm" data-ob-add-part="body">+ Thêm Luận
+                                    điểm</button>
+                            </div>
+                            <div id="vf-ob-part-body"></div>
+                        </div>
+
+                        <!-- Part 3: Conclusion -->
+                        <div>
+                            <div
+                                style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                                <h3 style="margin:0;font-size:1.05rem;color:var(--accent-secondary);">III. Kết bài</h3>
+                                <button type="button" class="btn btn-outline btn-sm" data-ob-add-part="conclusion">+
+                                    Thêm ý Kết bài</button>
+                            </div>
+                            <div id="vf-ob-part-conclusion"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer id="app-footer" class="app-footer"></footer>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/modules/teacher-manage.js"></script>
+</body>
+
+</html>

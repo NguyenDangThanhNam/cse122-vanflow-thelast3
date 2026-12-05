@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ cá nhân — VănFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-base-path="../" data-page="profile">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="app-main container" data-state-container>
+      <div style="max-width:620px;margin:0 auto;">
+        <div class="page-header">
+          <div>
+            <span class="page-kicker">Tài khoản của tôi</span>
+            <h1>Hồ sơ cá nhân</h1>
+          </div>
+          <span id="prof-role-badge" class="badge badge-student">Học sinh</span>
+        </div>
+
+        <section class="card">
+          <div class="card-body">
+            <form id="vf-profile-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="prof-email">Email (không thể đổi)</label>
+                <input id="prof-email" type="email" class="form-control" disabled>
+              </div>
+
+              <div class="grid grid-2" style="gap:var(--space-3);">
+                <div class="form-group">
+                  <label class="form-label" for="prof-name">Họ và tên</label>
+                  <input id="prof-name" type="text" class="form-control" required>
+                  <span id="err-prof-name" class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-class">Lớp học / Tổ bộ môn</label>
+                  <input id="prof-class" type="text" class="form-control" placeholder="12A1">
+                </div>
+              </div>
+
+              <hr style="border:none;border-top:1px solid var(--border-subtle);margin:var(--space-5) 0;">
+
+              <h3 style="font-size:1.05rem;margin-bottom:var(--space-3);">Đổi mật khẩu (tùy chọn)</h3>
+              <div class="grid grid-2" style="gap:var(--space-3);">
+                <div class="form-group">
+                  <label class="form-label" for="prof-new-pass">Mật khẩu mới</label>
+                  <input id="prof-new-pass" type="password" class="form-control" placeholder="Để trống nếu giữ nguyên">
+                  <span id="err-prof-pass" class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-confirm-pass">Xác nhận mật khẩu mới</label>
+                  <input id="prof-confirm-pass" type="password" class="form-control" placeholder="Nhập lại mật khẩu mới">
+                  <span id="err-prof-confirm" class="form-error"></span>
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:flex-end;gap:var(--space-3);margin-top:var(--space-3);">
+                <a class="btn btn-outline" href="./settings.html">Cài đặt hiển thị</a>
+                <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/student-basic.js"></script>
+</body>
+</html>

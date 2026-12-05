@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chấm bài viết &amp; Rubric — VănFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .teacher-subnav {
+            display: flex;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-6);
+            padding: var(--space-2);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+        }
+
+        .grading-workspace {
+            display: grid;
+            grid-template-columns: 300px minmax(0, 1.35fr) 370px;
+            gap: var(--space-5);
+            align-items: start;
+        }
+
+        .sub-queue-list {
+            max-height: 620px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .sub-queue-item {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .sub-queue-item:hover {
+            border-color: var(--border-strong);
+            background: var(--bg-surface-hover);
+        }
+
+        .sub-queue-item.is-active {
+            border-color: var(--accent-primary);
+            background: var(--accent-primary-soft);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .essay-reader-sheet {
+            padding: var(--space-6);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            font-family: var(--font-serif);
+            font-size: 1.08rem;
+            line-height: 1.85;
+            color: var(--text-primary);
+            white-space: pre-wrap;
+            max-height: 640px;
+            overflow-y: auto;
+        }
+
+        .essay-reader-sheet mark.repeat-warn {
+            background: var(--status-warning-bg);
+            color: var(--status-warning);
+            padding: 0.05rem 0.25rem;
+            border-radius: 4px;
+            border-bottom: 1px dashed var(--status-warning);
+        }
+
+        .rubric-row {
+            padding: 0.75rem;
+            background: var(--bg-surface-alt);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            margin-bottom: 0.65rem;
+        }
+
+        .rubric-row-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .quick-tag-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .quick-tag-btn {
+            padding: 0.35rem 0.68rem;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .quick-tag-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .quick-tag-btn.is-active {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: #FFFFFF;
+        }
+
+        .ai2-box {
+            margin-top: var(--space-4);
+            padding: var(--space-4);
+            background: var(--bg-surface-alt);
+            border: 1px solid var(--accent-secondary);
+            border-radius: var(--radius-md);
+        }
+
+        .ai2-pipeline-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.25rem;
+            margin: 0.6rem 0;
+            font-size: 0.68rem;
+            text-align: center;
+        }
+
+        .ai2-step {
+            padding: 0.25rem 0.2rem;
+            border-radius: var(--radius-sm);
+            background: var(--bg-inset);
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .ai2-step.is-done {
+            background: var(--accent-secondary-soft);
+            color: var(--accent-secondary);
+        }
+
+        .ai2-step.is-running {
+            background: var(--status-info-bg);
+            color: var(--status-info);
+        }
+
+        @media (max-width: 1200px) {
+            .grading-workspace {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .sub-queue-list {
+                max-height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body data-base-path="../" data-page="teacher-grading">
+    <div class="app-shell">
+        <header id="app-header" class="app-header"></header>
+
+        <main class="app-main container" data-state-container>
+            <nav class="teacher-subnav" aria-label="Điều hướng phân hệ Giáo viên">
+                <a class="btn btn-ghost btn-sm" href="./teacher-dashboard.html">Tổng quan lớp</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-work-manage.html">Tác phẩm &amp; Sơ đồ SVG</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-outline-build.html">Dàn ý mẫu</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-assignment.html">Giao bài &amp; Theo dõi</a>
+                <a class="btn btn-primary btn-sm" href="./teacher-grading.html">Chấm bài viết</a>
+            </nav>
+
+            <div class="page-header">
+                <div>
+                    <span class="page-kicker">Đánh giá năng lực nghị luận &amp; Trợ lý AI-2</span>
+                    <h1>Chấm Bài Viết theo Rubric 3 Tiêu Chí</h1>
+                    <p class="page-desc">Đọc bài làm học sinh, đối chiếu gợi ý phân tích sơ bộ từ AI-2 và công bố điểm
+                        số cùng nhận xét chi tiết.</p>
+                </div>
+                <div id="vf-tg-ai-status-pill"></div>
+            </div>
+
+            <div class="grading-workspace">
+                <!-- LEFT COLUMN: Submissions List + Filters -->
+                <aside class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Danh sách bài nộp</h2>
+                        <span id="vf-tg-list-count" class="badge badge-info">0</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group" style="margin-bottom:0.6rem;">
+                            <label class="form-label" for="vf-tg-task-filter" style="font-size:0.78rem;">Lọc theo đề
+                                bài</label>
+                            <select id="vf-tg-task-filter" class="form-select">
+                                <option value="">Tất cả đề bài</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0.6rem;">
+                            <label class="form-label" for="vf-tg-status-filter" style="font-size:0.78rem;">Trạng thái
+                                chấm</label>
+                            <select id="vf-tg-status-filter" class="form-select">
+                                <option value="all">Tất cả (Chờ chấm &amp; Đã chấm)</option>
+                                <option value="submitted">Chờ chấm</option>
+                                <option value="graded">Đã chấm</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0.75rem;">
+                            <input id="vf-tg-search" type="search" class="form-control"
+                                placeholder="Tìm tên học sinh, lớp...">
+                        </div>
+
+                        <div id="vf-tg-sub-list" class="sub-queue-list">
+                            <div class="skeleton skeleton-card"></div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- MIDDLE COLUMN: Student Essay Viewer -->
+                <section class="card">
+                    <div class="card-header" style="flex-wrap:wrap;">
+                        <div>
+                            <h2 id="vf-tg-essay-title" class="card-title">Chọn một bài nộp để chấm</h2>
+                            <div id="vf-tg-essay-meta"
+                                style="font-size:0.8rem;color:var(--text-muted);margin-top:0.2rem;">—</div>
+                        </div>
+                        <div style="display:flex;gap:0.4rem;align-items:center;">
+                            <span id="vf-tg-essay-badge" class="badge badge-empty">Chưa chọn</span>
+                            <button id="vf-tg-toggle-prompt-btn" type="button" class="btn btn-outline btn-sm">Xem đề
+                                bài</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="vf-tg-prompt-box"
+                            style="display:none;padding:0.85rem;margin-bottom:var(--space-4);background:var(--bg-surface-alt);border-left:3px solid var(--accent-secondary);border-radius:var(--radius-sm);font-size:0.88rem;">
+                        </div>
+                        <div id="vf-tg-essay-body" class="essay-reader-sheet">
+                            Vui lòng chọn bài viết của học sinh ở cột bên trái để bắt đầu đọc và chấm điểm.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RIGHT COLUMN: Rubric + Quick Tags + AI-2 Assistant -->
+                <aside class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Phiếu chấm Rubric</h2>
+                        <div style="text-align:right;">
+                            <span style="font-size:0.72rem;color:var(--text-muted);display:block;">TỔNG ĐIỂM</span>
+                            <strong id="vf-tg-total-score"
+                                style="font-family:var(--font-serif);font-size:1.35rem;color:var(--accent-primary);">0.00
+                                / 10</strong>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <form id="vf-tg-rubric-form" novalidate>
+                            <!-- Criterion 1 -->
+                            <div class="rubric-row">
+                                <div class="rubric-row-head">
+                                    <label class="form-label" for="rb-content" style="margin:0;font-size:0.84rem;">1.
+                                        Nội dung &amp; Lập luận</label>
+                                    <span class="badge badge-info">Tối đa 4.0</span>
+                                </div>
+                                <input id="rb-content" type="number" step="0.25" min="0" max="4" class="form-control"
+                                    placeholder="0.00 - 4.00">
+                                <span id="err-rb-content" class="form-error"></span>
+                            </div>
+
+                            <!-- Criterion 2 -->
+                            <div class="rubric-row">
+                                <div class="rubric-row-head">
+                                    <label class="form-label" for="rb-structure" style="margin:0;font-size:0.84rem;">2.
+                                        Kết cấu &amp; Mạch lạc</label>
+                                    <span class="badge badge-info">Tối đa 3.0</span>
+                                </div>
+                                <input id="rb-structure" type="number" step="0.25" min="0" max="3" class="form-control"
+                                    placeholder="0.00 - 3.00">
+                                <span id="err-rb-structure" class="form-error"></span>
+                            </div>
+
+                            <!-- Criterion 3 -->
+                            <div class="rubric-row">
+                                <div class="rubric-row-head">
+                                    <label class="form-label" for="rb-expression" style="margin:0;font-size:0.84rem;">3.
+                                        Diễn đạt &amp; Sáng tạo</label>
+                                    <span class="badge badge-info">Tối đa 3.0</span>
+                                </div>
+                                <input id="rb-expression" type="number" step="0.25" min="0" max="3" class="form-control"
+                                    placeholder="0.00 - 3.00">
+                                <span id="err-rb-expression" class="form-error"></span>
+                            </div>
+
+                            <!-- Quick Tags -->
+                            <div class="form-group" style="margin-top:var(--space-4);">
+                                <label class="form-label" style="font-size:0.84rem;">Nhãn nhận xét nhanh (Quick
+                                    Tags)</label>
+                                <div id="vf-tg-quick-tags" class="quick-tag-grid">
+                                    <button type="button" class="quick-tag-btn" data-qtag="Dẫn chứng đắt">Dẫn chứng
+                                        đắt</button>
+                                    <button type="button" class="quick-tag-btn" data-qtag="Lập luận chặt">Lập luận
+                                        chặt</button>
+                                    <button type="button" class="quick-tag-btn" data-qtag="Diễn đạt lủng củng">Diễn đạt
+                                        lủng củng</button>
+                                    <button type="button" class="quick-tag-btn" data-qtag="Thiếu dẫn chứng">Thiếu dẫn
+                                        chứng</button>
+                                </div>
+                            </div>
+
+                            <!-- Detailed Teacher Comment -->
+                            <div class="form-group">
+                                <label class="form-label" for="tg-feedback" style="font-size:0.84rem;">Nhận xét chi tiết
+                                    của Giáo viên</label>
+                                <textarea id="tg-feedback" class="form-textarea" style="min-height:92px;"
+                                    placeholder="Ghi nhận điểm sáng, chỉ ra chỗ cần khắc phục về lập luận hoặc diễn đạt..."></textarea>
+                            </div>
+
+                            <button id="vf-tg-publish-btn" type="submit" class="btn btn-primary" style="width:100%;">Lưu
+                                &amp; Công bố điểm</button>
+                        </form>
+
+                        <!-- AI-2 Preliminary Grading Assistant -->
+                        <div class="ai2-box">
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
+                                <strong style="font-size:0.88rem;color:var(--accent-secondary);">AI Chấm sơ bộ
+                                    (AI-2)</strong>
+                                <button id="vf-ai2-run-btn" type="button" class="btn btn-secondary btn-sm">Chạy
+                                    AI-2</button>
+                            </div>
+
+                            <div class="ai2-pipeline-steps" aria-label="Quy trình xử lý AI-2">
+                                <div id="ai2-step-1" class="ai2-step">1. Input</div>
+                                <div id="ai2-step-2" class="ai2-step">2. Xử lý</div>
+                                <div id="ai2-step-3" class="ai2-step">3. Kết quả</div>
+                                <div id="ai2-step-4" class="ai2-step">4. Giải thích</div>
+                            </div>
+
+                            <div id="vf-ai2-output" style="font-size:0.82rem;color:var(--text-secondary);">
+                                Bấm <strong>“Chạy AI-2”</strong> để phân tích độ dài, phát hiện lỗi lặp từ và nhận đề
+                                xuất điểm 3 tiêu chí kèm giải thích.
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <footer id="app-footer" class="app-footer"></footer>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/modules/teacher-grading.js"></script>
+</body>
+
+</html>

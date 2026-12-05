@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập — VănFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body data-base-path="../" data-page="login">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="app-main container" data-state-container>
+      <div class="grid grid-2" style="max-width:920px;margin:0 auto;align-items:start;">
+        <!-- Login Form -->
+        <section class="card">
+          <div class="card-header">
+            <h1 class="card-title" style="font-size:1.45rem;">Đăng nhập hệ thống</h1>
+            <span class="badge badge-info">VănFlow</span>
+          </div>
+          <div class="card-body">
+            <div id="vf-login-alert"
+              style="display:none;padding:0.65rem 0.85rem;border-radius:var(--radius-md);margin-bottom:var(--space-4);background:var(--status-danger-bg);color:var(--status-danger);border:1px solid var(--status-danger);font-size:var(--text-sm);font-weight:500;"
+              role="alert"></div>
+            <form id="vf-login-form">
+              <div class="form-group">
+                <label class="form-label" for="login-email">Email</label>
+                <input id="login-email" type="email" class="form-control" placeholder="anh.pham@vanflow.edu.vn"
+                  required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="login-password">Mật khẩu</label>
+                <input id="login-password" type="password" class="form-control" placeholder="••••••" required>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-4);">
+                <a href="./forgot-password.html" style="font-size:0.85rem;">Quên mật khẩu?</a>
+                <a href="./register.html" style="font-size:0.85rem;">Tạo tài khoản mới</a>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Đăng nhập</button>
+            </form>
+          </div>
+          <div class="card-footer">
+            <span class="form-hint" style="margin:0;">Mật khẩu mẫu mặc định: <code>123456</code> • Tài khoản bị khóa
+              (<code>kiet.ngo@vanflow.edu.vn</code>) sẽ bị chặn.</span>
+          </div>
+        </section>
+
+        <!-- 1-Click Quick Login -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Đăng nhập nhanh 1-click trải nghiệm</h2>
+            <span class="badge badge-active">Demo</span>
+          </div>
+          <div class="card-body">
+            <p class="page-desc" style="margin-bottom:var(--space-4);">
+              Chọn nhanh một trong 4 vai trò dưới đây để kiểm thử phân quyền và giao diện tương ứng:
+            </p>
+            <div class="grid" style="gap:var(--space-3);">
+              <button type="button" class="btn btn-outline" data-quick-login="guest"
+                style="justify-content:space-between;">
+                <span>Khách (Visitor)</span>
+                <span class="badge badge-guest">Xem &amp; Đọc thử</span>
+              </button>
+              <button type="button" class="btn btn-outline" data-quick-login="student"
+                style="justify-content:space-between;">
+                <span>Học sinh (Phạm Ngọc Bảo Anh)</span>
+                <span class="badge badge-student">Student</span>
+              </button>
+              <button type="button" class="btn btn-outline" data-quick-login="teacher"
+                style="justify-content:space-between;">
+                <span>Giáo viên (Cô Trần Thị Thanh Mai)</span>
+                <span class="badge badge-teacher">Teacher</span>
+              </button>
+              <button type="button" class="btn btn-outline" data-quick-login="admin"
+                style="justify-content:space-between;">
+                <span>Quản trị viên (Nguyễn Minh Quân)</span>
+                <span class="badge badge-admin">Admin</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/visitor-auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng điều khiển Giáo viên — VănFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .teacher-subnav {
+            display: flex;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-6);
+            padding: var(--space-2);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-inset);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-top: 0.3rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-secondary);
+            border-radius: var(--radius-full);
+        }
+    </style>
+</head>
+
+<body data-base-path="../" data-page="teacher-dashboard">
+    <div class="app-shell">
+        <header id="app-header" class="app-header"></header>
+
+        <main class="app-main container" data-state-container>
+            <nav class="teacher-subnav" aria-label="Điều hướng phân hệ Giáo viên">
+                <a class="btn btn-primary btn-sm" href="./teacher-dashboard.html">Tổng quan lớp</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-work-manage.html">Tác phẩm &amp; Sơ đồ SVG</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-outline-build.html">Dàn ý mẫu</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-assignment.html">Giao bài &amp; Theo dõi</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-grading.html">Chấm bài viết</a>
+            </nav>
+
+            <div class="page-header">
+                <div>
+                    <span class="page-kicker">Không gian giảng dạy</span>
+                    <h1>Bảng điều khiển Giáo viên</h1>
+                    <p id="vf-td-subtitle" class="page-desc">Tổng hợp tình hình học tập, tiến độ nộp bài và danh sách
+                        bài nghị luận chờ chấm.</p>
+                </div>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                    <a class="btn btn-outline" href="./teacher-work-manage.html">+ Thêm tác phẩm / SVG</a>
+                    <a class="btn btn-primary" href="./teacher-assignment.html">+ Giao bài tập mới</a>
+                </div>
+            </div>
+
+            <!-- 4 Overview Stats -->
+            <section id="vf-td-stats" class="grid grid-4" style="margin-bottom:var(--space-6);">
+                <div class="skeleton skeleton-card"></div>
+                <div class="skeleton skeleton-card"></div>
+                <div class="skeleton skeleton-card"></div>
+                <div class="skeleton skeleton-card"></div>
+            </section>
+
+            <div class="grid grid-2" style="align-items:start;">
+                <!-- Pending Submissions to Grade -->
+                <section class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Bài nộp mới nhất cần chấm</h2>
+                        <span id="vf-td-pending-count" class="badge badge-submitted">0 bài chờ chấm</span>
+                    </div>
+                    <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Học sinh</th>
+                                    <th>Đề bài</th>
+                                    <th>Số từ / Nộp lúc</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vf-td-pending-body">
+                                <tr>
+                                    <td colspan="4">
+                                        <div class="skeleton skeleton-row"></div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Submission Progress by Task -->
+                <section class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Tiến độ nộp bài theo từng đề</h2>
+                        <a class="btn btn-ghost btn-sm" href="./teacher-assignment.html">Chi tiết lớp &rarr;</a>
+                    </div>
+                    <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Đề bài / Lớp</th>
+                                    <th>Hạn nộp</th>
+                                    <th>Tỷ lệ hoàn thành</th>
+                                    <th>Điểm TB</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vf-td-progress-body">
+                                <tr>
+                                    <td colspan="4">
+                                        <div class="skeleton skeleton-row"></div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer id="app-footer" class="app-footer"></footer>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/modules/teacher-manage.js"></script>
+</body>
+
+</html>
