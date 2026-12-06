@@ -68,7 +68,7 @@ Vai trò Quản trị viên (Phụ trách: SV1 - Nguyễn Đăng Thành Nam)
 
 
 
-Vai trò Học sinh (Phụ trách: SV2 - \[Hoàng Gia Lương])
+Vai trò Học sinh (Phụ trách: Bùi Thành Đạt)
 
 7\. Dashboard Học sinh
 
@@ -112,7 +112,7 @@ Vai trò Học sinh (Phụ trách: SV2 - \[Hoàng Gia Lương])
 
 
 
-Vai trò Giáo viên (Phụ trách: SV3 - \[Bùi Thành Đạt])
+Vai trò Giáo viên (Phụ trách: Hoàng Gia Lương)
 
 12\. Dashboard Giáo viên
 

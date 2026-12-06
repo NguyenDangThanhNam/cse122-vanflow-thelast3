@@ -30,7 +30,7 @@ Quy tắc lát cắt dọc: Mỗi thành viên tự hoàn thiện trọn vẹn l
 
 
 
-2\. THÀNH VIÊN 2: \[HOÀNG GIA LƯƠNG]
+2\. THÀNH VIÊN 2: HOÀNG GIA LƯƠNG (Vai trò Giáo viên)
 
 \- Vai trò phụ trách: Học sinh (5 màn hình chính).
 
@@ -50,7 +50,7 @@ Quy tắc lát cắt dọc: Mỗi thành viên tự hoàn thiện trọn vẹn l
 
 
 
-3\. THÀNH VIÊN 3: \[BÙI THÀNH ĐẠT]
+3\. THÀNH VIÊN 3: BÙI THÀNH ĐẠT (Vai trò Học sinh)
 
 \- Vai trò phụ trách: Giáo viên (5 màn hình chính).
 
