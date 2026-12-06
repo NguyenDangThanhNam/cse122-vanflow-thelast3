@@ -1474,6 +1474,86 @@
     );
   }
 
+  async function buildUserAccountContext() {
+    const auth = global.VanFlowAuth;
+    const api = global.VanFlowAPI;
+    const user = auth && typeof auth.getCurrentUser === 'function' ? auth.getCurrentUser() : null;
+    if (!user) {
+      return 'Dữ liệu tài khoản đang đăng nhập:\n- Vai trò: Khách (chưa đăng nhập).';
+    }
+
+    const safeAll = async function (col) {
+      try {
+        return api && typeof api.getAll === 'function' ? await api.getAll(col) : [];
+      } catch (_) {
+        return [];
+      }
+    };
+
+    const role = String(user.role || 'student').toLowerCase();
+    const classCodes = Array.isArray(user.classCodes) ? user.classCodes : [];
+    const lines = [
+      'Dữ liệu tài khoản đang đăng nhập (cập nhật thời gian thực):',
+      '- Họ tên: ' + (user.name || user.username || 'Người dùng'),
+      '- Email: ' + (user.email || 'Chưa cập nhật'),
+      '- Vai trò: ' + (role === 'admin' ? 'Quản trị viên (Admin)' : role === 'teacher' ? 'Giáo viên' : 'Học sinh'),
+      '- Mã lớp tham gia / phụ trách: ' + (classCodes.length ? classCodes.join(', ') : 'Chưa tham gia lớp nào')
+    ];
+
+    const [assignments, submissions, outlines, quizResults] = await Promise.all([
+      safeAll('assignments'),
+      safeAll('submissions'),
+      safeAll('outlines'),
+      safeAll('quizResults')
+    ]);
+
+    if (role === 'student') {
+      const myAssigns = assignments.filter(function (a) {
+        const code = a.classCode || a.classId || '';
+        return !code || classCodes.includes(code);
+      });
+      const mySubs = submissions.filter(function (s) {
+        return s.studentId === user.id || s.userId === user.id || (user.email && s.studentEmail === user.email);
+      });
+      const myOutlines = outlines.filter(function (o) {
+        return o.studentId === user.id || o.userId === user.id;
+      });
+      const myQuizzes = quizResults.filter(function (q) {
+        return q.studentId === user.id || q.userId === user.id;
+      });
+
+      lines.push('- Bài tập được giao (' + myAssigns.length + '):');
+      if (myAssigns.length === 0) {
+        lines.push('  + Hiện chưa có bài tập nào được giao.');
+      } else {
+        myAssigns.slice(0, 10).forEach(function (a) {
+          const sub = mySubs.find(function (s) { return s.assignmentId === a.id; });
+          const status = sub
+            ? (sub.score !== undefined && sub.score !== null ? 'Đã chấm (' + sub.score + '/10)' : 'Đã nộp, chờ chấm')
+            : 'Chưa nộp';
+          lines.push('  + ' + (a.title || 'Bài tập') + ' | Lớp: ' + (a.classCode || 'Chung') + ' | Hạn: ' + (a.dueDate || 'Không giới hạn') + ' | Trạng thái: ' + status);
+        });
+      }
+      lines.push('- Số dàn ý đã lập: ' + myOutlines.length);
+      lines.push('- Số bài Quiz đã làm: ' + myQuizzes.length);
+    } else if (role === 'teacher') {
+      const myAssigns = assignments.filter(function (a) {
+        return a.teacherId === user.id || classCodes.includes(a.classCode || '');
+      });
+      const pendingSubs = submissions.filter(function (s) {
+        return s.score === undefined || s.score === null;
+      });
+      lines.push('- Số đề bài đã giao: ' + myAssigns.length);
+      lines.push('- Số bài nộp đang chờ chấm: ' + pendingSubs.length);
+    } else if (role === 'admin') {
+      const users = await safeAll('users');
+      lines.push('- Tổng tài khoản hệ thống: ' + users.length);
+      lines.push('- Tổng đề bài tập: ' + assignments.length + ' | Tổng bài nộp: ' + submissions.length);
+    }
+
+    return lines.join('\n');
+  }
+
   async function askLiteratureAI(userMessage, onStreamToken) {
     const mode = getSelectedAIMode();
     const norm = normalizeVietnamese(userMessage);
@@ -1491,6 +1571,7 @@
         const puter = await ensurePuterSDK();
         const rag = await findRelevantLiteratureData(userMessage);
         const pageCtx = detectActivePageLiteraryContext();
+        const userCtx = await buildUserAccountContext();
 
         let ragText = '';
         if (rag.works.length > 0) {
@@ -1501,7 +1582,9 @@
 
         const systemInstruction =
           'Bạn là Trợ lý AI Ngữ văn THPT trên nền tảng VănFlow. ' +
-          'Trả lời bằng tiếng Việt tự nhiên, mạch lạc, đúng kiến thức Ngữ văn Việt Nam, trình bày rõ ý bằng gạch đầu dòng. Tuyệt đối không bịa đặt.' +
+          'Trả lời bằng tiếng Việt tự nhiên, mạch lạc, đúng kiến thức Ngữ văn Việt Nam, trình bày rõ ý bằng gạch đầu dòng. ' +
+          'Khi người dùng hỏi về thông tin cá nhân, lớp học, bài tập, hạn nộp, dàn ý hoặc điểm số của họ, hãy trả lời chính xác dựa trên Dữ liệu tài khoản đang đăng nhập bên dưới. Tuyệt đối không bịa đặt.' +
+          '\n\n' + userCtx +
           ragText +
           (pageCtx ? '\nNgữ cảnh bài đang mở:\n' + pageCtx : '');
 
