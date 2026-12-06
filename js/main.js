@@ -5,13 +5,13 @@
   'use strict';
 
   const THEME_STORAGE_KEY = 'vanflow_theme';
+  const SIDEBAR_COLLAPSED_KEY = 'vanflow_sidebar_collapsed';
   const READ_NOTIFS_STORAGE_KEY = 'vanflow_read_notifications';
   const NOTIF_PREFS_STORAGE_KEY = 'vanflow_notif_prefs';
-  const LOCAL_AI_MODEL_STORAGE_KEY = 'vanflow_local_llm_model';
   let currentPageState = 'normal';
   let originalContentHtml = null;
 
-const SIDEBAR_GROUPS_BY_ROLE = {
+  const SIDEBAR_GROUPS_BY_ROLE = {
     student: [
       {
         heading: 'Học tập & Rèn luyện',
@@ -141,10 +141,10 @@ const SIDEBAR_GROUPS_BY_ROLE = {
     if (isNaN(d.getTime())) return String(isoStr);
     return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
   }
+
   function parseDeadlineMs(deadlineStr) {
     if (!deadlineStr) return NaN;
     const raw = String(deadlineStr).trim();
-    // Nếu dữ liệu cũ chỉ có YYYY-MM-DD (chưa có giờ phút) thì mặc định cuối ngày 23:59:59
     if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
       return new Date(raw + 'T23:59:59').getTime();
     }
@@ -450,7 +450,7 @@ const SIDEBAR_GROUPS_BY_ROLE = {
           isEnrolledInTaskClass = targets.indexOf('ALL') !== -1 || targets.indexOf(studentClassName) !== -1;
         }
 
-       if (isEnrolledInTaskClass) {
+        if (isEnrolledInTaskClass) {
           const isExam = t.taskType === 'midterm' || t.taskType === 'final';
           const examPrefix = t.taskType === 'midterm' ? '[Kiểm tra Giữa kì] ' : (t.taskType === 'final' ? '[Kiểm tra Cuối kì] ' : 'Bài tập lớp ' + t.classTarget + ': ');
           pushUnique({
@@ -714,7 +714,7 @@ const SIDEBAR_GROUPS_BY_ROLE = {
       tasks.forEach(function (t) {
         if (t.status !== 'open') return;
         const dlMs = parseDeadlineMs(t.deadline);
-        if (!isNaN(dlMs) && dlMs <= nowMs) return; // Quá hạn thì không đếm badge đang mở nữa
+        if (!isNaN(dlMs) && dlMs <= nowMs) return;
 
         const taskCodes = String(t.classCode || '').split(',').map(function (s) { return s.trim().toUpperCase(); }).filter(Boolean);
         const matched = taskCodes.length > 0
@@ -755,8 +755,34 @@ const SIDEBAR_GROUPS_BY_ROLE = {
   }
 
   /* ------------------------------------------------------------------------
-     Render Full-Height Left Sidebar
+     Render Full-Height Left Sidebar (Style 1: Desktop Collapse + Mobile Drawer)
      ------------------------------------------------------------------------ */
+  function isSidebarCollapsedStored() {
+    try {
+      return global.localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === '1';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function syncSidebarResponsiveState() {
+    const sidebar = document.getElementById('vf-left-sidebar');
+    const backdrop = document.getElementById('vf-left-backdrop');
+    const toggleBtn = document.getElementById('vf-sidebar-toggle');
+    if (!sidebar) return;
+
+    if (global.innerWidth > 960) {
+      sidebar.classList.remove('is-open');
+      if (backdrop) backdrop.classList.remove('is-open');
+      const collapsed = isSidebarCollapsedStored();
+      document.body.classList.toggle('is-sidebar-collapsed', collapsed);
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+    } else {
+      document.body.classList.remove('is-sidebar-collapsed');
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(sidebar.classList.contains('is-open')));
+    }
+  }
+
   function renderLeftSidebar(updates, currentVersion, badges) {
     const currentFile = getCurrentFileName();
     const isAuthOnlyPage = AUTH_ONLY_PAGES.indexOf(currentFile) !== -1;
@@ -770,7 +796,7 @@ const SIDEBAR_GROUPS_BY_ROLE = {
 
     const existingSidebar = document.getElementById('vf-left-sidebar');
     if (isAuthOnlyPage || !user) {
-      document.body.classList.remove('has-left-sidebar');
+      document.body.classList.remove('has-left-sidebar', 'is-sidebar-collapsed');
       if (existingSidebar) existingSidebar.remove();
       return;
     }
@@ -791,7 +817,7 @@ const SIDEBAR_GROUPS_BY_ROLE = {
       backdrop = document.createElement('div');
       backdrop.id = 'vf-left-backdrop';
       backdrop.className = 'vf-left-backdrop';
-      backdrop.addEventListener('click', toggleMobileSidebar);
+      backdrop.addEventListener('click', toggleSidebar);
       document.body.appendChild(backdrop);
     }
 
@@ -840,6 +866,8 @@ const SIDEBAR_GROUPS_BY_ROLE = {
         '</div>' +
       '</div>';
 
+    syncSidebarResponsiveState();
+
     const verBtn = document.getElementById('vf-sidebar-version');
     if (verBtn) {
       verBtn.addEventListener('click', function () {
@@ -875,7 +903,7 @@ const SIDEBAR_GROUPS_BY_ROLE = {
     const unreadCount = data.badges.unreadNotifs;
 
     const leftBrandOrMenuHtml = hasLeftSidebar
-      ? '<button type="button" class="btn btn-outline btn-icon mobile-menu-btn" id="vf-sidebar-toggle" aria-label="Mở menu bên">&#9776;</button>'
+      ? '<button type="button" class="btn btn-outline btn-icon mobile-menu-btn" id="vf-sidebar-toggle" aria-label="Đóng hoặc mở thanh điều hướng" title="Đóng/mở thanh điều hướng">&#9776;</button>'
       : '<a class="brand-logo" href="' + escapeHtml(resolveUrl('pages/login.html')) + '">' +
           '<span class="brand-mark">V</span>' +
           '<span>VănFlow<span class="brand-subtitle">Ngữ văn THPT <button type="button" class="version-pill" id="vf-header-version">' + escapeHtml(currentVersion) + '</button></span></span>' +
@@ -1062,7 +1090,8 @@ const SIDEBAR_GROUPS_BY_ROLE = {
 
     const sidebarToggle = document.getElementById('vf-sidebar-toggle');
     if (sidebarToggle) {
-      sidebarToggle.addEventListener('click', toggleMobileSidebar);
+      sidebarToggle.addEventListener('click', toggleSidebar);
+      syncSidebarResponsiveState();
     }
   }
 
@@ -1168,16 +1197,21 @@ const SIDEBAR_GROUPS_BY_ROLE = {
     const footerHost = document.getElementById('app-footer') || document.querySelector('footer.app-footer');
     if (!footerHost) return;
 
+    const auth = global.VanFlowAuth;
+    const user = auth ? auth.getCurrentUser() : null;
+    const isAuthOnlyPage = AUTH_ONLY_PAGES.indexOf(getCurrentFileName()) !== -1;
+    const showFooterAI = Boolean(user) && !isAuthOnlyPage;
+
     const mode = global.VanFlowAPI ? global.VanFlowAPI.getMode() : 'local-storage';
     const modeLabel = mode === 'json-server' ? 'JSON Server (localhost:3000)' : 'LocalStorage (Offline Ready)';
-    const role = global.VanFlowAuth ? global.VanFlowAuth.getRoleLabel() : 'Khách';
+    const role = auth ? auth.getRoleLabel() : 'Khách';
 
     footerHost.className = 'app-footer';
     footerHost.innerHTML =
       '<div class="container footer-inner">' +
         '<div><strong>VănFlow</strong> — Nền tảng hỗ trợ dạy và học Ngữ văn THPT (CSE122)</div>' +
         '<div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">' +
-          '<button type="button" class="btn btn-secondary btn-sm" id="vf-footer-ai-btn">&#10024; Trợ lý AI Ngữ văn</button>' +
+          (showFooterAI ? '<button type="button" class="btn btn-secondary btn-sm" id="vf-footer-ai-btn">&#10024; Trợ lý AI Ngữ văn</button>' : '') +
           '<span class="badge badge-info">Dữ liệu: ' + escapeHtml(modeLabel) + '</span>' +
           '<span class="badge badge-empty">Vai trò: ' + escapeHtml(role) + '</span>' +
         '</div>' +
@@ -1187,15 +1221,31 @@ const SIDEBAR_GROUPS_BY_ROLE = {
     if (aiBtn) aiBtn.addEventListener('click', toggleAIDrawer);
   }
 
-  function toggleMobileSidebar() {
+  function toggleSidebar() {
     const sidebar = document.getElementById('vf-left-sidebar');
     const backdrop = document.getElementById('vf-left-backdrop');
+    const toggleBtn = document.getElementById('vf-sidebar-toggle');
     if (!sidebar) return;
-    sidebar.classList.toggle('is-open');
-    if (backdrop) backdrop.classList.toggle('is-open');
+
+    if (global.innerWidth > 960) {
+      const nextCollapsed = document.body.classList.toggle('is-sidebar-collapsed');
+      try {
+        global.localStorage.setItem(SIDEBAR_COLLAPSED_KEY, nextCollapsed ? '1' : '0');
+      } catch (_) {}
+      sidebar.classList.remove('is-open');
+      if (backdrop) backdrop.classList.remove('is-open');
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(!nextCollapsed));
+    } else {
+      document.body.classList.remove('is-sidebar-collapsed');
+      const nextOpen = sidebar.classList.toggle('is-open');
+      if (backdrop) backdrop.classList.toggle('is-open', nextOpen);
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(nextOpen));
+    }
   }
 
-/* ------------------------------------------------------------------------
+  global.addEventListener('resize', syncSidebarResponsiveState);
+
+  /* ------------------------------------------------------------------------
      Literature AI Assistant (Gemini via Puter.js + Instant DB RAG Engine)
      ------------------------------------------------------------------------ */
   const AI_MODE_STORAGE_KEY = 'vanflow_ai_mode';
@@ -1345,7 +1395,6 @@ const SIDEBAR_GROUPS_BY_ROLE = {
       : null;
     const userName = currentUser && currentUser.name ? currentUser.name : 'bạn';
 
-    // 1. Chào hỏi / Xã giao (tuyệt đối không để model tự bịa)
     if (/^(xin chao|chao|hello|hi|hey|alo|chao ban|chao ad|chao tro ly)[!.?\s]*$/.test(norm)) {
       return (
         'Chào ' + userName + '! Mình có thể hỗ trợ ngay các việc sau:\n' +
@@ -1363,7 +1412,6 @@ const SIDEBAR_GROUPS_BY_ROLE = {
       );
     }
 
-    // 2. Mẹo mở bài / kết bài
     if (norm.indexOf('mo bai') !== -1) {
       return (
         '2 mẫu Mở bài gián tiếp dễ áp dụng cho mọi đề Nghị luận văn học:\n\n' +
@@ -1374,7 +1422,6 @@ const SIDEBAR_GROUPS_BY_ROLE = {
       );
     }
 
-    // 3. Mẹo câu hỏi biện pháp tu từ
     if (norm.indexOf('tu tu') !== -1 || norm.indexOf('doc hieu') !== -1) {
       return (
         'Công thức 3 bước ăn trọn điểm câu hỏi Biện pháp tu từ (Đọc hiểu):\n\n' +
@@ -1384,7 +1431,6 @@ const SIDEBAR_GROUPS_BY_ROLE = {
       );
     }
 
-    // 4. Phân tích chuyên sâu nhân vật Mị (nếu hỏi trực tiếp)
     if (norm.indexOf('mi') !== -1 && (norm.indexOf('mua xuan') !== -1 || norm.indexOf('tam ly') !== -1 || norm.indexOf('vo chong a phu') !== -1)) {
       return (
         'Dàn ý phân tích diễn biến tâm lý nhân vật Mị trong đêm tình mùa xuân ("Vợ chồng A Phủ" — Tô Hoài):\n\n' +
@@ -1401,7 +1447,6 @@ const SIDEBAR_GROUPS_BY_ROLE = {
       );
     }
 
-    // 5. Tra cứu dữ liệu thật từ db.json (works & outlines)
     const rag = await findRelevantLiteratureData(raw);
     if (rag.works.length > 0) {
       const parts = rag.works.map(function (w) {
@@ -1423,7 +1468,6 @@ const SIDEBAR_GROUPS_BY_ROLE = {
       return parts.join('\n\n') + '\n\nBạn muốn mình triển khai chi tiết luận điểm nào từ tác phẩm trên?';
     }
 
-    // 6. Không khớp từ khóa nào -> Hướng dẫn rõ ràng, tuyệt đối không bịa chữ
     return (
       'Mình chưa tìm thấy từ khóa tác phẩm cụ thể trong câu hỏi của bạn. ' +
       'Hãy thử gõ tên tác phẩm hoặc nhân vật (ví dụ: "Phân tích nhân vật Tràng trong Vợ nhặt", "Lập dàn ý bài thơ Sóng", "Gợi ý mở bài hay") để mình hỗ trợ chính xác nhé!'
@@ -1434,7 +1478,6 @@ const SIDEBAR_GROUPS_BY_ROLE = {
     const mode = getSelectedAIMode();
     const norm = normalizeVietnamese(userMessage);
 
-    // Câu chào đơn giản luôn trả lời tức thì, không tốn lượt gọi AI
     if (/^(xin chao|chao|hello|hi|hey|alo|chao ban|chao tro ly)[!.?\s]*$/.test(norm)) {
       return await buildDeterministicLiteratureReply(userMessage);
     }
@@ -1634,6 +1677,7 @@ const SIDEBAR_GROUPS_BY_ROLE = {
       if (inp) inp.focus();
     }
   }
+
   function openAIDrawer() {
     const drawer = ensureAIDrawer();
     drawer.classList.add('is-open');
@@ -1641,15 +1685,9 @@ const SIDEBAR_GROUPS_BY_ROLE = {
     if (inp) inp.focus();
   }
 
-  // Giữ tương thích với mọi tên hàm cũ mà index.html có thể đang gọi
   global.toggleAIDrawer = toggleAIDrawer;
   global.openAIDrawer = openAIDrawer;
-  if (global.VanFlowUI) {
-    global.VanFlowUI.toggleAIDrawer = toggleAIDrawer;
-    global.VanFlowUI.openAIDrawer = openAIDrawer;
-  }
 
-  // Bắt sự kiện click cho nút "Hỏi Trợ lý AI Ngữ văn" trên Hero dù được render trước hay sau
   document.addEventListener('click', function (e) {
     const btn = e.target.closest('button, a');
     if (!btn) return;
@@ -1906,7 +1944,7 @@ const SIDEBAR_GROUPS_BY_ROLE = {
     setPageState: setPageState,
     openChangelogModal: openChangelogModal,
     toggleAIDrawer: toggleAIDrawer,
-    ensureLocalModelLoaded: ensureLocalModelLoaded,
+    openAIDrawer: openAIDrawer,
     askLiteratureAI: askLiteratureAI,
     getUnifiedNotifications: getUnifiedNotifications,
     markNotificationAsRead: markNotificationAsRead,

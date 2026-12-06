@@ -484,6 +484,7 @@
         });
 
         window.addEventListener('vanflow:role-switched', renderNotificationPage);
+        window.addEventListener('vanflow:auth-changed', renderNotificationPage);
         window.addEventListener('vanflow:notifications-updated', renderNotificationPage);
         renderNotificationPage();
       });
