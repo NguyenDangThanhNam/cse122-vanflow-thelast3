@@ -116,12 +116,14 @@
 
               <div class="grid grid-2" style="gap:var(--space-3);">
                 <div class="form-group">
-                  <label class="form-label" for="ex-class-target">Lớp áp dụng</label>
-                  <input id="ex-class-target" type="text" class="form-control" value="12A1" placeholder="VD: 12A1, 12A2" required>
+                  <label class="form-label" for="ex-class-select">Lớp áp dụng *</label>
+                  <select id="ex-class-select" class="form-select" required>
+                    <option value="">-- Chọn lớp phụ trách --</option>
+                  </select>
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="ex-class-code">Mã mời lớp (nếu có)</label>
-                  <input id="ex-class-code" type="text" class="form-control" placeholder="VD: VF-12A1-2026" style="text-transform:uppercase;">
+                  <label class="form-label" for="ex-exam-code">Mã bài thi (examCode) *</label>
+                  <input id="ex-exam-code" type="text" class="form-control" placeholder="VD: GK1-12A1" style="text-transform:uppercase;" required>
                 </div>
               </div>
 
@@ -178,15 +180,11 @@
                 <input id="as-title" type="text" class="form-control" placeholder="VD: Viết đoạn văn cảm nhận khổ thơ đầu bài Sóng" required>
               </div>
 
-              <div class="grid grid-2" style="gap:var(--space-3);">
-                <div class="form-group">
-                  <label class="form-label" for="as-class-target">Lớp giao bài</label>
-                  <input id="as-class-target" type="text" class="form-control" value="12A1" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="as-class-code">Mã lớp (tùy chọn)</label>
-                  <input id="as-class-code" type="text" class="form-control" placeholder="VD: VF-12A1-2026" style="text-transform:uppercase;">
-                </div>
+              <div class="form-group">
+                <label class="form-label" for="as-class-select">Lớp giao bài (không cần mã) *</label>
+                <select id="as-class-select" class="form-select" required>
+                  <option value="">-- Chọn lớp phụ trách --</option>
+                </select>
               </div>
 
               <div class="grid grid-2" style="gap:var(--space-3);">
@@ -428,28 +426,77 @@
           });
         }
 
+        // Lock Admin professional actions immediately in JS
+        const user = auth.getCurrentUser();
+        if (!user || user.role === 'admin') return;
+
+        const exClassSelect = document.getElementById('ex-class-select');
+        const asClassSelect = document.getElementById('as-class-select');
+        const allClasses = await api.getAll('classes');
+        const myClasses = (allClasses || []).filter(function (c) {
+          return c.teacherId === user.id && c.status !== 'archived';
+        });
+
+        function populateClassSelect(sel) {
+          if (!sel) return;
+          if (!myClasses.length) {
+            sel.innerHTML = '<option value="">-- Bạn chưa tạo lớp nào --</option>';
+            sel.disabled = true;
+          } else {
+            sel.disabled = false;
+            sel.innerHTML = myClasses.map(function (c) {
+              return '<option value="' + ui.escapeHtml(c.code) + '">' + ui.escapeHtml(c.name) + ' (' + ui.escapeHtml(c.code) + ')</option>';
+            }).join('');
+          }
+        }
+        populateClassSelect(exClassSelect);
+        populateClassSelect(asClassSelect);
+
+        if (!myClasses.length) {
+          const examBtn = document.querySelector('#form-create-exam button[type="submit"]');
+          const assignBtn = document.querySelector('#form-create-assignment button[type="submit"]');
+          if (examBtn) examBtn.disabled = true;
+          if (assignBtn) assignBtn.disabled = true;
+          const mainEl = document.querySelector('main.app-main');
+          if (mainEl) {
+            const warn = document.createElement('div');
+            warn.className = 'card';
+            warn.style.cssText = 'margin-bottom:var(--space-5);border-left:4px solid var(--status-warning);';
+            warn.innerHTML = '<div class="card-body" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">' +
+              '<div><strong>Bạn chưa có lớp học nào.</strong><div class="page-desc" style="font-size:0.86rem;">Hãy tạo lớp học trước khi giao bài tập hoặc tạo đề kiểm tra.</div></div>' +
+              '<a href="./teacher-classes.html" class="btn btn-primary btn-sm">+ Tạo lớp học ngay &rarr;</a>' +
+              '</div>';
+            mainEl.insertBefore(warn, mainEl.children[2] || null);
+          }
+        }
+
         // Submit Create Exam (Midterm / Final)
         document.getElementById('form-create-exam').addEventListener('submit', async function (e) {
           e.preventDefault();
+          if (user.role === 'admin' || !myClasses.length) return;
           const term = document.getElementById('ex-term').value;
           const duration = Math.max(5, Number(document.getElementById('ex-duration').value) || 60);
           const title = document.getElementById('ex-title').value.trim();
-          const classTarget = document.getElementById('ex-class-target').value.trim();
-          const classCode = document.getElementById('ex-class-code').value.trim().toUpperCase();
+          const classCode = (exClassSelect ? exClassSelect.value : '').trim().toUpperCase();
+          const selectedCls = myClasses.find(function (c) { return String(c.code || '').toUpperCase() === classCode; });
+          const classTarget = selectedCls ? selectedCls.name : classCode;
+          const examCode = document.getElementById('ex-exam-code').value.trim().toUpperCase();
           const deadline = document.getElementById('ex-deadline').value;
           const maxScore = Number(document.getElementById('ex-max-score').value) || 10;
           const workId = document.getElementById('ex-work-id').value;
           const promptText = document.getElementById('ex-prompt').value.trim();
 
-          if (!title || !classTarget || !deadline || !promptText) {
-            ui.toast('Vui lòng nhập đầy đủ Tên đề, Lớp, Hạn nộp (ngày giờ phút) và Nội dung đề.', 'warning');
+          if (!title || !classCode || !examCode || !deadline || !promptText) {
+            ui.toast('Vui lòng nhập đầy đủ Tên đề, Lớp áp dụng, Mã bài thi, Hạn nộp và Nội dung đề.', 'warning');
             return;
           }
 
           const newExam = {
             id: 'exam-' + Date.now(),
             teacherId: user.id,
+            type: 'exam',
             taskType: term,
+            examCode: examCode,
             durationMinutes: duration,
             title: title,
             classTarget: classTarget,
@@ -466,14 +513,15 @@
           const termLabel = term === 'midterm' ? 'Kiểm tra Giữa kì' : 'Kiểm tra Cuối kì';
           await pushStudentNotification(
             '[' + termLabel + '] ' + title,
-            'Thời lượng: ' + duration + ' phút • Hạn chót: ' + formatDateTimeVN(deadline) + '. Nhấn để vào phòng thi.',
-            'pages/student-exam.html',
+            'Thời lượng: ' + duration + ' phút • Hạn chót: ' + formatDateTimeVN(deadline) + '. Vào mục Lớp học và nhập mã bài thi để làm bài.',
+            'pages/student-classes.html',
             classCode
           );
 
           document.getElementById('ex-title').value = '';
+          document.getElementById('ex-exam-code').value = '';
           document.getElementById('ex-prompt').value = '';
-          ui.toast('Đã đăng ' + termLabel + ' thành công! Học sinh đã thấy đề kèm bộ đếm thời gian.', 'success');
+          ui.toast('Đã đăng ' + termLabel + ' (Mã bài thi: ' + examCode + ') thành công!', 'success');
           await renderTasksAndExams();
           await ui.renderHeader();
         });
@@ -481,22 +529,26 @@
         // Submit Create Regular Assignment
         document.getElementById('form-create-assignment').addEventListener('submit', async function (e) {
           e.preventDefault();
+          if (user.role === 'admin' || !myClasses.length) return;
           const title = document.getElementById('as-title').value.trim();
-          const classTarget = document.getElementById('as-class-target').value.trim();
-          const classCode = document.getElementById('as-class-code').value.trim().toUpperCase();
+          const classCode = (asClassSelect ? asClassSelect.value : '').trim().toUpperCase();
+          const selectedCls = myClasses.find(function (c) { return String(c.code || '').toUpperCase() === classCode; });
+          const classTarget = selectedCls ? selectedCls.name : classCode;
           const deadline = document.getElementById('as-deadline').value;
           const workId = document.getElementById('as-work-id').value;
           const promptText = document.getElementById('as-prompt').value.trim();
 
-          if (!title || !classTarget || !deadline || !promptText) {
-            ui.toast('Vui lòng điền đủ thông tin bài tập và hạn nộp theo ngày giờ phút.', 'warning');
+          if (!title || !classCode || !deadline || !promptText) {
+            ui.toast('Vui lòng điền đủ thông tin bài tập, lớp giao và hạn nộp.', 'warning');
             return;
           }
 
           const newTask = {
             id: 'task-' + Date.now(),
             teacherId: user.id,
+            type: 'assignment',
             taskType: 'regular',
+            examCode: null,
             title: title,
             classTarget: classTarget,
             classCode: classCode,

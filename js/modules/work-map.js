@@ -78,7 +78,28 @@
     const params = new URLSearchParams(global.location.search);
     let activeWorkId = params.get('workId') || (works[0] && works[0].id) || 'wk-1';
     let selectedNodeId = null;
-    let activeFilters = { character: true, event: true, theme: true };
+    let activeFilters = { character: true, event: true, detail: true, theme: true };
+    let activeMode = 'all'; // 'all' | 'character' | 'argument'
+    let vb = { x: 0, y: 0, w: 1020, h: 460 };
+    let isPanning = false;
+    let panStart = { x: 0, y: 0 };
+
+    const modeSelect = document.getElementById('vf-svg-mode-select');
+    const stepPrevBtn = document.getElementById('vf-step-prev-btn');
+    const stepNextBtn = document.getElementById('vf-step-next-btn');
+    const zoomInBtn = document.getElementById('vf-zoom-in-btn');
+    const zoomOutBtn = document.getElementById('vf-zoom-out-btn');
+
+    function applyViewBox() {
+      svgEl.setAttribute('viewBox', vb.x.toFixed(1) + ' ' + vb.y.toFixed(1) + ' ' + vb.w.toFixed(1) + ' ' + vb.h.toFixed(1));
+    }
+
+    function centerViewOnNode(node) {
+      if (!node) return;
+      vb.x = node.x - vb.w / 2;
+      vb.y = node.y - vb.h / 2;
+      applyViewBox();
+    }
 
     function populateWorkSelect(filterText) {
       const q = String(filterText || '').trim().toLowerCase();
@@ -114,22 +135,41 @@
       }
     }
 
+    function getFilteredNodes(workId) {
+      return allNodes.filter(function (n) {
+        if (n.workId !== workId) return false;
+        if (!activeFilters[n.type]) return false;
+        if (activeMode !== 'all' && n.mode && n.mode !== 'both' && n.mode !== activeMode) return false;
+        return true;
+      }).sort(function (a, b) { return (a.stepOrder || 0) - (b.stepOrder || 0); });
+    }
+
+    function getNodeStyle(type) {
+      if (type === 'character') return { color: '#C2410C', tint: 'rgba(194, 65, 12, 0.18)', label: 'Nhân vật chính' };
+      if (type === 'event') return { color: '#10B981', tint: 'rgba(16, 185, 129, 0.18)', label: 'Biến cố' };
+      if (type === 'detail') return { color: '#D97706', tint: 'rgba(217, 119, 6, 0.18)', label: 'Chi tiết nghệ thuật' };
+      return { color: '#6366F1', tint: 'rgba(99, 102, 241, 0.18)', label: 'Chủ đề' };
+    }
+
     function renderSvgMap(workId) {
-      const nodes = allNodes.filter(function (n) {
-        return n.workId === workId && activeFilters[n.type];
-      });
+      const nodes = getFilteredNodes(workId);
       const nodeById = {};
       nodes.forEach(function (n) { nodeById[n.id] = n; });
 
-      // Detect bidirectional edges so reciprocal lines bend apart cleanly
-      const edgeSet = {};
-      nodes.forEach(function (src) {
-        (src.connections || []).forEach(function (conn) {
-          if (nodeById[conn.targetId]) {
-            edgeSet[src.id + '->' + conn.targetId] = true;
-          }
-        });
-      });
+      // Timeline stage guide lanes
+      const stages = [
+        { name: 'Khởi nguồn', x: 130 },
+        { name: 'Diễn biến', x: 380 },
+        { name: 'Cao trào', x: 640 },
+        { name: 'Kết cục', x: 890 }
+      ];
+      let lanesHtml = stages.map(function (st) {
+        return (
+          '<line x1="' + st.x + '" y1="45" x2="' + st.x + '" y2="430" stroke="var(--border-subtle)" stroke-dasharray="4 4" />' +
+          '<rect x="' + (st.x - 56) + '" y="14" width="112" height="24" rx="12" fill="var(--bg-surface)" stroke="var(--border-subtle)" />' +
+          '<text x="' + st.x + '" y="30" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700">' + escapeHtml(st.name) + '</text>'
+        );
+      }).join('');
 
       let edgesHtml = '';
       nodes.forEach(function (src) {
@@ -137,75 +177,103 @@
           const dst = nodeById[conn.targetId];
           if (!dst) return;
 
-          const dx = dst.x - src.x;
-          const dy = dst.y - src.y;
-          const dist = Math.hypot(dx, dy) || 1;
-          const ux = dx / dist;
-          const uy = dy / dist;
+          const c1x = src.x + (dst.x - src.x) * 0.45;
+          const c1y = src.y;
+          const c2x = dst.x - (dst.x - src.x) * 0.45;
+          const c2y = dst.y;
+          const pathD = 'M ' + src.x + ' ' + src.y + ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + dst.x + ' ' + dst.y;
 
-          const isBidirectional = Boolean(edgeSet[dst.id + '->' + src.id]);
-          const curveOffset = isBidirectional ? 28 : 0;
-          const nx = -uy;
-          const ny = ux;
-
-          const startX = src.x + ux * (NODE_RADIUS + 2);
-          const startY = src.y + uy * (NODE_RADIUS + 2);
-          const endX = dst.x - ux * (NODE_RADIUS + 6);
-          const endY = dst.y - uy * (NODE_RADIUS + 6);
-
-          const ctrlX = (src.x + dst.x) / 2 + nx * curveOffset;
-          const ctrlY = (src.y + dst.y) / 2 + ny * curveOffset;
-          const labelX = (src.x + dst.x) / 2 + nx * (curveOffset * 0.65);
-          const labelY = (src.y + dst.y) / 2 + ny * (curveOffset * 0.65) - (isBidirectional ? 0 : 12);
-
+          const labelX = (src.x + dst.x) / 2;
+          const labelY = (src.y + dst.y) / 2 - 10;
           const labelText = String(conn.relationLabel || '');
-          const pillW = Math.max(84, Math.min(190, labelText.length * 6.5 + 18));
-
-          const pathD = isBidirectional
-            ? 'M ' + startX.toFixed(1) + ' ' + startY.toFixed(1) + ' Q ' + ctrlX.toFixed(1) + ' ' + ctrlY.toFixed(1) + ' ' + endX.toFixed(1) + ' ' + endY.toFixed(1)
-            : 'M ' + startX.toFixed(1) + ' ' + startY.toFixed(1) + ' L ' + endX.toFixed(1) + ' ' + endY.toFixed(1);
+          const pillW = Math.max(76, Math.min(180, labelText.length * 6.5 + 16));
 
           edgesHtml +=
-            '<path d="' + pathD + '" fill="none" stroke="var(--border-strong)" stroke-width="2" marker-end="url(#vf-arrow)" />' +
+            '<g class="vf-svg-edge" data-edge-src="' + escapeHtml(src.id) + '" data-edge-dst="' + escapeHtml(dst.id) + '">' +
+            '<path d="' + pathD + '" fill="none" stroke="var(--border-strong)" stroke-width="2.2" marker-end="url(#vf-arrow)" />' +
             (labelText
-              ? '<rect x="' + (labelX - pillW / 2).toFixed(1) + '" y="' + (labelY - 11).toFixed(1) + '" width="' + pillW.toFixed(1) + '" height="20" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)" />' +
-              '<text x="' + labelX.toFixed(1) + '" y="' + (labelY + 3).toFixed(1) + '" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="600">' + escapeHtml(labelText) + '</text>'
-              : '');
+              ? '<rect class="vf-edge-pill" x="' + (labelX - pillW / 2).toFixed(1) + '" y="' + (labelY - 11).toFixed(1) + '" width="' + pillW.toFixed(1) + '" height="20" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" />' +
+                '<text class="vf-edge-label" x="' + labelX.toFixed(1) + '" y="' + (labelY + 3).toFixed(1) + '" text-anchor="middle" fill="var(--text-secondary)" font-size="10.5" font-weight="600">' + escapeHtml(labelText) + '</text>'
+              : '') +
+            '</g>';
         });
       });
 
       let nodesHtml = '';
       nodes.forEach(function (n) {
-        const defaultColor = 'var(--accent-primary)';
+        const st = getNodeStyle(n.type);
+        let shapeHtml = '';
+        if (n.type === 'character') {
+          // Double-border circle for main character (warm terracotta)
+          shapeHtml =
+            '<circle class="vf-node-outer" cx="' + n.x + '" cy="' + n.y + '" r="41" fill="var(--bg-surface)" stroke="' + st.color + '" stroke-width="2.5" />' +
+            '<circle cx="' + n.x + '" cy="' + n.y + '" r="41" fill="' + st.tint + '" />' +
+            '<circle class="vf-node-ring" cx="' + n.x + '" cy="' + n.y + '" r="33" fill="var(--bg-surface)" stroke="' + st.color + '" stroke-width="1.6" />' +
+            '<circle cx="' + n.x + '" cy="' + n.y + '" r="33" fill="' + st.tint + '" />' +
+            '<circle cx="' + n.x + '" cy="' + n.y + '" r="9" fill="' + st.color + '" />';
+        } else if (n.type === 'event') {
+          // Diamond for event (emerald teal)
+          const r = 36;
+          const pts = n.x + ',' + (n.y - r) + ' ' + (n.x + r) + ',' + n.y + ' ' + n.x + ',' + (n.y + r) + ' ' + (n.x - r) + ',' + n.y;
+          shapeHtml =
+            '<polygon points="' + pts + '" fill="var(--bg-surface)" />' +
+            '<polygon class="vf-node-ring" points="' + pts + '" fill="' + st.tint + '" stroke="' + st.color + '" stroke-width="2.5" />' +
+            '<circle cx="' + n.x + '" cy="' + n.y + '" r="7" fill="' + st.color + '" />';
+        } else if (n.type === 'detail') {
+          // Rounded pill for artistic detail (amber gold)
+          shapeHtml =
+            '<rect x="' + (n.x - 42) + '" y="' + (n.y - 24) + '" width="84" height="48" rx="24" fill="var(--bg-surface)" />' +
+            '<rect class="vf-node-ring" x="' + (n.x - 42) + '" y="' + (n.y - 24) + '" width="84" height="48" rx="24" fill="' + st.tint + '" stroke="' + st.color + '" stroke-width="2.2" />' +
+            '<circle cx="' + n.x + '" cy="' + n.y + '" r="6" fill="' + st.color + '" />';
+        } else {
+          // Large rounded rect for theme (deep indigo)
+          shapeHtml =
+            '<rect x="' + (n.x - 44) + '" y="' + (n.y - 30) + '" width="88" height="60" rx="12" fill="var(--bg-surface)" />' +
+            '<rect class="vf-node-ring" x="' + (n.x - 44) + '" y="' + (n.y - 30) + '" width="88" height="60" rx="12" fill="' + st.tint + '" stroke="' + st.color + '" stroke-width="2.5" />' +
+            '<circle cx="' + n.x + '" cy="' + n.y + '" r="8" fill="' + st.color + '" />';
+        }
+
         nodesHtml +=
-          '<g data-svg-node="' + escapeHtml(n.id) + '" style="cursor:pointer;">' +
-          '<circle class="vf-node-ring" cx="' + n.x + '" cy="' + n.y + '" r="34" fill="' + defaultColor + '" fill-opacity="0.14" stroke="' + defaultColor + '" stroke-width="2" />' +
-          '<circle class="vf-node-core" cx="' + n.x + '" cy="' + n.y + '" r="8" fill="' + defaultColor + '" />' +
-          '<text x="' + n.x + '" y="' + (n.y + 56) + '" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">' + escapeHtml(n.label) + '</text>' +
+          '<g class="vf-svg-node" data-svg-node="' + escapeHtml(n.id) + '" filter="url(#vf-node-shadow)" style="cursor:pointer;">' +
+          shapeHtml +
+          '<text x="' + n.x + '" y="' + (n.y + 58) + '" text-anchor="middle" fill="var(--text-primary)" font-size="12.5" font-weight="700">' + escapeHtml(n.label) + '</text>' +
           '</g>';
       });
 
       svgEl.innerHTML =
         '<defs>' +
-        '<marker id="vf-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+        '<pattern id="vf-dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">' +
+        '<circle cx="12" cy="12" r="1.35" fill="var(--border-strong)" opacity="0.5" />' +
+        '</pattern>' +
+        '<filter id="vf-node-shadow" x="-20%" y="-20%" width="140%" height="140%">' +
+        '<feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.18" />' +
+        '</filter>' +
+        '<marker id="vf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
         '<path d="M 0 1 L 10 5 L 0 9 z" fill="var(--border-strong)" />' +
         '</marker>' +
+        '<marker id="vf-arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+        '<path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)" />' +
+        '</marker>' +
         '</defs>' +
-        '<rect x="0" y="0" width="800" height="500" rx="12" fill="var(--bg-surface-alt)" />' +
+        '<rect x="-600" y="-400" width="2400" height="1400" fill="var(--bg-surface-alt)" />' +
+        '<rect x="-600" y="-400" width="2400" height="1400" fill="url(#vf-dot-grid)" />' +
+        lanesHtml +
         edgesHtml +
         nodesHtml;
+
+      applyViewBox();
 
       svgEl.querySelectorAll('[data-svg-node]').forEach(function (g) {
         const id = g.getAttribute('data-svg-node');
         g.addEventListener('mouseenter', function () {
           const nd = nodeById[id];
           if (tooltipEl && nd) {
-            tooltipEl.textContent = nd.label;
+            tooltipEl.textContent = (nd.stage ? nd.stage + ': ' : '') + nd.label;
             tooltipEl.className = 'badge badge-info';
           }
         });
         g.addEventListener('click', function () {
-          highlightSync(id, true);
+          highlightSync(id, true, false);
         });
       });
 
@@ -215,30 +283,54 @@
     }
 
     function applySvgHighlight(nodeId) {
-      svgEl.querySelectorAll('[data-svg-node]').forEach(function (g) {
-        const match = g.getAttribute('data-svg-node') === nodeId;
-        const activeColor = match ? 'var(--accent-secondary)' : 'var(--accent-primary)';
+      const nodes = getFilteredNodes(activeWorkId);
+      const connectedIds = new Set([nodeId]);
+      nodes.forEach(function (n) {
+        (n.connections || []).forEach(function (c) {
+          if (n.id === nodeId) connectedIds.add(c.targetId);
+          if (c.targetId === nodeId) connectedIds.add(n.id);
+        });
+      });
+
+      svgEl.querySelectorAll('.vf-svg-node').forEach(function (g) {
+        const id = g.getAttribute('data-svg-node');
+        const isSelected = id === nodeId;
+        const isChain = connectedIds.has(id);
+        g.style.opacity = isChain ? '1' : '0.24';
         const ring = g.querySelector('.vf-node-ring');
-        const core = g.querySelector('.vf-node-core');
         if (ring) {
-          ring.setAttribute('r', match ? '40' : '34');
-          ring.setAttribute('fill', activeColor);
-          ring.setAttribute('fill-opacity', match ? '0.24' : '0.14');
-          ring.setAttribute('stroke', activeColor);
-          ring.setAttribute('stroke-width', match ? '3.5' : '2');
+          ring.setAttribute('stroke-width', isSelected ? '4' : '2');
         }
-        if (core) {
-          core.setAttribute('fill', activeColor);
+      });
+
+      svgEl.querySelectorAll('.vf-svg-edge').forEach(function (eg) {
+        const src = eg.getAttribute('data-edge-src');
+        const dst = eg.getAttribute('data-edge-dst');
+        const isChain = src === nodeId || dst === nodeId;
+        eg.classList.toggle('is-active', isChain);
+        eg.style.opacity = isChain ? '1' : '0.18';
+        const path = eg.querySelector('path');
+        if (path) {
+          path.setAttribute('stroke', isChain ? 'var(--accent-primary)' : 'var(--border-strong)');
+          path.setAttribute('stroke-width', isChain ? '3.2' : '2');
+          path.setAttribute('marker-end', isChain ? 'url(#vf-arrow-active)' : 'url(#vf-arrow)');
+        }
+        const pill = eg.querySelector('.vf-edge-pill');
+        if (pill) {
+          pill.setAttribute('stroke', isChain ? 'var(--accent-primary)' : 'var(--border-subtle)');
+        }
+        const label = eg.querySelector('.vf-edge-label');
+        if (label) {
+          label.setAttribute('fill', isChain ? 'var(--text-primary)' : 'var(--text-secondary)');
         }
       });
     }
 
-    function highlightSync(nodeId, scrollText) {
+    function highlightSync(nodeId, scrollText, centerSvg) {
       selectedNodeId = nodeId;
       const nodes = allNodes.filter(function (n) { return n.workId === activeWorkId; });
       const node = nodes.find(function (n) { return n.id === nodeId; });
 
-      // Ensure node layer is visible if triggered from literary text anchor
       if (node && !activeFilters[node.type]) {
         activeFilters[node.type] = true;
         const cb = document.querySelector('[data-node-filter][value="' + node.type + '"]');
@@ -255,17 +347,23 @@
       });
 
       applySvgHighlight(nodeId);
+      if (centerSvg && node) {
+        centerViewOnNode(node);
+      }
 
       if (node && detailEl) {
-        const typeLabel = node.type === 'character' ? 'Nhân vật' : node.type === 'event' ? 'Sự kiện' : 'Chủ đề';
+        const st = getNodeStyle(node.type);
         if (tooltipEl) {
-          tooltipEl.textContent = node.label;
+          tooltipEl.textContent = (node.stage ? node.stage + ': ' : '') + node.label;
           tooltipEl.className = 'badge badge-info';
         }
         detailEl.innerHTML =
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">' +
           '<strong>' + escapeHtml(node.label) + '</strong>' +
-          '<span class="badge badge-info">' + escapeHtml(typeLabel) + '</span>' +
+          '<div style="display:flex;gap:0.35rem;">' +
+          (node.stage ? '<span class="badge badge-submitted">' + escapeHtml(node.stage) + '</span>' : '') +
+          '<span class="badge badge-info">' + escapeHtml(st.label) + '</span>' +
+          '</div>' +
           '</div>' +
           '<p style="margin-bottom:0.5rem;font-size:0.9rem;color:var(--text-secondary);">' + escapeHtml(node.detail) + '</p>' +
           '<blockquote style="margin:0;padding:0.5rem 0.75rem;border-left:3px solid var(--accent-primary);background:var(--bg-surface);font-family:var(--font-serif);font-size:0.9rem;">“' +
@@ -276,6 +374,7 @@
     function renderWork(workId) {
       activeWorkId = workId;
       selectedNodeId = null;
+      vb = { x: 0, y: 0, w: 1020, h: 460 };
       const work = works.find(function (w) { return w.id === workId; });
       if (!work) return;
 
@@ -291,17 +390,80 @@
       excerptEl.querySelectorAll('.literary-anchor').forEach(function (span) {
         span.addEventListener('click', function () {
           const nid = span.getAttribute('data-node-id');
-          if (nid) highlightSync(nid, false);
+          if (nid) highlightSync(nid, false, true);
         });
       });
 
-      const firstNode = allNodes.find(function (n) { return n.workId === work.id; });
+      const firstNode = getFilteredNodes(work.id)[0];
       if (firstNode) {
-        highlightSync(firstNode.id, false);
+        highlightSync(firstNode.id, false, false);
       } else if (detailEl) {
         detailEl.innerHTML = '<p class="page-desc">Tác phẩm chưa có dữ liệu node bản đồ.</p>';
       }
     }
+
+    if (modeSelect) {
+      modeSelect.addEventListener('change', function () {
+        activeMode = modeSelect.value || 'all';
+        renderSvgMap(activeWorkId);
+      });
+    }
+
+    function stepNode(delta) {
+      const nodes = getFilteredNodes(activeWorkId);
+      if (!nodes.length) return;
+      const idx = nodes.findIndex(function (n) { return n.id === selectedNodeId; });
+      const nextIdx = idx === -1 ? 0 : (idx + delta + nodes.length) % nodes.length;
+      highlightSync(nodes[nextIdx].id, true, true);
+    }
+
+    if (stepPrevBtn) stepPrevBtn.addEventListener('click', function () { stepNode(-1); });
+    if (stepNextBtn) stepNextBtn.addEventListener('click', function () { stepNode(1); });
+
+    if (zoomInBtn) {
+      zoomInBtn.addEventListener('click', function () {
+        const nw = Math.max(480, vb.w * 0.85);
+        const nh = Math.max(220, vb.h * 0.85);
+        vb.x += (vb.w - nw) / 2;
+        vb.y += (vb.h - nh) / 2;
+        vb.w = nw; vb.h = nh;
+        applyViewBox();
+      });
+    }
+    if (zoomOutBtn) {
+      zoomOutBtn.addEventListener('click', function () {
+        const nw = Math.min(1400, vb.w * 1.18);
+        const nh = Math.min(640, vb.h * 1.18);
+        vb.x -= (nw - vb.w) / 2;
+        vb.y -= (nh - vb.h) / 2;
+        vb.w = nw; vb.h = nh;
+        applyViewBox();
+      });
+    }
+
+    svgEl.addEventListener('mousedown', function (e) {
+      if (e.target.closest && e.target.closest('[data-svg-node]')) return;
+      isPanning = true;
+      panStart = { x: e.clientX, y: e.clientY };
+      svgEl.style.cursor = 'grabbing';
+    });
+    global.addEventListener('mousemove', function (e) {
+      if (!isPanning) return;
+      const rect = svgEl.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dx = (e.clientX - panStart.x) * (vb.w / rect.width);
+      const dy = (e.clientY - panStart.y) * (vb.h / rect.height);
+      vb.x -= dx;
+      vb.y -= dy;
+      panStart = { x: e.clientX, y: e.clientY };
+      applyViewBox();
+    });
+    global.addEventListener('mouseup', function () {
+      if (isPanning) {
+        isPanning = false;
+        svgEl.style.cursor = 'grab';
+      }
+    });
 
     // Filters & Reset
     document.querySelectorAll('[data-node-filter]').forEach(function (cb) {
@@ -313,7 +475,10 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        activeFilters = { character: true, event: true, theme: true };
+        activeFilters = { character: true, event: true, detail: true, theme: true };
+        activeMode = 'all';
+        if (modeSelect) modeSelect.value = 'all';
+        vb = { x: 0, y: 0, w: 1020, h: 460 };
         document.querySelectorAll('[data-node-filter]').forEach(function (cb) { cb.checked = true; });
         renderWork(activeWorkId);
         notify('Đã đặt lại khung nhìn bản đồ.', 'info', 1800);

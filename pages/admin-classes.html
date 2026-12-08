@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh sách Lớp học — VănFlow Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body data-base-path="../" data-page="admin-classes">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="app-main container" data-state-container>
+      <div class="page-header">
+        <div>
+          <span class="page-kicker">Quản trị hệ thống</span>
+          <h1>Danh sách Lớp học toàn hệ thống</h1>
+          <p class="page-desc">Theo dõi toàn bộ lớp học do giáo viên khởi tạo. Nhấn vào từng lớp để xem chi tiết sĩ số, bảng điểm và điều phối quản trị.</p>
+        </div>
+        <span id="vf-ac-count" class="badge badge-info">0 lớp học</span>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Toàn bộ lớp học</h2>
+          <input id="vf-ac-search" type="search" class="form-control" placeholder="Tìm tên lớp, mã lớp, giáo viên..." style="max-width:280px;">
+        </div>
+        <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tên lớp</th>
+                <th>Mã mời lớp</th>
+                <th>Giáo viên phụ trách</th>
+                <th>Sĩ số</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="vf-ac-tbody">
+              <tr><td colspan="6"><div class="skeleton skeleton-row"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      document.addEventListener('DOMContentLoaded', async function () {
+        if (!window.VanFlowAuth || !window.VanFlowAuth.requireRole(['admin'])) return;
+        const api = window.VanFlowAPI;
+        const ui = window.VanFlowUI;
+
+        const tbody = document.getElementById('vf-ac-tbody');
+        const countBadge = document.getElementById('vf-ac-count');
+        const searchInput = document.getElementById('vf-ac-search');
+
+        const [classes, users] = await Promise.all([api.getAll('classes'), api.getAll('users')]);
+
+        function render(q) {
+          const needle = String(q || '').trim().toLowerCase();
+          const filtered = (classes || []).filter(function (c) {
+            if (!needle) return true;
+            return (String(c.name || '') + ' ' + String(c.code || '') + ' ' + String(c.teacherName || '')).toLowerCase().indexOf(needle) !== -1;
+          });
+          countBadge.textContent = filtered.length + ' lớp học';
+
+          if (!filtered.length) {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Không có lớp học nào phù hợp.</td></tr>';
+            return;
+          }
+
+          tbody.innerHTML = filtered.map(function (c) {
+            const upCode = String(c.code || '').toUpperCase();
+            const studentCount = users.filter(function (u) {
+              return u.role === 'student' && Array.isArray(u.classCodes) && u.classCodes.map(function (x) { return String(x).toUpperCase(); }).indexOf(upCode) !== -1;
+            }).length;
+            const statusBadge = c.status === 'locked'
+              ? '<span class="badge badge-warning">Đã khóa</span>'
+              : '<span class="badge badge-active">Đang mở</span>';
+
+            return (
+              '<tr>' +
+                '<td><strong>' + ui.escapeHtml(c.name) + '</strong></td>' +
+                '<td><code>' + ui.escapeHtml(upCode) + '</code></td>' +
+                '<td>' + ui.escapeHtml(c.teacherName || 'Chưa phân công') + '</td>' +
+                '<td>' + studentCount + ' học sinh</td>' +
+                '<td>' + statusBadge + '</td>' +
+                '<td><a class="btn btn-primary btn-sm" href="./admin-class-detail.html?classId=' + encodeURIComponent(c.id) + '">Chi tiết &amp; Quản trị &rarr;</a></td>' +
+              '</tr>'
+            );
+          }).join('');
+        }
+
+        searchInput.addEventListener('input', function () { render(searchInput.value); });
+        render('');
+      });
+    })();
+  </script>
+</body>
+
+</html>

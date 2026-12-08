@@ -18,6 +18,7 @@
         items: [
           { icon: '&#8962;', label: 'Trang chủ', href: 'index.html' },
           { icon: '&#9783;', label: 'Tổng quan học tập', href: 'pages/student-dashboard.html' },
+          { icon: '&#127979;', label: 'Lớp học', href: 'pages/student-classes.html' },
           { icon: '&#128214;', label: 'Học tác phẩm', href: 'pages/student-work-view.html' },
           { icon: '&#9998;', label: 'Lập dàn ý 3 phần', href: 'pages/student-outline.html' },
           { icon: '&#128221;', label: 'Luyện viết & Nộp bài', href: 'pages/student-writing.html', badgeKey: 'openTasks' },
@@ -30,7 +31,7 @@
         heading: 'Công cụ & Cá nhân',
         items: [
           { icon: '&#128276;', label: 'Thông báo', href: 'pages/notifications.html', badgeKey: 'unreadNotifs' },
-          { icon: '&#128100;', label: 'Hồ sơ & Mã lớp', href: 'pages/profile.html' },
+          { icon: '&#128100;', label: 'Hồ sơ cá nhân', href: 'pages/profile.html' },
           { icon: '&#9881;', label: 'Cài đặt hiển thị', href: 'pages/settings.html' }
         ]
       }
@@ -41,6 +42,7 @@
         items: [
           { icon: '&#8962;', label: 'Trang chủ', href: 'index.html' },
           { icon: '&#128200;', label: 'Tiến trình lớp học', href: 'pages/teacher-dashboard.html' },
+          { icon: '&#127979;', label: 'Lớp học', href: 'pages/teacher-classes.html' },
           { icon: '&#128218;', label: 'Tác phẩm & Sơ đồ SVG', href: 'pages/teacher-work-manage.html' },
           { icon: '&#128209;', label: 'Khung dàn ý mẫu', href: 'pages/teacher-outline-build.html' },
           { icon: '&#128228;', label: 'Giao bài & Kiểm tra định kì', href: 'pages/teacher-assignment.html' },
@@ -51,7 +53,7 @@
         heading: 'Công cụ & Cá nhân',
         items: [
           { icon: '&#128276;', label: 'Thông báo', href: 'pages/notifications.html', badgeKey: 'unreadNotifs' },
-          { icon: '&#128100;', label: 'Hồ sơ giáo viên', href: 'pages/profile.html' },
+          { icon: '&#128100;', label: 'Hồ sơ cá nhân', href: 'pages/profile.html' },
           { icon: '&#9881;', label: 'Cài đặt hiển thị', href: 'pages/settings.html' }
         ]
       }
@@ -62,6 +64,7 @@
         items: [
           { icon: '&#8962;', label: 'Trang chủ', href: 'index.html' },
           { icon: '&#128202;', label: 'Tổng quan & Tiến trình', href: 'pages/admin-dashboard.html' },
+          { icon: '&#127979;', label: 'Danh sách lớp học', href: 'pages/admin-classes.html' },
           { icon: '&#128101;', label: 'Tài khoản & Hồ sơ', href: 'pages/admin-user-management.html' },
           { icon: '&#9881;', label: 'Thể loại & Cập nhật Web', href: 'pages/admin-config.html' },
           { icon: '&#128214;', label: 'Kho tác phẩm mẫu', href: 'pages/visitor-preview.html' }
@@ -95,6 +98,7 @@
     'register.html',
     'forgot-password.html',
     'visitor-preview.html',
+    'genre-works.html',
     '403.html',
     '404.html'
   ];
@@ -717,12 +721,10 @@
         if (!isNaN(dlMs) && dlMs <= nowMs) return;
 
         const taskCodes = String(t.classCode || '').split(',').map(function (s) { return s.trim().toUpperCase(); }).filter(Boolean);
-        const matched = taskCodes.length > 0
-          ? studentCodes.some(function (c) { return taskCodes.indexOf(c) !== -1; })
-          : (Boolean(studentClass) && String(t.classTarget || '').toUpperCase().indexOf(studentClass) !== -1);
+        const matched = taskCodes.length > 0 && studentCodes.some(function (c) { return taskCodes.indexOf(c) !== -1; });
 
         if (matched) {
-          if (t.taskType === 'midterm' || t.taskType === 'final') {
+          if (t.type === 'exam' || t.taskType === 'midterm' || t.taskType === 'final') {
             openExamsCount++;
           } else {
             openTasksCount++;
@@ -748,10 +750,7 @@
   }
 
   function getGenreDestinationUrl(genreId) {
-    const role = global.VanFlowAuth ? global.VanFlowAuth.getCurrentRole() : 'guest';
-    if (role === 'student') return resolveUrl('pages/student-work-view.html?genre=' + encodeURIComponent(genreId));
-    if (role === 'teacher') return resolveUrl('pages/teacher-work-manage.html?genre=' + encodeURIComponent(genreId));
-    return resolveUrl('pages/visitor-preview.html?genre=' + encodeURIComponent(genreId));
+    return resolveUrl('pages/genre-works.html?genreId=' + encodeURIComponent(genreId));
   }
 
   /* ------------------------------------------------------------------------

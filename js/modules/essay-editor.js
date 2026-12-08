@@ -78,7 +78,7 @@
         global.VanFlowAPI.getAll('essaySubmissions', { studentId: user.id })
       ]);
       tasks = (res[0] || []).filter(function (t) {
-        return !user.class || !t.classTarget || t.classTarget === user.class;
+        return global.VanFlowAuth.taskMatchesUserClasses(t, user);
       });
       outlines = res[1] || [];
       submissions = res[2] || [];

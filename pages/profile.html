@@ -86,8 +86,8 @@
                     <span id="err-prof-name" class="form-error"></span>
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="prof-class">Lớp học / Đơn vị công tác</label>
-                    <input id="prof-class" type="text" class="form-control" placeholder="12A1">
+                    <label class="form-label" for="prof-class">Lớp học (tự đồng bộ)</label>
+                    <input id="prof-class" type="text" class="form-control" value="Chưa có" disabled>
                   </div>
                 </div>
 
@@ -435,7 +435,7 @@
               '</p>' +
               listHtml +
               '<div style="margin-top:0.75rem;">' +
-                '<a href="./teacher-assignment.html" class="btn btn-secondary btn-sm">+ Tạo lớp mới &amp; Giao bài tập &rarr;</a>' +
+                '<a href="./teacher-classes.html" class="btn btn-secondary btn-sm">Quản lý Lớp học &rarr;</a>' +
               '</div>';
 
             cardBody.querySelectorAll('[data-copy-invite]').forEach(function (btn) {
@@ -449,17 +449,23 @@
           }
 
           // CASE 3: STUDENT
-          document.getElementById('prof-kicker').textContent = 'Tài khoản & Lớp học của tôi';
+          document.getElementById('prof-kicker').textContent = 'Hồ sơ cá nhân';
           document.getElementById('prof-subtitle').textContent = 'Quản lý ảnh đại diện, trạng thái hoạt động, thông tin định danh và mật khẩu bảo mật.';
-          cardTitle.textContent = 'Lớp học & Mã mời tham gia';
+          cardTitle.textContent = 'Lớp học đang tham gia';
           cardBadge.className = 'badge badge-active';
-          cardBadge.textContent = 'Bảo mật đề bài';
+          cardBadge.textContent = 'Tự đồng bộ';
 
           const codes = Array.isArray(freshUser.classCodes) ? freshUser.classCodes : [];
+          const syncedLabel = auth && typeof auth.computeClassLabelFromCodes === 'function'
+            ? await auth.computeClassLabelFromCodes(codes, freshUser.role)
+            : (codes.length ? codes.join(', ') : 'Chưa có');
+          const classEl = document.getElementById('prof-class');
+          if (classEl) classEl.value = syncedLabel;
+
           const joinedListHtml = !codes.length
-            ? '<div style="font-size:0.84rem;color:var(--text-muted);">Chưa tham gia lớp nào. Hãy nhập mã mời phía trên (VD: <code>VF-12A1-2026</code>).</div>'
+            ? '<div style="font-size:0.84rem;color:var(--text-muted);">Chưa có lớp học nào. Hãy vào mục <strong>Lớp học</strong> trên thanh điều hướng để nhập mã mời tham gia.</div>'
             : codes.map(function (code) {
-                const cls = classrooms.find(function (c) { return c.inviteCode === code; });
+                const cls = classrooms.find(function (c) { return String(c.code || c.inviteCode || '').toUpperCase() === String(code).toUpperCase(); });
                 return (
                   '<div style="padding:0.7rem 0.85rem;border-radius:var(--radius-md);background:var(--bg-surface-alt);border:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">' +
                     '<div><strong>' + ui.escapeHtml(cls ? cls.name : 'Lớp ' + code) + '</strong><div style="font-size:0.75rem;color:var(--text-muted);">Mã lớp: <code>' + ui.escapeHtml(code) + '</code></div></div>' +
@@ -469,34 +475,13 @@
               }).join('');
 
           cardBody.innerHTML =
-            '<p class="page-desc" style="font-size:0.85rem;margin-bottom:1rem;">' +
-              'Nhập <strong>Mã mời lớp học</strong> do giáo viên cung cấp để đồng bộ danh sách bài tập và đề kiểm tra riêng của lớp.' +
+            '<p class="page-desc" style="font-size:0.85rem;margin-bottom:0.85rem;">' +
+              'Thông tin lớp học được đồng bộ tự động từ mục <strong>Lớp học</strong>.' +
             '</p>' +
-            '<div style="display:flex;gap:0.5rem;margin-bottom:1rem;">' +
-              '<input type="text" id="prof-invite-code-input" class="form-control" placeholder="Ví dụ: VF-12A1-2026" style="text-transform:uppercase;">' +
-              '<button type="button" id="prof-join-class-btn" class="btn btn-secondary" style="white-space:nowrap;">Tham gia lớp</button>' +
-            '</div>' +
-            '<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.5rem;">Danh sách lớp đã kết nối</div>' +
-            '<div>' + joinedListHtml + '</div>';
-
-          document.getElementById('prof-join-class-btn').addEventListener('click', async function () {
-            const inp = document.getElementById('prof-invite-code-input');
-            const code = inp.value.trim().toUpperCase();
-            if (!code) {
-              if (ui) ui.toast('Vui lòng nhập mã mời lớp học.', 'warning');
-              return;
-            }
-            try {
-              if (auth && typeof auth.joinClassByCode === 'function') {
-                await auth.joinClassByCode(code);
-                inp.value = '';
-                await renderRoleContextCard();
-                if (ui) ui.toast('Đã tham gia lớp học mã ' + code + ' thành công!', 'success');
-              }
-            } catch (err) {
-              if (ui) ui.toast(err.message || 'Mã lớp không hợp lệ.', 'error');
-            }
-          });
+            '<div>' + joinedListHtml + '</div>' +
+            '<div style="margin-top:0.75rem;">' +
+              '<a href="./student-classes.html" class="btn btn-secondary btn-sm">Đi tới trang Lớp học &rarr;</a>' +
+            '</div>';
         }
 
         // Role-Specific Notebook (Separate Title, Placeholder, Button & Storage Key per Role)

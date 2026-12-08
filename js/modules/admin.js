@@ -330,7 +330,7 @@
                     '<td><strong>' + escapeHtml(u.name) + '</strong>' + (isSelf ? ' <span class="badge badge-info">Bạn</span>' : '') + '</td>' +
                     '<td>' + escapeHtml(u.email) + '</td>' +
                     '<td>' + roleBadgeHtml(u.role) + '</td>' +
-                    '<td>' + escapeHtml(u.class || '—') + '</td>' +
+                    '<td>' + escapeHtml((u.role !== 'admin' && (!Array.isArray(u.classCodes) || !u.classCodes.length)) ? 'Chưa có' : (u.class || 'Chưa có')) + '</td>' +
                     '<td><span class="badge ' + (isDisabled ? 'badge-disabled' : 'badge-active') + '">' + (isDisabled ? 'Vô hiệu hóa' : 'Hoạt động') + '</span></td>' +
                     '<td>' +
                     '<div style="display:flex;gap:0.35rem;flex-wrap:wrap;">' +

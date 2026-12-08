@@ -260,7 +260,7 @@
     const notifications = [];
     if (user.role === 'student') {
       tasks.forEach(function (t) {
-        if (t.status === 'open' && (!user.class || !t.classTarget || t.classTarget === user.class)) {
+        if (t.status === 'open' && global.VanFlowAuth.taskMatchesUserClasses(t, user)) {
           notifications.push({
             id: 'notif-task-' + t.id,
             kind: 'Bài tập mới',
@@ -413,7 +413,7 @@
       ]);
       works = res[0] || [];
       tasks = (res[1] || []).filter(function (t) {
-        return !user.class || !t.classTarget || t.classTarget === user.class;
+        return global.VanFlowAuth.taskMatchesUserClasses(t, user);
       });
       subs = res[2] || [];
       quizzes = res[3] || [];

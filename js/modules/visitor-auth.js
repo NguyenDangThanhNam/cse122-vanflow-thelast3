@@ -469,14 +469,12 @@
     const passInput = document.getElementById('reg-password');
     const confirmInput = document.getElementById('reg-confirm');
     const roleSelect = document.getElementById('reg-role');
-    const classInput = document.getElementById('reg-class');
     const submitBtn = form.querySelector('button[type="submit"]');
 
     const errName = document.getElementById('err-reg-name');
     const errEmail = document.getElementById('err-reg-email');
     const errPass = document.getElementById('err-reg-password');
     const errConfirm = document.getElementById('err-reg-confirm');
-    const errClass = document.getElementById('err-reg-class');
 
     function validateName() {
       const v = nameInput.value.trim();
@@ -518,16 +516,6 @@
       return true;
     }
 
-    function validateClass() {
-      const v = classInput.value.trim();
-      if (!v) {
-        setFieldError(classInput, errClass, 'Vui lòng nhập lớp học (ví dụ: 12A1).');
-        return false;
-      }
-      setFieldError(classInput, errClass, '');
-      return true;
-    }
-
     nameInput.addEventListener('input', validateName);
     emailInput.addEventListener('input', validateEmail);
     passInput.addEventListener('input', function () {
@@ -535,7 +523,6 @@
       if (confirmInput.value) validateConfirm();
     });
     confirmInput.addEventListener('input', validateConfirm);
-    classInput.addEventListener('input', validateClass);
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -543,8 +530,7 @@
         validateName(),
         validateEmail(),
         validatePassword(),
-        validateConfirm(),
-        validateClass()
+        validateConfirm()
       ].every(Boolean);
 
       if (!ok) {
@@ -568,7 +554,8 @@
           email: emailLower,
           password: passInput.value,
           role: roleSelect.value === 'teacher' ? 'teacher' : 'student',
-          class: classInput.value.trim(),
+          class: 'Chưa có',
+          classCodes: [],
           status: 'active',
           essayAvg: roleSelect.value === 'student' ? 0 : null,
           createdAt: new Date().toISOString()

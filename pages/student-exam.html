@@ -208,32 +208,32 @@
       }
 
       function isTaskForStudent(task, user) {
+        if (window.VanFlowAuth && typeof window.VanFlowAuth.taskMatchesUserClasses === 'function') {
+          return window.VanFlowAuth.taskMatchesUserClasses(task, user);
+        }
         const studentCodes = Array.isArray(user.classCodes)
-          ? user.classCodes.map(function (c) { return String(c).trim().toUpperCase(); })
+          ? user.classCodes.map(function (c) { return String(c).trim().toUpperCase(); }).filter(Boolean)
           : [];
-        const studentClass = String(user.class || '').trim().toUpperCase();
-
+        if (!studentCodes.length) return false;
         const taskCodes = String(task.classCode || '')
           .split(',')
           .map(function (s) { return s.trim().toUpperCase(); })
           .filter(Boolean);
-
-        if (taskCodes.length > 0) {
-          return studentCodes.some(function (c) { return taskCodes.indexOf(c) !== -1; });
-        }
-        const targets = String(task.classTarget || '')
-          .split(',')
-          .map(function (s) { return s.trim().toUpperCase(); })
-          .filter(Boolean);
-        return targets.indexOf('ALL') !== -1 || (Boolean(studentClass) && targets.indexOf(studentClass) !== -1);
+        return taskCodes.some(function (c) { return studentCodes.indexOf(c) !== -1; });
       }
 
       async function initStudentExamPage() {
         const auth = window.VanFlowAuth;
         const api = window.VanFlowAPI;
         const ui = window.VanFlowUI;
-        const user = auth ? auth.getCurrentUser() : null;
+        if (!auth || !auth.requireRole(['student'])) return;
+        const user = auth.getCurrentUser();
         if (!user || !api) return;
+        if (!Array.isArray(user.classCodes) || !user.classCodes.length) {
+          if (ui) ui.toast('Bạn chưa tham gia lớp học nào. Vui lòng nhập mã mời lớp trước.', 'warning');
+          window.location.href = './student-classes.html';
+          return;
+        }
 
         function getSessionStartKey(examId) {
           return 'vanflow_exam_started_' + user.id + '_' + examId;
@@ -250,9 +250,34 @@
 
         async function loadData() {
           const allTasks = await api.getAll('writingTasks');
-          submissionsCache = await api.getAll('submissions');
+          submissionsCache = await api.getAll('essaySubmissions');
+
+          const urlParams = new URLSearchParams(window.location.search);
+          const reqTaskId = urlParams.get('taskId');
+          const reqExamCode = String(urlParams.get('examCode') || '').trim().toUpperCase();
+
+          if (reqTaskId) {
+            const targetTask = allTasks.find(function (t) { return t.id === reqTaskId; });
+            // 3-layer JS security gate
+            const layer1Ok = targetTask && user.role === 'student' && isTaskForStudent(targetTask, user);
+            const layer2Ok = targetTask && (!targetTask.examCode || String(targetTask.examCode).trim().toUpperCase() === reqExamCode);
+            const dlMs = targetTask ? parseDeadlineMs(targetTask.deadline) : NaN;
+            const notExpired = targetTask && targetTask.status === 'open' && (isNaN(dlMs) || dlMs > Date.now());
+            const existingSub = targetTask && submissionsCache.find(function (s) {
+              return s.taskId === targetTask.id && s.studentId === user.id && (s.status === 'submitted' || s.status === 'graded');
+            });
+            const layer3Ok = Boolean(notExpired && !existingSub);
+
+            if (!layer1Ok || !layer2Ok || !layer3Ok) {
+              if (ui) ui.toast('Không thể mở phòng thi: sai lớp, sai mã bài thi, đã hết hạn hoặc bạn đã nộp bài.', 'error');
+              window.location.href = './student-classes.html';
+              return;
+            }
+            selectedExamId = targetTask.id;
+          }
+
           examsCache = allTasks.filter(function (t) {
-            return (t.taskType === 'midterm' || t.taskType === 'final') && isTaskForStudent(t, user);
+            return (t.type === 'exam' || t.taskType === 'midterm' || t.taskType === 'final') && isTaskForStudent(t, user);
           });
           document.getElementById('tab-exam-count').textContent = examsCache.length;
         }

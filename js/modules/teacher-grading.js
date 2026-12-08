@@ -166,6 +166,7 @@
         if (!global.VanFlowAuth.requireRole(['teacher'])) return;
 
         const teacher = global.VanFlowAuth.getCurrentUser();
+        if (!teacher || teacher.role === 'admin') return;
         const sysConfig = getSystemConfig();
 
         const aiPillHost = document.getElementById('vf-tg-ai-status-pill');

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh sách Tác phẩm theo Thể loại — VănFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .genre-works-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .genre-work-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-5);
+      padding: var(--space-5);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+      flex-wrap: wrap;
+    }
+
+    .genre-work-row:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .genre-work-main {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .genre-work-side {
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .genre-work-side {
+        align-items: flex-start;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body data-base-path="../" data-page="genre-works">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="app-main container" data-state-container>
+      <div class="page-header">
+        <div>
+          <span class="page-kicker" id="gw-kicker">Danh mục thể loại Ngữ văn</span>
+          <h1 id="gw-title">Tác phẩm theo thể loại</h1>
+          <p id="gw-desc" class="page-desc">Chọn một tác phẩm bên dưới để đọc ngữ liệu và tương tác trên sơ đồ SVG.</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+          <select id="gw-genre-select" class="form-select" style="min-width:210px;"></select>
+          <a href="../index.html" class="btn btn-outline">Về trang chủ</a>
+        </div>
+      </div>
+
+      <section id="gw-list" class="genre-works-stack">
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </section>
+    </main>
+
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      document.addEventListener('DOMContentLoaded', async function () {
+        const ui = window.VanFlowUI;
+        const api = window.VanFlowAPI;
+        const auth = window.VanFlowAuth;
+        const listEl = document.getElementById('gw-list');
+        const titleEl = document.getElementById('gw-title');
+        const descEl = document.getElementById('gw-desc');
+        const selectEl = document.getElementById('gw-genre-select');
+        if (!api || !listEl) return;
+
+        const params = new URLSearchParams(window.location.search);
+        let genreId = params.get('genreId') || '';
+
+        try {
+          const [genres, works, progressList] = await Promise.all([
+            api.getAll('genres'),
+            api.getAll('works'),
+            api.getAll('learningProgress')
+          ]);
+
+          const activeGenres = (genres || []).filter(function (g) { return g.status !== 'archived'; });
+          if (!genreId && activeGenres[0]) genreId = activeGenres[0].id;
+
+          if (selectEl) {
+            selectEl.innerHTML = activeGenres.map(function (g) {
+              return '<option value="' + ui.escapeHtml(g.id) + '">' + ui.escapeHtml(g.name) + '</option>';
+            }).join('');
+            selectEl.value = genreId;
+            selectEl.addEventListener('change', function () {
+              window.location.href = './genre-works.html?genreId=' + encodeURIComponent(selectEl.value);
+            });
+          }
+
+          const genre = activeGenres.find(function (g) { return g.id === genreId; });
+          if (genre) {
+            titleEl.textContent = 'Thể loại: ' + genre.name;
+            descEl.textContent = genre.description || 'Danh sách tác phẩm trọng tâm thuộc thể loại ' + genre.name + '.';
+          }
+
+          const role = auth ? auth.getCurrentRole() : 'guest';
+          const user = auth ? auth.getCurrentUser() : null;
+          const genreWorks = (works || []).filter(function (w) {
+            return w.genreId === genreId && w.status !== 'archived';
+          });
+
+          if (!genreWorks.length) {
+            listEl.innerHTML =
+              '<div class="state-panel state-empty">' +
+                '<span class="badge badge-empty">Chưa có tác phẩm</span>' +
+                '<p class="page-desc" style="margin-top:0.5rem;">Thể loại này hiện chưa có tác phẩm nào.</p>' +
+              '</div>';
+            return;
+          }
+
+          const targetPage = role === 'student'
+            ? './student-work-view.html'
+            : role === 'teacher'
+              ? './teacher-work-manage.html'
+              : './visitor-preview.html';
+
+          listEl.innerHTML = genreWorks.map(function (w) {
+            const prog = (progressList || []).find(function (p) {
+              return p.workId === w.id && (!user || p.studentId === user.id);
+            });
+            const pct = prog && typeof prog.percent === 'number' ? prog.percent : 0;
+            const detailUrl = targetPage + '?workId=' + encodeURIComponent(w.id);
+
+            return (
+              '<a class="genre-work-row" href="' + ui.escapeHtml(detailUrl) + '">' +
+                '<div class="genre-work-main">' +
+                  '<div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;margin-bottom:0.4rem;">' +
+                    '<span class="badge badge-submitted">' + ui.escapeHtml(genre ? genre.name : 'Tác phẩm') + '</span>' +
+                    '<span class="badge badge-info">' + ui.escapeHtml(w.period || 'Văn học Việt Nam') + '</span>' +
+                  '</div>' +
+                  '<h2 style="font-size:1.25rem;margin:0 0 0.25rem;">' + ui.escapeHtml(w.title) + '</h2>' +
+                  '<div style="font-size:0.85rem;font-weight:600;color:var(--accent-primary);margin-bottom:0.45rem;">Tác giả: ' + ui.escapeHtml(w.author || 'Chưa rõ') + '</div>' +
+                  '<p class="page-desc" style="margin:0;font-size:0.88rem;">' + ui.escapeHtml(w.summary || '') + '</p>' +
+                '</div>' +
+                '<div class="genre-work-side">' +
+                  '<span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);">Tiến độ học: ' + pct + '%</span>' +
+                  '<div class="progress-track" style="width:160px;">' +
+                    '<div class="progress-fill" style="width:' + pct + '%;"></div>' +
+                  '</div>' +
+                  '<span class="btn btn-primary btn-sm">Mở chi tiết tác phẩm &rarr;</span>' +
+                '</div>' +
+              '</a>'
+            );
+          }).join('');
+        } catch (err) {
+          listEl.innerHTML = '<div class="state-panel state-error"><p>' + ui.escapeHtml(err.message) + '</p></div>';
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

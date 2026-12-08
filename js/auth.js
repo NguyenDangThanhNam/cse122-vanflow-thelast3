@@ -246,6 +246,56 @@
   }
 
   /**
+   * Format user.class label from user.classCodes and classes list
+   */
+  async function computeClassLabelFromCodes(classCodes, role) {
+    if (role === 'admin') return 'Ban Quản Trị';
+    const codes = Array.isArray(classCodes) ? classCodes.filter(Boolean) : [];
+    if (!codes.length) return 'Chưa có';
+    try {
+      const classes = await global.VanFlowAPI.getAll('classes');
+      const names = codes.map(function (code) {
+        const up = String(code).trim().toUpperCase();
+        const cls = classes.find(function (c) { return String(c.code || '').toUpperCase() === up; });
+        return cls ? (cls.name || up.replace(/^VF-/, '')) : up.replace(/^VF-/, '');
+      });
+      return names.join(', ');
+    } catch (_) {
+      return codes.map(function (c) { return String(c).replace(/^VF-/, ''); }).join(', ');
+    }
+  }
+
+  /**
+   * Strict classroom matcher: compares user.classCodes array against comma-separated task.classCode.
+   * Never compares user.class string.
+   */
+  function taskMatchesUserClasses(task, user) {
+    if (!task || !user) return false;
+    const userCodes = Array.isArray(user.classCodes)
+      ? user.classCodes.map(function (c) { return String(c || '').trim().toUpperCase(); }).filter(Boolean)
+      : [];
+    if (!userCodes.length) return false;
+    const taskCodes = String(task.classCode || '')
+      .split(',')
+      .map(function (s) { return s.trim().toUpperCase(); })
+      .filter(Boolean);
+    return taskCodes.some(function (tc) { return userCodes.indexOf(tc) !== -1; });
+  }
+
+  function clearStudentExamSessions(userId) {
+    try {
+      const keysToRemove = [];
+      for (let i = 0; i < global.localStorage.length; i++) {
+        const k = global.localStorage.key(i);
+        if (k && (k.indexOf('vanflow_exam_' + userId) === 0 || k === 'vanflow_active_exam_' + userId)) {
+          keysToRemove.push(k);
+        }
+      }
+      keysToRemove.forEach(function (k) { global.localStorage.removeItem(k); });
+    } catch (_) { /* ignore */ }
+  }
+
+  /**
    * Student joins a teacher's class using an invite code (e.g., VF-12A1)
    */
   async function joinClassByCode(inviteCode) {
@@ -261,11 +311,11 @@
 
     const classes = await global.VanFlowAPI.getAll('classes');
     const matchedClass = classes.find(function (c) {
-      return String(c.code || '').toUpperCase() === code && c.status !== 'archived';
+      return String(c.code || '').toUpperCase() === code && c.status !== 'archived' && c.status !== 'locked';
     });
 
     if (!matchedClass) {
-      throw new Error('Mã lớp "' + code + '" không tồn tại hoặc đã đóng.');
+      throw new Error('Mã lớp "' + code + '" không tồn tại, đã khóa hoặc đã đóng.');
     }
 
     const users = await global.VanFlowAPI.getAll('users');
@@ -277,10 +327,7 @@
     }
 
     existingCodes.push(code);
-    const shortClassName = code.replace(/^VF-/, '');
-    const updatedClassText = fullUser.class && fullUser.class !== 'Chưa vào lớp'
-      ? fullUser.class + ', ' + shortClassName
-      : shortClassName;
+    const updatedClassText = await computeClassLabelFromCodes(existingCodes, fullUser.role);
 
     const updatedUser = await global.VanFlowAPI.update('users', current.id, {
       classCodes: existingCodes,
@@ -289,6 +336,36 @@
 
     setCurrentUser(updatedUser);
     return matchedClass;
+  }
+
+  /**
+   * Student leaves a class (or Admin removes student from class).
+   * Updates classCodes, resets class to "Chưa có" if empty, clears active exam sessions, preserves essaySubmissions.
+   */
+  async function leaveClassByCode(inviteCode, targetUserId) {
+    const code = String(inviteCode || '').trim().toUpperCase();
+    const current = getCurrentUser();
+    const uid = targetUserId || (current && current.id);
+    if (!uid || !code) throw new Error('Thiếu thông tin lớp hoặc tài khoản.');
+
+    const users = await global.VanFlowAPI.getAll('users');
+    const fullUser = users.find(function (u) { return u.id === uid; });
+    if (!fullUser) throw new Error('Không tìm thấy tài khoản.');
+
+    const nextCodes = (Array.isArray(fullUser.classCodes) ? fullUser.classCodes : [])
+      .filter(function (c) { return String(c || '').trim().toUpperCase() !== code; });
+    const nextClass = await computeClassLabelFromCodes(nextCodes, fullUser.role);
+
+    const updatedUser = await global.VanFlowAPI.update('users', uid, {
+      classCodes: nextCodes,
+      class: nextClass
+    });
+
+    clearStudentExamSessions(uid);
+    if (current && current.id === uid) {
+      setCurrentUser(updatedUser);
+    }
+    return sanitizeUser(updatedUser);
   }
 
   /**
@@ -402,6 +479,10 @@
     setPresence: setPresence,
     updateUserProfile: updateUserProfile,
     joinClassByCode: joinClassByCode,
+    leaveClassByCode: leaveClassByCode,
+    computeClassLabelFromCodes: computeClassLabelFromCodes,
+    taskMatchesUserClasses: taskMatchesUserClasses,
+    clearStudentExamSessions: clearStudentExamSessions,
     getTeacherClasses: getTeacherClasses,
     getStudentsForTeacher: getStudentsForTeacher,
     hasRole: hasRole,

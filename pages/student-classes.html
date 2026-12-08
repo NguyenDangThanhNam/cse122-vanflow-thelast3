@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lớp học của tôi — VănFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body data-base-path="../" data-page="student-classes">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="app-main container" data-state-container>
+      <div class="page-header">
+        <div>
+          <span class="page-kicker">Không gian lớp học</span>
+          <h1>Lớp học &amp; Bài tập của tôi</h1>
+          <p class="page-desc">Tham gia lớp bằng mã mời của giáo viên, làm bài tập thường hoặc nhập mã bài thi để vào phòng kiểm tra.</p>
+        </div>
+      </div>
+
+      <!-- Join Class Card (always accessible or primary when empty) -->
+      <section id="vf-sc-join-card" class="card" style="margin-bottom:var(--space-6);">
+        <div class="card-header">
+          <h2 class="card-title">Tham gia lớp học bằng Mã mời</h2>
+          <span id="vf-sc-status-badge" class="badge badge-info">Mã mời lớp</span>
+        </div>
+        <div class="card-body">
+          <div id="vf-sc-empty-notice" style="display:none;margin-bottom:0.85rem;padding:0.75rem 1rem;border-radius:var(--radius-md);background:var(--status-warning-bg);color:var(--status-warning);font-size:0.88rem;font-weight:600;">
+            Bạn chưa tham gia lớp học nào. Hãy nhập mã mời lớp do giáo viên cung cấp để mở khóa bài tập và đề kiểm tra.
+          </div>
+          <form id="vf-sc-join-form" style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;">
+            <input id="vf-sc-invite-input" type="text" class="form-control" placeholder="Nhập mã mời lớp (VD: VF-12A1)" style="max-width:320px;text-transform:uppercase;" required>
+            <button type="submit" class="btn btn-primary">Tham gia lớp</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Joined Classes List -->
+      <section id="vf-sc-classes-list" style="display:flex;flex-direction:column;gap:var(--space-6);"></section>
+    </main>
+
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      document.addEventListener('DOMContentLoaded', async function () {
+        if (!window.VanFlowAuth || !window.VanFlowAuth.requireRole(['student'])) return;
+        const api = window.VanFlowAPI;
+        const auth = window.VanFlowAuth;
+        const ui = window.VanFlowUI;
+
+        const listEl = document.getElementById('vf-sc-classes-list');
+        const emptyNotice = document.getElementById('vf-sc-empty-notice');
+        const statusBadge = document.getElementById('vf-sc-status-badge');
+        const joinForm = document.getElementById('vf-sc-join-form');
+        const inviteInput = document.getElementById('vf-sc-invite-input');
+
+        async function render() {
+          const current = auth.getCurrentUser();
+          const [users, classes, tasks, submissions] = await Promise.all([
+            api.getAll('users'),
+            api.getAll('classes'),
+            api.getAll('writingTasks'),
+            api.getAll('essaySubmissions')
+          ]);
+
+          const freshUser = users.find(function (u) { return u.id === current.id; }) || current;
+          auth.setCurrentUser(freshUser);
+          const myCodes = Array.isArray(freshUser.classCodes) ? freshUser.classCodes : [];
+
+          if (!myCodes.length) {
+            emptyNotice.style.display = 'block';
+            statusBadge.textContent = 'Chưa có lớp';
+            statusBadge.className = 'badge badge-warning';
+            listEl.innerHTML = '';
+            return;
+          }
+
+          emptyNotice.style.display = 'none';
+          statusBadge.textContent = myCodes.length + ' lớp đã tham gia';
+          statusBadge.className = 'badge badge-active';
+
+          const myClasses = myCodes.map(function (code) {
+            const up = String(code).trim().toUpperCase();
+            return classes.find(function (c) { return String(c.code || '').toUpperCase() === up; }) || {
+              id: up, code: up, name: 'Lớp ' + up, teacherName: 'Chưa cập nhật'
+            };
+          });
+
+          listEl.innerHTML = myClasses.map(function (cls) {
+            const upCode = String(cls.code || '').toUpperCase();
+            // Total student count only — never expose student name list to students
+            const memberCount = users.filter(function (u) {
+              return u.role === 'student' && Array.isArray(u.classCodes) && u.classCodes.map(function (c) { return String(c).toUpperCase(); }).indexOf(upCode) !== -1;
+            }).length;
+
+            const classTasks = tasks.filter(function (t) {
+              const codes = String(t.classCode || '').split(',').map(function (s) { return s.trim().toUpperCase(); }).filter(Boolean);
+              return codes.indexOf(upCode) !== -1;
+            });
+
+            const normalTasks = classTasks.filter(function (t) { return t.type !== 'exam' && t.taskType !== 'midterm' && t.taskType !== 'final'; });
+            const examTasks = classTasks.filter(function (t) { return t.type === 'exam' || t.taskType === 'midterm' || t.taskType === 'final'; });
+
+            const normalHtml = !normalTasks.length
+              ? '<p class="page-desc" style="font-size:0.85rem;">Chưa có bài tập thường nào trong lớp.</p>'
+              : normalTasks.map(function (t) {
+                  const sub = submissions.find(function (s) { return s.taskId === t.id && s.studentId === freshUser.id; });
+                  const badgeHtml = sub
+                    ? (sub.score !== undefined && sub.score !== null ? '<span class="badge badge-graded">' + sub.score + '/10</span>' : '<span class="badge badge-submitted">Đã nộp</span>')
+                    : '<span class="badge badge-info">Chưa nộp</span>';
+                  return (
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;padding:0.75rem;border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-surface-alt);margin-bottom:0.5rem;flex-wrap:wrap;">' +
+                      '<div><strong>' + ui.escapeHtml(t.title) + '</strong><div style="font-size:0.78rem;color:var(--text-muted);">Hạn nộp: ' + ui.escapeHtml(t.deadline || 'Không giới hạn') + '</div></div>' +
+                      '<div style="display:flex;gap:0.5rem;align-items:center;">' +
+                        badgeHtml +
+                        '<a class="btn btn-primary btn-sm" href="./student-writing.html?taskId=' + encodeURIComponent(t.id) + '">Làm bài ngay &rarr;</a>' +
+                      '</div>' +
+                    '</div>'
+                  );
+                }).join('');
+
+            const examHtml = !examTasks.length
+              ? '<p class="page-desc" style="font-size:0.85rem;">Chưa có bài kiểm tra định kì nào.</p>'
+              : examTasks.map(function (t) {
+                  const sub = submissions.find(function (s) { return s.taskId === t.id && s.studentId === freshUser.id && s.status !== 'draft'; });
+                  return (
+                    '<div style="padding:0.85rem;border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-surface-alt);margin-bottom:0.5rem;">' +
+                      '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;">' +
+                        '<div><strong>' + ui.escapeHtml(t.title) + '</strong><div style="font-size:0.78rem;color:var(--text-muted);">Thời lượng: ' + (t.durationMinutes || 45) + ' phút • Hạn: ' + ui.escapeHtml(t.deadline || '—') + '</div></div>' +
+                        (sub ? '<span class="badge badge-graded">Đã hoàn thành</span>' : '<span class="badge badge-warning">Yêu cầu Mã bài thi</span>') +
+                      '</div>' +
+                      (sub
+                        ? '<div style="font-size:0.82rem;color:var(--status-success);font-weight:600;">Bạn đã nộp bài kiểm tra này.</div>'
+                        : '<form class="vf-exam-unlock-form" data-task-id="' + ui.escapeHtml(t.id) + '" style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">' +
+                            '<input type="text" class="form-control vf-exam-code-input" placeholder="Nhập Mã bài thi (VD: GK1-12A1)" style="max-width:240px;text-transform:uppercase;" required>' +
+                            '<button type="submit" class="btn btn-secondary btn-sm">Vào phòng thi &rarr;</button>' +
+                          '</form>'
+                      ) +
+                    '</div>'
+                  );
+                }).join('');
+
+            return (
+              '<article class="card">' +
+                '<div class="card-header" style="flex-wrap:wrap;gap:0.5rem;">' +
+                  '<div>' +
+                    '<h2 class="card-title">' + ui.escapeHtml(cls.name) + '</h2>' +
+                    '<div style="font-size:0.82rem;color:var(--text-secondary);">Giáo viên phụ trách: <strong>' + ui.escapeHtml(cls.teacherName || 'Chưa cập nhật') + '</strong> • Tổng sĩ số: <strong>' + memberCount + ' học sinh</strong></div>' +
+                  '</div>' +
+                  '<span class="badge badge-info">Mã lớp: ' + ui.escapeHtml(upCode) + '</span>' +
+                '</div>' +
+                '<div class="card-body">' +
+                  '<div class="grid grid-2" style="gap:var(--space-5);align-items:start;">' +
+                    '<div><h3 style="font-size:0.95rem;margin-bottom:0.65rem;">Bài tập thường</h3>' + normalHtml + '</div>' +
+                    '<div><h3 style="font-size:0.95rem;margin-bottom:0.65rem;">Bài kiểm tra (Giữa / Cuối kì)</h3>' + examHtml + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="card-footer" style="justify-content:flex-end;">' +
+                  '<button type="button" class="btn btn-outline btn-sm vf-leave-class-btn" data-leave-code="' + ui.escapeHtml(upCode) + '" style="color:var(--status-danger);border-color:var(--status-danger);">Rời lớp ' + ui.escapeHtml(upCode) + '</button>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+
+          listEl.querySelectorAll('.vf-exam-unlock-form').forEach(function (f) {
+            f.addEventListener('submit', function (e) {
+              e.preventDefault();
+              const tid = f.getAttribute('data-task-id');
+              const code = f.querySelector('.vf-exam-code-input').value.trim().toUpperCase();
+              const task = tasks.find(function (t) { return t.id === tid; });
+              if (!task || String(task.examCode || '').trim().toUpperCase() !== code) {
+                ui.toast('Mã bài thi không chính xác!', 'error');
+                return;
+              }
+              window.location.href = './student-exam.html?taskId=' + encodeURIComponent(tid) + '&examCode=' + encodeURIComponent(code);
+            });
+          });
+
+          listEl.querySelectorAll('.vf-leave-class-btn').forEach(function (btn) {
+            btn.addEventListener('click', async function () {
+              const code = btn.getAttribute('data-leave-code');
+              try {
+                await auth.leaveClassByCode(code);
+                ui.toast('Đã rời khỏi lớp ' + code + '. Lịch sử bài đã nộp vẫn được giữ nguyên.', 'info');
+                await render();
+              } catch (err) {
+                ui.toast(err.message || 'Không thể rời lớp.', 'error');
+              }
+            });
+          });
+        }
+
+        joinForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const code = inviteInput.value.trim().toUpperCase();
+          if (!code) return;
+          try {
+            const cls = await auth.joinClassByCode(code);
+            inviteInput.value = '';
+            ui.toast('Đã tham gia lớp ' + cls.name + ' thành công!', 'success');
+            await render();
+          } catch (err) {
+            ui.toast(err.message || 'Mã mời không hợp lệ.', 'error');
+          }
+        });
+
+        await render();
+      });
+    })();
+  </script>
+</body>
+
+</html>

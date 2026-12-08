@@ -118,7 +118,7 @@
             <span class="badge badge-info">Nhấn cụm gạch chân để soi node</span>
           </div>
           <div class="card-body">
-            <p id="vf-work-summary" style="color:var(--text-secondary);font-size:0.92rem;margin-bottom:var(--space-4);">
+            <p id="vf-work-summary" class="literary-summary-callout">
             </p>
             <div id="vf-work-excerpt" class="literary-excerpt">
               <div class="skeleton skeleton-text"></div>
@@ -134,31 +134,43 @@
 
         <!-- Right Column: Interactive SVG Map -->
         <section class="card work-split-col is-tab-hidden" data-tab-panel="map">
-          <div class="card-header">
-            <h2 class="card-title">Bản đồ SVG tương tác</h2>
-            <button id="vf-svg-reset-btn" type="button" class="btn btn-outline btn-sm">Reset khung nhìn</button>
+          <div class="card-header" style="flex-wrap:wrap;gap:0.5rem;">
+            <h2 class="card-title">Sơ đồ dòng chảy tác phẩm (SVG)</h2>
+            <div style="display:flex;gap:0.35rem;flex-wrap:wrap;align-items:center;">
+              <button id="vf-step-prev-btn" type="button" class="btn btn-outline btn-sm">&larr; Bước trước</button>
+              <button id="vf-step-next-btn" type="button" class="btn btn-outline btn-sm">Bước tiếp &rarr;</button>
+              <button id="vf-zoom-in-btn" type="button" class="btn btn-outline btn-sm" title="Phóng to">+</button>
+              <button id="vf-zoom-out-btn" type="button" class="btn btn-outline btn-sm" title="Thu nhỏ">&minus;</button>
+              <button id="vf-svg-reset-btn" type="button" class="btn btn-outline btn-sm">Reset khung nhìn</button>
+            </div>
           </div>
           <div class="card-body">
             <div class="svg-filter-bar">
-              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;">
+                <select id="vf-svg-mode-select" class="form-select" style="width:auto;padding:0.25rem 0.6rem;font-size:0.78rem;">
+                  <option value="all">Chế độ: Toàn bộ dòng chảy</option>
+                  <option value="character">Tuyến nhân vật</option>
+                  <option value="argument">Mạch luận điểm</option>
+                </select>
                 <label class="svg-legend-pill"><input type="checkbox" value="character" checked data-node-filter> <span
-                    style="color:var(--accent-primary);">● Nhân vật</span></label>
+                    style="color:#C2410C;font-weight:600;">◎ Nhân vật</span></label>
                 <label class="svg-legend-pill"><input type="checkbox" value="event" checked data-node-filter> <span
-                    style="color:var(--accent-secondary);">● Sự kiện</span></label>
+                    style="color:#10B981;font-weight:600;">◆ Biến cố</span></label>
+                <label class="svg-legend-pill"><input type="checkbox" value="detail" checked data-node-filter> <span
+                    style="color:#D97706;font-weight:600;">▬ Chi tiết</span></label>
                 <label class="svg-legend-pill"><input type="checkbox" value="theme" checked data-node-filter> <span
-                    style="color:#B45309;">● Chủ đề</span></label>
+                    style="color:#6366F1;font-weight:600;">■ Chủ đề</span></label>
               </div>
-              <span id="vf-map-tooltip" class="badge badge-empty">Chọn node để xem chi tiết</span>
+              <span id="vf-map-tooltip" class="badge badge-empty">Chọn node hoặc kéo để di chuyển</span>
             </div>
 
-            <svg id="vf-work-svg" viewBox="0 0 800 500"
-              style="width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--border-subtle);"
-              aria-label="Bản đồ nhân vật và sự kiện"></svg>
+            <svg id="vf-work-svg" viewBox="0 0 1020 460"
+              style="width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--border-subtle);cursor:grab;user-select:none;"
+              aria-label="Sơ đồ dòng chảy tác phẩm"></svg>
 
             <div id="vf-map-detail"
               style="margin-top:var(--space-4);padding:var(--space-4);background:var(--bg-surface-alt);border:1px solid var(--border-subtle);border-radius:var(--radius-md);">
-              <p class="page-desc">Nhấn vào một node trên SVG hoặc một dẫn chứng được tô màu bên văn bản để xem chi
-                tiết.</p>
+              <p class="page-desc">Nhấn vào một node trên SVG hoặc cụm chữ gạch chân bên văn bản để xem chi tiết.</p>
             </div>
           </div>
         </section>
