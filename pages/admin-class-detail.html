@@ -7,7 +7,9 @@
   <title>Chi tiết Lớp học — VănFlow Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
@@ -22,7 +24,8 @@
         <div>
           <span class="page-kicker">Quản trị lớp học (Chỉ quyền quản trị, khóa quyền chuyên môn)</span>
           <h1 id="acd-title">Chi tiết Lớp học</h1>
-          <p id="acd-subtitle" class="page-desc">Xem sĩ số, danh sách học sinh, lịch sử nộp bài, bảng điểm và điều phối nhân sự lớp.</p>
+          <p id="acd-subtitle" class="page-desc">Xem sĩ số, danh sách học sinh, lịch sử nộp bài, bảng điểm và điều phối
+            nhân sự lớp.</p>
         </div>
         <a href="./admin-classes.html" class="btn btn-outline">&larr; Danh sách lớp học</a>
       </div>
@@ -47,11 +50,13 @@
               <label class="form-label" for="acd-teacher">Giáo viên phụ trách</label>
               <select id="acd-teacher" class="form-select"></select>
             </div>
-            <div style="grid-column:1/-1;display:flex;gap:0.65rem;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+            <div
+              style="grid-column:1/-1;display:flex;gap:0.65rem;flex-wrap:wrap;justify-content:space-between;align-items:center;">
               <button type="submit" class="btn btn-primary">Lưu thay đổi lớp học</button>
               <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
                 <button type="button" id="acd-toggle-lock-btn" class="btn btn-outline">Khóa / Mở khóa lớp</button>
-                <button type="button" id="acd-delete-btn" class="btn btn-outline" style="color:var(--status-danger);border-color:var(--status-danger);">Xóa lớp học</button>
+                <button type="button" id="acd-delete-btn" class="btn btn-outline"
+                  style="color:var(--status-danger);border-color:var(--status-danger);">Xóa lớp học</button>
               </div>
             </div>
           </form>
@@ -71,7 +76,13 @@
             </form>
             <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
               <table class="data-table">
-                <thead><tr><th>Họ tên</th><th>Email</th><th>Thao tác</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>Họ tên</th>
+                    <th>Email</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
                 <tbody id="acd-students-tbody"></tbody>
               </table>
             </div>
@@ -86,7 +97,14 @@
           </div>
           <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
             <table class="data-table">
-              <thead><tr><th>Học sinh</th><th>Bài tập / Đề</th><th>Trạng thái</th><th>Điểm</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Học sinh</th>
+                  <th>Bài tập / Đề</th>
+                  <th>Trạng thái</th>
+                  <th>Điểm</th>
+                </tr>
+              </thead>
               <tbody id="acd-subs-tbody"></tbody>
             </table>
           </div>
@@ -158,27 +176,27 @@
           addSel.innerHTML = !otherStudents.length
             ? '<option value="">-- Không còn học sinh khả dụng --</option>'
             : otherStudents.map(function (s) {
-                return '<option value="' + ui.escapeHtml(s.id) + '">' + ui.escapeHtml(s.name) + ' (' + ui.escapeHtml(s.email) + ')</option>';
-              }).join('');
+              return '<option value="' + ui.escapeHtml(s.id) + '">' + ui.escapeHtml(s.name) + ' (' + ui.escapeHtml(s.email) + ')</option>';
+            }).join('');
 
           const stBody = document.getElementById('acd-students-tbody');
           stBody.innerHTML = !enrolledStudents.length
             ? '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);">Chưa có học sinh trong lớp.</td></tr>'
             : enrolledStudents.map(function (s) {
-                return (
-                  '<tr>' +
-                    '<td><strong>' + ui.escapeHtml(s.name) + '</strong></td>' +
-                    '<td>' + ui.escapeHtml(s.email) + '</td>' +
-                    '<td><button type="button" class="btn btn-outline btn-sm acd-kick-btn" data-uid="' + ui.escapeHtml(s.id) + '" style="color:var(--status-danger);">Kích khỏi lớp</button></td>' +
-                  '</tr>'
-                );
-              }).join('');
+              return (
+                '<tr>' +
+                '<td><strong>' + ui.escapeHtml(s.name) + '</strong></td>' +
+                '<td>' + ui.escapeHtml(s.email) + '</td>' +
+                '<td><button type="button" class="btn btn-outline btn-sm acd-kick-btn" data-uid="' + ui.escapeHtml(s.id) + '" style="color:var(--status-danger);">Kick khỏi lớp</button></td>' +
+                '</tr>'
+              );
+            }).join('');
 
           stBody.querySelectorAll('.acd-kick-btn').forEach(function (btn) {
             btn.addEventListener('click', async function () {
               const uid = btn.getAttribute('data-uid');
               await auth.leaveClassByCode(upCode, uid);
-              ui.toast('Đã kích học sinh khỏi lớp (lịch sử bài nộp vẫn được giữ nguyên).', 'info');
+              ui.toast('Đã kick học sinh khỏi lớp (lịch sử bài nộp vẫn được giữ nguyên).', 'info');
               await loadAndRender();
             });
           });
@@ -197,18 +215,26 @@
           subsBody.innerHTML = !classSubs.length
             ? '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Chưa có bài nộp nào cho các đề của lớp này.</td></tr>'
             : classSubs.map(function (s) {
-                const st = userMap[s.studentId];
-                const tk = classTaskMap[s.taskId];
-                const totalScore = (s.scores && s.scores.total != null) ? s.scores.total : s.score;
-                return (
-                  '<tr>' +
-                    '<td><strong>' + ui.escapeHtml(st ? st.name : s.studentId) + '</strong></td>' +
-                    '<td>' + ui.escapeHtml(tk ? tk.title : s.taskId) + '</td>' +
-                    '<td><span class="badge badge-' + (s.status === 'graded' ? 'graded' : 'submitted') + '">' + ui.escapeHtml(s.status || 'submitted') + '</span></td>' +
-                    '<td><strong>' + (totalScore != null ? Number(totalScore).toFixed(2) + ' / 10' : '—') + '</strong></td>' +
-                  '</tr>'
-                );
-              }).join('');
+              const st = userMap[s.studentId];
+              const tk = classTaskMap[s.taskId];
+              const totalScore = (s.scores && s.scores.total != null) ? s.scores.total : s.score;
+              const statusMap = {
+                graded: { label: 'Đã chấm', cls: 'badge-graded' },
+                submitted: { label: 'Chờ chấm', cls: 'badge-submitted' },
+                late: { label: 'Nộp muộn', cls: 'badge-warning' },
+                draft: { label: 'Bản nháp', cls: 'badge-draft' }
+              };
+              const stMeta = statusMap[s.status] || statusMap.submitted;
+              const lateBadge = (s.isLate && s.status !== 'late') ? ' <span class="badge badge-warning">Nộp muộn</span>' : '';
+              return (
+                '<tr>' +
+                '<td><strong>' + ui.escapeHtml(st ? st.name : s.studentId) + '</strong></td>' +
+                '<td>' + ui.escapeHtml(tk ? tk.title : s.taskId) + '</td>' +
+                '<td><span class="badge ' + stMeta.cls + '">' + stMeta.label + '</span>' + lateBadge + '</td>' +
+                '<td style="white-space:nowrap;"><strong>' + (totalScore != null ? Number(totalScore).toFixed(2) + ' / 10' : '—') + '</strong></td>' +
+                '</tr>'
+              );
+            }).join('');
         }
 
         document.getElementById('acd-edit-form').addEventListener('submit', async function (e) {

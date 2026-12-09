@@ -94,7 +94,7 @@
         const activeUsers = users.filter(function (u) { return u.status !== 'disabled'; });
 
         const publishedWorks = works.filter(function (w) { return w.status !== 'archived'; });
-        const submittedEssays = subs.filter(function (s) { return s.status === 'submitted' || s.status === 'graded'; });
+        const submittedEssays = subs.filter(function (s) { return s.status === 'submitted' || s.status === 'late' || s.status === 'graded'; });
         const gradedEssays = subs.filter(function (s) { return s.status === 'graded'; });
 
         statsHost.innerHTML =

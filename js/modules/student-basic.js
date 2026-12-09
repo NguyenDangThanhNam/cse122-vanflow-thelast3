@@ -457,11 +457,16 @@
           if (sub.status === 'draft') {
             badgeHtml = '<span class="badge badge-draft">Bản nháp</span>';
             actionLabel = 'Viết tiếp';
+          } else if (sub.status === 'late') {
+            badgeHtml = '<span class="badge badge-warning">Nộp muộn</span>';
+            actionLabel = 'Xem bài';
           } else if (sub.status === 'submitted') {
-            badgeHtml = '<span class="badge badge-submitted">Đã nộp</span>';
+            badgeHtml = sub.isLate
+              ? '<span class="badge badge-warning">Nộp muộn</span>'
+              : '<span class="badge badge-submitted">Chờ chấm</span>';
             actionLabel = 'Xem bài';
           } else if (sub.status === 'graded') {
-            badgeHtml = '<span class="badge badge-graded">Đã chấm (' + (sub.scores ? sub.scores.total : '—') + ')</span>';
+            badgeHtml = '<span class="badge badge-graded" style="white-space:nowrap;">Đã chấm (' + (sub.scores ? Number(sub.scores.total).toFixed(2) + ' / 10' : '—') + ')</span>';
             actionLabel = 'Xem nhận xét';
           }
         }

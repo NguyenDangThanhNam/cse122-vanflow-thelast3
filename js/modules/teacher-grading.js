@@ -226,7 +226,7 @@
             tasks = res[0] || [];
             users = res[1] || [];
             submissions = (res[2] || []).filter(function (s) {
-                return s.status === 'submitted' || s.status === 'graded';
+                return s.status === 'submitted' || s.status === 'late' || s.status === 'graded';
             });
         } catch (err) {
             subListBox.innerHTML = '<p class="form-error">' + escapeHtml(err.message) + '</p>';
@@ -340,6 +340,7 @@
                 const st = userMap[s.studentId];
                 const tsk = taskMap[s.taskId];
                 const isGraded = s.status === 'graded';
+                const isLate = s.isLate || s.status === 'late';
                 const isActive = s.id === selectedSubId;
 
                 return (
@@ -347,9 +348,9 @@
                     '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.35rem;margin-bottom:0.25rem;">' +
                     '<strong style="font-size:0.9rem;color:var(--text-primary);">' + escapeHtml(st ? st.name : s.studentId) + '</strong>' +
                     '<div style="display:flex;gap:0.3rem;align-items:center;">' +
-                    (s.isLate ? '<span class="badge badge-warning">Nộp muộn</span>' : '') +
+                    (isLate ? '<span class="badge badge-warning">Nộp muộn</span>' : '') +
                     '<span class="badge ' + (isGraded ? 'badge-graded' : 'badge-submitted') + '">' +
-                    (isGraded && s.scores ? s.scores.total + '/10' : 'Chờ chấm') +
+                    (isGraded && s.scores ? Number(s.scores.total).toFixed(2) + ' / 10' : 'Chờ chấm') +
                     '</span>' +
                     '</div>' +
                     '</div>' +
