@@ -94,6 +94,7 @@
 
   const AUTH_ONLY_PAGES = ['login.html', 'register.html', 'forgot-password.html'];
   const PUBLIC_PAGES = [
+    'index.html',
     'login.html',
     'register.html',
     'forgot-password.html',
@@ -102,6 +103,20 @@
     '403.html',
     '404.html'
   ];
+
+  function getHomeIndexUrl() {
+    const path = (global.location && global.location.pathname) || '';
+    return path.indexOf('/pages/') !== -1 ? '../index.html' : './index.html';
+  }
+
+  function clearRedirectState() {
+    try {
+      ['redirect', 'redirectUrl', 'returnUrl', 'vanflow_redirect', 'vf_redirect'].forEach(function (k) {
+        global.sessionStorage.removeItem(k);
+        global.localStorage.removeItem(k);
+      });
+    } catch (_) {}
+  }
 
   function getBasePath() {
     if (document.body && document.body.dataset && document.body.dataset.basePath) {
@@ -1944,19 +1959,17 @@
         if (!global.VanFlowAuth) return;
         try {
           const user = await global.VanFlowAuth.quickLogin(role);
-          await renderHeader();
-          renderFooter();
-          syncSwitcherState();
+          clearRedirectState();
           toast(
             user
               ? 'Đã chuyển sang vai trò ' + global.VanFlowAuth.getRoleLabel(role) + ' (' + user.name + ').'
               : 'Đã chuyển về chế độ Khách.',
             'success'
           );
+          global.location.href = getHomeIndexUrl();
         } catch (err) {
           toast(err.message, 'error');
         }
-        global.dispatchEvent(new CustomEvent('vanflow:role-switched', { detail: { role: role } }));
       });
     });
 

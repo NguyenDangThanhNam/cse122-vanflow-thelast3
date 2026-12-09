@@ -34,17 +34,18 @@
     return rel;
   }
 
-  function getDashboardUrlForRole(role) {
-    switch (role) {
-      case 'student':
-        return resolveUrl('pages/student-dashboard.html');
-      case 'teacher':
-        return resolveUrl('pages/teacher-dashboard.html');
-      case 'admin':
-        return resolveUrl('pages/admin-dashboard.html');
-      default:
-        return resolveUrl('index.html');
-    }
+  function clearRedirectState() {
+    try {
+      ['redirect', 'redirectUrl', 'returnUrl', 'vanflow_redirect', 'vf_redirect'].forEach(function (k) {
+        global.sessionStorage.removeItem(k);
+        global.localStorage.removeItem(k);
+      });
+    } catch (_) {}
+  }
+
+  function getHomeIndexUrl() {
+    const path = (global.location && global.location.pathname) || '';
+    return path.indexOf('/pages/') !== -1 ? '../index.html' : './index.html';
   }
 
   function notify(msg, type) {
@@ -73,7 +74,7 @@
           registerHeroBtn.style.display = 'none';
         }
         if (primaryHeroBtn) {
-          primaryHeroBtn.href = getDashboardUrlForRole(currentUser.role);
+          primaryHeroBtn.href = getHomeIndexUrl();
           primaryHeroBtn.textContent = 'Vào không gian làm việc (' + global.VanFlowAuth.getRoleLabel(currentUser.role) + ')';
         }
       }
@@ -434,8 +435,8 @@
           });
         } else {
           if (msgSpan) msgSpan.textContent = 'Đang xem với quyền ' + global.VanFlowAuth.getRoleLabel(currentUser.role) + '.';
-          loginCtaBtn.textContent = 'Về bảng điều khiển';
-          loginCtaBtn.href = getDashboardUrlForRole(currentUser.role);
+          loginCtaBtn.textContent = 'Về Trang chủ';
+          loginCtaBtn.href = getHomeIndexUrl();
         }
       }
     }
@@ -562,10 +563,11 @@
         });
 
         global.VanFlowAuth.setCurrentUser(newUser);
-        notify('Đăng ký thành công! Đang chuyển hướng...', 'success');
+        clearRedirectState();
+        notify('Đăng ký thành công! Đang chuyển về Trang chủ...', 'success');
         setTimeout(function () {
-          global.location.href = getDashboardUrlForRole(newUser.role);
-        }, 700);
+          global.location.href = getHomeIndexUrl();
+        }, 500);
       } catch (err) {
         if (submitBtn) submitBtn.disabled = false;
         notify(err.message || 'Không thể đăng ký tài khoản.', 'error');
@@ -605,10 +607,11 @@
         if (submitBtn) submitBtn.disabled = true;
         try {
           const user = await global.VanFlowAuth.login(emailInput.value, passInput.value);
+          clearRedirectState();
           notify('Đăng nhập thành công: ' + user.name, 'success');
           setTimeout(function () {
-            global.location.href = getDashboardUrlForRole(user.role);
-          }, 500);
+            global.location.href = getHomeIndexUrl();
+          }, 400);
         } catch (err) {
           if (submitBtn) submitBtn.disabled = false;
           setLoginAlert(err.message);
@@ -622,6 +625,7 @@
         const role = btn.getAttribute('data-quick-login');
         try {
           const user = await global.VanFlowAuth.quickLogin(role);
+          clearRedirectState();
           notify(
             user
               ? 'Đăng nhập nhanh: ' + user.name + ' (' + global.VanFlowAuth.getRoleLabel(role) + ')'
@@ -629,8 +633,8 @@
             'success'
           );
           setTimeout(function () {
-            global.location.href = getDashboardUrlForRole(role);
-          }, 450);
+            global.location.href = getHomeIndexUrl();
+          }, 350);
         } catch (err) {
           notify(err.message, 'error');
         }
@@ -676,8 +680,8 @@
     if (backBtn && global.VanFlowAuth) {
       const role = global.VanFlowAuth.getCurrentRole();
       const label = global.VanFlowAuth.getRoleLabel(role);
-      backBtn.href = getDashboardUrlForRole(role);
-      backBtn.textContent = 'Quay về trang chính (' + label + ')';
+      backBtn.href = getHomeIndexUrl();
+      backBtn.textContent = 'Quay về Trang chủ (' + label + ')';
     }
 
     if (getPageType() === 'error-403') {

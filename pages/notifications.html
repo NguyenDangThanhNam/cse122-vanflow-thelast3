@@ -221,6 +221,7 @@
           ],
           typeOptions: [
             { value: 'all', label: 'Tất cả phân loại' },
+            { value: 'deadline', label: 'Bài tập & Hạn nộp' },
             { value: 'grading', label: 'Bài chờ chấm Rubric' },
             { value: 'system', label: 'Hệ thống' }
           ]
@@ -242,12 +243,21 @@
 
       const TYPE_BADGE_MAP = {
         deadline: { text: 'Bài tập & Hạn nộp', cls: 'badge-open' },
-        assignment: { text: 'Giao bài', cls: 'badge-open' },
-        grade: { text: 'Kết quả điểm', cls: 'badge-graded' },
-        grading: { text: 'Chờ chấm bài', cls: 'badge-teacher' },
-        security: { text: 'Kiểm soát TK', cls: 'badge-error' },
+        assignment: { text: 'Bài tập & Hạn nộp', cls: 'badge-open' },
+        submission: { text: 'Bài tập & Hạn nộp', cls: 'badge-open' },
+        grade: { text: 'Kết quả chấm điểm', cls: 'badge-graded' },
+        graded: { text: 'Kết quả chấm điểm', cls: 'badge-graded' },
+        grading: { text: 'Bài chờ chấm Rubric', cls: 'badge-teacher' },
+        security: { text: 'Kiểm soát tài khoản', cls: 'badge-error' },
         system: { text: 'Hệ thống', cls: 'badge-info' }
       };
+
+      function normalizeNotifType(rawType) {
+        const t = String(rawType || 'system').toLowerCase();
+        if (t === 'assignment' || t === 'submission') return 'deadline';
+        if (t === 'graded') return 'grade';
+        return t;
+      }
 
       function formatTimeLabel(isoStr) {
         if (!isoStr) return '';
@@ -361,7 +371,7 @@
         const filtered = allNotifs.filter(function (n) {
           if (statusFilter === 'unread' && n.isRead) return false;
           if (statusFilter === 'read' && !n.isRead) return false;
-          const nType = String(n.type || 'system').toLowerCase();
+          const nType = normalizeNotifType(n.type);
           if (typeFilter !== 'all' && nType !== typeFilter) return false;
           if (q) {
             const hay = (String(n.title || '') + ' ' + String(n.message || '')).toLowerCase();
@@ -394,7 +404,7 @@
 
         const base = (document.body.dataset.basePath || '../').replace(/\/+$/, '');
         feedList.innerHTML = filtered.map(function (n) {
-          const nType = String(n.type || 'system').toLowerCase();
+          const nType = normalizeNotifType(n.type);
           const meta = TYPE_BADGE_MAP[nType] || TYPE_BADGE_MAP.system;
           const targetHref = base + '/' + String(n.link || 'index.html').replace(/^\/+/, '');
           const dateLabel = formatTimeLabel(n.createdAt);

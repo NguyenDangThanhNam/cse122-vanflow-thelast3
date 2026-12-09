@@ -262,7 +262,8 @@
             const layer1Ok = targetTask && user.role === 'student' && isTaskForStudent(targetTask, user);
             const layer2Ok = targetTask && (!targetTask.examCode || String(targetTask.examCode).trim().toUpperCase() === reqExamCode);
             const dlMs = targetTask ? parseDeadlineMs(targetTask.deadline) : NaN;
-            const notExpired = targetTask && targetTask.status === 'open' && (isNaN(dlMs) || dlMs > Date.now());
+            const autoLock = targetTask && targetTask.autoLock !== undefined && targetTask.autoLock !== null ? Boolean(targetTask.autoLock) : true;
+            const notExpired = targetTask && targetTask.status === 'open' && (isNaN(dlMs) || dlMs > Date.now() || !autoLock);
             const existingSub = targetTask && submissionsCache.find(function (s) {
               return s.taskId === targetTask.id && s.studentId === user.id && (s.status === 'submitted' || s.status === 'graded');
             });
@@ -295,15 +296,19 @@
 
           host.innerHTML = examsCache.map(function (ex) {
             const dlMs = parseDeadlineMs(ex.deadline);
-            const expired = (!isNaN(dlMs) && dlMs <= Date.now()) || ex.status === 'closed';
+            const pastDl = !isNaN(dlMs) && dlMs <= Date.now();
+            const autoLock = ex.autoLock !== undefined && ex.autoLock !== null ? Boolean(ex.autoLock) : true;
+            const expired = (pastDl && autoLock) || ex.status === 'closed';
+            const lateOpen = !expired && pastDl && !autoLock;
             const sub = submissionsCache.find(function (s) { return s.taskId === ex.id && s.studentId === user.id; });
             const isSubmitted = sub && (sub.status === 'submitted' || sub.status === 'graded');
             const termLabel = ex.taskType === 'midterm' ? 'Giữa kì' : 'Cuối kì';
 
             let statusTag = '<span class="badge badge-open">Chưa làm</span>';
-            if (sub && sub.status === 'graded') statusTag = '<span class="badge badge-graded">Đã chấm: ' + sub.score + '/10</span>';
-            else if (isSubmitted) statusTag = '<span class="badge badge-active">Đã nộp bài</span>';
+            if (sub && sub.status === 'graded') statusTag = '<span class="badge badge-graded">Đã chấm: ' + sub.score + '/10' + (sub.isLate ? ' • Nộp muộn' : '') + '</span>';
+            else if (isSubmitted) statusTag = '<span class="badge ' + (sub.isLate ? 'badge-warning' : 'badge-active') + '">' + (sub.isLate ? 'Đã nộp (Nộp muộn)' : 'Đã nộp bài') + '</span>';
             else if (expired) statusTag = '<span class="badge badge-error">Đã quá hạn (Khóa)</span>';
+            else if (lateOpen) statusTag = '<span class="badge badge-warning">Quá hạn (Nộp muộn)</span>';
 
             return (
               '<button type="button" class="exam-list-item ' + (ex.id === selectedExamId ? 'is-active' : '') + '" data-select-exam="' + ui.escapeHtml(ex.id) + '">' +
@@ -343,7 +348,10 @@
           }
 
           const dlMs = parseDeadlineMs(ex.deadline);
-          const expired = (!isNaN(dlMs) && dlMs <= Date.now()) || ex.status === 'closed';
+          const pastDl = !isNaN(dlMs) && dlMs <= Date.now();
+          const autoLock = ex.autoLock !== undefined && ex.autoLock !== null ? Boolean(ex.autoLock) : true;
+          const expired = (pastDl && autoLock) || ex.status === 'closed';
+          const lateOpen = !expired && pastDl && !autoLock;
           const sub = submissionsCache.find(function (s) { return s.taskId === ex.id && s.studentId === user.id; });
           const isSubmitted = sub && (sub.status === 'submitted' || sub.status === 'graded');
           const startedAt = Number(localStorage.getItem(getSessionStartKey(ex.id)) || 0);
@@ -361,8 +369,10 @@
           const lockNote = document.getElementById('se-lock-note');
 
           if (isSubmitted) {
-            statusBadge.className = sub.status === 'graded' ? 'badge badge-graded' : 'badge badge-active';
-            statusBadge.textContent = sub.status === 'graded' ? 'Đã chấm: ' + sub.score + '/10' : 'Đã nộp bài kiểm tra';
+            statusBadge.className = sub.status === 'graded' ? 'badge badge-graded' : (sub.isLate ? 'badge badge-warning' : 'badge badge-active');
+            statusBadge.textContent = sub.status === 'graded'
+              ? 'Đã chấm: ' + sub.score + '/10' + (sub.isLate ? ' (Nộp muộn)' : '')
+              : (sub.isLate ? 'Đã nộp (Nộp muộn)' : 'Đã nộp bài kiểm tra');
             startGate.style.display = 'none';
             editorWrap.style.display = 'block';
             editor.disabled = true;
@@ -384,8 +394,8 @@
             return;
           }
 
-          statusBadge.className = 'badge badge-open';
-          statusBadge.textContent = 'Đang mở phòng thi';
+          statusBadge.className = lateOpen ? 'badge badge-warning' : 'badge badge-open';
+          statusBadge.textContent = lateOpen ? 'Quá hạn (Cho phép nộp muộn)' : 'Đang mở phòng thi';
 
           if (!startedAt) {
             startGate.style.display = 'block';
@@ -409,7 +419,9 @@
           if (!ex) return;
 
           const dlMs = parseDeadlineMs(ex.deadline);
-          if (!isAutoSubmit && !isNaN(dlMs) && dlMs <= Date.now()) {
+          const pastDl = !isNaN(dlMs) && dlMs <= Date.now();
+          const autoLock = ex.autoLock !== undefined && ex.autoLock !== null ? Boolean(ex.autoLock) : true;
+          if (!isAutoSubmit && (ex.status === 'closed' || (pastDl && autoLock))) {
             ui.toast('Đã quá hạn nộp bài! Hệ thống đã tự khóa.', 'error');
             renderSelectedExamWorkspace();
             return;
@@ -426,6 +438,7 @@
             content: content,
             wordCount: countWords(content),
             status: targetStatus,
+            isLate: targetStatus === 'submitted' ? pastDl : false,
             submittedAt: new Date().toISOString()
           };
 
@@ -454,7 +467,8 @@
           const ex = examsCache.find(function (e) { return e.id === selectedExamId; });
           if (!ex) return;
           const dlMs = parseDeadlineMs(ex.deadline);
-          if (!isNaN(dlMs) && dlMs <= Date.now()) {
+          const autoLock = ex.autoLock !== undefined && ex.autoLock !== null ? Boolean(ex.autoLock) : true;
+          if (ex.status === 'closed' || (!isNaN(dlMs) && dlMs <= Date.now() && autoLock)) {
             ui.toast('Đề kiểm tra này đã quá hạn mở.', 'error');
             renderSelectedExamWorkspace();
             return;

@@ -308,7 +308,7 @@
                           {
                               "id":  "ntf-2",
                               "userId":  "usr-student-1",
-                              "type":  "assignment",
+                              "type":  "deadline",
                               "title":  "Cô Trần Thị Thanh Mai vừa giao bài tập mới",
                               "message":  "Đề bài: Phân tích lời tự bạch của người đàn bà hàng chài tại tòa án huyện (Lớp 12A1).",
                               "link":  "pages/student-writing.html",
@@ -318,7 +318,7 @@
                           {
                               "id":  "ntf-3",
                               "userId":  "usr-student-1",
-                              "type":  "graded",
+                              "type":  "grade",
                               "title":  "Bài viết của bạn đã được chấm: 9.0 / 10 điểm",
                               "message":  "Cô Trần Thị Thanh Mai đã nhận xét bài Nghị luận về nhân vật Mị.",
                               "link":  "pages/student-dashboard.html",
@@ -328,7 +328,7 @@
                           {
                               "id":  "ntf-4",
                               "userId":  "usr-teacher-1",
-                              "type":  "submission",
+                              "type":  "deadline",
                               "title":  "Học sinh Đặng Đức Huy vừa nộp bài",
                               "message":  "Bài nộp cho đề \u0027Nghị luận: Sức sống tiềm tàng của nhân vật Mị\u0027 đang chờ chấm.",
                               "link":  "pages/teacher-grading.html",

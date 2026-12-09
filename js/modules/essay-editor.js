@@ -169,9 +169,16 @@
       deadlineEl.textContent = formatDate(task.deadline);
       maxEl.textContent = task.maxScore || 10;
 
-      const isTaskClosed = task.status === 'closed';
-      taskStatusEl.className = 'badge ' + (isTaskClosed ? 'badge-closed' : 'badge-open');
-      taskStatusEl.textContent = isTaskClosed ? 'Đã đóng' : 'Đang mở';
+      const dlMs = task.deadline ? new Date(task.deadline.length === 10 ? task.deadline + 'T23:59:59' : task.deadline).getTime() : NaN;
+      const isPastDeadline = !isNaN(dlMs) && dlMs <= Date.now();
+      const autoLock = task.autoLock !== undefined && task.autoLock !== null
+        ? Boolean(task.autoLock)
+        : (task.type === 'exam' || task.taskType === 'midterm' || task.taskType === 'final');
+      const isTaskClosed = task.status === 'closed' || (isPastDeadline && autoLock);
+      const isLateWindow = !isTaskClosed && isPastDeadline && !autoLock;
+
+      taskStatusEl.className = 'badge ' + (isTaskClosed ? 'badge-closed' : (isLateWindow ? 'badge-warning' : 'badge-open'));
+      taskStatusEl.textContent = isTaskClosed ? 'Đã đóng (Quá hạn)' : (isLateWindow ? 'Quá hạn (Cho phép nộp muộn)' : 'Đang mở');
 
       renderOutlineReference(task.workId);
 
@@ -194,19 +201,19 @@
           ? 'Đề bài đã đóng hạn nộp, không thể chỉnh sửa thêm.'
           : 'Bạn có thể chỉnh sửa và lưu nháp trước khi nộp chính thức.';
       } else if (status === 'submitted') {
-        subStatusEl.className = 'badge badge-submitted';
-        subStatusEl.textContent = 'Đã nộp chính thức';
+        subStatusEl.className = activeSubmission && activeSubmission.isLate ? 'badge badge-warning' : 'badge badge-submitted';
+        subStatusEl.textContent = activeSubmission && activeSubmission.isLate ? 'Đã nộp (Nộp muộn)' : 'Đã nộp chính thức';
         lockHintEl.textContent = 'Bài đã được nộp chính thức và khóa chỉnh sửa.';
       } else if (status === 'graded') {
         subStatusEl.className = 'badge badge-graded';
-        subStatusEl.textContent = 'Đã chấm điểm';
+        subStatusEl.textContent = activeSubmission && activeSubmission.isLate ? 'Đã chấm điểm (Nộp muộn)' : 'Đã chấm điểm';
         lockHintEl.textContent = 'Giáo viên đã chấm điểm và phản hồi bài viết này.';
       } else {
         subStatusEl.className = 'badge badge-empty';
         subStatusEl.textContent = 'Chưa làm';
         lockHintEl.textContent = isTaskClosed
           ? 'Đề bài đã đóng hạn nộp.'
-          : 'Hãy viết bài và nhấn Lưu nháp hoặc Nộp bài chính thức.';
+          : (isLateWindow ? 'Đã quá hạn, bạn vẫn có thể làm và nộp bài (sẽ gắn nhãn Nộp muộn).' : 'Hãy viết bài và nhấn Lưu nháp hoặc Nộp bài chính thức.');
       }
 
       if (status === 'graded' && activeSubmission && activeSubmission.scores) {
@@ -253,6 +260,19 @@
         if (!confirmed) return;
       }
 
+      const activeTask = tasks.find(function (t) { return t.id === taskSelect.value; });
+      const dlMs = activeTask && activeTask.deadline ? new Date(activeTask.deadline.length === 10 ? activeTask.deadline + 'T23:59:59' : activeTask.deadline).getTime() : NaN;
+      const isPastDeadline = !isNaN(dlMs) && dlMs <= Date.now();
+      const autoLock = activeTask && activeTask.autoLock !== undefined && activeTask.autoLock !== null
+        ? Boolean(activeTask.autoLock)
+        : Boolean(activeTask && (activeTask.type === 'exam' || activeTask.taskType === 'midterm' || activeTask.taskType === 'final'));
+
+      if (activeTask && (activeTask.status === 'closed' || (isPastDeadline && autoLock))) {
+        notify('Đề bài đã quá hạn và tự động khóa nộp bài.', 'error');
+        renderTask(taskSelect.value);
+        return;
+      }
+
       editorEl.classList.remove('is-invalid');
       draftBtn.disabled = true;
       submitBtn.disabled = true;
@@ -263,6 +283,7 @@
         content: content,
         wordCount: wc,
         status: targetStatus,
+        isLate: targetStatus === 'submitted' ? isPastDeadline : false,
         submittedAt: targetStatus === 'submitted' ? new Date().toISOString() : null,
         scores: null,
         teacherFeedback: '',

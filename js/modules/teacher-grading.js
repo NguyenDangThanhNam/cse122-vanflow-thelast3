@@ -346,9 +346,12 @@
                     '<button type="button" class="sub-queue-item ' + (isActive ? 'is-active' : '') + '" data-select-sub="' + escapeHtml(s.id) + '">' +
                     '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.35rem;margin-bottom:0.25rem;">' +
                     '<strong style="font-size:0.9rem;color:var(--text-primary);">' + escapeHtml(st ? st.name : s.studentId) + '</strong>' +
+                    '<div style="display:flex;gap:0.3rem;align-items:center;">' +
+                    (s.isLate ? '<span class="badge badge-warning">Nộp muộn</span>' : '') +
                     '<span class="badge ' + (isGraded ? 'badge-graded' : 'badge-submitted') + '">' +
                     (isGraded && s.scores ? s.scores.total + '/10' : 'Chờ chấm') +
                     '</span>' +
+                    '</div>' +
                     '</div>' +
                     '<div style="font-size:0.76rem;color:var(--text-secondary);margin-bottom:0.2rem;">Lớp ' + escapeHtml(st ? st.class : '—') + ' • ' + (s.wordCount || countWords(getSubmissionText(s))) + ' từ</div>' +
                     '<div style="font-size:0.74rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(tsk ? tsk.title : s.taskId) + '</div>' +
