@@ -331,6 +331,18 @@
                       ],
     "systemUpdates":  [
                           {
+                              "id":  "upd-220",
+                              "version":  "v2.2.0",
+                              "releaseDate":  "2026-12-16",
+                              "title":  "Ra mắt Phòng thí nghiệm Tâm lý tương tác \u0026 Siết chặt phân quyền lớp học",
+                              "highlights":  [
+                                                 "Phòng thí nghiệm văn học tương tác (Kính lúp soi nội tâm, công tắc giả định biến đổi chi tiết và nối mạch motif) cho 14 tác phẩm trọng tâm.",
+                                                 "Bổ sung tác phẩm Chí Phèo (Nam Cao) với đầy đủ 5 cảnh phân tích diễn biến tâm lý.",
+                                                 "Cô lập dữ liệu chặt chẽ theo từng tài khoản và mã lớp mời; chặn truy cập chéo trang giáo viên."
+                                             ],
+                              "isLatest":  true
+                          },
+                          {
                               "id":  "upd-210",
                               "version":  "v2.1.0",
                               "releaseDate":  "2026-12-05",
@@ -342,15 +354,15 @@
                                                  "Đa dạng hóa bài tập (Viết luận, Lập dàn ý, Trắc nghiệm, Điền khuyết, Nối nhân vật) kèm bộ đếm thời gian.",
                                                  "Nâng cấp Hồ sơ cá nhân: đổi ảnh đại diện, tự động tạo avatar 2 chữ cái cuối, theo dõi trạng thái Online/Offline."
                                              ],
-                              "isLatest":  true
+                              "isLatest":  false
                           },
                           {
                               "id":  "upd-200",
                               "version":  "v2.0.0",
                               "releaseDate":  "2026-11-20",
-                              "title":  "Tích hợp Sơ đồ nhân vật SVG tương tác \u0026 Ngân hàng 13 tác phẩm THPT",
+                              "title":  "Tích hợp Sơ đồ nhân vật SVG tương tác \u0026 Ngân hàng 14 tác phẩm THPT",
                               "highlights":  [
-                                                 "Bổ sung 13 tác phẩm trọng tâm thuộc 6 thể loại Ngữ văn THPT.",
+                                                 "Bổ sung 14 tác phẩm trọng tâm thuộc 6 thể loại Ngữ văn THPT.",
                                                  "Tích hợp neo chú thích nghệ thuật trực tiếp trong văn bản tác phẩm."
                                              ],
                               "isLatest":  false
@@ -548,7 +560,195 @@
                       "content":  "\u003cp\u003eĐêm xuân trên bản Hồng Ngài, \u003cspan class=\"literary-anchor\" data-node-id=\"node-1\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;Tai Mị văng vẳng tiếng sáo gọi bạn đầu làng\u0026rdquo;\u003c/span\u003e. Tiếng sáo thiết tha từ sườn núi vọng lại như đánh thức cả quãng đời thanh xuân tươi đẹp từng bị vùi lấp trong căn buồng tối tăm nơi nhà thống lý Pá Tra.\u003c/p\u003e\n\u003cp\u003eThế nhưng, khi Mị vừa toan bước ra đi chơi xuân, \u003cspan class=\"literary-anchor\" data-node-id=\"node-1a\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;A Sử bước lại, nắm lấy thắt lưng, trói đứng Mị vào cột nhà bằng cả một thúng sợi đay\u0026rdquo;\u003c/span\u003e. Bóng tối dày đặc quấn quanh thân thể, nhưng tâm hồn Mị vẫn hướng theo tiếng sáo dập dìu bên ngoài vách nứa.\u003c/p\u003e\n\u003cp\u003eNhững đêm đông giá rét sau đó, khi ngồi sưởi bên bếp lửa, nhìn thấy dòng nước mắt lấp lánh bò xuống hai hõm má xám đen của A Phủ đang bị trói ngoài sân, lòng thương người cùng nỗi tủi hờn bỗng trỗi dậy mãnh liệt. \u003cspan class=\"literary-anchor\" data-node-id=\"node-2\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;Mị rút con dao nhỏ cắt lúa, cắt nút dây mây\u0026rdquo;\u003c/span\u003e, giải thoát cho A Phủ giữa đêm khuya tĩnh mịch.\u003c/p\u003e\n\u003cp\u003eThoạt đầu Mị còn đứng lặng trong bóng tối, rồi chợt bừng tỉnh trước nguy cơ cái chết đang rình rập: \u003cspan class=\"literary-anchor\" data-node-id=\"node-1b\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;Ở đây thì chết mất\u0026rdquo;\u003c/span\u003e. Mị vùng chạy theo A Phủ xuống dốc núi, cùng nhau vượt khỏi đồn bốt thực dân để tìm về vùng căn cứ Phiềng Sa.\u003c/p\u003e",
                       "theme":  "Sức sống tiềm tàng, tinh thần phản kháng và khát vọng tự do của người dân Tây Bắc.",
                       "status":  "published",
-                      "createdAt":  "2026-09-01T09:00:00Z"
+                      "createdAt":  "2026-09-01T09:00:00Z",
+                      "interactiveLab":  {
+                        "scenes":  [
+                          {
+                            "id":  "scene_1",
+                            "title":  "Cảnh 1: Tiếng sáo gọi bạn đêm xuân",
+                            "excerptAnchorText":  "tiếng sáo gọi bạn đầu làng",
+                            "detailSwap":  {
+                              "originalLabel":  "Tiếng sáo thiết tha vọng lại đánh thức khát vọng thanh xuân của Mị",
+                              "alteredLabel":  "Đêm xuân bản Hồng Ngài hoàn toàn im ắng, không có tiếng sáo",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Tiếng sáo là tác nhân nghệ thuật đánh thức tâm hồn Mị khỏi trạng thái 'lùi lũi như con rùa nuôi trong xó cửa', mở đầu quá trình hồi sinh.",
+                              "alteredConsequence":  "Thiếu tiếng sáo gọi bạn, Mị vẫn chìm trong cõi tê liệt vô cảm, không có động lực để nhận ra mình còn trẻ và muốn đi chơi xuân."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_mi_1",
+                                "name":  "Mị",
+                                "roleTag":  "Cô gái hồi sinh khát vọng",
+                                "surfaceText":  "Vỏ bọc: Lặng lẽ ngồi trong căn buồng tối tăm nhà thống lý Pá Tra.",
+                                "innerText":  "Lõi tâm lý: Ký ức thanh xuân tươi đẹp trỗi dậy mãnh liệt theo từng nhịp sáo gọi bạn.",
+                                "emotionMetric":  82,
+                                "povMonologue":  "Ngày trước mình cũng từng thổi sáo giỏi như thế... mình còn trẻ lắm, mình muốn đi chơi!",
+                                "povAtmosphere":  "warm"
+                              },
+                              {
+                                "id":  "char_pa_tra_1",
+                                "name":  "Nhà thống lý Pá Tra",
+                                "roleTag":  "Ngục tù tinh thần",
+                                "surfaceText":  "Vỏ bọc: Căn nhà giàu có, uy quyền bậc nhất bản Hồng Ngài.",
+                                "innerText":  "Lõi tâm lý: Bóng tối áp bức của cường quyền và thần quyền vùi lấp tuổi trẻ người phụ nữ.",
+                                "emotionMetric":  45,
+                                "povMonologue":  "Đã về làm dâu gạt nợ nhà này thì chỉ biết cúi đầu làm lụng đến lúc chết.",
+                                "povAtmosphere":  "cold"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Cửa sổ lỗ vuông mờ mờ trăng trắng",
+                                "detail":  "Mị sống giam mình trong căn buồng tối như ngục thất tinh thần."
+                              },
+                              "endPoint":  {
+                                "label":  "Tiếng sáo thiết tha từ sườn núi",
+                                "detail":  "Âm thanh bên ngoài phá vỡ bức tường câm lặng, kéo Mị về với đời sống."
+                              },
+                              "transformationInsight":  "Tiếng sáo đi từ âm thanh ngoại cảnh trở thành tiếng lòng tự ý thức, chuyển hóa Mị từ con rùa lùi lũi thành người khao khát tự do."
+                            }
+                          },
+                          {
+                            "id":  "scene_2",
+                            "title":  "Cảnh 2: A Sử trói đứng Mị vào cột nhà",
+                            "excerptAnchorText":  "trói đứng Mị vào cột nhà",
+                            "detailSwap":  {
+                              "originalLabel":  "A Sử trói đứng Mị bằng cả thúng sợi đay nhưng tâm hồn Mị vẫn bay theo tiếng sáo",
+                              "alteredLabel":  "Mị bị trói và lập tức sợ hãi, van xin A Sử tha thứ",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Sự đối lập giữa thể xác bị trói chặt và tâm hồn tự do khẳng định sức sống tiềm tàng bất khuất của Mị không gì dập tắt nổi.",
+                              "alteredConsequence":  "Nếu khuất phục ngay khi bị trói, Mị chỉ là nạn nhân cam chịu, mất đi bản lĩnh phản kháng tiềm ẩn."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_mi_2",
+                                "name":  "Mị",
+                                "roleTag":  "Thể xác bị trói, hồn tự do",
+                                "surfaceText":  "Vỏ bọc: Đứng im lặng trong bóng tối dày đặc, bị dây đay siết chặt vào cột nhà.",
+                                "innerText":  "Lõi tâm lý: Quên cả đau đớn thể xác, tâm trí vẫn hướng ra vách nứa theo tiếng sáo dập dìu.",
+                                "emotionMetric":  88,
+                                "povMonologue":  "Mày có thể trói xác tao vào cột, nhưng không trói nổi lòng tao đang sống về ngày trước!",
+                                "povAtmosphere":  "tense"
+                              },
+                              {
+                                "id":  "char_a_su_2",
+                                "name":  "A Sử",
+                                "roleTag":  "Kẻ thực thi bạo quyền",
+                                "surfaceText":  "Vỏ bọc: Lạnh lùng thắt dây đay, tắt đèn, khóa chặt cửa buồng rồi đi chơi.",
+                                "innerText":  "Lõi tâm lý: Độc ác, coi vợ như món đồ sở hữu cần trừng phạt khi dám vượt khỏi khuôn phép.",
+                                "emotionMetric":  68,
+                                "povMonologue":  "Trói chặt nó ở đây cho chừa thói mơ mộng, đàn bà nhà này không có quyền bước chân ra cửa.",
+                                "povAtmosphere":  "cold"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Thúng sợi đay trói chặt thân thể",
+                                "detail":  "Bạo lực gia trưởng cố gắng giam hãm Mị trong bóng tối."
+                              },
+                              "endPoint":  {
+                                "label":  "Tiếng sáo dập dìu bên vách nứa",
+                                "detail":  "Tâm hồn Mị vẫn vượt qua vách gỗ để đồng cảm với cuộc đời bên ngoài."
+                              },
+                              "transformationInsight":  "Dây trói càng siết chặt thì nội lực tinh thần của Mị càng trỗi dậy, chuẩn bị cho hành động cắt dây cứu người sau này."
+                            }
+                          },
+                          {
+                            "id":  "scene_3",
+                            "title":  "Cảnh 3: Giọt nước mắt và nhát dao cắt dây mây",
+                            "excerptAnchorText":  "dòng nước mắt lấp lánh",
+                            "detailSwap":  {
+                              "originalLabel":  "Thấy giọt nước mắt A Phủ, Mị thương người rồi cắt dây mây cứu A Phủ",
+                              "alteredLabel":  "Mị quay mặt vào bếp lửa sưởi ấm, mặc kệ A Phủ bị trói ngoài sân",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Giọt nước mắt A Phủ đánh thức lòng trắc ẩn và nỗi tủi hờn đồng cảnh ngộ, biến Mị từ người thụ động thành người chủ động hành động.",
+                              "alteredConsequence":  "Nếu thờ ơ trước cái chết cận kề của A Phủ, sức sống tiềm tàng của Mị mãi chỉ dừng ở suy nghĩ, không thể bùng thành cách mạng."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_mi_3",
+                                "name":  "Mị",
+                                "roleTag":  "Người giải phóng đồng loại",
+                                "surfaceText":  "Vỏ bọc: Ngồi sưởi bên bếp lửa đêm đông, lặng lẽ rút con dao nhỏ cắt lúa.",
+                                "innerText":  "Lõi tâm lý: Tình thương người cùng cảnh ngộ bùng lên mạnh mẽ, lấn át cả nỗi sợ hãi cái chết.",
+                                "emotionMetric":  94,
+                                "povMonologue":  "Cơ chừng này chỉ đêm mai là người kia chết, chết đau, chết đói... mình phải cứu lấy anh ấy!",
+                                "povAtmosphere":  "warm"
+                              },
+                              {
+                                "id":  "char_a_phu_3",
+                                "name":  "A Phủ",
+                                "roleTag":  "Nạn nhân kiệt sức",
+                                "surfaceText":  "Vỏ bọc: Bị trói đứng ngoài sân giá rét, hai hõm má xám đen, nước mắt lấp lánh.",
+                                "innerText":  "Lõi tâm lý: Tuyệt vọng trước cái chết cận kề nhưng vẫn giữ khí phách gan góc của người trai Mèo.",
+                                "emotionMetric":  76,
+                                "povMonologue":  "Sức lực cạn kiệt rồi, nhưng chết cũng không thèm van xin lũ thống lý tàn ác.",
+                                "povAtmosphere":  "cold"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Ngọn lửa bếp đêm đông",
+                                "detail":  "Ánh sáng sưởi ấm đôi bàn tay và soi rõ cảnh tượng đau thương ngoài sân."
+                              },
+                              "endPoint":  {
+                                "label":  "Nhát dao cắt đứt nút dây mây",
+                                "detail":  "Hành động dứt khoát chặt đứt xiềng xích của chế độ phong kiến miền núi."
+                              },
+                              "transformationInsight":  "Từ chỗ tự thương thân trong đêm xuân, Mị đã chuyển hóa thành tình thương đồng loại và hành động tự giải phóng."
+                            }
+                          },
+                          {
+                            "id":  "scene_4",
+                            "title":  "Cảnh 4: Vùng chạy theo A Phủ về Phiềng Sa",
+                            "excerptAnchorText":  "Ở đây thì chết mất",
+                            "detailSwap":  {
+                              "originalLabel":  "Mị bừng tỉnh chạy theo A Phủ, cùng vượt khỏi đồn bốt về Phiềng Sa",
+                              "alteredLabel":  "Mị ở lại nhà thống lý chịu tội thay cho A Phủ",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Cứu người chính là tự cứu mình; bước chạy xuống dốc núi đánh dấu cuộc thoát ly triệt để khỏi kiếp nô lệ để đến với ánh sáng tự do.",
+                              "alteredConsequence":  "Nếu ở lại chịu chết, hành động cắt dây chỉ là sự hy sinh bi lụy, chưa mở ra con đường giác ngộ cách mạng cho nhân vật."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_mi_4",
+                                "name":  "Mị",
+                                "roleTag":  "Người phụ nữ tự cứu mình",
+                                "surfaceText":  "Vỏ bọc: Đứng lặng giây lát trong bóng tối rồi vụt chạy băng xuống dốc núi.",
+                                "innerText":  "Lõi tâm lý: Bừng tỉnh mãnh liệt bản năng sống và khát vọng tự do sau bao năm bị đè nén.",
+                                "emotionMetric":  96,
+                                "povMonologue":  "A Phủ cho tôi đi! Ở đây thì chết mất! Phải chạy khỏi địa ngục này ngay!",
+                                "povAtmosphere":  "tense"
+                              },
+                              {
+                                "id":  "char_a_phu_4",
+                                "name":  "A Phủ",
+                                "roleTag":  "Người đồng hành vượt ngục",
+                                "surfaceText":  "Vỏ bọc: Khuỵu xuống rồi vùng chạy thục mạng trong đêm tối giá rét.",
+                                "innerText":  "Lõi tâm lý: Biết ơn và gắn kết cùng Mị vượt qua hiểm nguy để tìm đến vùng căn cứ cách mạng.",
+                                "emotionMetric":  90,
+                                "povMonologue":  "Thoát rồi! Hai đứa mình cùng chạy về Phiềng Sa để sống một cuộc đời tự do!",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Bị trói đứng trong buồng tối",
+                                "detail":  "Khởi đầu là thân phận trâu ngựa không lối thoát ở Hồng Ngài."
+                              },
+                              "endPoint":  {
+                                "label":  "Vượt đồn bốt về căn cứ Phiềng Sa",
+                                "detail":  "Kết thúc là hành trình tự do và giác ngộ lý tưởng cách mạng."
+                              },
+                              "transformationInsight":  "Cuộc đời Mị vận động từ bóng tối nô lệ ra ánh sáng tự do nhờ sự kết hợp giữa sức sống tiềm tàng và hành động phản kháng."
+                            }
+                          }
+                        ]
+                      }
                   },
                   {
                       "id":  "wk-2",
@@ -560,7 +760,165 @@
                       "content":  "\u003cp\u003eSau nhiều ngày phục kích trong sương mù ven biển miền Trung, người nghệ sĩ nhiếp ảnh Phùng bỗng bắt gặp một khung cảnh hiếm có trước ống kính: \u003cspan class=\"literary-anchor\" data-node-id=\"node-3\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;Một bức tranh mực tàu của một danh họa thời cổ\u0026rdquo;\u003c/span\u003e với mũi thuyền in một nét mơ hồ lòe nhòe vào bầu sương mù trắng như sữa.\u003c/p\u003e\n\u003cp\u003eThế nhưng, khi chiếc thuyền ngư phủ vừa tiến vào bờ, bức màn sương tan đi cũng là lúc hiện thực phũ phàng lộ diện ngay trước mắt Phùng: \u003cspan class=\"literary-anchor\" data-node-id=\"node-3b\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;Lão đàn ông lập tức trở nên hùng hổ, mặt đỏ gay, rút trong người ra một chiếc thắt lưng của lính ngụy ngày xưa\u0026rdquo;\u003c/span\u003e và trút những trận đòn tàn nhẫn lên lưng người vợ.\u003c/p\u003e\n\u003cp\u003eChứng kiến cảnh tượng ấy, \u003cspan class=\"literary-anchor\" data-node-id=\"node-3a\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;lòng anh bỗng thấy chật chội và ngột ngạt\u0026rdquo;\u003c/span\u003e; Phùng cùng người bạn là chánh án Đẩu tìm cách mời người đàn bà hàng chài lên tòa án huyện với mong muốn khuyên chị ly hôn để thoát khỏi cảnh bạo hành.\u003c/p\u003e\n\u003cp\u003eTrước sự nhiệt thành nhưng có phần giản đơn của hai người trí thức, người đàn bà khốn khổ chỉ nghẹn ngào giải bày nỗi niềm của người mẹ: \u003cspan class=\"literary-anchor\" data-node-id=\"node-4\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;Đàn bà ở thuyền chúng tôi cần phải có người đàn ông để chèo chống khi phong ba, để cùng làm ăn nuôi nấng đặng một sắp con\u0026rdquo;\u003c/span\u003e. Câu chuyện ấy khiến Phùng và Đẩu lặng đi trong những chiêm nghiệm sâu xa về cuộc đời.\u003c/p\u003e",
                       "theme":  "Cái nhìn đa diện, thấu cảm trước bi kịch con người và bản chất chân thực của nghệ thuật.",
                       "status":  "published",
-                      "createdAt":  "2026-09-02T10:00:00Z"
+                      "createdAt":  "2026-09-02T10:00:00Z",
+                      "interactiveLab":  {
+                        "scenes":  [
+                          {
+                            "id":  "scene_1",
+                            "title":  "Cảnh 1: Bức tranh mực tàu trong sương sớm",
+                            "excerptAnchorText":  "bức tranh mực tàu của một danh họa",
+                            "detailSwap":  {
+                              "originalLabel":  "Chiếc thuyền ẩn hiện đẹp như tranh mực tàu giữa sương mù trắng sữa",
+                              "alteredLabel":  "Chiếc thuyền hiện rõ ngay giữa trưa nắng gắt, lộ rõ vẻ rách nát",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Vẻ đẹp toàn bích nhìn từ xa tạo độ tương phản nghiệt ngã với sự thật tàn khốc khi lại gần, đặt ra vấn đề khoảng cách giữa nghệ thuật và đời thực.",
+                              "alteredConsequence":  "Nếu ngay từ đầu đã thấy cảnh nghèo khổ trần trụi, Phùng sẽ không có khoảnh khắc choáng ngợp và vỡ mộng sâu sắc về cái đẹp."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_phung_1",
+                                "name":  "Nghệ sĩ Phùng",
+                                "roleTag":  "Người đi tìm cái đẹp",
+                                "surfaceText":  "Vỏ bọc: Bấm máy liên tục, say mê trước khoảnh khắc nghệ thuật trời cho.",
+                                "innerText":  "Lõi tâm lý: Bối rối, xúc động tột độ trước vẻ đẹp hài hòa, tưởng rằng cái đẹp chính là đạo đức.",
+                                "emotionMetric":  88,
+                                "povMonologue":  "Cả đời cầm máy, chưa bao giờ mình bắt gặp một khung cảnh toàn bích đến lặng người như thế!",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Chiếc thuyền ngoài xa trong sương",
+                                "detail":  "Vẻ đẹp lãng mạn, mờ ảo khi nhìn từ khoảng cách xa."
+                              },
+                              "endPoint":  {
+                                "label":  "Chiếc thuyền tiến sát bờ",
+                                "detail":  "Hiện thực bạo lực và lam lũ lộ diện trần trụi ngay trước ống kính."
+                              },
+                              "transformationInsight":  "Khoảng cách không gian từ xa đến gần tượng trưng cho hành trình nhận thức: nghệ thuật không thể tách rời sự thật cuộc đời."
+                            }
+                          },
+                          {
+                            "id":  "scene_2",
+                            "title":  "Cảnh 2: Cảnh bạo hành trên bãi biển",
+                            "excerptAnchorText":  "rút trong người ra một chiếc thắt lưng",
+                            "detailSwap":  {
+                              "originalLabel":  "Lão đàn ông rút thắt lưng quật tới tấp lên lưng người vợ cam chịu",
+                              "alteredLabel":  "Người đàn bà chống trả quyết liệt rồi bỏ chạy lên bờ",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Sự nhẫn nhục lạ lùng của người đàn bà khiến Phùng bàng hoàng nhận ra đằng sau bạo lực còn có một ẩn khuất sinh tồn sâu xa hơn.",
+                              "alteredConsequence":  "Nếu người vợ bỏ chạy ngay, câu chuyện chỉ dừng ở một vụ bạo hành gia đình đơn giản mà thiếu đi chiều sâu bi kịch mưu sinh."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_lao_2",
+                                "name":  "Lão đàn ông hàng chài",
+                                "roleTag":  "Nạn nhân của đói nghèo tha hóa",
+                                "surfaceText":  "Vỏ bọc: Mặt đỏ gay, hùng hổ quất thắt lưng, trút giận dữ tàn nhẫn.",
+                                "innerText":  "Lõi tâm lý: Bế tắc trước gánh nặng mưu sinh và đàn con đông đúc, biến nỗi khổ thành bạo lực mù quáng.",
+                                "emotionMetric":  79,
+                                "povMonologue":  "Cái nghèo cái đói nó bóp nghẹt cổ họng, chẳng biết trút vào đâu ngoài những trận đòn này!",
+                                "povAtmosphere":  "tense"
+                              },
+                              {
+                                "id":  "char_phung_2",
+                                "name":  "Nghệ sĩ Phùng",
+                                "roleTag":  "Người chứng kiến vỡ mộng",
+                                "surfaceText":  "Vỏ bọc: Đứng sững, vứt chiếc máy ảnh xuống đất, chạy tới can ngăn.",
+                                "innerText":  "Lõi tâm lý: Choáng váng khi chiếc mặt nạ thơ mộng của đời sống bị xé toạc ngay trước mắt.",
+                                "emotionMetric":  90,
+                                "povMonologue":  "Sao đằng sau bức tranh tuyệt mỹ kia lại có thể tồn tại sự tàn nhẫn phi lý đến nhường này!",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Chiếc máy ảnh thu cái đẹp",
+                                "detail":  "Công cụ ghi lại khoảnh khắc hoàn mỹ của thiên nhiên."
+                              },
+                              "endPoint":  {
+                                "label":  "Chiếc máy ảnh rơi xuống cát",
+                                "detail":  "Phùng gạt bỏ góc nhìn nghệ sĩ thuần túy để hành động vì con người."
+                              },
+                              "transformationInsight":  "Từ người đứng ngoài ngắm cảnh, Phùng buộc phải bước vào giữa hiện thực để đối diện với nỗi đau nhân thế."
+                            }
+                          },
+                          {
+                            "id":  "scene_3",
+                            "title":  "Cảnh 3: Lời khuyên giản đơn ở tòa án huyện",
+                            "excerptAnchorText":  "lòng anh bỗng thấy chật chội",
+                            "detailSwap":  {
+                              "originalLabel":  "Phùng và Đẩu nhiệt tình khuyên người đàn bà bỏ chồng để thoát khổ",
+                              "alteredLabel":  "Phùng và Đẩu lập tức cấp tiền trợ cấp mà không hỏi han thêm",
+                              "originalAtmosphere":  "cold",
+                              "alteredAtmosphere":  "warm",
+                              "originalConsequence":  "Lòng tốt sách vở và sự ngây thơ của hai người trí thức làm nổi bật khoảng cách giữa lý thuyết pháp luật và thực tế khắc nghiệt của người dân chài.",
+                              "alteredConsequence":  "Nếu chỉ giải quyết bằng tiền bạc bề ngoài, tác phẩm sẽ mất đi cuộc đối thoại thức tỉnh về cái nhìn đa diện đối với cuộc sống."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_dau_3",
+                                "name":  "Chánh án Đẩu & Phùng",
+                                "roleTag":  "Trí thức nhiệt thành nhưng giản đơn",
+                                "surfaceText":  "Vỏ bọc: Kiên quyết thuyết phục chị bỏ chồng theo đúng lẽ công bằng.",
+                                "innerText":  "Lõi tâm lý: Chưa hiểu hết những ràng buộc cơm áo và tình mẫu tử của người phụ nữ miền biển.",
+                                "emotionMetric":  75,
+                                "povMonologue":  "Giải pháp rõ ràng thế rồi, sao chị ấy cứ nhất quyết không chịu ký đơn ly hôn?",
+                                "povAtmosphere":  "cold"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Cảm giác chật chội, ngột ngạt",
+                                "detail":  "Phùng bức xúc trước sự phi lý bề mặt của bạo lực."
+                              },
+                              "endPoint":  {
+                                "label":  "Lặng đi trong chiêm nghiệm",
+                                "detail":  "Cả hai nhận ra cuộc đời phức tạp hơn rất nhiều những trang sách."
+                              },
+                              "transformationInsight":  "Nhận thức của Phùng và Đẩu chuyển từ phán xét một chiều sang thấu cảm đa chiều."
+                            }
+                          },
+                          {
+                            "id":  "scene_4",
+                            "title":  "Cảnh 4: Lời tự bạch của người đàn bà hàng chài",
+                            "excerptAnchorText":  "cần phải có người đàn ông",
+                            "detailSwap":  {
+                              "originalLabel":  "Chị chấp nhận đòn roi để giữ người đàn ông chèo chống khi biển động",
+                              "alteredLabel":  "Chị đồng ý ký đơn ly hôn ngay tại tòa án huyện",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "tense",
+                              "originalConsequence":  "Tình mẫu tử bao la và sự từng trải sâu sắc giúp chị gánh chịu nỗi đau riêng để bảo vệ đàn con giữa phong ba.",
+                              "alteredConsequence":  "Nếu chị ly hôn ngay, hình tượng người mẹ vị tha giàu đức hy sinh sẽ mờ nhạt và bài học về cái nhìn đa diện không còn sức nặng."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_dan_ba_4",
+                                "name":  "Người đàn bà hàng chài",
+                                "roleTag":  "Người mẹ vị tha, thấu đời",
+                                "surfaceText":  "Vỏ bọc: Xấu xí, rụt rè, van xin tòa đừng bắt chị bỏ chồng.",
+                                "innerText":  "Lõi tâm lý: Sâu sắc, giàu đức hy sinh, đặt sự sinh tồn của đàn con lên trên thân phận mình.",
+                                "emotionMetric":  95,
+                                "povMonologue":  "Các chú đâu phải người làm ăn trên biển... không có lão ấy, mẹ con tôi lấy ai chống chọi khi phong ba?",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Dáng vẻ nhẫn nhục ngoài bãi cát",
+                                "detail":  "Tưởng như cam chịu mù quáng trước đòn roi."
+                              },
+                              "endPoint":  {
+                                "label":  "Tình thương con sâu thẳm ở tòa án",
+                                "detail":  "Lộ rõ bản lĩnh và trái tim bao dung của người mẹ."
+                              },
+                              "transformationInsight":  "Đằng sau vẻ ngoài lam lũ là chiều sâu tâm hồn cao đẹp, dạy cho người nghệ sĩ cách nhìn người không qua vẻ bề ngoài."
+                            }
+                          }
+                        ]
+                      }
                   },
                   {
                       "id":  "wk-3",
@@ -572,7 +930,155 @@
                       "content":  "\u003cblockquote class=\"poem-excerpt\"\u003e\n\u003cp\u003eSông Mã xa rồi Tây Tiến ơi!\u003cbr\u003e\nNhớ về rừng núi nhớ chơi vơi\u003cbr\u003e\n\u003cspan class=\"literary-anchor\" data-node-id=\"node-5\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eDốc lên khúc khuỷu dốc thăm thẳm\u003cbr\u003e\nHeo hút cồn mây súng ngửi trời\u003c/span\u003e\u003c/p\u003e\n\u003cp\u003e\u003cspan class=\"literary-anchor\" data-node-id=\"node-5b\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eDoanh trại bừng lên hội đuốc hoa\u003cbr\u003e\nKìa em xiêm áo tự bao giờ\u003c/span\u003e\u003cbr\u003e\nKhèn lên man điệu nàng e ấp\u003cbr\u003e\nNhạc về Viên Chăn xây hồn thơ\u003c/p\u003e\n\u003cp\u003e\u003cspan class=\"literary-anchor\" data-node-id=\"node-5a\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eTây Tiến đoàn binh không mọc tóc\u003cbr\u003e\nQuân xanh màu lá dữ oai hùm\u003c/span\u003e\u003cbr\u003e\nMắt trừng gửi mộng qua biên giới\u003cbr\u003e\nĐêm mơ Hà Nội dáng kiều thơm\u003c/p\u003e\n\u003cp\u003eRải rác biên cương mồ viễn xứ\u003cbr\u003e\nChiến trường đi chẳng tiếc đời xanh\u003cbr\u003e\n\u003cspan class=\"literary-anchor\" data-node-id=\"node-5c\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eÁo bào thay chiếu anh về đất\u003cbr\u003e\nSông Mã gầm lên khúc độc hành\u003c/span\u003e\u003c/p\u003e\n\u003c/blockquote\u003e",
                       "theme":  "Vẻ đẹp lãng mạn và cảm hứng bi tráng của người lính Vệ quốc trong buổi đầu kháng chiến.",
                       "status":  "published",
-                      "createdAt":  "2026-09-03T11:00:00Z"
+                      "createdAt":  "2026-09-03T11:00:00Z",
+                      "interactiveLab":  {
+                        "scenes":  [
+                          {
+                            "id":  "scene_1",
+                            "title":  "Cảnh 1: Hành quân trên dốc núi Tây Bắc",
+                            "excerptAnchorText":  "Heo hút cồn mây súng ngửi trời",
+                            "detailSwap":  {
+                              "originalLabel":  "Hình ảnh 'súng ngửi trời' vừa tả độ cao hiểm trở vừa toát lên nét tinh nghịch lính trẻ",
+                              "alteredLabel":  "Thay bằng 'Núi cao mây phủ bước chân mòn' mang giọng điệu than thở",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Chất hài hước lạc quan của người lính biến thiên nhiên dữ dội thành bệ phóng cho tư thế làm chủ đỉnh cao.",
+                              "alteredConsequence":  "Nếu chỉ tả nỗi nhọc nhằn u ám, bài thơ mất đi khí phách hào hùng và chất lãng mạn đặc trưng của Quang Dũng."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_linh_1",
+                                "name":  "Người lính Tây Tiến",
+                                "roleTag":  "Chiến sĩ hào hoa vượt gian khổ",
+                                "surfaceText":  "Vỏ bọc: Đeo ba lô vượt dốc núi khúc khuỷu giữa sương mù dày đặc.",
+                                "innerText":  "Lõi tâm lý: Coi thường hiểm nguy, biến gian khổ thành cảm hứng lãng mạn và tiếng cười trẻ trung.",
+                                "emotionMetric":  86,
+                                "povMonologue":  "Dốc cao chạm mây thì đã sao, mũi súng bọn mình sắp chạm tới trời rồi đây này!",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Dốc lên khúc khuỷu thăm thẳm",
+                                "detail":  "Thiên nhiên Tây Bắc hiểm trở, khắc nghiệt thử thách bước chân."
+                              },
+                              "endPoint":  {
+                                "label":  "Tư thế 'súng ngửi trời'",
+                                "detail":  "Con người vươn lên làm chủ thiên nhiên bằng tâm thế lạc quan."
+                              },
+                              "transformationInsight":  "Ngoại cảnh càng dữ dội thì tầm vóc tinh thần và chất lãng mạn của người lính càng tỏa sáng."
+                            }
+                          },
+                          {
+                            "id":  "scene_2",
+                            "title":  "Cảnh 2: Đêm liên hoan hội đuốc hoa",
+                            "excerptAnchorText":  "Doanh trại bừng lên hội đuốc hoa",
+                            "detailSwap":  {
+                              "originalLabel":  "Doanh trại bừng sáng ánh đuốc hoa, tiếng khèn và điệu múa tình quân dân",
+                              "alteredLabel":  "Doanh trại tối đèn im ắng, chỉ có tiếng gió rừng rít qua khe cửa",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Đêm liên hoan thắp lên hơi ấm tình người giữa rừng thiêng nước độc, cân bằng lại chất khắc nghiệt của chiến tranh.",
+                              "alteredConsequence":  "Thiếu khoảnh khắc bừng sáng thi vị này, bức tranh Tây Tiến sẽ thiếu đi vẻ đẹp mỹ lệ, thơ mộng."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_linh_2",
+                                "name":  "Chủ thể trữ tình (Quang Dũng)",
+                                "roleTag":  "Tâm hồn nghệ sĩ đa cảm",
+                                "surfaceText":  "Vỏ bọc: Ngỡ ngàng reo lên trước ánh đuốc và tà áo cô gái vùng cao.",
+                                "innerText":  "Lõi tâm lý: Trân trọng từng phút giây bình yên hiếm hoi, nâng niu vẻ đẹp văn hóa bản mường.",
+                                "emotionMetric":  90,
+                                "povMonologue":  "Giữa núi rừng chiến trận mà lại có đêm hội rực rỡ, ấm áp tình quân dân đến thế!",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Rừng núi hoang sơ, lạnh lẽo",
+                                "detail":  "Không gian chiến trường đầy sương giá và hiểm nguy."
+                              },
+                              "endPoint":  {
+                                "label":  "Hội đuốc hoa xây hồn thơ",
+                                "detail":  "Ánh sáng ấm áp của tình người và âm nhạc vùng cao."
+                              },
+                              "transformationInsight":  "Sự đan xen giữa chất thép và chất thơ tạo nên bản sắc vừa hùng tráng vừa trữ tình của Tây Tiến."
+                            }
+                          },
+                          {
+                            "id":  "scene_3",
+                            "title":  "Cảnh 3: Chân dung lẫm liệt và giấc mơ Hà Nội",
+                            "excerptAnchorText":  "Đêm mơ Hà Nội dáng kiều thơm",
+                            "detailSwap":  {
+                              "originalLabel":  "Bên ngoài dữ oai hùm nhưng đêm về vẫn mơ dáng kiều thơm Hà Nội",
+                              "alteredLabel":  "Chỉ giữ nét dữ dằn 'quân xanh màu lá dữ oai hùm', bỏ giấc mơ Hà Nội",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "tense",
+                              "originalConsequence":  "Giấc mơ Hà Nội chứng minh đằng sau vẻ ngoài tiều tụy vì sốt rét là trái tim đa tình, hào hoa của chàng trai Thủ đô.",
+                              "alteredConsequence":  "Nếu bỏ đi nét mơ mộng, hình tượng người lính sẽ trở nên khô cứng, mất đi vẻ đẹp lãng mạn rất riêng."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_linh_3",
+                                "name":  "Chiến sĩ Tây Tiến",
+                                "roleTag":  "Trái tim hào hoa đất Hà thành",
+                                "surfaceText":  "Vỏ bọc: Đầu trọc vì sốt rét, da xanh màu lá, ánh mắt trừng uy nghiêm.",
+                                "innerText":  "Lõi tâm lý: Mang theo nỗi nhớ dịu dàng về Hà Nội và người thương như điểm tựa tinh thần.",
+                                "emotionMetric":  92,
+                                "povMonologue":  "Ngoài mặt phải giữ oai phong trấn áp quân thù, nhưng đêm nằm vẫn nhớ khôn nguôi dáng người thương nơi phố cũ.",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Ngoại hình 'không mọc tóc, xanh màu lá'",
+                                "detail":  "Dấu vết tàn phá khắc nghiệt của bệnh sốt rét rừng."
+                              },
+                              "endPoint":  {
+                                "label":  "Giấc mơ 'dáng kiều thơm'",
+                                "detail":  "Tâm hồn trẻ trung, lãng mạn không bao giờ úa tàn."
+                              },
+                              "transformationInsight":  "Thân xác có thể gầy rộc vì chiến tranh nhưng tâm hồn người lính vẫn giữ nguyên vẻ hào hoa."
+                            }
+                          },
+                          {
+                            "id":  "scene_4",
+                            "title":  "Cảnh 4: Khúc bi tráng bên dòng Sông Mã",
+                            "excerptAnchorText":  "Áo bào thay chiếu anh về đất",
+                            "detailSwap":  {
+                              "originalLabel":  "Gọi tấm áo sờn là 'áo bào' và để Sông Mã gầm khúc độc hành tiễn biệt",
+                              "alteredLabel":  "Tả thẳng 'Thây vùi đất lạnh không manh chiếu' với tiếng khóc nỉ non",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Cách nói trang trọng hóa sự hy sinh và tiếng sông gầm hùng vĩ nâng cái chết bi thương thành tượng đài bi tráng bất tử.",
+                              "alteredConsequence":  "Nếu tả thuần túy bi lụy, bài thơ sẽ chìm vào tang thương mà thiếu đi khí phách kiêu hùng của người ra đi vì nước."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_linh_4",
+                                "name":  "Đồng đội Tây Tiến",
+                                "roleTag":  "Tượng đài bất tử",
+                                "surfaceText":  "Vỏ bọc: Những nấm mồ viễn xứ rải rác dọc biên cương, không manh chiếu liệm.",
+                                "innerText":  "Lõi tâm lý: Thanh thản dâng hiến tuổi xanh, hóa thân vào hồn thiêng sông núi.",
+                                "emotionMetric":  95,
+                                "povMonologue":  "Chiến trường đi chẳng tiếc đời xanh, gửi thân lại đất mẹ để sông Mã mãi ngân khúc anh hùng.",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Tiếng gọi 'Sông Mã xa rồi Tây Tiến ơi'",
+                                "detail":  "Nỗi nhớ mở đầu mang âm hưởng bâng khuâng chơi vơi."
+                              },
+                              "endPoint":  {
+                                "label":  "Sông Mã gầm lên khúc độc hành",
+                                "detail":  "Dòng sông trở thành chứng nhân lịch sử tiễn đưa người anh hùng."
+                              },
+                              "transformationInsight":  "Khép lại bằng âm hưởng bi tráng: cái chết không làm mất đi người lính mà tạc họ vào thiên nhiên bất tử."
+                            }
+                          }
+                        ]
+                      }
                   },
                   {
                       "id":  "wk-4",
@@ -584,7 +1090,155 @@
                       "content":  "\u003cblockquote class=\"poem-excerpt\"\u003e\n\u003cp\u003eDữ dội và dịu êm\u003cbr\u003e\nỒn ào và lặng lẽ\u003cbr\u003e\n\u003cspan class=\"literary-anchor\" data-node-id=\"node-6\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eSông không hiểu nổi mình\u003cbr\u003e\nSóng tìm ra tận bể\u003c/span\u003e\u003c/p\u003e\n\u003cp\u003e\u003cspan class=\"literary-anchor\" data-node-id=\"node-6a\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eCon sóng dưới lòng sâu\u003cbr\u003e\nCon sóng trên mặt nước\u003c/span\u003e\u003cbr\u003e\nÔi con sóng nhớ bờ\u003cbr\u003e\nNgày đêm không ngủ được\u003cbr\u003e\nLòng em nhớ đến anh\u003cbr\u003e\nCả trong mơ còn thức\u003c/p\u003e\n\u003cp\u003e\u003cspan class=\"literary-anchor\" data-node-id=\"node-6b\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eCuộc đời tuy dài thế\u003cbr\u003e\nNăm tháng vẫn đi qua\u003c/span\u003e\u003cbr\u003e\nNhư biển kia dẫu rộng\u003cbr\u003e\nMây vẫn bay về xa\u003c/p\u003e\n\u003cp\u003e\u003cspan class=\"literary-anchor\" data-node-id=\"node-6c\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eLàm sao được tan ra\u003cbr\u003e\nThành trăm con sóng nhỏ\u003c/span\u003e\u003cbr\u003e\nGiữa biển lớn tình yêu\u003cbr\u003e\nĐể ngàn năm còn vỗ\u003c/p\u003e\n\u003c/blockquote\u003e",
                       "theme":  "Tình yêu mãnh liệt, thủy chung gắn liền với nỗi trăn trở về sự vĩnh cửu của người phụ nữ.",
                       "status":  "published",
-                      "createdAt":  "2026-09-04T13:30:00Z"
+                      "createdAt":  "2026-09-04T13:30:00Z",
+                      "interactiveLab":  {
+                        "scenes":  [
+                          {
+                            "id":  "scene_1",
+                            "title":  "Cảnh 1: Hai trạng thái đối cực của sóng",
+                            "excerptAnchorText":  "Dữ dội và dịu êm",
+                            "detailSwap":  {
+                              "originalLabel":  "Sóng mang hai thái cực đối lập và dứt khoát từ bỏ chật hẹp để tìm ra bể lớn",
+                              "alteredLabel":  "Sóng chấp nhận nằm yên trong dòng sông nhỏ bé êm ả",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Khắc họa tâm lý phức tạp của người phụ nữ khi yêu và khát vọng vươn tới tình yêu lớn lao, bao dung.",
+                              "alteredConsequence":  "Nếu bằng lòng với chật hẹp, bài thơ mất đi nét hiện đại, chủ động của cái tôi nữ tính dám tìm kiếm hạnh phúc."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_em_1",
+                                "name":  "Em (Sóng)",
+                                "roleTag":  "Trái tim khao khát tự do",
+                                "surfaceText":  "Vỏ bọc: Chuyển động thiên nhiên lúc dữ dội ồn ào, lúc dịu êm lặng lẽ.",
+                                "innerText":  "Lõi tâm lý: Tâm trạng đa cung bậc và khát vọng thoát khỏi sự tầm thường để tìm bến bờ đồng cảm.",
+                                "emotionMetric":  85,
+                                "povMonologue":  "Nếu không được thấu hiểu trong những giới hạn chật hẹp, lòng mình phải tìm ra biển lớn tình yêu!",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Dòng sông chật hẹp",
+                                "detail":  "Không gian nhỏ bé không hiểu nổi khát vọng của sóng."
+                              },
+                              "endPoint":  {
+                                "label":  "Bể lớn mênh mông",
+                                "detail":  "Không gian khoáng đạt nơi sóng tìm thấy bản thể đích thực."
+                              },
+                              "transformationInsight":  "Hành trình từ sông ra bể là ẩn dụ cho hành trình tự nhận thức và tìm kiếm tình yêu đích thực."
+                            }
+                          },
+                          {
+                            "id":  "scene_2",
+                            "title":  "Cảnh 2: Nỗi nhớ da diết vượt không gian, thời gian",
+                            "excerptAnchorText":  "Ôi con sóng nhớ bờ",
+                            "detailSwap":  {
+                              "originalLabel":  "Nỗi nhớ bao trùm cả tầng sâu mặt nước và đi vào cả trong giấc mơ",
+                              "alteredLabel":  "Nỗi nhớ chỉ thoáng qua vào buổi chiều rồi tan biến khi đêm xuống",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Tô đậm sự thủy chung tuyệt đối và cường độ mãnh liệt của tình yêu vượt qua ranh giới ý thức và vô thức.",
+                              "alteredConsequence":  "Nếu nỗi nhớ chỉ thoáng qua, tiếng nói tình yêu của Xuân Quỳnh sẽ thiếu đi sức lay động mãnh liệt."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_em_2",
+                                "name":  "Em",
+                                "roleTag":  "Người phụ nữ yêu hết mình",
+                                "surfaceText":  "Vỏ bọc: Con sóng dưới lòng sâu, trên mặt nước ngày đêm không ngủ.",
+                                "innerText":  "Lõi tâm lý: Thổ lộ trực tiếp nỗi nhớ anh thường trực ngay cả khi chìm vào giấc ngủ.",
+                                "emotionMetric":  95,
+                                "povMonologue":  "Cả khi nhắm mắt ngủ rồi, trái tim em vẫn thao thức hướng về anh không một giây ngơi nghỉ.",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Con sóng nhớ bờ ngày đêm",
+                                "detail":  "Mượn quy luật tự nhiên của sóng để giãi bày."
+                              },
+                              "endPoint":  {
+                                "label":  "Lòng em nhớ anh trong mơ",
+                                "detail":  "Cái tôi trữ tình trực tiếp cất tiếng nói chân thành."
+                              },
+                              "transformationInsight":  "Từ hình ảnh ẩn dụ, tình cảm bùng lên thành lời tự bạch nồng nàn không cần che giấu."
+                            }
+                          },
+                          {
+                            "id":  "scene_3",
+                            "title":  "Cảnh 3: Nỗi âu lo trước sự hữu hạn của thời gian",
+                            "excerptAnchorText":  "Cuộc đời tuy dài thế",
+                            "detailSwap":  {
+                              "originalLabel":  "Nhận thức sâu sắc rằng năm tháng vẫn trôi qua và mây vẫn bay về xa",
+                              "alteredLabel":  "Tin rằng tuổi trẻ và thời gian sẽ đứng yên mãi mãi không đổi thay",
+                              "originalAtmosphere":  "cold",
+                              "alteredAtmosphere":  "warm",
+                              "originalConsequence":  "Nỗi trăn trở rất nhân bản trước sự mong manh của kiếp người làm nền cho khát vọng bất tử hóa tình yêu ở khổ cuối.",
+                              "alteredConsequence":  "Thiếu nỗi âu lo trước thời gian, ước muốn 'tan ra thành trăm con sóng nhỏ' sẽ mất đi tính triết lý sâu sắc."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_em_3",
+                                "name":  "Em",
+                                "roleTag":  "Tâm hồn nhạy cảm với thời gian",
+                                "surfaceText":  "Vỏ bọc: Nhìn biển rộng, mây trôi và chiêm nghiệm về năm tháng.",
+                                "innerText":  "Lõi tâm lý: Thấp thỏm lo âu trước quy luật phôi pha của tuổi trẻ và đời người hữu hạn.",
+                                "emotionMetric":  78,
+                                "povMonologue":  "Thời gian cứ lặng lẽ trôi đi, làm sao giữ được tình yêu này mãi vẹn nguyên trước vô cùng?",
+                                "povAtmosphere":  "cold"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Năm tháng vẫn đi qua",
+                                "detail":  "Cảm giác hữu hạn của một đời người."
+                              },
+                              "endPoint":  {
+                                "label":  "Biển rộng, mây bay xa",
+                                "detail":  "Đối chiếu với cái vô biên của vũ trụ."
+                              },
+                              "transformationInsight":  "Nỗi lo âu trước sự chảy trôi của thời gian thôi thúc con người tìm cách vượt thoát giới hạn."
+                            }
+                          },
+                          {
+                            "id":  "scene_4",
+                            "title":  "Cảnh 4: Khát vọng tan ra để bất tử hóa tình yêu",
+                            "excerptAnchorText":  "Để ngàn năm còn vỗ",
+                            "detailSwap":  {
+                              "originalLabel":  "Ước được tan ra thành trăm con sóng nhỏ hòa vào biển lớn tình yêu",
+                              "alteredLabel":  "Thu mình lại giữ riêng một góc nhỏ để tránh bị tan biến",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Khát vọng hiến dâng cao thượng: hòa cái tôi cá nhân vào tình yêu rộng lớn để sống mãi cùng thời gian.",
+                              "alteredConsequence":  "Nếu thu mình giữ lấy cái tôi nhỏ bé, bài thơ sẽ khép lại trong sự ích kỷ, đánh mất tầm vóc nhân văn."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_em_4",
+                                "name":  "Em (Khát vọng vĩnh cửu)",
+                                "roleTag":  "Trái tim hiến dâng bất tử",
+                                "surfaceText":  "Vỏ bọc: Trăm con sóng nhỏ vỗ bờ không ngừng nghỉ.",
+                                "innerText":  "Lõi tâm lý: Chiến thắng nỗi sợ thời gian bằng sự hòa nhập trọn vẹn vào tình yêu vĩnh hằng.",
+                                "emotionMetric":  96,
+                                "povMonologue":  "Thà hóa thành trăm con sóng nhỏ giữa biển lớn tình yêu để nhịp vỗ yêu thương còn mãi ngàn năm!",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Một con sóng nhỏ tìm ra bể",
+                                "detail":  "Khởi đầu từ khát vọng cá nhân đi tìm tình yêu."
+                              },
+                              "endPoint":  {
+                                "label":  "Trăm con sóng nhỏ vỗ ngàn năm",
+                                "detail":  "Kết tinh thành tình yêu bất tử hòa cùng đại dương."
+                              },
+                              "transformationInsight":  "Tình yêu chân chính giúp con người vượt qua giới hạn hữu hạn của kiếp sống để chạm tới vĩnh cửu."
+                            }
+                          }
+                        ]
+                      }
                   },
                   {
                       "id":  "wk-5",
@@ -596,7 +1250,165 @@
                       "content":  "\u003cp\u003eChiều chiều giữa năm đói Ất Dậu 1945, xóm ngụ cư chìm trong không khí thê lương, \u003cspan class=\"literary-anchor\" data-node-id=\"node-7c\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;người chết như ngả rạ\u0026rdquo;\u003c/span\u003e, mùi ẩm thối của rác rưởi và mùi gây của xác người thoang thoảng trong gió.\u003c/p\u003e\n\u003cp\u003eGiữa cảnh khốn cùng ấy, anh cu Tràng đẩy xe bò thóc đi qua dốc tỉnh, cất tiếng hò vu vơ: \u003cspan class=\"literary-anchor\" data-node-id=\"node-7a\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;Muốn ăn cơm trắng mấy giò này, lại đây mà đẩy xe bò với anh\u0026rdquo;\u003c/span\u003e. Chỉ qua vài câu đùa tưởng chừng bâng quơ cùng bốn bát bánh đúc, người đàn bà rách rưới đã theo Tràng về làm vợ.\u003c/p\u003e\n\u003cp\u003eVề đến căn lều vẹo vọ, bà cụ Tứ ban đầu sững sờ rồi nén tiếng thở dài thương xót cho cả hai đứa con. Bà nhẹ nhàng khuyên nhủ đôi vợ chồng trẻ: \u003cspan class=\"literary-anchor\" data-node-id=\"node-7b\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;Ai giàu ba họ, ai khó ba đời\u0026rdquo;\u003c/span\u003e, thắp lên ngọn lửa hy vọng giữa buổi tối tăm.\u003c/p\u003e\n\u003cp\u003eSáng hôm sau, trong bữa cơm đón nàng dâu mới, \u003cspan class=\"literary-anchor\" data-node-id=\"node-7\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;trên mâm cơm ngày đói chỉ có một lùm rau chuối thái rối, và một đĩa muối ăn với cháo\u0026rdquo;\u003c/span\u003e cùng nồi cháo cám đắng chát. Đúng lúc ấy, tiếng trống thúc thuế dồn dập ngoài đê hòa với hình ảnh lá cờ đỏ sao vàng rực rỡ hiện lên trong tâm trí Tràng.\u003c/p\u003e",
                       "theme":  "Giá trị nhân đạo sâu sắc: dù bên bờ vực cái chết, con người vẫn hướng về sự sống và tổ ấm.",
                       "status":  "published",
-                      "createdAt":  "2026-09-05T15:00:00Z"
+                      "createdAt":  "2026-09-05T15:00:00Z",
+                      "interactiveLab":  {
+                        "scenes":  [
+                          {
+                            "id":  "scene_1",
+                            "title":  "Cảnh 1: Bức tranh nạn đói xóm ngụ cư",
+                            "excerptAnchorText":  "người chết như ngả rạ",
+                            "detailSwap":  {
+                              "originalLabel":  "Xóm ngụ cư thê lương, người chết như ngả rạ, không khí đặc quánh mùi tử khí",
+                              "alteredLabel":  "Xóm ngụ cư chỉ hơi thiếu ăn nhẹ, mọi sinh hoạt vẫn diễn ra bình thường",
+                              "originalAtmosphere":  "cold",
+                              "alteredAtmosphere":  "warm",
+                              "originalConsequence":  "Bối cảnh cái chết cận kề tô đậm giá trị phi thường của hành động cưu mang nhau và khát vọng sống mãnh liệt của con người.",
+                              "alteredConsequence":  "Nếu nạn đói không khốc liệt đến tận cùng, việc Tràng lấy vợ sẽ trở thành chuyện bình thường, làm mờ đi ý nghĩa nhân đạo sâu sắc."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_xom_1",
+                                "name":  "Dân xóm ngụ cư",
+                                "roleTag":  "Những kiếp người bên bờ vực",
+                                "surfaceText":  "Vỏ bọc: Lầm lũi bước đi trong chiều tà, gương mặt hốc hác, xám xịt như bóng ma.",
+                                "innerText":  "Lõi tâm lý: Kiệt quệ thể xác nhưng vẫn ánh lên niềm ngạc nhiên và thèm khát hơi ấm gia đình khi thấy Tràng có vợ.",
+                                "emotionMetric":  72,
+                                "povMonologue":  "Đói thế này mà anh Tràng còn rước thêm một người về, không biết có nuôi nổi nhau qua ngày mai không...",
+                                "povAtmosphere":  "cold"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Không khí thê lương, mùi gây xác người",
+                                "detail":  "Bóng tối của cái đói và cái chết bao trùm đầu truyện."
+                              },
+                              "endPoint":  {
+                                "label":  "Khuôn mặt Tràng phớn phở lạ thường",
+                                "detail":  "Niềm vui hạnh phúc bất ngờ thắp sáng cả xóm ngụ cư."
+                              },
+                              "transformationInsight":  "Chính trên nền bức tranh u ám của cái chết, tình người và niềm vui sống lại càng tỏa sáng rực rỡ."
+                            }
+                          },
+                          {
+                            "id":  "scene_2",
+                            "title":  "Cảnh 2: Bốn bát bánh đúc và cuộc nhặt vợ",
+                            "excerptAnchorText":  "bốn bát bánh đúc",
+                            "detailSwap":  {
+                              "originalLabel":  "Chỉ qua câu hò đùa và bốn bát bánh đúc, người đàn bà theo Tràng về làm vợ",
+                              "alteredLabel":  "Tràng tổ chức sính lễ linh đình với đầy đủ trầu cau theo đúng tục lệ",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "warm",
+                              "originalConsequence":  "Chi tiết bốn bát bánh đúc phơi bày sự rẻ rúng đến xót xa của thân phận con người trong nạn đói, đồng thời cho thấy sự hào phóng, nhân hậu của Tràng.",
+                              "alteredConsequence":  "Nếu có cưới hỏi đủ đầy, tình huống truyện sẽ mất đi tính chất éo le 'nhặt' được vợ và sức tố cáo nạn đói 1945."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_trang_2",
+                                "name":  "Tràng",
+                                "roleTag":  "Anh nông dân giàu lòng trắc ẩn",
+                                "surfaceText":  "Vỏ bọc: Đẩy xe bò thóc nặng nhọc, nói đùa cợt vu vơ để quên mệt.",
+                                "innerText":  "Lõi tâm lý: Ban đầu chột dạ 'thóc gạo này đến cái thân mình cũng chả biết có nuôi nổi không', nhưng rồi thương người và 'tặc lưỡi' chấp nhận.",
+                                "emotionMetric":  84,
+                                "povMonologue":  "Thôi thì đằng nào cũng một kiếp người, có thêm người về làm bạn cũng đỡ hiu quạnh giữa lúc đói khát này.",
+                                "povAtmosphere":  "warm"
+                              },
+                              {
+                                "id":  "char_vo_2",
+                                "name":  "Người vợ nhặt",
+                                "roleTag":  "Người phụ nữ khao khát sống",
+                                "surfaceText":  "Vỏ bọc: Chỏng lỏn, ăn liền bốn bát bánh đúc, theo không về nhà Tràng.",
+                                "innerText":  "Lõi tâm lý: Sĩ diện bị cái đói bào mòn, nhưng sâu thẳm là bản năng bám víu vào sự sống và khao khát một mái ấm.",
+                                "emotionMetric":  88,
+                                "povMonologue":  "Liều theo anh ấy về biết đâu còn có cơ hội sống tiếp và được làm một người vợ đàng hoàng...",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Câu hò đùa bâng quơ ngoài dốc tỉnh",
+                                "detail":  "Khởi đầu tưởng như một trò đùa giữa lúc đói khát."
+                              },
+                              "endPoint":  {
+                                "label":  "Nên vợ nên chồng thật sự",
+                                "detail":  "Hai con người khốn khổ nương tựa vào nhau tạo thành gia đình."
+                              },
+                              "transformationInsight":  "Từ một cuộc 'nhặt' tưởng chừng rẻ rúng, tình nghĩa vợ chồng chân thành đã nảy mầm."
+                            }
+                          },
+                          {
+                            "id":  "scene_3",
+                            "title":  "Cảnh 3: Tấm lòng người mẹ nghèo (Bà cụ Tứ)",
+                            "excerptAnchorText":  "Ai giàu ba họ, ai khó ba đời",
+                            "detailSwap":  {
+                              "originalLabel":  "Bà cụ Tứ nén nỗi lo, mở lòng đón nàng dâu mới và động viên hai con",
+                              "alteredLabel":  "Bà cụ Tứ nổi giận đuổi người đàn bà lạ ra khỏi nhà vì sợ tốn gạo",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Tấm lòng bao dung của người mẹ nghèo biến cuộc hôn nhân éo le thành tổ ấm thực sự, thắp lên niềm tin vào tương lai.",
+                              "alteredConsequence":  "Nếu bà cụ Tứ từ chối, tác phẩm sẽ rơi vào bi kịch lạnh lẽo, đánh mất ngọn lửa nhân ái ấm áp nhất của Kim Lân."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_cu_tu_3",
+                                "name":  "Bà cụ Tứ",
+                                "roleTag":  "Người mẹ nhân hậu, vị tha",
+                                "surfaceText":  "Vỏ bọc: Sững sờ rồi lặng lẽ thở dài, giấu nước mắt vào kẽ mắt kèm nhèm.",
+                                "innerText":  "Lõi tâm lý: Vừa xót xa cho cảnh ngộ con trai, vừa thương người đàn bà khốn khổ nên hết lòng vun vén.",
+                                "emotionMetric":  94,
+                                "povMonologue":  "Người ta có gặp bước khó khăn này mới lấy đến con mình... thôi thì cố gắng đùm bọc nhau mà sống.",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Nước mắt tủi hờn khi con lấy vợ giữa đói",
+                                "detail":  "Nỗi lo âu thực tế của người mẹ nghèo."
+                              },
+                              "endPoint":  {
+                                "label":  "Lời khuyên lạc quan 'ai khó ba đời'",
+                                "detail":  "Truyền hơi ấm và niềm tin cho đôi trẻ bước qua bóng tối."
+                              },
+                              "transformationInsight":  "Tình mẫu tử vượt lên trên nỗi sợ cái đói, biến nỗi xót xa thành điểm tựa tinh thần vững chắc."
+                            }
+                          },
+                          {
+                            "id":  "scene_4",
+                            "title":  "Cảnh 4: Bữa cơm ngày đói và lá cờ đỏ sao vàng",
+                            "excerptAnchorText":  "lá cờ đỏ sao vàng rực rỡ",
+                            "detailSwap":  {
+                              "originalLabel":  "Giữa mâm cơm cháo cám đắng chát, Tràng nghĩ tới đoàn người phá kho thóc và lá cờ đỏ",
+                              "alteredLabel":  "Bữa cơm kết thúc trong im lặng tuyệt vọng khi nồi cháo cám đã cạn",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Hình ảnh lá cờ đỏ sao vàng mở ra lối thoát lịch sử tươi sáng: người nông dân không chỉ chờ đợi mà sẽ vùng lên đổi đời.",
+                              "alteredConsequence":  "Nếu kết thúc trong bế tắc, tác phẩm chỉ dừng lại ở văn học hiện thực phê phán trước 1945 mà thiếu ánh sáng cách mạng."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_trang_4",
+                                "name":  "Tràng",
+                                "roleTag":  "Người nông dân hướng về ánh sáng mới",
+                                "surfaceText":  "Vỏ bọc: Ngồi ăn miếng cháo cám nghẹn cổ giữa tiếng trống thúc thuế dồn dập.",
+                                "innerText":  "Lõi tâm lý: Bắt đầu thức tỉnh ý thức phản kháng, hướng niềm tin về Việt Minh và ngày mai tươi sáng.",
+                                "emotionMetric":  90,
+                                "povMonologue":  "Đoàn người đi phá kho thóc Nhật hôm qua đông lắm... tương lai rồi sẽ khác, không thể chết đói mãi thế này!",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Chiều tối âm u đầu truyện",
+                                "detail":  "Không gian ngột ngạt của xóm ngụ cư trong nạn đói."
+                              },
+                              "endPoint":  {
+                                "label":  "Ánh sáng lá cờ đỏ trong tâm trí",
+                                "detail":  "Tín hiệu của cuộc khởi nghĩa và hy vọng đổi đời."
+                              },
+                              "transformationInsight":  "Mạch truyện vận động từ bóng tối cái chết hướng thẳng về ánh sáng của sự sống và cách mạng."
+                            }
+                          }
+                        ]
+                      }
                   },
                   {
                       "id":  "wk-6",
@@ -608,7 +1420,155 @@
                       "content":  "\u003cp\u003eTrên hành trình ngược dòng sông Đà hùng vĩ, \u003cspan class=\"literary-anchor\" data-node-id=\"node-8a\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;đá ở đây từ ngàn năm vẫn mai phục hết trong lòng sông\u0026rdquo;\u003c/span\u003e, dựng vách thành hai bên bờ và bày ra ba trùng vi thạch trận hiểm ác chực nuốt chửng con thuyền.\u003c/p\u003e\n\u003cp\u003eGiữa tiếng nước gầm réo điên cuồng, \u003cspan class=\"literary-anchor\" data-node-id=\"node-8\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;ông lái đò hai tay giữ mái chèo, mắt luôn nhớ mặt từng con thác đá\u0026rdquo;\u003c/span\u003e, bình tĩnh ghì cương lái con thuyền lướt qua cửa sinh cuối cùng như một người nghệ sĩ tài hoa trên sông nước.\u003c/p\u003e\n\u003cp\u003eQua khỏi ghềnh thác dữ dội, dòng sông hiện ra với vẻ đẹp hoàn toàn khác biệt: \u003cspan class=\"literary-anchor\" data-node-id=\"node-8b\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;Con sông Đà tuôn dài tuôn dài như một áng tóc trữ tình\u0026rdquo;\u003c/span\u003e, đầu tóc chân tóc ẩn hiện trong mây trời Tây Bắc bung nở hoa ban hoa gạo tháng hai.\u003c/p\u003e\n\u003cp\u003eKhi con thuyền cập bến phẳng lặng, người anh hùng trên sông nước lại trở về với dáng vẻ bình dị, lặng lẽ: \u003cspan class=\"literary-anchor\" data-node-id=\"node-8c\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;Chẳng có tên tuổi gì ở trên đá\u0026rdquo;\u003c/span\u003e, tựa thứ vàng mười đã qua thử lửa của người lao động miền Tây Bắc.\u003c/p\u003e",
                       "theme":  "Ngợi ca thiên nhiên đất nước kỳ vĩ và chủ nghĩa anh hùng trong lao động sản xuất.",
                       "status":  "published",
-                      "createdAt":  "2026-09-06T16:15:00Z"
+                      "createdAt":  "2026-09-06T16:15:00Z",
+                      "interactiveLab":  {
+                        "scenes":  [
+                          {
+                            "id":  "scene_1",
+                            "title":  "Cảnh 1: Thạch trận hung bạo trên sông Đà",
+                            "excerptAnchorText":  "ba trùng vi thạch trận hiểm ác",
+                            "detailSwap":  {
+                              "originalLabel":  "Đá sông Đà mai phục ngàn năm, bày ba trùng vi thạch trận chực nuốt chửng thuyền",
+                              "alteredLabel":  "Đoạn sông chỉ có vài ghềnh đá nhỏ nhấp nhô không gây nguy hiểm",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Thiên nhiên được nhân hóa như một đội quân hung tợn nhằm thử thách và làm nổi bật bản lĩnh phi thường của người lái đò.",
+                              "alteredConsequence":  "Nếu sông Đà hiền hòa dễ dãi, cuộc vượt thác sẽ mất đi tính sử thi và vẻ đẹp anh hùng của người lao động."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_song_da_1",
+                                "name":  "Sông Đà (Hung bạo)",
+                                "roleTag":  "Thiên nhiên hiểm ác",
+                                "surfaceText":  "Vỏ bọc: Đá dựng vách thành, sóng nước gầm réo điên cuồng.",
+                                "innerText":  "Lõi tâm lý: Thử thách nghiệt ngã của tự nhiên Tây Bắc đòi hỏi con người phải chinh phục bằng trí tuệ và dũng khí.",
+                                "emotionMetric":  88,
+                                "povMonologue":  "Hàng ngàn năm nay ta giữ chặt cửa ải đá này, kẻ nào non tay đều phải chìm xuống đáy sâu!",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Đá mai phục ngàn năm trong lòng sông",
+                                "detail":  "Thế trận hiểm ác giăng bẫy con thuyền."
+                              },
+                              "endPoint":  {
+                                "label":  "Thạch trận bị phá vỡ hoàn toàn",
+                                "detail":  "Thiên nhiên hung dữ khuất phục trước tài nghệ con người."
+                              },
+                              "transformationInsight":  "Sức mạnh dữ dội của tự nhiên trở thành phông nền tôn vinh tầm vóc người lao động mới."
+                            }
+                          },
+                          {
+                            "id":  "scene_2",
+                            "title":  "Cảnh 2: Ông lái đò vượt trùng vi như người nghệ sĩ",
+                            "excerptAnchorText":  "mắt luôn nhớ mặt từng con thác đá",
+                            "detailSwap":  {
+                              "originalLabel":  "Ông lái đò bình tĩnh ghì cương, thuộc lòng từng cửa sinh cửa tử",
+                              "alteredLabel":  "Ông lái đò hoảng loạn nhắm mắt buông chèo phó mặc cho dòng nước",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Sự điềm tĩnh và kinh nghiệm dày dặn biến công việc lao động nguy hiểm thành một màn trình diễn nghệ thuật tài hoa.",
+                              "alteredConsequence":  "Nếu chỉ nhờ may mắn thoát nạn, ông lái đò không thể trở thành biểu tượng của 'người nghệ sĩ trên sông nước'."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_lai_do_2",
+                                "name":  "Ông lái đò",
+                                "roleTag":  "Nghệ sĩ tài hoa trên sông nước",
+                                "surfaceText":  "Vỏ bọc: Hai tay giữ chặt mái chèo, ghì cương lái thuyền lướt qua cửa sinh.",
+                                "innerText":  "Lõi tâm lý: Tỉnh táo tuyệt đối, nén đau đớn thể xác, làm chủ hoàn toàn nhịp điệu trận đánh.",
+                                "emotionMetric":  94,
+                                "povMonologue":  "Cửa tử bên trái, cửa sinh ở giữa — cứ bình tĩnh nắm chắc tay chèo, thác dữ mấy cũng phải lùi bước!",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Đối diện cửa tử giữa tiếng thác gầm",
+                                "detail":  "Ranh giới sinh tử căng như dây đàn."
+                              },
+                              "endPoint":  {
+                                "label":  "Lướt qua cửa sinh cuối cùng",
+                                "detail":  "Chiến thắng ngoạn mục bằng trí tuệ và tay nghề điêu luyện."
+                              },
+                              "transformationInsight":  "Lao động gian khổ được nâng tầm thành nghệ thuật khi con người am hiểu và làm chủ quy luật tự nhiên."
+                            }
+                          },
+                          {
+                            "id":  "scene_3",
+                            "title":  "Cảnh 3: Sông Đà tuôn dài như áng tóc trữ tình",
+                            "excerptAnchorText":  "như một áng tóc trữ tình",
+                            "detailSwap":  {
+                              "originalLabel":  "Qua khỏi ghềnh thác, sông Đà hiện ra dịu dàng, thơ mộng như áng tóc trữ tình",
+                              "alteredLabel":  "Suốt từ thượng nguồn đến hạ lưu sông Đà vẫn đục ngầu và dữ tợn như cũ",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "tense",
+                              "originalConsequence":  "Sự chuyển đổi đột ngột từ 'hung bạo' sang 'trữ tình' thể hiện cái nhìn đa diện, tinh tế và tình yêu thiên nhiên say đắm của Nguyễn Tuân.",
+                              "alteredConsequence":  "Nếu chỉ có nét hung bạo, hình tượng sông Đà sẽ đơn điệu và thiếu đi chất thơ bay bổng của tùy bút."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_nguyen_tuan_3",
+                                "name":  "Tác giả (Nguyễn Tuân)",
+                                "roleTag":  "Cái tôi tài hoa, uyên bác",
+                                "surfaceText":  "Vỏ bọc: Say sưa ngắm dải sông uốn lượn ẩn hiện trong mây trời hoa ban hoa gạo.",
+                                "innerText":  "Lõi tâm lý: Rung động sâu sắc trước vẻ đẹp mềm mại, quyến rũ của giang sơn gấm vóc.",
+                                "emotionMetric":  90,
+                                "povMonologue":  "Con sông vừa gầm thét hung hãn phút trước, nay bỗng dịu dàng như mái tóc người thiếu nữ Tây Bắc!",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Kẻ thù số một hung bạo",
+                                "detail":  "Diện mạo dữ dội nơi thượng nguồn ghềnh thác."
+                              },
+                              "endPoint":  {
+                                "label":  "Cố nhân êm đềm, trữ tình",
+                                "detail":  "Diện mạo đằm thắm, thơ mộng khi về xuôi."
+                              },
+                              "transformationInsight":  "Hai nét tính cách đối lập cùng hòa quyện tạo nên vẻ đẹp hoàn mỹ của dòng sông Tây Bắc."
+                            }
+                          },
+                          {
+                            "id":  "scene_4",
+                            "title":  "Cảnh 4: Chất vàng mười bình dị sau thử lửa",
+                            "excerptAnchorText":  "Chẳng có tên tuổi gì ở trên đá",
+                            "detailSwap":  {
+                              "originalLabel":  "Vượt thác xong, ông lái đò lại sống lặng lẽ, khiêm nhường không màng danh tiếng",
+                              "alteredLabel":  "Ông lái đò khắc tên mình lên vách đá và khoe chiến tích khắp bản",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Sự khiêm nhường lặng lẽ khẳng định vẻ đẹp 'chất vàng mười' đích thực của người lao động bình dị thời kỳ mới.",
+                              "alteredConsequence":  "Nếu phô trương thành tích, hình tượng người anh hùng lao động sẽ mất đi nét đẹp thuần hậu, cao quý."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_lai_do_4",
+                                "name":  "Ông lái đò",
+                                "roleTag":  "Chất vàng mười Tây Bắc",
+                                "surfaceText":  "Vỏ bọc: Đốt lửa trong hang đá, nướng ống cơm lam, bàn chuyện cá anh vũ.",
+                                "innerText":  "Lõi tâm lý: Coi việc vượt thác sinh tử chỉ là công việc thường ngày bình dị, không chút tự mãn.",
+                                "emotionMetric":  86,
+                                "povMonologue":  "Sông thác hiểm trở mấy rồi cũng qua, mai lại bắt đầu một chuyến đò mới bình yên thôi.",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Người chỉ huy dũng mãnh giữa thạch trận",
+                                "detail":  "Khoảnh khắc phi thường trên đầu sóng ngọn gió."
+                              },
+                              "endPoint":  {
+                                "label":  "Người lao động vô danh bên bến lặng",
+                                "detail":  "Trở về đời thường giản dị như chưa từng có hiểm nguy."
+                              },
+                              "transformationInsight":  "Chủ nghĩa anh hùng trong lao động không nằm ở danh vọng mà ở sự bền bỉ, lặng thầm cống hiến."
+                            }
+                          }
+                        ]
+                      }
                   },
                   {
                       "id":  "wk-7",
@@ -620,7 +1580,155 @@
                       "content":  "\u003cp\u003eTrong những trang bút ký tài hoa, Hoàng Phủ Ngọc Tường lần theo thủy trình sông Hương từ đại ngàn Trường Sơn, nơi dòng sông mang vẻ đẹp \u003cspan class=\"literary-anchor\" data-node-id=\"node-9\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;như một cô gái Di-gan phóng khoáng và man dại\u0026rdquo;\u003c/span\u003e giữa lòng rừng già âm u.\u003c/p\u003e\n\u003cp\u003eRa khỏi vùng núi, dòng sông chuyển mình mềm mại qua những cánh đồng châu thổ, \u003cspan class=\"literary-anchor\" data-node-id=\"node-9a\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;uốn những đường cong thật mềm như tìm kiếm người tình mong đợi\u0026rdquo;\u003c/span\u003e trước khi ôm trọn lấy kinh thành Huế cổ kính.\u003c/p\u003e\n\u003cp\u003eChảy giữa lòng cố đô, \u003cspan class=\"literary-anchor\" data-node-id=\"node-9b\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;sông Hương trôi đi chậm, thực chậm, cơ hồ chỉ còn là một mặt hồ yên tĩnh\u0026rdquo;\u003c/span\u003e, mang theo điệu slow tình cảm dành riêng cho thành phố của thi ca và nhã nhạc.\u003c/p\u003e\n\u003cp\u003eTừ đó, dòng sông đi vào \u003cspan class=\"literary-anchor\" data-node-id=\"node-9c\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003echiều sâu văn hóa, lịch sử và thi ca của xứ Huế trầm mặc\u003c/span\u003e, trở thành chứng nhân thủy chung của bao biến thiên dân tộc.\u003c/p\u003e",
                       "theme":  "Tình yêu quê hương đất nước tha thiết gắn với chiều sâu văn hóa – lịch sử cố đô Huế.",
                       "status":  "published",
-                      "createdAt":  "2026-09-07T08:00:00Z"
+                      "createdAt":  "2026-09-07T08:00:00Z",
+                      "interactiveLab":  {
+                        "scenes":  [
+                          {
+                            "id":  "scene_1",
+                            "title":  "Cảnh 1: Sông Hương nơi đại ngàn Trường Sơn",
+                            "excerptAnchorText":  "cô gái Di-gan phóng khoáng và man dại",
+                            "detailSwap":  {
+                              "originalLabel":  "Ở thượng nguồn, sông Hương mang vẻ đẹp phóng khoáng, man dại như cô gái Di-gan",
+                              "alteredLabel":  "Ngay từ đầu nguồn, sông Hương đã chảy lờ đờ và phẳng lặng như mặt ao",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Khám phá mới mẻ về bản lĩnh hoang dại nơi đầu nguồn giải thích sức sống mãnh liệt ẩn sau vẻ dịu dàng của sông Hương.",
+                              "alteredConsequence":  "Nếu thiếu giai đoạn phóng khoáng nơi rừng già, hình tượng sông Hương sẽ chỉ có một sắc thái êm đềm đơn giản."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_sh_1",
+                                "name":  "Sông Hương (Thượng nguồn)",
+                                "roleTag":  "Bản trường ca rừng già",
+                                "surfaceText":  "Vỏ bọc: Rầm rộ giữa bóng cây đại ngàn, mãnh liệt qua ghềnh thác.",
+                                "innerText":  "Lõi tâm lý: Chứa đựng cá tính tự do, cuộn xoáy bí ẩn trước khi bước vào hành trình tìm về kinh thành.",
+                                "emotionMetric":  88,
+                                "povMonologue":  "Giữa đại ngàn Trường Sơn âm u, ta tự do hát bản trường ca phóng khoáng của riêng mình.",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Cô gái Di-gan phóng khoáng",
+                                "detail":  "Tính cách hoang dại, mạnh mẽ nơi thượng nguồn."
+                              },
+                              "endPoint":  {
+                                "label":  "Người mẹ phù sa dịu hiền",
+                                "detail":  "Chuyển mình đằm thắm khi rời khỏi rừng núi."
+                              },
+                              "transformationInsight":  "Thủy trình sông Hương là hành trình chuyển hóa từ bản năng tự do sang vẻ đẹp văn hóa dịu dàng."
+                            }
+                          },
+                          {
+                            "id":  "scene_2",
+                            "title":  "Cảnh 2: Sông Hương chuyển mình về với Huế",
+                            "excerptAnchorText":  "tìm kiếm người tình mong đợi",
+                            "detailSwap":  {
+                              "originalLabel":  "Sông Hương uốn những đường cong thật mềm như tìm kiếm người tình mong đợi",
+                              "alteredLabel":  "Sông Hương chảy thẳng tuột một mạch ra biển mà không ngoái lại",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Nhân hóa dòng sông như người con gái chung tình giúp mối quan hệ giữa sông Hương và thành phố Huế trở nên có hồn, đầy quyến luyến.",
+                              "alteredConsequence":  "Nếu chảy thẳng vô cảm, vẻ đẹp tình tứ và sự gắn bó máu thịt giữa dòng sông với cố đô sẽ biến mất."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_sh_2",
+                                "name":  "Sông Hương (Ngoại vi Huế)",
+                                "roleTag":  "Người tình dịu dàng của cố đô",
+                                "surfaceText":  "Vỏ bọc: Chuyển dòng liên tục, uốn lượn mềm mại qua các cánh đồng châu thổ.",
+                                "innerText":  "Lõi tâm lý: Nôn nao, đắm say hướng về kinh thành Huế như cuộc hẹn hò của tình yêu.",
+                                "emotionMetric":  90,
+                                "povMonologue":  "Ta uốn mình qua bao khúc quanh chỉ để sớm được gặp lại thành phố thân thương đang chờ đợi.",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Khúc quanh tìm kiếm ở ngoại vi",
+                                "detail":  "Dáng vẻ mềm mại như đang đi tìm người tình."
+                              },
+                              "endPoint":  {
+                                "label":  "Ôm trọn lấy kinh thành Huế",
+                                "detail":  "Khoảnh khắc hội ngộ êm đềm giữa lòng cố đô."
+                              },
+                              "transformationInsight":  "Dòng chảy địa lý được tác giả cảm nhận như nhịp đập của một câu chuyện tình yêu thủy chung."
+                            }
+                          },
+                          {
+                            "id":  "scene_3",
+                            "title":  "Cảnh 3: Điệu slow tình cảm giữa lòng cố đô",
+                            "excerptAnchorText":  "một mặt hồ yên tĩnh",
+                            "detailSwap":  {
+                              "originalLabel":  "Sông Hương trôi đi thực chậm, cơ hồ như một mặt hồ yên tĩnh dành riêng cho Huế",
+                              "alteredLabel":  "Sông Hương chảy xiết ào ạt qua thành phố như dòng thác lũ",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "tense",
+                              "originalConsequence":  "Nhịp chảy chậm rãi tạo nên điệu slow trữ tình, phản chiếu trọn vẹn không khí cổ kính, trầm mặc của thi ca và nhã nhạc cung đình.",
+                              "alteredConsequence":  "Nếu chảy xiết ồn ào, sông Hương sẽ phá vỡ sự thanh bình và chiều sâu âm nhạc đặc trưng của xứ Huế."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_tac_gia_3",
+                                "name":  "Hoàng Phủ Ngọc Tường",
+                                "roleTag":  "Người tri âm của dòng sông",
+                                "surfaceText":  "Vỏ bọc: Lặng lẽ quan sát dòng nước trôi chậm trong đêm ánh hoa đăng.",
+                                "innerText":  "Lõi tâm lý: Thấu cảm sâu sắc sự lưu luyến không nỡ rời xa của dòng sông dành cho Huế.",
+                                "emotionMetric":  92,
+                                "povMonologue":  "Sông chảy chậm đến thế là bởi quá yêu thành phố này nên dùng dằng chẳng muốn trôi đi.",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Dòng chảy chậm cơ hồ đứng yên",
+                                "detail":  "Sự tĩnh lặng bên ngoài của mặt nước."
+                              },
+                              "endPoint":  {
+                                "label":  "Điệu slow tình cảm sâu lắng",
+                                "detail":  "Tình cảm lưu luyến sâu thẳm bên trong."
+                              },
+                              "transformationInsight":  "Sự tĩnh tại của dòng sông chính là không gian nuôi dưỡng tâm hồn âm nhạc và thi ca xứ Huế."
+                            }
+                          },
+                          {
+                            "id":  "scene_4",
+                            "title":  "Cảnh 4: Chứng nhân văn hóa, lịch sử xứ Huế",
+                            "excerptAnchorText":  "chiều sâu văn hóa, lịch sử",
+                            "detailSwap":  {
+                              "originalLabel":  "Sông Hương hòa vào chiều sâu văn hóa, lịch sử và thi ca của dân tộc",
+                              "alteredLabel":  "Sông Hương chỉ được miêu tả thuần túy như một tuyến đường giao thông thủy",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Nâng tầm một dòng sông địa lý thành biểu tượng văn hóa – lịch sử bất diệt của đất nước.",
+                              "alteredConsequence":  "Nếu chỉ tả góc độ địa lý đơn thuần, bài bút ký sẽ mất đi chất tài hoa, uyên bác và hồn cốt dân tộc."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_sh_4",
+                                "name":  "Sông Hương (Lịch sử)",
+                                "roleTag":  "Chứng nhân thủy chung",
+                                "surfaceText":  "Vỏ bọc: Lặng lẽ soi bóng thành quách, lăng tẩm và những mái nhà cổ.",
+                                "innerText":  "Lõi tâm lý: Lưu giữ ký ức hào hùng và bi tráng của bao thế hệ người Việt qua mọi biến thiên.",
+                                "emotionMetric":  89,
+                                "povMonologue":  "Bao triều đại đi qua, bao vần thơ ra đời, ta vẫn ở đây giữ trọn linh hồn cho đất cố đô.",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Dòng sông tự nhiên từ Trường Sơn",
+                                "detail":  "Khởi nguồn là vẻ đẹp thiên nhiên hoang sơ."
+                              },
+                              "endPoint":  {
+                                "label":  "Dòng sông văn hóa và lịch sử",
+                                "detail":  "Kết tinh thành biểu tượng tinh thần của xứ Huế."
+                              },
+                              "transformationInsight":  "Thiên nhiên và lịch sử giao hòa làm nên tên gọi và linh hồn bất tử của sông Hương."
+                            }
+                          }
+                        ]
+                      }
                   },
                   {
                       "id":  "wk-8",
@@ -632,7 +1740,165 @@
                       "content":  "\u003cp\u003eSau cái chết oan uổng, \u003cspan class=\"literary-anchor\" data-node-id=\"node-10\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eHồn Trương Ba thanh cao phải trú nhờ trong thân xác anh hàng thịt phàm tục\u003c/span\u003e để tiếp tục tồn tại trên cõi đời.\u003c/p\u003e\n\u003cp\u003eSự khập khiễng giữa phần hồn và phần xác nhanh chóng đẩy ông vào bi kịch gia đình: \u003cspan class=\"literary-anchor\" data-node-id=\"node-10a\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003engười thân trong gia đình đau khổ, xa lánh vì nhận ra ông không còn vẹn nguyên\u003c/span\u003e như người cha, người ông hiền hậu thuở trước.\u003c/p\u003e\n\u003cp\u003eTrong màn đối thoại căng thẳng, \u003cspan class=\"literary-anchor\" data-node-id=\"node-10b\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003exác hàng thịt mỉa mai rằng linh hồn không thể tách rời sức mạnh vật chất\u003c/span\u003e và từng bước chi phối ham muốn tầm thường của Trương Ba.\u003c/p\u003e\n\u003cp\u003eKhông chấp nhận lối sống giả tạo, chắp vá, \u003cspan class=\"literary-anchor\" data-node-id=\"node-10c\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eTrương Ba kiên quyết trả lại thân xác để được sống là chính mình trọn vẹn\u003c/span\u003e, chọn cái chết thanh thản để hóa thân vào khu vườn sum suê.\u003c/p\u003e",
                       "theme":  "Khát vọng được sống đúng với bản chất cao đẹp, hài hòa giữa tâm hồn và thể xác.",
                       "status":  "published",
-                      "createdAt":  "2026-09-08T09:00:00Z"
+                      "createdAt":  "2026-09-08T09:00:00Z",
+                      "interactiveLab":  {
+                        "scenes":  [
+                          {
+                            "id":  "scene_1",
+                            "title":  "Cảnh 1: Bi kịch sống nhờ thân xác kẻ khác",
+                            "excerptAnchorText":  "trú nhờ trong thân xác anh hàng thịt",
+                            "detailSwap":  {
+                              "originalLabel":  "Hồn Trương Ba thanh cao buộc phải sống nhờ trong thân xác anh hàng thịt phàm tục",
+                              "alteredLabel":  "Trương Ba được nhập về đúng thân xác thật của mình còn nguyên vẹn",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "warm",
+                              "originalConsequence":  "Tình huống nghịch lý 'bên trong một đằng, bên ngoài một nẻo' mở ra xung đột kịch triết lý sâu sắc về lẽ sống.",
+                              "alteredConsequence":  "Nếu sống lại trong thân xác cũ, vở kịch sẽ không còn mâu thuẫn giữa linh hồn và thể xác."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_hon_1",
+                                "name":  "Hồn Trương Ba",
+                                "roleTag":  "Linh hồn bị giam cầm",
+                                "surfaceText":  "Vỏ bọc: Mang thân hình lực lưỡng, thô kệch của anh hàng thịt.",
+                                "innerText":  "Lõi tâm lý: Khổ sở, ghê tởm chính lớp vỏ xác thịt mình đang phải trú ngụ từng ngày.",
+                                "emotionMetric":  85,
+                                "povMonologue":  "Thân xác này không phải của ta! Mỗi cử chỉ thô lỗ của nó đang làm vấy bẩn tâm hồn ta...",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Cái chết oan uổng và sự sửa sai vội vàng",
+                                "detail":  "Trương Ba chấp nhận sống nhờ để tiếp tục tồn tại."
+                              },
+                              "endPoint":  {
+                                "label":  "Nhận ra sự tồn tại đầy giả tạo",
+                                "detail":  "Không thể giữ được sự trong sạch khi sống chắp vá."
+                              },
+                              "transformationInsight":  "Tồn tại bằng mọi giá không phải là sống thực sự khi tâm hồn và thể xác xung đột."
+                            }
+                          },
+                          {
+                            "id":  "scene_2",
+                            "title":  "Cảnh 2: Sự xa lánh của người thân trong gia đình",
+                            "excerptAnchorText":  "người thân trong gia đình đau khổ",
+                            "detailSwap":  {
+                              "originalLabel":  "Vợ con và cháu gái đau khổ, xa lánh vì nhận ra ông không còn vẹn nguyên",
+                              "alteredLabel":  "Cả gia đình vui vẻ chấp nhận ngay diện mạo và thói quen mới của ông",
+                              "originalAtmosphere":  "cold",
+                              "alteredAtmosphere":  "warm",
+                              "originalConsequence":  "Nỗi đau của người thân là tấm gương phơi bày sự tha hóa âm thầm của Trương Ba khi sống nhờ xác hàng thịt.",
+                              "alteredConsequence":  "Nếu gia đình không phản ứng, Trương Ba sẽ không có cú sốc thức tỉnh để quyết định từ bỏ xác thịt."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_gia_dinh_2",
+                                "name":  "Người thân Trương Ba",
+                                "roleTag":  "Tấm gương soi bi kịch",
+                                "surfaceText":  "Vỏ bọc: Lảng tránh, bật khóc, không dám nhìn thẳng vào ông.",
+                                "innerText":  "Lõi tâm lý: Thương xót nhưng không thể chấp nhận một người cha, người ông có bàn tay giết mổ thô bạo.",
+                                "emotionMetric":  88,
+                                "povMonologue":  "Ông không còn là ông Trương Ba hiền hậu ngày xưa nữa rồi... sao chúng tôi có thể đối diện với điều này?",
+                                "povAtmosphere":  "cold"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Niềm vui đoàn tụ ban đầu",
+                                "detail":  "Tưởng rằng sống lại là hạnh phúc cho cả nhà."
+                              },
+                              "endPoint":  {
+                                "label":  "Nỗi cô độc giữa chính gia đình mình",
+                                "detail":  "Bị người thương yêu nhất xa lánh vì sự lai tạp."
+                              },
+                              "transformationInsight":  "Sự tha hóa không chỉ hủy hoại bản thân mà còn làm tổn thương những người xung quanh."
+                            }
+                          },
+                          {
+                            "id":  "scene_3",
+                            "title":  "Cảnh 3: Cuộc đối thoại giữa Hồn và Xác",
+                            "excerptAnchorText":  "không thể tách rời sức mạnh vật chất",
+                            "detailSwap":  {
+                              "originalLabel":  "Xác hàng thịt mỉa mai, khẳng định sức mạnh vật chất đang từng bước chi phối Hồn",
+                              "alteredLabel":  "Xác hàng thịt hoàn toàn im lặng và ngoan ngoãn nghe theo mọi mệnh lệnh của Hồn",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Màn đối thoại lột tả chân lý nghiệt ngã: con người không thể sống tách rời thể xác và hoàn cảnh vật chất sẽ tác động ngược lại tinh thần.",
+                              "alteredConsequence":  "Nếu thể xác không có tiếng nói, vở kịch mất đi màn tranh luận triết lý sắc sảo nhất về bản chất con người."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_xac_3",
+                                "name":  "Xác hàng thịt",
+                                "roleTag":  "Tiếng nói bản năng vật chất",
+                                "surfaceText":  "Vỏ bọc: Cười nhạo sự tự phụ thanh cao của Hồn Trương Ba.",
+                                "innerText":  "Lõi tâm lý: Phơi bày sự thật rằng Hồn đang dần bị đồng hóa bởi những ham muốn tầm thường của Xác.",
+                                "emotionMetric":  82,
+                                "povMonologue":  "Ông đừng làm bộ thanh cao nữa! Chính ông cũng đang thèm thịt, thèm rượu nhờ cái thân xác này đấy thôi!",
+                                "povAtmosphere":  "tense"
+                              },
+                              {
+                                "id":  "char_hon_3",
+                                "name":  "Hồn Trương Ba",
+                                "roleTag":  "Lý trí giằng xé",
+                                "surfaceText":  "Vỏ bọc: Cố gắng phủ nhận, bịt tai không muốn nghe lời Xác.",
+                                "innerText":  "Lõi tâm lý: Bàng hoàng nhận ra mình đang thua cuộc trước sự lấn át âm thầm của bản năng.",
+                                "emotionMetric":  90,
+                                "povMonologue":  "Không! Ta không muốn trở thành kẻ dung tục... nhưng sao ta ngày càng bất lực thế này?",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Hồn tự tin mình hoàn toàn thanh cao",
+                                "detail":  "Nghĩ rằng có thể giữ tâm hồn sạch sẽ dù ở thân xác bẩn."
+                              },
+                              "endPoint":  {
+                                "label":  "Thừa nhận sự đồng hóa đáng sợ",
+                                "detail":  "Nhận ra không thể sống chung với sự giả dối."
+                              },
+                              "transformationInsight":  "Đối thoại nội tâm buộc nhân vật phải đối diện với sự thật trần trụi về chính mình."
+                            }
+                          },
+                          {
+                            "id":  "scene_4",
+                            "title":  "Cảnh 4: Trả lại thân xác để được là chính mình",
+                            "excerptAnchorText":  "trả lại thân xác",
+                            "detailSwap":  {
+                              "originalLabel":  "Trương Ba kiên quyết trả lại xác cho anh hàng thịt, chọn cái chết thanh thản",
+                              "alteredLabel":  "Trương Ba tiếp tục cầu xin Đế Thích cho nhập vào xác cu Tị",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "tense",
+                              "originalConsequence":  "Quyết định cao thượng khẳng định triết lý nhân sinh: 'Được sống làm người quý giá thật, nhưng được sống đúng là mình còn quý giá hơn'.",
+                              "alteredConsequence":  "Nếu lại nhập vào xác đứa trẻ, Trương Ba sẽ tiếp tục vòng lặp bi kịch ích kỷ, đánh mất tầm vóc nhân cách."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_hon_4",
+                                "name":  "Hồn Trương Ba",
+                                "roleTag":  "Nhân cách toàn vẹn",
+                                "surfaceText":  "Vỏ bọc: Bình tĩnh đối thoại với Đế Thích, dứt khoát từ chối sự ban ơn chắp vá.",
+                                "innerText":  "Lõi tâm lý: Thanh thản chọn cái chết thể xác để bảo toàn sự trong sạch và bất tử trong ký ức người thân.",
+                                "emotionMetric":  96,
+                                "povMonologue":  "Không thể bên trong một đằng, bên ngoài một nẻo được. Tôi muốn được là tôi toàn vẹn!",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Ham sống trong thân xác chắp vá",
+                                "detail":  "Sự tồn tại đầy dằn vặt và tha hóa."
+                              },
+                              "endPoint":  {
+                                "label":  "Hóa thân vào khu vườn sum suê",
+                                "detail":  "Sự bất tử thanh cao trong tâm tưởng người ở lại."
+                              },
+                              "transformationInsight":  "Từ bỏ sự sống giả tạo chính là cách cao đẹp nhất để giữ trọn vẹn phẩm giá con người."
+                            }
+                          }
+                        ]
+                      }
                   },
                   {
                       "id":  "wk-9",
@@ -644,7 +1910,155 @@
                       "content":  "\u003cp\u003eSay mê giấc mộng tạo nên kiệt tác để đời cho đất nước, \u003cspan class=\"literary-anchor\" data-node-id=\"node-11\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eVũ Như Tô dốc toàn bộ tâm huyết xây dựng Cửu Trùng Đài tráng lệ\u003c/span\u003e, tin rằng cái đẹp tuyệt đối sẽ trường tồn.\u003c/p\u003e\n\u003cp\u003eThế nhưng công trình vĩ đại ấy lại đặt trên \u003cspan class=\"literary-anchor\" data-node-id=\"node-11a\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003emồ hôi, xương máu và sưu cao thuế nặng khiến nhân dân oán thán nổi dậy\u003c/span\u003e chống lại triều đình Lê Tương Dực.\u003c/p\u003e\n\u003cp\u003eKhi quân khởi nghĩa tràn vào kinh thành, \u003cspan class=\"literary-anchor\" data-node-id=\"node-11b\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eĐan Thiềm hết lời khuyên Vũ Như Tô trốn đi để giữ lấy tài năng cho đời\u003c/span\u003e, nhưng người nghệ sĩ vẫn cố bám trụ cùng tòa đài.\u003c/p\u003e\n\u003cp\u003eCuối cùng, \u003cspan class=\"literary-anchor\" data-node-id=\"node-11c\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eCửu Trùng Đài bốc cháy ngùn ngụt kéo theo sự sụp đổ của một giấc mộng nghệ thuật\u003c/span\u003e tách rời khỏi nỗi thống khổ của nhân dân.\u003c/p\u003e",
                       "theme":  "Mâu thuẫn bi kịch giữa lý tưởng nghệ thuật thuần túy và lợi ích thiết thực của nhân dân.",
                       "status":  "published",
-                      "createdAt":  "2026-09-09T10:00:00Z"
+                      "createdAt":  "2026-09-09T10:00:00Z",
+                      "interactiveLab":  {
+                        "scenes":  [
+                          {
+                            "id":  "scene_1",
+                            "title":  "Cảnh 1: Giấc mộng Cửu Trùng Đài",
+                            "excerptAnchorText":  "xây dựng Cửu Trùng Đài tráng lệ",
+                            "detailSwap":  {
+                              "originalLabel":  "Vũ Như Tô dốc toàn bộ tâm huyết xây dựng Cửu Trùng Đài tráng lệ cho đất nước",
+                              "alteredLabel":  "Vũ Như Tô chỉ xây một cung điện nhỏ bình thường để lấy tiền thưởng của vua",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Khát vọng nghệ thuật thuần túy và tài năng thiên bẩm làm nên tầm vóc bi kịch cao cả của người nghệ sĩ.",
+                              "alteredConsequence":  "Nếu chỉ xây công trình tầm thường vì tư lợi, Vũ Như Tô sẽ chỉ là kẻ xu nịnh, không còn bi kịch lý tưởng nghệ thuật."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_vnt_1",
+                                "name":  "Vũ Như Tô",
+                                "roleTag":  "Kiến trúc sư say mê cái đẹp",
+                                "surfaceText":  "Vỏ bọc: Ngày đêm miệt mài bên bản vẽ và công trường Cửu Trùng Đài.",
+                                "innerText":  "Lõi tâm lý: Tin tuyệt đối rằng một kiệt tác vĩnh cửu sẽ đem lại vinh quang cho non sông ngàn đời.",
+                                "emotionMetric":  90,
+                                "povMonologue":  "Ta chỉ muốn dựng nên một tòa đài cao vút trời mây, để muôn đời sau còn biết đất nước mình có người tài hoa!",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Giấc mộng nghệ thuật thuần túy",
+                                "detail":  "Khát vọng sáng tạo cái đẹp tuyệt đối bất chấp hoàn cảnh."
+                              },
+                              "endPoint":  {
+                                "label":  "Sự sụp đổ của tòa đài",
+                                "detail":  "Cái đẹp tách rời đời sống nhân dân không thể đứng vững."
+                              },
+                              "transformationInsight":  "Lý tưởng nghệ thuật cao đẹp nhưng mù quáng trước thực tại sẽ tự đẩy mình vào ngõ cụt."
+                            }
+                          },
+                          {
+                            "id":  "scene_2",
+                            "title":  "Cảnh 2: Sưu cao thuế nặng và nỗi oán thán",
+                            "excerptAnchorText":  "khiến nhân dân oán thán nổi dậy",
+                            "detailSwap":  {
+                              "originalLabel":  "Công trình đặt trên mồ hôi, xương máu và sưu cao thuế nặng khiến dân nổi dậy",
+                              "alteredLabel":  "Ngân khố triều đình dồi dào, nhân dân vui vẻ đóng góp xây đài",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "warm",
+                              "originalConsequence":  "Phơi bày mâu thuẫn không thể điều hòa giữa lý tưởng cái đẹp của nghệ sĩ và quyền sống tối thiểu của nhân dân.",
+                              "alteredConsequence":  "Nếu nhân dân không thống khổ, xung đột bi kịch trung tâm của hồi V sẽ hoàn toàn biến mất."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_dan_2",
+                                "name":  "Nhân dân & Quân khởi nghĩa",
+                                "roleTag":  "Lực lượng đòi công lý",
+                                "surfaceText":  "Vỏ bọc: Vùng lên phá bỏ công trình và trừng trị triều đình thối nát.",
+                                "innerText":  "Lõi tâm lý: Căm phẫn tột độ vì bị bóc lột đến kiệt quệ để phục vụ cho thú vui bạo chúa.",
+                                "emotionMetric":  88,
+                                "povMonologue":  "Xương máu của dân đổ xuống cho tòa đài này quá nhiều rồi, phải đốt sạch nó đi!",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Mồ hôi, xương máu đổ xuống công trường",
+                                "detail":  "Nền móng thực tế đầy đau thương của Cửu Trùng Đài."
+                              },
+                              "endPoint":  {
+                                "label":  "Ngọn lửa khởi nghĩa thiêu rụi",
+                                "detail":  "Cái giá tất yếu khi nghệ thuật đứng trên nỗi đau dân chúng."
+                              },
+                              "transformationInsight":  "Cái đẹp không thể xây bằng máu và nước mắt của nhân dân mà vẫn tồn tại bình yên."
+                            }
+                          },
+                          {
+                            "id":  "scene_3",
+                            "title":  "Cảnh 3: Lời khuyên sinh tử của Đan Thiềm",
+                            "excerptAnchorText":  "trốn đi để giữ lấy tài năng",
+                            "detailSwap":  {
+                              "originalLabel":  "Đan Thiềm hết lời khuyên trốn đi nhưng Vũ Như Tô cố bám trụ cùng tòa đài",
+                              "alteredLabel":  "Vũ Như Tô nghe lời Đan Thiềm bỏ trốn ngay từ đầu khi nghe tin loạn",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Sự cố chấp bi tráng của Vũ Như Tô chứng minh ông sống chết vì nghệ thuật chứ không phải vì ham sống sợ chết.",
+                              "alteredConsequence":  "Nếu bỏ trốn để thoát thân, Vũ Như Tô sẽ mất đi khí phách của một nghệ sĩ chân chính trung thành với tác phẩm."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_dt_3",
+                                "name":  "Đan Thiềm",
+                                "roleTag":  "Người tri kỷ sáng suốt",
+                                "surfaceText":  "Vỏ bọc: Hốt hoảng giục giã Vũ Như Tô chạy trốn trước khi quân nổi dậy ập vào.",
+                                "innerText":  "Lõi tâm lý: Vừa đau đớn nhìn tòa đài sụp đổ, vừa tha thiết muốn giữ lại mạng sống cho thiên tài.",
+                                "emotionMetric":  92,
+                                "povMonologue":  "Ông Cả ơi, đài tan thì xây lại được, chứ tài năng của ông mất đi thì lấy ai bù đắp cho đời!",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Tình tri kỷ gắn kết bên tòa đài",
+                                "detail":  "Đan Thiềm là người duy nhất hiểu giấc mộng của Vũ Như Tô."
+                              },
+                              "endPoint":  {
+                                "label":  "Tiếng khóc vĩnh biệt trong cơn loạn",
+                                "detail":  "Sự chia ly bi thương giữa lý trí tỉnh táo và đam mê mù quáng."
+                              },
+                              "transformationInsight":  "Đan Thiềm đại diện cho tiếng nói thức tỉnh nhưng bất lực trước sự cố chấp của người nghệ sĩ."
+                            }
+                          },
+                          {
+                            "id":  "scene_4",
+                            "title":  "Cảnh 4: Cửu Trùng Đài bốc cháy ngùn ngụt",
+                            "excerptAnchorText":  "Cửu Trùng Đài bốc cháy ngùn ngụt",
+                            "detailSwap":  {
+                              "originalLabel":  "Cửu Trùng Đài bốc cháy kéo theo sự sụp đổ của giấc mộng nghệ thuật tách rời nhân dân",
+                              "alteredLabel":  "Quân khởi nghĩa tha cho tòa đài và giữ nguyên làm di tích",
+                              "originalAtmosphere":  "cold",
+                              "alteredAtmosphere":  "warm",
+                              "originalConsequence":  "Ngọn lửa kết thúc vở bi kịch để lại câu hỏi day dứt muôn đời về mối quan hệ giữa nghệ thuật và cuộc sống.",
+                              "alteredConsequence":  "Nếu tòa đài không cháy, bi kịch 'vĩnh biệt Cửu Trùng Đài' sẽ không đạt tới cao trào xé lòng."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_vnt_4",
+                                "name":  "Vũ Như Tô",
+                                "roleTag":  "Bi kịch của người nghệ sĩ cô độc",
+                                "surfaceText":  "Vỏ bọc: Đứng sững nhìn ngọn lửa nuốt chửng công trình cả đời.",
+                                "innerText":  "Lõi tâm lý: Bàng hoàng, tuyệt vọng đến tột cùng khi lý tưởng cả đời tan thành tro bụi.",
+                                "emotionMetric":  96,
+                                "povMonologue":  "Đốt thực rồi! Ôi mộng lớn! Ôi Đan Thiềm! Ôi Cửu Trùng Đài!",
+                                "povAtmosphere":  "cold"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Tòa đài tráng lệ vươn cao",
+                                "detail":  "Biểu tượng của khát vọng sáng tạo vĩnh cửu."
+                              },
+                              "endPoint":  {
+                                "label":  "Đống tro tàn trong đêm loạn",
+                                "detail":  "Bài học xương máu về nghệ thuật vị nhân sinh."
+                              },
+                              "transformationInsight":  "Nghệ thuật chân chính chỉ trường tồn khi gắn bó mật thiết với hạnh phúc của nhân dân."
+                            }
+                          }
+                        ]
+                      }
                   },
                   {
                       "id":  "wk-10",
@@ -656,7 +2070,155 @@
                       "content":  "\u003cp\u003eMở đầu bản Tuyên ngôn lịch sử tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh khẳng định chân lý bất hủ dựa trên \u003cspan class=\"literary-anchor\" data-node-id=\"node-12\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eTuyên ngôn Độc lập năm 1776 của nước Mỹ và Tuyên ngôn Nhân quyền và Dân quyền năm 1791 của Cách mạng Pháp\u003c/span\u003e: \u0026ldquo;Tất cả mọi người đều sinh ra có quyền bình đẳng. Tạo hóa cho họ những quyền không ai có thể xâm phạm được; trong những quyền ấy, có quyền được sống, quyền tự do và quyền mưu cầu hạnh phúc.\u0026rdquo;\u003c/p\u003e\n\u003cp\u003eTừ cơ sở pháp lý ấy, Người vạch trần \u003cspan class=\"literary-anchor\" data-node-id=\"node-12a\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003etội ác tàn bạo của thực dân Pháp về chính trị, kinh tế và hai lần bán nước ta cho Nhật\u003c/span\u003e, khiến hàng triệu đồng bào ta chết đói từ Quảng Trị đến Bắc Kỳ.\u003c/p\u003e\n\u003cp\u003eBởi vậy, \u003cspan class=\"literary-anchor\" data-node-id=\"node-12b\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003enhân dân Việt Nam đã giành lại độc lập từ tay Nhật chứ không phải từ tay Pháp\u003c/span\u003e, kiên quyết xóa bỏ mọi hiệp ước mà Pháp đã ký về nước Việt Nam.\u003c/p\u003e\n\u003cp\u003eKhép lại bản văn chính luận mẫu mực là lời tuyên bố đanh thép trước toàn thế giới: \u003cspan class=\"literary-anchor\" data-node-id=\"node-12c\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;Nước Việt Nam có quyền hưởng tự do và độc lập, và sự thật đã thành một nước tự do độc lập. Toàn thể dân tộc Việt Nam quyết đem tất cả tinh thần và lực lượng, tính mạng và của cải để giữ vững quyền tự do, độc lập ấy.\u0026rdquo;\u003c/span\u003e\u003c/p\u003e",
                       "theme":  "Khẳng định chân lý độc lập chủ quyền dân tộc bằng tư duy chính luận sắc bén và hùng hồn.",
                       "status":  "published",
-                      "createdAt":  "2026-09-10T11:00:00Z"
+                      "createdAt":  "2026-09-10T11:00:00Z",
+                      "interactiveLab":  {
+                        "scenes":  [
+                          {
+                            "id":  "scene_1",
+                            "title":  "Cảnh 1: Cơ sở pháp lý bất hủ về quyền con người",
+                            "excerptAnchorText":  "Tất cả mọi người đều sinh ra",
+                            "detailSwap":  {
+                              "originalLabel":  "Trích dẫn Tuyên ngôn Mỹ 1776 và Pháp 1791 để nâng quyền dân tộc lên chân lý toàn nhân loại",
+                              "alteredLabel":  "Bỏ qua phần trích dẫn quốc tế, đi thẳng vào việc kể tội thực dân Pháp",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "tense",
+                              "originalConsequence":  "Dùng chính lý lẽ của phương Tây để 'gậy ông đập lưng ông', tạo nền tảng pháp lý vững chắc không thể chối cãi.",
+                              "alteredConsequence":  "Nếu thiếu phần mở đầu này, bản Tuyên ngôn sẽ giảm bớt tầm vóc quốc tế và tính thuyết phục ngoại giao."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_hcm_1",
+                                "name":  "Chủ tịch Hồ Chí Minh",
+                                "roleTag":  "Nhà chính luận kiệt xuất",
+                                "surfaceText":  "Vỏ bọc: Đọc vang những lời trích dẫn trang trọng trên lễ đài Ba Đình.",
+                                "innerText":  "Lõi tâm lý: Khôn khéo, bản lĩnh đặt dân tộc Việt Nam ngang hàng với các cường quốc trên thế giới.",
+                                "emotionMetric":  88,
+                                "povMonologue":  "Chính tổ tiên các người đã viết ra chân lý bình đẳng ấy, nay chúng ta dùng nó để khẳng định quyền sống của dân tộc mình.",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Quyền bình đẳng của mọi con người",
+                                "detail":  "Chân lý phổ quát được thế giới công nhận."
+                              },
+                              "endPoint":  {
+                                "label":  "Quyền bình đẳng của mọi dân tộc",
+                                "detail":  "Suy rộng ra chân lý không ai chối cãi cho Việt Nam."
+                              },
+                              "transformationInsight":  "Từ quyền cá nhân nâng lên quyền dân tộc là bước lập luận tài tình mở đường cho toàn bài."
+                            }
+                          },
+                          {
+                            "id":  "scene_2",
+                            "title":  "Cảnh 2: Bản cáo trạng tội ác thực dân Pháp",
+                            "excerptAnchorText":  "hai lần bán nước ta cho Nhật",
+                            "detailSwap":  {
+                              "originalLabel":  "Vạch trần tội ác chính trị, kinh tế và hai lần hèn nhát bán nước ta cho Nhật",
+                              "alteredLabel":  "Chỉ phê phán nhẹ nhàng những sai sót hành chính của chính quyền thuộc địa",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Lập luận đanh thép bằng chứng cứ xác thực bác bỏ hoàn toàn luận điệu 'khai hóa' và 'bảo hộ' giả dối của Pháp.",
+                              "alteredConsequence":  "Nếu không chỉ rõ tội ác và sự phản bội, ta sẽ không có đủ lý lẽ xóa bỏ quyền cai trị của thực dân Pháp."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_hcm_2",
+                                "name":  "Chủ tịch Hồ Chí Minh",
+                                "roleTag":  "Người đại diện công lý dân tộc",
+                                "surfaceText":  "Vỏ bọc: Liệt kê dồn dập các sự thật lịch sử không thể chối cãi.",
+                                "innerText":  "Lõi tâm lý: Đau xót sâu sắc trước cảnh đồng bào chết đói và căm phẫn sự tàn bạo của kẻ xâm lược.",
+                                "emotionMetric":  92,
+                                "povMonologue":  "Hơn hai triệu đồng bào ta chết đói vì chính sách tàn bạo của chúng — sự thật này cả thế giới phải biết!",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Chiêu bài 'tự do, bình đẳng, bác ái'",
+                                "detail":  "Lời rêu rao giả dối của thực dân."
+                              },
+                              "endPoint":  {
+                                "label":  "Thực tế tắm máu và nạn đói",
+                                "detail":  "Hành động phản nhân loại bị lột trần."
+                              },
+                              "transformationInsight":  "Đối lập giữa lời nói và việc làm là đòn đánh chí mạng vào tính chính danh của kẻ xâm lược."
+                            }
+                          },
+                          {
+                            "id":  "scene_3",
+                            "title":  "Cảnh 3: Khẳng định thực tế giành độc lập từ tay Nhật",
+                            "excerptAnchorText":  "giành lại độc lập từ tay Nhật",
+                            "detailSwap":  {
+                              "originalLabel":  "Nhấn mạnh dân ta giành độc lập từ tay Nhật chứ không phải từ tay Pháp",
+                              "alteredLabel":  "Thừa nhận Pháp vẫn còn quyền bảo hộ trên danh nghĩa tại Đông Dương",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Khẳng định dứt khoát cơ sở thực tế của chính quyền cách mạng, chặn đứng âm mưu tái chiếm của thực dân Pháp.",
+                              "alteredConsequence":  "Nếu mập mờ về chủ quyền, Việt Nam sẽ mất đi thế chủ động pháp lý trước phe Đồng minh."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_dan_toc_3",
+                                "name":  "Nhân dân Việt Nam",
+                                "roleTag":  "Chủ nhân đất nước",
+                                "surfaceText":  "Vỏ bọc: Đứng chật kín Quảng trường Ba Đình lắng nghe từng lời tuyên bố.",
+                                "innerText":  "Lõi tâm lý: Tự hào, đồng lòng xóa bỏ mọi xiềng xích thực dân phong kiến.",
+                                "emotionMetric":  94,
+                                "povMonologue":  "Chính tay chúng ta đã đánh đổ phát xít Nhật và chế độ quân chủ, đất nước này là của nhân dân ta!",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Pháp bỏ chạy, Nhật hàng Đồng minh",
+                                "detail":  "Sự sụp đổ thực tế của bộ máy cai trị cũ."
+                              },
+                              "endPoint":  {
+                                "label":  "Thành lập nước Việt Nam Dân chủ Cộng hòa",
+                                "detail":  "Chính quyền mới hợp pháp của nhân dân."
+                              },
+                              "transformationInsight":  "Lập luận chặt chẽ biến thắng lợi Cách mạng Tháng Tám thành chân lý pháp lý không thể đảo ngược."
+                            }
+                          },
+                          {
+                            "id":  "scene_4",
+                            "title":  "Cảnh 4: Lời thề giữ vững nền độc lập thiêng liêng",
+                            "excerptAnchorText":  "Nước Việt Nam có quyền hưởng",
+                            "detailSwap":  {
+                              "originalLabel":  "Tuyên bố quyết đem tất cả tinh thần, lực lượng, tính mạng, của cải để giữ vững độc lập",
+                              "alteredLabel":  "Chỉ bày tỏ mong muốn hòa bình chung chung mà không nêu quyết tâm bảo vệ",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Lời thề đanh thép kết tinh ý chí sắt đá của toàn dân tộc, biến văn bản thành khúc tráng ca bất hủ.",
+                              "alteredConsequence":  "Nếu thiếu lời thề quyết tâm, bản Tuyên ngôn sẽ thiếu đi sức mạnh răn đe và khí thế hào hùng."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_hcm_4",
+                                "name":  "Hồ Chí Minh & Toàn dân tộc",
+                                "roleTag":  "Ý chí độc lập bất khuất",
+                                "surfaceText":  "Vỏ bọc: Lời tuyên bố vang dội, dứt khoát trước toàn thế giới.",
+                                "innerText":  "Lõi tâm lý: Niềm tự hào dân tộc vỡ òa hòa cùng quyết tâm hy sinh tất cả vì tự do.",
+                                "emotionMetric":  98,
+                                "povMonologue":  "Thà hy sinh tất cả chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ!",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Chân lý bình đẳng của tạo hóa",
+                                "detail":  "Điểm tựa lý lẽ mở đầu bản văn."
+                              },
+                              "endPoint":  {
+                                "label":  "Sự thật nước Việt Nam tự do, độc lập",
+                                "detail":  "Lời khẳng định đanh thép khép lại bản văn."
+                              },
+                              "transformationInsight":  "Từ chân lý phổ quát đến hành động bảo vệ chủ quyền tạo nên kết cấu hoàn chỉnh mẫu mực."
+                            }
+                          }
+                        ]
+                      }
                   },
                   {
                       "id":  "wk-11",
@@ -668,7 +2230,155 @@
                       "content":  "\u003cp\u003eĐể nhận diện diện mạo tinh thần của phong trào Thơ mới, \u003cspan class=\"literary-anchor\" data-node-id=\"node-13\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eHoài Thanh đặt bài thơ xưa bên cạnh bài thơ nay để đối chiếu tinh thần\u003c/span\u003e, chỉ ra sự chuyển biến sâu sắc từ cái nhìn cộng đồng sang cảm thức cá nhân.\u003c/p\u003e\n\u003cp\u003eNhà phê bình khẳng định bước ngoặt lớn lao của thi ca hiện đại: \u003cspan class=\"literary-anchor\" data-node-id=\"node-13a\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003e\u0026ldquo;Ngày trước là thời chữ Ta, bây giờ là thời chữ Tôi\u0026rdquo;\u003c/span\u003e với ý thức cá nhân trỗi dậy vừa kiêu hãnh vừa bơ vơ giữa cuộc đời.\u003c/p\u003e\n\u003cp\u003eMang theo nỗi buồn thế hệ ấy, \u003cspan class=\"literary-anchor\" data-node-id=\"node-13b\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003ecác thi sĩ Thơ mới tìm cách thoát ly vào tình yêu, thiên nhiên, mộng ảo\u003c/span\u003e nhằm tìm một điểm tựa tinh thần.\u003c/p\u003e\n\u003cp\u003eSau cùng, Hoài Thanh trân trọng tôn vinh \u003cspan class=\"literary-anchor\" data-node-id=\"node-13c\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003emột thời đại rực rỡ gửi trọn tình yêu quê hương vào tình yêu tiếng Việt\u003c/span\u003e, khẳng định mạch ngầm yêu nước kín đáo trong tiếng mẹ đẻ.\u003c/p\u003e",
                       "theme":  "Khám phá bản chất nhân văn và giá trị nghệ thuật của cái Tôi cá nhân trong phong trào Thơ mới.",
                       "status":  "published",
-                      "createdAt":  "2026-09-11T12:00:00Z"
+                      "createdAt":  "2026-09-11T12:00:00Z",
+                      "interactiveLab":  {
+                        "scenes":  [
+                          {
+                            "id":  "scene_1",
+                            "title":  "Cảnh 1: Đối chiếu tinh thần thơ xưa và thơ nay",
+                            "excerptAnchorText":  "đối chiếu tinh thần",
+                            "detailSwap":  {
+                              "originalLabel":  "Hoài Thanh đặt bài thơ xưa bên bài thơ nay để tìm ra tinh thần cốt lõi của Thơ mới",
+                              "alteredLabel":  "Chỉ so sánh số lượng chữ và niêm luật bằng trắc bên ngoài của hai thể thơ",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Phương pháp phê bình tinh tế giúp người đọc nhận ra Thơ mới là cuộc cách mạng sâu sắc về tâm hồn chứ không chỉ là hình thức.",
+                              "alteredConsequence":  "Nếu chỉ xét niêm luật bề mặt, ta sẽ bỏ lỡ bản chất nhân văn và sự giải phóng cảm xúc của thời đại."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_ht_1",
+                                "name":  "Hoài Thanh",
+                                "roleTag":  "Nhà phê bình tinh tế, thấu cảm",
+                                "surfaceText":  "Vỏ bọc: Đặt hai bài thơ cạnh nhau, phân tích điềm tĩnh và khách quan.",
+                                "innerText":  "Lõi tâm lý: Rung động sâu xa trước vẻ đẹp mới mẻ của tâm hồn thi sĩ đương thời.",
+                                "emotionMetric":  84,
+                                "povMonologue":  "Không thể dùng thước đo cũ để phán xét thơ mới — phải lắng nghe xem tinh thần thời đại đang đập nhịp gì.",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Cái nhìn rạch ròi giữa xưa và nay",
+                                "detail":  "Đặt vấn đề khoa học và giàu sức thuyết phục."
+                              },
+                              "endPoint":  {
+                                "label":  "Nhận diện tinh thần chung của thời đại",
+                                "detail":  "Tổng hợp thành quy luật vận động của thi ca."
+                              },
+                              "transformationInsight":  "Phê bình văn học chân chính bắt đầu từ sự đối chiếu khách quan và kết thúc bằng sự thấu cảm."
+                            }
+                          },
+                          {
+                            "id":  "scene_2",
+                            "title":  "Cảnh 2: Bước ngoặt từ chữ Ta sang chữ Tôi",
+                            "excerptAnchorText":  "bây giờ là thời chữ Tôi",
+                            "detailSwap":  {
+                              "originalLabel":  "Khẳng định bước ngoặt từ 'thời chữ Ta' cộng đồng sang 'thời chữ Tôi' cá nhân",
+                              "alteredLabel":  "Cho rằng Thơ mới vẫn hoàn toàn phục tùng cái Ta ước lệ như thơ trung đại",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Định danh chính xác linh hồn của phong trào Thơ mới: sự thức tỉnh của ý thức cá nhân.",
+                              "alteredConsequence":  "Nếu phủ nhận chữ Tôi, toàn bộ giá trị cách tân của Xuân Diệu, Huy Cận, Hàn Mặc Tử sẽ không thể lý giải."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_toi_2",
+                                "name":  "Cái Tôi Thơ mới",
+                                "roleTag":  "Ý thức cá nhân trỗi dậy",
+                                "surfaceText":  "Vỏ bọc: Xuất hiện đường hoàng trên thi đàn với giọng điệu riêng biệt.",
+                                "innerText":  "Lõi tâm lý: Vừa kiêu hãnh đòi quyền sống riêng tư, vừa thấy mình bơ vơ, lạc lõng giữa cuộc đời.",
+                                "emotionMetric":  90,
+                                "povMonologue":  "Tôi muốn được cất lên tiếng nói của riêng trái tim mình, dù có phải đối diện với nỗi cô đơn!",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Chữ Ta hòa tan trong cộng đồng",
+                                "detail":  "Cái nhìn quen thuộc của thơ ca cổ điển."
+                              },
+                              "endPoint":  {
+                                "label":  "Chữ Tôi bơ vơ nhưng chân thực",
+                                "detail":  "Cảm thức cá nhân sâu sắc của thời đại mới."
+                              },
+                              "transformationInsight":  "Sự ra đời của chữ Tôi đánh dấu bước trưởng thành của ý thức cá nhân trong văn học Việt Nam."
+                            }
+                          },
+                          {
+                            "id":  "scene_3",
+                            "title":  "Cảnh 3: Nỗi buồn thế hệ và hành trình thoát ly",
+                            "excerptAnchorText":  "thoát ly vào tình yêu, thiên nhiên",
+                            "detailSwap":  {
+                              "originalLabel":  "Các thi sĩ gửi nỗi buồn bơ vơ vào tình yêu, thiên nhiên, mộng ảo để tìm điểm tựa",
+                              "alteredLabel":  "Các thi sĩ hoàn toàn thờ ơ, không hề có nỗi buồn hay trăn trở nào",
+                              "originalAtmosphere":  "cold",
+                              "alteredAtmosphere":  "warm",
+                              "originalConsequence":  "Hoài Thanh lý giải đầy bao dung nguyên nhân bi kịch của cái Tôi trong xã hội thuộc địa chật hẹp.",
+                              "alteredConsequence":  "Nếu không thấy được nỗi buồn bơ vơ phía sau sự thoát ly, ta sẽ dễ dàng quy kết Thơ mới là ủy mị."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_thi_si_3",
+                                "name":  "Các thi sĩ Thơ mới",
+                                "roleTag":  "Những tâm hồn bơ vơ tìm điểm tựa",
+                                "surfaceText":  "Vỏ bọc: Đắm mình trong trăng sao, mộng ảo và tiếng yêu đương.",
+                                "innerText":  "Lõi tâm lý: Bế tắc trước thực tại mất nước, đành gửi gắm khát vọng tự do vào thế giới tinh thần.",
+                                "emotionMetric":  86,
+                                "povMonologue":  "Đời thực chật hẹp quá, chúng tôi đành trốn lên tiên cảnh hoặc lặn sâu vào tiếng Việt để giữ lấy chút hồn thơ.",
+                                "povAtmosphere":  "cold"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Cảm giác bơ vơ mất điểm tựa",
+                                "detail":  "Nỗi buồn chung của cả một thế hệ trí thức."
+                              },
+                              "endPoint":  {
+                                "label":  "Tìm về tình yêu và thiên nhiên",
+                                "detail":  "Nơi trú ẩn cho tâm hồn nhạy cảm."
+                              },
+                              "transformationInsight":  "Đằng sau những vần thơ thoát ly là nỗi đau ngấm ngầm của những con người khao khát tự do."
+                            }
+                          },
+                          {
+                            "id":  "scene_4",
+                            "title":  "Cảnh 4: Tình yêu quê hương gửi vào tiếng Việt",
+                            "excerptAnchorText":  "gửi trọn tình yêu quê hương",
+                            "detailSwap":  {
+                              "originalLabel":  "Tôn vinh tình yêu tiếng Việt như mạch ngầm yêu nước kín đáo của các nhà thơ mới",
+                              "alteredLabel":  "Kết luận Thơ mới chỉ là trào lưu vay mượn hoàn toàn từ văn học Pháp",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Khẳng định giá trị dân tộc bền vững của Thơ mới: yêu tiếng mẹ đẻ chính là yêu giang sơn đất nước.",
+                              "alteredConsequence":  "Nếu coi là vay mượn thuần túy, tiểu luận sẽ đánh mất phát hiện nhân văn sâu sắc nhất về hồn cốt Việt."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_ht_4",
+                                "name":  "Hoài Thanh",
+                                "roleTag":  "Người giữ hồn tiếng Việt",
+                                "surfaceText":  "Vỏ bọc: Viết những lời kết trang trọng, giàu chất trữ tình.",
+                                "innerText":  "Lõi tâm lý: Xúc động và tự hào khi thấy tiếng Việt được trau chuốt rực rỡ qua bàn tay các thi sĩ.",
+                                "emotionMetric":  94,
+                                "povMonologue":  "Chưa bao giờ tiếng Việt của chúng ta lại giàu có, uyển chuyển và tha thiết đến thế!",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Cái Tôi cá nhân tưởng như ích kỷ",
+                                "detail":  "Khởi đầu với nỗi băn khoăn riêng tư."
+                              },
+                              "endPoint":  {
+                                "label":  "Hòa chung vào tình yêu tiếng Việt",
+                                "detail":  "Gặp gỡ lòng yêu nước kín đáo của dân tộc."
+                              },
+                              "transformationInsight":  "Cái Tôi Thơ mới cuối cùng vẫn tìm thấy bến đỗ thiêng liêng trong văn hóa và ngôn ngữ dân tộc."
+                            }
+                          }
+                        ]
+                      }
                   },
                   {
                       "id":  "wk-12",
@@ -680,7 +2390,155 @@
                       "content":  "\u003cblockquote class=\"poem-excerpt\"\u003e\n\u003cp\u003e\u003cspan class=\"literary-anchor\" data-node-id=\"node-14\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eCậy em em có chịu lời\u003cbr\u003e\nNgồi lên cho chị lạy rồi sẽ thưa\u003c/span\u003e\u003cbr\u003e\nGiữa đường đứt gánh tương tư\u003cbr\u003e\nKeo loan chắp mối tơ thừa mặc em\u003c/p\u003e\n\u003cp\u003e\u003cspan class=\"literary-anchor\" data-node-id=\"node-14a\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eChiếc vành với bức tờ mây\u003cbr\u003e\nDuyên này thì giữ vật này của chung\u003c/span\u003e\u003cbr\u003e\nDù em nên vợ nên chồng\u003cbr\u003e\nXót người mệnh bạc ắt lòng chẳng quên\u003c/p\u003e\n\u003cp\u003e\u003cspan class=\"literary-anchor\" data-node-id=\"node-14b\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eMai sau dù có bao giờ\u003cbr\u003e\nĐốt lò hương ấy so tơ phím này\u003c/span\u003e\u003cbr\u003e\n\u003cspan class=\"literary-anchor\" data-node-id=\"node-14c\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eTrông ra ngọn cỏ lá cây\u003cbr\u003e\nThấy hiu hiu gió thì hay chị về\u003c/span\u003e\u003c/p\u003e\n\u003c/blockquote\u003e",
                       "theme":  "Bi kịch thân phận người phụ nữ tài sắc và tấm lòng vị tha, thủy chung sâu nặng.",
                       "status":  "published",
-                      "createdAt":  "2026-09-12T13:00:00Z"
+                      "createdAt":  "2026-09-12T13:00:00Z",
+                      "interactiveLab":  {
+                        "scenes":  [
+                          {
+                            "id":  "scene_1",
+                            "title":  "Cảnh 1: Lời cậy nhờ đứt ruột của Thúy Kiều",
+                            "excerptAnchorText":  "Cậy em em có chịu lời",
+                            "detailSwap":  {
+                              "originalLabel":  "Kiều dùng từ 'cậy' và 'lạy' đặt mình vào thế cầu khẩn trước em gái để trao duyên",
+                              "alteredLabel":  "Kiều nói thẳng 'Chị giao lại mối duyên này cho em' bằng giọng điệu ra lệnh",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Chữ 'cậy' và hành động 'lạy' cho thấy sự giằng xé nội tâm dữ dội: đây là việc hệ trọng thiêng liêng khiến Kiều phải hạ mình khẩn cầu.",
+                              "alteredConsequence":  "Nếu dùng giọng ra lệnh, vẻ đẹp tế nhị, xót xa và nỗi đau phải hy sinh tình yêu của Thúy Kiều sẽ mờ nhạt."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_kieu_1",
+                                "name":  "Thúy Kiều",
+                                "roleTag":  "Người chị đau đớn trao duyên",
+                                "surfaceText":  "Vỏ bọc: Chắp tay lạy em gái, nén nghẹn mở lời nhờ vả.",
+                                "innerText":  "Lõi tâm lý: Tim như thắt lại khi tự tay cắt đứt mối tình đầu đẹp nhất đời mình để báo hiếu.",
+                                "emotionMetric":  94,
+                                "povMonologue":  "Vân ơi, chị không còn đường nào khác... chỉ có em mới giúp chị trả trọn nghĩa tình với chàng Kim!",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Lời khẩn cầu 'cậy em... lạy rồi sẽ thưa'",
+                                "detail":  "Mở đầu cuộc trao duyên đầy nước mắt."
+                              },
+                              "endPoint":  {
+                                "label":  "Lời vĩnh biệt 'thấy hiu hiu gió thì hay chị về'",
+                                "detail":  "Tự coi mình như người đã chết khi mất tình yêu."
+                              },
+                              "transformationInsight":  "Tâm trạng Kiều chuyển từ nỗ lực lý trí sang sự sụp đổ hoàn toàn của trái tim."
+                            }
+                          },
+                          {
+                            "id":  "scene_2",
+                            "title":  "Cảnh 2: Giằng xé khi trao kỷ vật tình yêu",
+                            "excerptAnchorText":  "Duyên này thì giữ vật này của chung",
+                            "detailSwap":  {
+                              "originalLabel":  "Kiều trao chiếc vành và tờ mây nhưng vẫn khăng khăng gọi là 'của chung'",
+                              "alteredLabel":  "Kiều dứt khoát đốt bỏ mọi kỷ vật để quên hẳn Kim Trọng",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Hai chữ 'của chung' lột tả bi kịch tâm lý chân thực: lý trí muốn trao đi nhưng trái tim thủy chung vẫn không thể buông bỏ.",
+                              "alteredConsequence":  "Nếu đốt bỏ kỷ vật dứt khoát, Kiều sẽ không còn mâu thuẫn nội tâm giằng xé làm lay động bao thế hệ."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_kieu_2",
+                                "name":  "Thúy Kiều",
+                                "roleTag":  "Trái tim không thể quên",
+                                "surfaceText":  "Vỏ bọc: Đưa tận tay em gái chiếc vành và bức tờ mây thề nguyền.",
+                                "innerText":  "Lõi tâm lý: Đau đớn nhận ra tình yêu với Kim Trọng mãi mãi là phần máu thịt không thể chia cắt.",
+                                "emotionMetric":  96,
+                                "povMonologue":  "Duyên thì đành trao cho em, nhưng kỷ vật này vẫn là của chung giữa chị, em và chàng Kim...",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Keo loan chắp mối tơ thừa",
+                                "detail":  "Lý trí cố gắng thuyết phục bản thân buông tay."
+                              },
+                              "endPoint":  {
+                                "label":  "Vật này của chung",
+                                "detail":  "Tình cảm níu giữ lại kỷ niệm không thể xóa nhòa."
+                              },
+                              "transformationInsight":  "Cuộc đấu tranh giữa nghĩa vụ hiếu thảo và tình yêu chung thủy tạo nên sức hấp dẫn tâm lý tuyệt vời."
+                            }
+                          },
+                          {
+                            "id":  "scene_3",
+                            "title":  "Cảnh 3: Lời hẹn ước mai sau bên lò hương",
+                            "excerptAnchorText":  "Mai sau dù có bao giờ",
+                            "detailSwap":  {
+                              "originalLabel":  "Kiều dặn em mai sau đốt lò hương, gảy phím đàn hãy nhớ tới người chị mệnh bạc",
+                              "alteredLabel":  "Kiều bảo em hãy quên hẳn tên chị đi để sống thanh thản",
+                              "originalAtmosphere":  "cold",
+                              "alteredAtmosphere":  "tense",
+                              "originalConsequence":  "Khát vọng được nhớ tới dù chỉ qua làn khói hương và tiếng đàn thể hiện nỗi sợ bị lãng quên của con người trước bi kịch.",
+                              "alteredConsequence":  "Nếu bảo em quên hẳn, đoạn thơ sẽ mất đi dư âm ám ảnh và lòng khát khao được sống mãi trong ký ức người thân."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_kieu_3a",
+                                "name":  "Thúy Kiều",
+                                "roleTag":  "Nỗi niềm khắc khoải nhớ thương",
+                                "surfaceText":  "Vỏ bọc: Dặn dò tỉ mỉ về lò hương và phím đàn trong tương lai.",
+                                "innerText":  "Lõi tâm lý: Chới với trước viễn cảnh bị thời gian và hạnh phúc mới xóa nhòa dấu vết.",
+                                "emotionMetric":  95,
+                                "povMonologue":  "Mai sau dù có bao giờ đốt nén hương, so phím đàn ấy... xin đừng quên người chị xấu số này!",
+                                "povAtmosphere":  "cold"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Chiếc vành với bức tờ mây",
+                                "detail":  "Kỷ vật hữu hình của mối tình đầu."
+                              },
+                              "endPoint":  {
+                                "label":  "Lò hương ấy, tơ phím này",
+                                "detail":  "Không gian tâm linh kết nối quá khứ và tương lai."
+                              },
+                              "transformationInsight":  "Kỷ vật vật chất chuyển hóa thành âm thanh và hương khói vương vấn mãi không tan."
+                            }
+                          },
+                          {
+                            "id":  "scene_4",
+                            "title":  "Cảnh 4: Lời dặn dò từ cõi chết",
+                            "excerptAnchorText":  "Thấy hiu hiu gió thì hay chị về",
+                            "detailSwap":  {
+                              "originalLabel":  "Kiều hình dung linh hồn mình nương theo ngọn gió hiu hiu trở về thăm hai người",
+                              "alteredLabel":  "Kiều hẹn ngày trở về sum họp vui vẻ cùng gia đình sau vài năm",
+                              "originalAtmosphere":  "cold",
+                              "alteredAtmosphere":  "warm",
+                              "originalConsequence":  "Kiều tự coi mình như người đã chết về tinh thần, đẩy nỗi đau trao duyên lên đến đỉnh điểm bi thương.",
+                              "alteredConsequence":  "Nếu còn hẹn ngày sum họp tươi sáng, đoạn trích sẽ mất đi âm hưởng bi kịch xé lòng."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_kieu_3",
+                                "name":  "Thúy Kiều",
+                                "roleTag":  "Người mệnh bạc cô đơn",
+                                "surfaceText":  "Vỏ bọc: Dặn dò em gái thắp hương, gảy đàn tưởng nhớ mình.",
+                                "innerText":  "Lõi tâm lý: Tuyệt vọng hoàn toàn về tương lai, chỉ mong giữ được chút linh hồn hướng về người yêu.",
+                                "emotionMetric":  98,
+                                "povMonologue":  "Mai sau em có hạnh phúc bên chàng, xin đừng quên một linh hồn oan khuất vẫn dõi theo hai người...",
+                                "povAtmosphere":  "cold"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Đối thoại trực tiếp với Thúy Vân",
+                                "detail":  "Bắt đầu bằng lời nhờ vả rõ ràng."
+                              },
+                              "endPoint":  {
+                                "label":  "Độc thoại hướng về cõi âm",
+                                "detail":  "Chìm vào nỗi đau riêng tư quên cả người đối diện."
+                              },
+                              "transformationInsight":  "Đoạn trích khép lại bằng sự tan vỡ hoàn toàn của hiện tại, chỉ còn lại tiếng vọng của tình yêu bất tử."
+                            }
+                          }
+                        ]
+                      }
                   },
                   {
                       "id":  "wk-13",
@@ -692,7 +2550,411 @@
                       "content":  "\u003cblockquote class=\"poem-excerpt\"\u003e\n\u003cp\u003e\u003cspan class=\"literary-anchor\" data-node-id=\"node-15\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eNửa năm hương lửa đương nồng\u003cbr\u003e\nTrượng phu thoắt đã động lòng bốn phương\u003c/span\u003e\u003cbr\u003e\nTrông vời trời bể mênh mang\u003cbr\u003e\n\u003cspan class=\"literary-anchor\" data-node-id=\"node-15a\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eThanh gươm yên ngựa lên đường thẳng rong\u003c/span\u003e\u003c/p\u003e\n\u003cp\u003e\u003cspan class=\"literary-anchor\" data-node-id=\"node-15b\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eNàng rằng phận gái chữ tòng\u003cbr\u003e\nChàng đi thiếp cũng một lòng xin đi\u003c/span\u003e\u003cbr\u003e\nTừ rằng tâm phúc tương tri\u003cbr\u003e\nSao chưa thoát khỏi nữ nhi thường tình\u003c/p\u003e\n\u003cp\u003e\u003cspan class=\"literary-anchor\" data-node-id=\"node-15c\" title=\"Nhấn để xem trên sơ đồ SVG\"\u003eBao giờ mười vạn tinh binh\u003cbr\u003e\nTiếng chiêng dậy đất bóng tinh rợp đường\u003c/span\u003e\u003cbr\u003e\nLàm cho rõ mặt phi thường\u003cbr\u003e\nBấy giờ ta sẽ rước nàng nghi gia\u003c/p\u003e\n\u003c/blockquote\u003e",
                       "theme":  "Khát vọng tự do, công danh sự nghiệp phi thường của bậc trượng phu thời phong kiến.",
                       "status":  "published",
-                      "createdAt":  "2026-09-13T14:00:00Z"
+                      "createdAt":  "2026-09-13T14:00:00Z",
+                      "interactiveLab":  {
+                        "scenes":  [
+                          {
+                            "id":  "scene_1",
+                            "title":  "Cảnh 1: Chí lớn bốn phương của bậc trượng phu",
+                            "excerptAnchorText":  "Trượng phu thoắt đã động lòng bốn phương",
+                            "detailSwap":  {
+                              "originalLabel":  "Đang sống êm ấm, Từ Hải thoắt động lòng bốn phương, quyết chí ra đi",
+                              "alteredLabel":  "Từ Hải say đắm hạnh phúc riêng tư, quên hẳn chí lớn vẫy vùng",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "warm",
+                              "originalConsequence":  "Chữ 'thoắt' thể hiện sự dứt khoát phi thường: tình yêu không trói buộc được đôi cánh đại bàng của bậc anh hùng.",
+                              "alteredConsequence":  "Nếu lưu luyến không nỡ rời đi, Từ Hải sẽ chỉ là một chàng trai bình thường, mất đi khí phách anh hùng."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_tu_hai_1",
+                                "name":  "Từ Hải",
+                                "roleTag":  "Bậc trượng phu chí lớn",
+                                "surfaceText":  "Vỏ bọc: Đứng nhìn trời bể mênh mang, ánh mắt hướng về chân trời rộng lớn.",
+                                "innerText":  "Lõi tâm lý: Không cam chịu cuộc sống an nhàn chật hẹp, khao khát lập nên sự nghiệp kinh thiên động địa.",
+                                "emotionMetric":  90,
+                                "povMonologue":  "Làm trai giữa đất trời này, sao có thể bó gối mãi trong chốn hương lửa êm đềm!",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Nửa năm hương lửa đương nồng",
+                                "detail":  "Hạnh phúc lứa đôi êm ấm nơi phòng khuê."
+                              },
+                              "endPoint":  {
+                                "label":  "Động lòng bốn phương",
+                                "detail":  "Khát vọng tung hoành vượt lên tình riêng."
+                              },
+                              "transformationInsight":  "Từ Hải không phủ nhận tình yêu nhưng đặt lý tưởng anh hùng lên hàng đầu."
+                            }
+                          },
+                          {
+                            "id":  "scene_2",
+                            "title":  "Cảnh 2: Tư thế lên đường hiên ngang",
+                            "excerptAnchorText":  "Thanh gươm yên ngựa lên đường thẳng rong",
+                            "detailSwap":  {
+                              "originalLabel":  "Chỉ với thanh gươm yên ngựa, Từ Hải lên đường thẳng rong đầy tự tin",
+                              "alteredLabel":  "Từ Hải do dự chần chừ, lo lắng không biết tương lai sẽ ra sao",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Hình ảnh cô độc nhưng kiêu hùng khẳng định bản lĩnh tự lực cánh sinh của người anh hùng lý tưởng.",
+                              "alteredConsequence":  "Nếu lo âu do dự, vẻ đẹp lãng mạn sử thi của nhân vật Từ Hải sẽ sụp đổ."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_tu_hai_2",
+                                "name":  "Từ Hải",
+                                "roleTag":  "Người anh hùng tự tin",
+                                "surfaceText":  "Vỏ bọc: Một mình một ngựa với thanh gươm thẳng tiến về phía trước.",
+                                "innerText":  "Lõi tâm lý: Tràn đầy khí phách, tin chắc vào tài năng và cơ đồ của bản thân.",
+                                "emotionMetric":  92,
+                                "povMonologue":  "Chỉ cần thanh gươm và con ngựa này, ta sẽ tự tay mở ra một trang sử mới!",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Trời bể mênh mang",
+                                "detail":  "Không gian vũ trụ rộng lớn mời gọi."
+                              },
+                              "endPoint":  {
+                                "label":  "Lên đường thẳng rong",
+                                "detail":  "Hành động dứt khoát không chút vướng bận."
+                              },
+                              "transformationInsight":  "Không gian kỳ vĩ tương xứng với tầm vóc phi thường của người anh hùng."
+                            }
+                          },
+                          {
+                            "id":  "scene_3",
+                            "title":  "Cảnh 3: Cuộc đối thoại giữa tri kỷ",
+                            "excerptAnchorText":  "Chàng đi thiếp cũng một lòng xin đi",
+                            "detailSwap":  {
+                              "originalLabel":  "Từ Hải nhắc Kiều là 'tâm phúc tương tri', khuyên nàng vượt khỏi thói nữ nhi thường tình",
+                              "alteredLabel":  "Từ Hải đồng ý cho Kiều đi theo hầu hạ bên cạnh mình",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Từ Hải trân trọng Kiều như người bạn tri kỷ ngang hàng, nâng tầm tình yêu của hai người lên sự đồng điệu lý tưởng.",
+                              "alteredConsequence":  "Nếu chỉ cho đi theo làm bạn đồng hành thông thường, lời hứa hẹn sự nghiệp lớn ở cuối đoạn trích sẽ không còn."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_kieu_3b",
+                                "name":  "Thúy Kiều",
+                                "roleTag":  "Người vợ chung thủy",
+                                "surfaceText":  "Vỏ bọc: Xin được theo chàng trên bước đường gió bụi.",
+                                "innerText":  "Lõi tâm lý: Lo lắng cho sự an nguy của chồng và khao khát được ở bên sẻ chia.",
+                                "emotionMetric":  85,
+                                "povMonologue":  "Chàng đi đâu thiếp xin theo đó, trọn đạo vợ chồng không nề gian khổ.",
+                                "povAtmosphere":  "warm"
+                              },
+                              {
+                                "id":  "char_tu_hai_3",
+                                "name":  "Từ Hải",
+                                "roleTag":  "Người chồng tri kỷ",
+                                "surfaceText":  "Vỏ bọc: Nhẹ nhàng trách yêu Kiều chưa thoát khỏi nữ nhi thường tình.",
+                                "innerText":  "Lõi tâm lý: Tin tưởng Kiều đủ bản lĩnh thấu hiểu chí lớn của mình.",
+                                "emotionMetric":  88,
+                                "povMonologue":  "Nàng là tri kỷ của ta, hãy tin tưởng chờ ngày ta công thành danh toại trở về!",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Phận gái chữ tòng",
+                                "detail":  "Quan niệm gắn bó truyền thống của Kiều."
+                              },
+                              "endPoint":  {
+                                "label":  "Tâm phúc tương tri",
+                                "detail":  "Sự thấu hiểu vượt lên lễ giáo thông thường."
+                              },
+                              "transformationInsight":  "Tình yêu giữa Từ Hải và Thúy Kiều được xây dựng trên nền tảng của sự tin cậy và tri âm."
+                            }
+                          },
+                          {
+                            "id":  "scene_4",
+                            "title":  "Cảnh 4: Lời hẹn ước mười vạn tinh binh",
+                            "excerptAnchorText":  "Bấy giờ ta sẽ rước nàng nghi gia",
+                            "detailSwap":  {
+                              "originalLabel":  "Hẹn ngày có mười vạn tinh binh, tiếng chiêng dậy đất mới rước Kiều nghi gia",
+                              "alteredLabel":  "Hẹn một năm sau sẽ lặng lẽ quay về sống ẩn dật nơi thôn quê",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Lời hẹn hào sảng khẳng định niềm tin tất thắng và sự trân trọng tuyệt đối Từ Hải dành cho Thúy Kiều.",
+                              "alteredConsequence":  "Nếu hẹn về sống ẩn dật, hình tượng người anh hùng 'mặt phi thường' sẽ bị thu nhỏ lại."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_tu_hai_4",
+                                "name":  "Từ Hải",
+                                "roleTag":  "Người anh hùng tất thắng",
+                                "surfaceText":  "Vỏ bọc: Hứa hẹn ngày trở về rước Kiều vô cùng long trọng.",
+                                "innerText":  "Lõi tâm lý: Muốn bù đắp cho mọi tủi nhục quá khứ của Kiều bằng vinh quang rực rỡ nhất.",
+                                "emotionMetric":  96,
+                                "povMonologue":  "Ngày ta nắm trong tay mười vạn tinh binh, cả thiên hạ sẽ chứng kiến ta rước nàng về làm phu nhân!",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Thanh gươm yên ngựa đơn độc",
+                                "detail":  "Xuất phát điểm tay trắng lên đường."
+                              },
+                              "endPoint":  {
+                                "label":  "Mười vạn tinh binh rước nàng nghi gia",
+                                "detail":  "Đích đến vinh quang của bậc anh hùng."
+                              },
+                              "transformationInsight":  "Khát vọng và niềm tin sắt đá biến lời hứa thành biểu tượng của chí khí anh hùng."
+                            }
+                          }
+                        ]
+                      }
+                  },
+                  {
+                      "id":  "wk-14",
+                      "genreId":  "gen-1",
+                      "title":  "Chí Phèo",
+                      "author":  "Nam Cao",
+                      "period":  "Văn học hiện thực phê phán (1941)",
+                      "summary":  "Kiệt tác tố cáo xã hội thực dân phong kiến đẩy người nông dân lương thiện vào con đường tha hóa, đồng thời khẳng định bản chất lương thiện và khát vọng hoàn lương của con người.",
+                      "content":  "<p>Hắn vừa đi vừa chửi. Bao giờ cũng thế, cứ rượu xong là hắn chửi. Bắt đầu hắn chửi trời. Có hề gì? Trời có của riêng nhà nào? Rồi hắn chửi đời. Thế cũng chẳng sao: đời là tất cả nhưng chẳng là ai. Tức mình, hắn chửi ngay tất cả làng Vũ Đại. Nhưng cả làng Vũ Đại ai cũng nhủ: 'Chắc nó trừ mình ra!'. Không ai lên tiếng cả. Tức thật! Ồ! Thế này thì tức thật! Tức chết đi được mất! Đã thế, hắn phải chửi cha đứa nào không chửi nhau với hắn. Nhưng cũng không ai ra điều. Mẹ kiếp! Thế có phí rượu không? Thế thì có khổ hắn không? Không biết đứa chết mẹ nào lại đẻ ra thân hắn cho hắn khổ đến nông nỗi này?</p>\n<p>Hắn về lần này trông khác hẳn, mới đầu chẳng ai biết hắn là ai. Trông đặc như thằng săng đá! Cái đầu thì trọc lốc, cái răng cạo trắng hớn, cái mặt thì đen mà rất cơng cơng, hai mắt gườm gườm trông gớm chết! Hắn mặc quần nái đen với cái áo tây vàng, ngực phanh đầy những nét chạm trổ rồng phượng. Hắn đi thẳng vào nhà cụ Bá, rút dao ra, lấy mảnh chai cào vào mặt ăn vạ. Máu ở mặt chảy ròng ròng, hắn vừa la làng vừa chửi bới om sòm để bán rẻ nhân tính cho nhà Bá Kiến.</p>\n<p>Sau trận ốm và cuộc gặp gỡ với Thị Nở, Chí Phèo tỉnh dậy thấy lòng mơ hồ buồn. Bên ngoài, tiếng chim hót ngoài kia vui vẻ quá! Có tiếng cười nói của những người đi chợ, tiếng anh thuyền chài gõ mái chèo đuổi cá. Trời ơi! Hắn thèm lương thiện, hắn muốn làm hòa với mọi người biết bao! Rồi Thị Nở mang sang cho hắn một bát cháo hành. Hắn ngạc nhiên, mắt ươn ướt. Đời hắn chưa bao giờ được săn sóc bởi một bàn tay đàn bà; bát cháo hành ăn rất ngon làm lòng hắn thành trẻ con.</p>\n<p>Nhưng niềm vui chưa được mấy ngày thì bà cô Thị Nở nhất quyết ngăn cản, mắng nhiếc Thị thậm tệ vì không ai lại đi lấy một thằng chỉ có một nghề là rạch mặt ăn vạ. Thị Nở trút hết lời bà cô vào mặt Chí Phèo rồi ngoay ngoảy bỏ về. Hắn ngẩn người nhìn theo, hiểu ra tất cả, rồi ôm mặt khóc rưng rức. Hắn càng uống rượu lại càng tỉnh ra, thoang thoảng đâu đây vẫn thấy hơi cháo hành. Cánh cửa trở về làm người lương thiện đã vĩnh viễn đóng sập trước mắt hắn.</p>\n<p>Hắn xách dao ra đi, không rẽ vào nhà Thị Nở mà đi thẳng đến nhà Bá Kiến. Đứng trước mặt kẻ đã đẩy đời mình vào kiếp quỷ dữ, hắn chỉ tay vào mặt Bá Kiến mà gào lên: 'Tao muốn làm người lương thiện!... Ai cho tao lương thiện? Làm thế nào cho mất được những vết mảnh chai trên mặt này? Tao không thể là người lương thiện nữa. Biết không!'. Nói đoạn, hắn vung dao đâm chết Bá Kiến rồi tự kết liễu đời mình. Nghe tin Chí Phèo chết, cả làng Vũ Đại xôn xao bàn tán, riêng Thị Nở nhìn nhanh xuống bụng mình và thoáng thấy hiện ra hình ảnh một cái lò gạch cũ bỏ không, xa nhà cửa và vắng người qua lại.</p>",
+                      "theme":  "Bi kịch tha hóa và bi kịch bị cự tuyệt quyền làm người của người nông dân trước Cách mạng.",
+                      "status":  "published",
+                      "createdAt":  "2026-09-14T09:00:00Z",
+                      "interactiveLab":  {
+                        "scenes":  [
+                          {
+                            "id":  "scene_1",
+                            "title":  "Cảnh 1: Tiếng chửi đầu làng Vũ Đại",
+                            "excerptAnchorText":  "Hắn vừa đi vừa chửi",
+                            "detailSwap":  {
+                              "originalLabel":  "Chửi trời, chửi đời, chửi cả làng Vũ Đại nhưng không ai đáp",
+                              "alteredLabel":  "Dân làng xúm lại cãi vã, chửi trả tay đôi với Chí",
+                              "originalAtmosphere":  "cold",
+                              "alteredAtmosphere":  "tense",
+                              "originalConsequence":  "Sự im lặng tuyệt đối của cả làng cho thấy Chí bị loại hoàn toàn khỏi cộng đồng loài người — chửi mà không ai thèm chấp là nỗi cô độc tận cùng.",
+                              "alteredConsequence":  "Nếu có người cãi lại, Chí vẫn còn được coi là một con người trong xã hội; chi tiết cả làng 'không ai ra điều' mới lột tả hết bi kịch bị cự tuyệt quyền làm người."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_chi_1",
+                                "name":  "Chí Phèo",
+                                "roleTag":  "Kẻ bị cự tuyệt làm người",
+                                "surfaceText":  "Vỏ bọc: Say khướt, chửi bới hung hãn khắp đường làng từ trời đất đến cả làng Vũ Đại.",
+                                "innerText":  "Lõi tâm lý: Tuyệt vọng vì không còn ai coi mình là người; tiếng chửi thực chất là tiếng kêu cứu bất lực muốn được giao tiếp với đồng loại.",
+                                "emotionMetric":  88,
+                                "povMonologue":  "Tao chửi cả làng này chỉ để xem còn ai coi tao là một con người biết nói tiếng người hay không...",
+                                "povAtmosphere":  "cold"
+                              },
+                              {
+                                "id":  "char_lang",
+                                "name":  "Dân làng Vũ Đại",
+                                "roleTag":  "Đám đông quay lưng",
+                                "surfaceText":  "Vỏ bọc: Đóng chặt cổng, nhủ thầm 'chắc nó trừ mình ra', coi như không nghe thấy gì.",
+                                "innerText":  "Lõi tâm lý: Vừa sợ hãi con quỷ dữ của làng, vừa thờ ơ vô cảm trước một kiếp người bị đẩy vào đường cùng.",
+                                "emotionMetric":  35,
+                                "povMonologue":  "Đóng cửa lại cho yên thân, dây vào thằng rạch mặt ăn vạ chỉ tổ rước họa vào nhà.",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Mở đầu tác phẩm",
+                                "detail":  "Tiếng chửi bật ra trong cơn say, bị cả làng Vũ Đại bỏ mặc trong sự im lặng lạnh lẽo."
+                              },
+                              "endPoint":  {
+                                "label":  "Sau khi gặp Thị Nở",
+                                "detail":  "Lần đầu tiên nghe thấy tiếng chim hót, tiếng anh thuyền chài gõ mái chèo và tiếng người nói chuyện."
+                              },
+                              "transformationInsight":  "Từ chỗ chỉ phát ra tiếng chửi vô vọng giữa sự câm lặng của làng, tình người đã đánh thức thính giác và khát vọng trở lại làm người lương thiện trong Chí."
+                            }
+                          },
+                          {
+                            "id":  "scene_2",
+                            "title":  "Cảnh 2: Rạch mặt ăn vạ ở nhà Bá Kiến",
+                            "excerptAnchorText":  "lấy mảnh chai cào vào mặt",
+                            "detailSwap":  {
+                              "originalLabel":  "Chí tự cào rách mặt mình để ăn vạ và được Bá Kiến thu nạp làm tay sai",
+                              "alteredLabel":  "Chí rút dao đâm thẳng Bá Kiến ngay ngày đầu mới ra tù",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Cái bắt tay giữa kẻ thống trị xảo quyệt và thằng cùng đường biến Chí từ nạn nhân thành con quỷ dữ chuyên đi đâm thuê chém mướn phá nát làng quê.",
+                              "alteredConsequence":  "Nếu trả thù ngay lúc chưa thức tỉnh, cái chết của Chí chỉ là một vụ án mạng bộc phát của kẻ lưu manh, chưa lột tả được quá trình tha hóa nhân tính."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_chi_2a",
+                                "name":  "Chí Phèo (sau khi ra tù)",
+                                "roleTag":  "Con quỷ dữ của làng Vũ Đại",
+                                "surfaceText":  "Vỏ bọc: Đầu trọc lốc, mặt đen cơng cơng, ngực xăm trổ, sẵn sàng rạch mặt ăn vạ.",
+                                "innerText":  "Lõi tâm lý: Bị nhà tù thực dân nhào nặn méo mó cả hình hài lẫn nhân tính, lấy việc hủy hoại thân xác làm công cụ sinh tồn.",
+                                "emotionMetric":  82,
+                                "povMonologue":  "Đời tao đã nát bét trong tù rồi, giờ chỉ còn cái xác này để liều mạng kiếm miếng ăn.",
+                                "povAtmosphere":  "tense"
+                              },
+                              {
+                                "id":  "char_ba_kien_2",
+                                "name":  "Bá Kiến",
+                                "roleTag":  "Kẻ thống trị lọc lõi",
+                                "surfaceText":  "Vỏ bọc: Nhẹ nhàng dỗ dành, giết gà đãi rượu, dúi cho Chí đồng bạc uống thuốc.",
+                                "innerText":  "Lõi tâm lý: Mưu mô thâm độc, dùng 'mềm nắn rắn buông' để biến kẻ liều mạng thành công cụ trị những thằng đầu bò khác.",
+                                "emotionMetric":  75,
+                                "povMonologue":  "Trị không nổi thằng liều thì phải mua chuộc nó, biến nó thành con chó săn đắc lực cho nhà mình.",
+                                "povAtmosphere":  "cold"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Những vết mảnh chai đầu tiên",
+                                "detail":  "Chí tự hủy hoại gương mặt lương thiện để nhập vai lưu manh làm tay sai cho Bá Kiến."
+                              },
+                              "endPoint":  {
+                                "label":  "Câu hỏi trước lúc chết",
+                                "detail":  "'Làm thế nào cho mất được những vết mảnh chai trên mặt này?' — nỗi đau không thể xóa bỏ quá khứ tội lỗi."
+                              },
+                              "transformationInsight":  "Những vết sẹo mảnh chai đi từ công cụ kiếm cơm của kẻ lưu manh trở thành dấu ấn vĩnh viễn ngăn cản Chí quay về làm người lương thiện."
+                            }
+                          },
+                          {
+                            "id":  "scene_3",
+                            "title":  "Cảnh 3: Bát cháo hành của Thị Nở",
+                            "excerptAnchorText":  "một bát cháo hành",
+                            "detailSwap":  {
+                              "originalLabel":  "Bát cháo hành nóng hổi Thị Nở tự tay nấu mang sang",
+                              "alteredLabel":  "Một nắm tiền lẻ bố thí vứt lại bên chõng tre",
+                              "originalAtmosphere":  "warm",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Lần đầu tiên Chí được một người đàn bà chăm sóc bằng tình thương tự nguyện không vụ lợi; hơi ấm bát cháo làm tan lớp vỏ quỷ dữ.",
+                              "alteredConsequence":  "Tiền bạc chỉ là sự bố thí bề trên hoặc đổi chác; thiếu hơi ấm bình dị của bát cháo hành, phần lương thiện trong Chí không bao giờ thức dậy."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_chi_3",
+                                "name":  "Chí Phèo",
+                                "roleTag":  "Người tỉnh giấc lương thiện",
+                                "surfaceText":  "Vỏ bọc: Ngạc nhiên, rưng rưng nước mắt, lần đầu tiên thấy cháo hành ăn rất ngon.",
+                                "innerText":  "Lõi tâm lý: Bàng hoàng nhận ra mình từng mơ ước một gia đình lương thiện; vừa hạnh phúc vừa sợ hãi bị bỏ rơi trở lại.",
+                                "emotionMetric":  95,
+                                "povMonologue":  "Cả đời này chưa ai cho mình thứ gì mà không cướp đoạt... hóa ra làm người lương thiện ấm áp đến thế.",
+                                "povAtmosphere":  "warm"
+                              },
+                              {
+                                "id":  "char_thi_no_3",
+                                "name":  "Thị Nở",
+                                "roleTag":  "Nhịp cầu nối với đời thường",
+                                "surfaceText":  "Vỏ bọc: Dáng vẻ xấu ma chê quỷ hờn, cười ngô nghê nhìn Chí ăn hết bát cháo.",
+                                "innerText":  "Lõi tâm lý: Bản năng thương người mộc mạc, hồn nhiên không chút định kiến của xã hội làng Vũ Đại.",
+                                "emotionMetric":  78,
+                                "povMonologue":  "Trông hắn ốm nằm co quắp tội nghiệp quá, nấu cho bát cháo hành giải cảm cho đỡ khổ.",
+                                "povAtmosphere":  "warm"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Khi nhận bát cháo hành",
+                                "detail":  "Mắt ươn ướt, thấy lòng thành trẻ con, khao khát được Thị Nở mở đường làm hòa với mọi người."
+                              },
+                              "endPoint":  {
+                                "label":  "Khi bị bà cô Thị Nở cự tuyệt",
+                                "detail":  "Ngẩn người nhìn theo, càng uống càng tỉnh, thoang thoảng ngửi thấy hơi cháo hành trước khi xách dao đi."
+                              },
+                              "transformationInsight":  "Hơi cháo hành đi từ biểu tượng của hy vọng hồi sinh thành nỗi đau nhận ra cánh cửa làm người lương thiện đã vĩnh viễn đóng sập."
+                            }
+                          },
+                          {
+                            "id":  "scene_4",
+                            "title":  "Cảnh 4: Bị bà cô Thị Nở cự tuyệt",
+                            "excerptAnchorText":  "ôm mặt khóc rưng rức",
+                            "detailSwap":  {
+                              "originalLabel":  "Bà cô Thị Nở cấm cản vì định kiến xã hội, Thị Nở bỏ về",
+                              "alteredLabel":  "Bà cô Thị Nở đồng ý cho hai người chung sống yên ổn",
+                              "originalAtmosphere":  "cold",
+                              "alteredAtmosphere":  "warm",
+                              "originalConsequence":  "Cái tát phũ phàng từ định kiến làng Vũ Đại dập tắt tia hy vọng cuối cùng, đẩy Chí từ chỗ tỉnh ngộ sang bi kịch tuyệt vọng cùng cực.",
+                              "alteredConsequence":  "Nếu được dung nạp dễ dàng, tác phẩm sẽ thành truyện cổ tích có hậu, đánh mất sức tố cáo xã hội phong kiến tàn nhẫn bóp nghẹt quyền làm người."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_chi_4",
+                                "name":  "Chí Phèo",
+                                "roleTag":  "Kẻ bị đẩy khỏi ngưỡng cửa hoàn lương",
+                                "surfaceText":  "Vỏ bọc: Ngẩn người nhìn theo, ôm mặt khóc rưng rức, uống rượu nhưng càng uống càng tỉnh.",
+                                "innerText":  "Lõi tâm lý: Thấm thía nỗi đau bị cả xã hội từ chối; nhận ra mùi cháo hành cũng chính là mùi của hạnh phúc không bao giờ với tới.",
+                                "emotionMetric":  92,
+                                "povMonologue":  "Ngay cả một người đàn bà dở hơi, xấu xí nhất làng cũng không thèm chấp nhận mình làm chồng...",
+                                "povAtmosphere":  "cold"
+                              },
+                              {
+                                "id":  "char_ba_co",
+                                "name":  "Bà cô Thị Nở",
+                                "roleTag":  "Tiếng nói định kiến làng Vũ Đại",
+                                "surfaceText":  "Vỏ bọc: Chống nạnh mắng nhiếc cháu gái, sỉ nhục Chí Phèo là thằng rạch mặt ăn vạ.",
+                                "innerText":  "Lõi tâm lý: Đại diện cho sự bảo thủ, định kiến lạnh lùng của xã hội cũ, coi quá khứ tội lỗi của người khác là bản án chung thân.",
+                                "emotionMetric":  70,
+                                "povMonologue":  "Đàn bà không chồng thì thôi chứ ai lại đi lấy cái thằng không cha không mẹ, chuyên nghề ăn vạ.",
+                                "povAtmosphere":  "tense"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Giọt nước mắt bên bát cháo hành",
+                                "detail":  "Nước mắt của sự xúc động, hạnh phúc khi lần đầu cảm nhận được tình thương."
+                              },
+                              "endPoint":  {
+                                "label":  "Tiếng khóc rưng rức khi Thị Nở bỏ đi",
+                                "detail":  "Nước mắt của sự tủi hờn, bế tắc khi nhận ra mình không còn đường quay về."
+                              },
+                              "transformationInsight":  "Hai lần rơi nước mắt đánh dấu trọn vẹn bi kịch nhân tính của Chí Phèo: đủ lương thiện để khao khát hạnh phúc nhưng không đủ cơ hội để được sống như một con người."
+                            }
+                          },
+                          {
+                            "id":  "scene_5",
+                            "title":  "Cảnh 5: Bi kịch đòi lương thiện và cái chết",
+                            "excerptAnchorText":  "Ai cho tao lương thiện?",
+                            "detailSwap":  {
+                              "originalLabel":  "Đâm chết Bá Kiến rồi tự sát để bảo toàn nhân tính vừa thức tỉnh",
+                              "alteredLabel":  "Nhận tiền của Bá Kiến rồi tiếp tục say xỉn làm tay sai như cũ",
+                              "originalAtmosphere":  "tense",
+                              "alteredAtmosphere":  "cold",
+                              "originalConsequence":  "Cái chết bi tráng khẳng định Chí đã hoàn toàn thức tỉnh: thà chết trong tư cách một con người còn hơn tiếp tục sống kiếp quỷ dữ.",
+                              "alteredConsequence":  "Nếu lại nhận tiền rồi bỏ đi, sự thức tỉnh bên bát cháo hành trở nên vô nghĩa, biến Chí thành kẻ hèn nhát cam chịu làm công cụ."
+                            },
+                            "characters":  [
+                              {
+                                "id":  "char_chi_5",
+                                "name":  "Chí Phèo",
+                                "roleTag":  "Bi kịch của người thức tỉnh",
+                                "surfaceText":  "Vỏ bọc: Xách dao xông thẳng vào nhà Bá Kiến, chỉ mặt gào thét dữ dội.",
+                                "innerText":  "Lõi tâm lý: Tỉnh táo tuyệt đối; nhận ra kẻ thù thực sự cướp đi cuộc đời mình là Bá Kiến và dùng cái chết để chấm dứt kiếp quỷ.",
+                                "emotionMetric":  98,
+                                "povMonologue":  "Tao không cần tiền của mày nữa! Tao chỉ muốn làm người lương thiện nhưng chính mày đã cướp mất rồi!",
+                                "povAtmosphere":  "tense"
+                              },
+                              {
+                                "id":  "char_ba_kien_5",
+                                "name":  "Bá Kiến",
+                                "roleTag":  "Kẻ phải trả giá",
+                                "surfaceText":  "Vỏ bọc: Vẫn quen thói cười nhạt, định rút bao bạc ném ra để xua đuổi Chí như mọi lần.",
+                                "innerText":  "Lõi tâm lý: Chủ quan, không ngờ con quỷ do chính tay mình tạo ra nay đã thức tỉnh và không còn bị mua chuộc bằng tiền.",
+                                "emotionMetric":  65,
+                                "povMonologue":  "Lại hết tiền uống rượu chứ gì, cầm lấy mấy đồng rồi cút đi cho rảnh nợ.",
+                                "povAtmosphere":  "cold"
+                              }
+                            ],
+                            "motifLink":  {
+                              "startPoint":  {
+                                "label":  "Cái lò gạch cũ nơi Chí bị bỏ rơi",
+                                "detail":  "Khởi đầu kiếp sống mồ côi, không cha không mẹ, bị vứt bỏ bên lề cuộc đời."
+                              },
+                              "endPoint":  {
+                                "label":  "Cái lò gạch cũ trong ý nghĩ Thị Nở",
+                                "detail":  "Hình ảnh ám ảnh cuối truyện, dự báo một 'Chí Phèo con' sắp chào đời trong vòng luẩn quẩn bế tắc."
+                              },
+                              "transformationInsight":  "Kết cấu đầu cuối tương ứng với hình ảnh cái lò gạch cũ nâng bi kịch cá nhân Chí Phèo thành bi kịch chung của cả tầng lớp nông dân trong xã hội cũ."
+                            }
+                          }
+                        ]
+                      }
                   }
               ],
     "characters":  [
@@ -1728,6 +3990,102 @@
                                           ],
                           "stage":  "Kết cục",
                           "stepOrder":  4,
+                          "mode":  "both"
+                      },
+                      {
+                          "id":  "node-16",
+                          "workId":  "wk-14",
+                          "type":  "character",
+                          "label":  "Chí Phèo",
+                          "detail":  "Người nông dân lương thiện bị xã hội thực dân phong kiến đẩy vào con đường tha hóa thành con quỷ dữ làng Vũ Đại.",
+                          "quoteRef":  "Hắn vừa đi vừa chửi. Bao giờ cũng thế, cứ rượu xong là hắn chửi.",
+                          "x":  130,
+                          "y":  200,
+                          "connections":  [
+                                              {
+                                                  "targetId":  "node-16a",
+                                                  "relationLabel":  "Bán rẻ nhân tính"
+                                              },
+                                              {
+                                                  "targetId":  "node-16b",
+                                                  "relationLabel":  "Thức tỉnh lương thiện"
+                                              }
+                                          ],
+                          "stage":  "Khởi nguồn",
+                          "stepOrder":  1,
+                          "mode":  "character"
+                      },
+                      {
+                          "id":  "node-16a",
+                          "workId":  "wk-14",
+                          "type":  "character",
+                          "label":  "Bá Kiến",
+                          "detail":  "Kẻ thống trị lọc lõi, tàn ác đẩy Chí Phèo vào tù rồi thu nạp làm tay sai đâm thuê chém mướn.",
+                          "quoteRef":  "lấy mảnh chai cào vào mặt ăn vạ",
+                          "x":  340,
+                          "y":  120,
+                          "connections":  [
+                                              {
+                                                  "targetId":  "node-16d",
+                                                  "relationLabel":  "Bi kịch kết thúc"
+                                              }
+                                          ],
+                          "stage":  "Diễn biến",
+                          "stepOrder":  2,
+                          "mode":  "character"
+                      },
+                      {
+                          "id":  "node-16b",
+                          "workId":  "wk-14",
+                          "type":  "character",
+                          "label":  "Thị Nở",
+                          "detail":  "Người đàn bà xấu xí nhưng có tấm lòng mộc mạc, là nhịp cầu duy nhất kéo Chí Phèo trở lại làm người.",
+                          "quoteRef":  "Sau trận ốm và cuộc gặp gỡ với Thị Nở, Chí Phèo tỉnh dậy thấy lòng mơ hồ buồn.",
+                          "x":  380,
+                          "y":  330,
+                          "connections":  [
+                                              {
+                                                  "targetId":  "node-16c",
+                                                  "relationLabel":  "Trao tình thương"
+                                              }
+                                          ],
+                          "stage":  "Diễn biến",
+                          "stepOrder":  3,
+                          "mode":  "both"
+                      },
+                      {
+                          "id":  "node-16c",
+                          "workId":  "wk-14",
+                          "type":  "detail",
+                          "label":  "Bát cháo hành",
+                          "detail":  "Chi tiết nghệ thuật đắt giá biểu tượng cho tình người bình dị làm tan lớp vỏ quỷ dữ và đánh thức khát vọng hoàn lương.",
+                          "quoteRef":  "Rồi Thị Nở mang sang cho hắn một bát cháo hành.",
+                          "x":  640,
+                          "y":  220,
+                          "connections":  [
+                                              {
+                                                  "targetId":  "node-16d",
+                                                  "relationLabel":  "Bị cự tuyệt"
+                                              }
+                                          ],
+                          "stage":  "Cao trào",
+                          "stepOrder":  4,
+                          "mode":  "both"
+                      },
+                      {
+                          "id":  "node-16d",
+                          "workId":  "wk-14",
+                          "type":  "theme",
+                          "label":  "Cái lò gạch cũ",
+                          "detail":  "Hình ảnh kết cấu đầu cuối tương ứng, dự báo vòng luẩn quẩn bế tắc của người nông dân trong xã hội cũ.",
+                          "quoteRef":  "thoáng thấy hiện ra hình ảnh một cái lò gạch cũ bỏ không",
+                          "x":  880,
+                          "y":  220,
+                          "connections":  [
+
+                                          ],
+                          "stage":  "Kết cục",
+                          "stepOrder":  5,
                           "mode":  "both"
                       }
                   ],

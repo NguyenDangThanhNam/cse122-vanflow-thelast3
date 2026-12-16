@@ -118,15 +118,23 @@
               ? '<p class="page-desc" style="font-size:0.85rem;">Chưa có bài tập thường nào trong lớp.</p>'
               : normalTasks.map(function (t) {
                   const sub = submissions.find(function (s) { return s.taskId === t.id && s.studentId === freshUser.id; });
-                  const badgeHtml = sub
-                    ? (sub.score !== undefined && sub.score !== null ? '<span class="badge badge-graded">' + sub.score + '/10</span>' : '<span class="badge badge-submitted">Đã nộp</span>')
-                    : '<span class="badge badge-info">Chưa nộp</span>';
+                  const totalScore = sub && sub.scores && sub.scores.total != null ? Number(sub.scores.total) : (sub && sub.score != null ? Number(sub.score) : null);
+                  const isGraded = Boolean(sub && (sub.status === 'graded' || totalScore !== null));
+                  const isSubmitted = Boolean(sub && !isGraded && sub.status !== 'draft');
+                  const badgeHtml = isGraded
+                    ? '<span class="badge badge-graded">' + totalScore.toFixed(1) + '/10</span>'
+                    : (isSubmitted ? '<span class="badge badge-submitted">Đã nộp</span>' : '<span class="badge badge-info">Chưa nộp</span>');
+                  const actionBtn = isGraded
+                    ? '<a class="btn btn-sm" style="background:var(--accent-secondary-soft);color:var(--accent-secondary);border:1px solid rgba(15,118,110,0.35);" href="./student-writing.html?taskId=' + encodeURIComponent(t.id) + '">Xem điểm &amp; Nhận xét &rarr;</a>'
+                    : (isSubmitted
+                      ? '<a class="btn btn-outline btn-sm" href="./student-writing.html?taskId=' + encodeURIComponent(t.id) + '">Xem lại bài đã nộp &rarr;</a>'
+                      : '<a class="btn btn-primary btn-sm" href="./student-writing.html?taskId=' + encodeURIComponent(t.id) + '">Làm bài ngay &rarr;</a>');
                   return (
                     '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;padding:0.75rem;border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-surface-alt);margin-bottom:0.5rem;flex-wrap:wrap;">' +
                       '<div><strong>' + ui.escapeHtml(t.title) + '</strong><div style="font-size:0.78rem;color:var(--text-muted);">Hạn nộp: ' + ui.escapeHtml(t.deadline || 'Không giới hạn') + '</div></div>' +
                       '<div style="display:flex;gap:0.5rem;align-items:center;">' +
                         badgeHtml +
-                        '<a class="btn btn-primary btn-sm" href="./student-writing.html?taskId=' + encodeURIComponent(t.id) + '">Làm bài ngay &rarr;</a>' +
+                        actionBtn +
                       '</div>' +
                     '</div>'
                   );
@@ -136,6 +144,8 @@
               ? '<p class="page-desc" style="font-size:0.85rem;">Chưa có bài kiểm tra định kì nào.</p>'
               : examTasks.map(function (t) {
                   const sub = submissions.find(function (s) { return s.taskId === t.id && s.studentId === freshUser.id && s.status !== 'draft'; });
+                  const examScore = sub && sub.scores && sub.scores.total != null ? Number(sub.scores.total) : (sub && sub.score != null ? Number(sub.score) : null);
+                  const examGraded = Boolean(sub && (sub.status === 'graded' || examScore !== null));
                   return (
                     '<div style="padding:0.85rem;border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-surface-alt);margin-bottom:0.5rem;">' +
                       '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;">' +
@@ -143,7 +153,12 @@
                         (sub ? '<span class="badge badge-graded">Đã hoàn thành</span>' : '<span class="badge badge-warning">Yêu cầu Mã bài thi</span>') +
                       '</div>' +
                       (sub
-                        ? '<div style="font-size:0.82rem;color:var(--status-success);font-weight:600;">Bạn đã nộp bài kiểm tra này.</div>'
+                        ? '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">' +
+                            '<span style="font-size:0.82rem;color:var(--status-success);font-weight:600;">Bạn đã nộp bài kiểm tra này.</span>' +
+                            (examGraded
+                              ? '<a class="btn btn-sm" style="background:var(--accent-secondary-soft);color:var(--accent-secondary);border:1px solid rgba(15,118,110,0.35);" href="./student-exam.html?taskId=' + encodeURIComponent(t.id) + '">Xem điểm &amp; Nhận xét &rarr;</a>'
+                              : '<a class="btn btn-outline btn-sm" href="./student-exam.html?taskId=' + encodeURIComponent(t.id) + '">Xem lại bài đã nộp &rarr;</a>') +
+                          '</div>'
                         : '<form class="vf-exam-unlock-form" data-task-id="' + ui.escapeHtml(t.id) + '" style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">' +
                             '<input type="text" class="form-control vf-exam-code-input" placeholder="Nhập Mã bài thi (VD: GK1-12A1)" style="max-width:240px;text-transform:uppercase;" required>' +
                             '<button type="submit" class="btn btn-secondary btn-sm">Vào phòng thi &rarr;</button>' +

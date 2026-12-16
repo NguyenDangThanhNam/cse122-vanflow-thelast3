@@ -211,28 +211,28 @@
         if (!user || !api) return;
 
         const tasks = await api.getAll('writingTasks');
-        const allSubmissions = await api.getAll('submissions');
+        const allSubmissions = await api.getAll('essaySubmissions');
         const allOutlines = await api.getAll('outlines');
         const allQuizResults = await api.getAll('quizResults');
         const works = await api.getAll('works');
 
         const myCodes = Array.isArray(user.classCodes) ? user.classCodes : [];
         const mySubs = allSubmissions.filter(function (s) { return s.studentId === user.id; });
-        const myOutlines = allOutlines.filter(function (o) { return o.studentId === user.id; });
+        const myOutlines = allOutlines.filter(function (o) { return o.createdBy === user.id; });
         const myQuizzes = allQuizResults.filter(function (q) { return q.studentId === user.id; });
 
-        // Filter tasks assigned to student's joined class codes (or fallback to user.class)
+        // Filter tasks strictly by student's joined class codes
         const assignedTasks = tasks.filter(function (t) {
-          if (myCodes.length > 0 && t.classCode) {
-            const tCodes = String(t.classCode).split(',').map(function (c) { return c.trim(); });
-            return myCodes.some(function (c) { return tCodes.indexOf(c) !== -1; });
-          }
-          return !user.class || String(t.classTarget || '').indexOf(user.class) !== -1;
+          return auth && typeof auth.taskMatchesUserClasses === 'function'
+            ? auth.taskMatchesUserClasses(t, user)
+            : false;
         });
 
-        const gradedSubs = mySubs.filter(function (s) { return s.status === 'graded' && typeof s.score === 'number'; });
+        const gradedSubs = mySubs.filter(function (s) {
+          return s.status === 'graded' && s.scores && s.scores.total != null;
+        });
         const avgWriting = gradedSubs.length
-          ? (gradedSubs.reduce(function (acc, s) { return acc + Number(s.score || 0); }, 0) / gradedSubs.length).toFixed(2)
+          ? (gradedSubs.reduce(function (acc, s) { return acc + Number(s.scores.total || 0); }, 0) / gradedSubs.length).toFixed(2)
           : '—';
 
         const avgQuiz = myQuizzes.length
@@ -261,7 +261,7 @@
             gradedSubs.map(function (s, idx) {
               const t = tasks.find(function (item) { return item.id === s.taskId; });
               const label = t ? t.title : 'Bài #' + (idx + 1);
-              const score = Math.max(0, Math.min(10, Number(s.score || 0)));
+              const score = Math.max(0, Math.min(10, Number((s.scores && s.scores.total) || 0)));
               const heightPct = Math.round((score / 10) * 100);
               return (
                 '<div class="prog-col" title="' + ui.escapeHtml(label) + ': ' + score + '/10">' +
@@ -281,22 +281,21 @@
         } else {
           let contentSum = 0, structSum = 0, exprSum = 0, validRubricCount = 0;
           gradedSubs.forEach(function (s) {
-            if (s.rubric) {
-              contentSum += Number(s.rubric.content || 0);
-              structSum += Number(s.rubric.structure || 0);
-              exprSum += Number(s.rubric.expression || 0);
+            if (s.scores) {
+              contentSum += Number(s.scores.content || 0);
+              structSum += Number(s.scores.structure || 0);
+              exprSum += Number(s.scores.expression || 0);
               validRubricCount++;
             }
           });
-          const denom = validRubricCount || 1;
-          const cAvg = validRubricCount ? (contentSum / denom).toFixed(1) : '3.8';
-          const sAvg = validRubricCount ? (structSum / denom).toFixed(1) : '2.4';
-          const eAvg = validRubricCount ? (exprSum / denom).toFixed(1) : '2.3';
+          const cAvg = validRubricCount ? (contentSum / validRubricCount).toFixed(1) : '0.0';
+          const sAvg = validRubricCount ? (structSum / validRubricCount).toFixed(1) : '0.0';
+          const eAvg = validRubricCount ? (exprSum / validRubricCount).toFixed(1) : '0.0';
 
           const rows = [
-            { label: '1. Nội dung & Luận điểm nghị luận (Tối đa 5.0đ)', val: cAvg, max: 5 },
-            { label: '2. Bố cục 3 phần & Liên kết mạch lạc (Tối đa 2.5đ)', val: sAvg, max: 2.5 },
-            { label: '3. Diễn đạt, dùng từ & Dẫn chứng (Tối đa 2.5đ)', val: eAvg, max: 2.5 }
+            { label: '1. Nội dung & Luận điểm nghị luận (Tối đa 4.0đ)', val: cAvg, max: 4 },
+            { label: '2. Bố cục 3 phần & Liên kết mạch lạc (Tối đa 3.0đ)', val: sAvg, max: 3 },
+            { label: '3. Diễn đạt, dùng từ & Dẫn chứng (Tối đa 3.0đ)', val: eAvg, max: 3 }
           ];
           rubricHost.innerHTML = rows.map(function (r) {
             const p = Math.min(100, Math.round((Number(r.val) / r.max) * 100));
@@ -331,13 +330,16 @@
               submitted: '<span class="badge badge-submitted">Đã nộp</span>',
               draft: '<span class="badge badge-draft">Bản nháp</span>'
             };
+            const totalScore = s.scores && s.scores.total != null
+              ? Number(s.scores.total)
+              : (typeof s.score === 'number' ? s.score : null);
             return (
               '<tr>' +
                 '<td><strong>' + ui.escapeHtml(t ? t.title : s.taskId) + '</strong></td>' +
                 '<td><span class="badge badge-info">' + ui.escapeHtml(t ? (t.classCode || t.classTarget) : '—') + '</span></td>' +
                 '<td>' + (s.wordCount || 0) + ' từ</td>' +
                 '<td>' + (statusMap[s.status] || s.status) + '</td>' +
-                '<td><strong>' + (typeof s.score === 'number' ? s.score + '/10' : 'Chờ chấm') + '</strong></td>' +
+                '<td><strong>' + (totalScore !== null ? totalScore.toFixed(1) + ' / 10đ' : 'Chờ chấm') + '</strong></td>' +
                 '<td style="max-width:280px;font-size:0.82rem;color:var(--text-secondary);">' + ui.escapeHtml(s.teacherFeedback || 'Chưa có nhận xét.') + '</td>' +
               '</tr>'
             );
@@ -357,10 +359,14 @@
           quizBody.innerHTML = myQuizzes.map(function (q) {
             const w = works.find(function (item) { return item.id === q.workId; });
             const dateStr = q.submittedAt ? new Date(q.submittedAt).toLocaleDateString('vi-VN') : 'Hôm nay';
+            const totalQ = q.totalQuestions || 10;
+            const correctQ = q.correctCount != null
+              ? q.correctCount
+              : (q.score != null ? Math.round((Number(q.score) / 10) * totalQ) : 0);
             return (
               '<tr>' +
                 '<td><strong>' + ui.escapeHtml(w ? w.title : 'Đề tổng hợp Ngữ văn') + '</strong></td>' +
-                '<td>' + (q.correctCount || 0) + '/' + (q.totalQuestions || 10) + ' câu</td>' +
+                '<td>' + correctQ + '/' + totalQ + ' câu</td>' +
                 '<td><span class="badge badge-graded">' + q.score + '/10đ</span></td>' +
                 '<td>' + ui.escapeHtml(dateStr) + '</td>' +
               '</tr>'

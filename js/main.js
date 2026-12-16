@@ -417,7 +417,7 @@
       try {
         rawNotifs = await global.VanFlowAPI.getAll('notifications');
         tasks = await global.VanFlowAPI.getAll('writingTasks');
-        submissions = await global.VanFlowAPI.getAll('submissions');
+        submissions = await global.VanFlowAPI.getAll('essaySubmissions');
         users = await global.VanFlowAPI.getAll('users');
       } catch (_) {}
     }
@@ -505,7 +505,7 @@
       });
     } else if (user.role === 'teacher') {
       const myTaskIds = tasks
-        .filter(function (t) { return !t.teacherId || t.teacherId === user.id; })
+        .filter(function (t) { return t.teacherId === user.id; })
         .map(function (t) { return t.id; });
       const pendingCount = submissions.filter(function (s) {
         return s.status === 'submitted' && myTaskIds.indexOf(s.taskId) !== -1;
@@ -625,10 +625,10 @@
     const existing = document.getElementById('vf-changelog-modal');
     if (existing) existing.remove();
 
-    const latest = updates[0] || { version: 'v2.1.0', title: 'Cập nhật hệ thống', highlights: [] };
+    const latest = updates[0] || { version: 'v2.2.0', title: 'Cập nhật hệ thống', highlights: [] };
     const auth = global.VanFlowAuth;
     const user = auth ? auth.getCurrentUser() : null;
-    const seenKey = 'vanflow_seen_version_' + (user ? user.id : 'guest');
+    const seenKey = 'vanflow_whats_new_' + latest.version + '_' + (user ? user.id : 'guest');
 
     const historyHtml = updates.map(function (u, idx) {
       const itemsHtml = (u.highlights || []).map(function (h) {
@@ -687,7 +687,7 @@
     const user = auth ? auth.getCurrentUser() : null;
     if (!user) return;
 
-    const seenKey = 'vanflow_seen_version_' + user.id;
+    const seenKey = 'vanflow_whats_new_' + latest.version + '_' + user.id;
     let seenVer = null;
     try {
       seenVer = global.localStorage.getItem(seenKey);
@@ -908,7 +908,7 @@
     const roleLabel = auth ? auth.getRoleLabel(role) : 'Khách';
 
     const updates = await getSystemUpdates();
-    const currentVersion = (updates[0] && updates[0].version) || 'v2.1.0';
+    const currentVersion = (updates[0] && updates[0].version) || 'v2.2.0';
     const data = await loadWorkspaceShellData();
 
     renderLeftSidebar(updates, currentVersion, data.badges);

@@ -93,6 +93,15 @@
 
     if (tasks.length === 0) {
       taskSelect.innerHTML = '<option value="">Chưa có bài tập nào được giao</option>';
+      if (titleEl) titleEl.textContent = 'Chưa có bài tập nào được giao';
+      if (promptEl) {
+        promptEl.innerHTML =
+          '<p style="margin-bottom:0.65rem;">Bạn chưa tham gia lớp học nào hoặc lớp hiện tại chưa có bài tập được giao.</p>' +
+          '<a class="btn btn-primary btn-sm" href="./student-classes.html">Vào mục Lớp học để nhập mã tham gia &rarr;</a>';
+      }
+      if (lockHintEl) {
+        lockHintEl.textContent = 'Hãy tham gia lớp học bằng mã mời từ giáo viên để mở khóa khung viết bài.';
+      }
       editorEl.readOnly = true;
       draftBtn.disabled = true;
       submitBtn.disabled = true;
@@ -128,10 +137,10 @@
     function renderOutlineReference(workId) {
       let outline = null;
       try {
-        const raw = global.localStorage.getItem(ACTIVE_OUTLINE_KEY);
+        const raw = global.localStorage.getItem(ACTIVE_OUTLINE_KEY + '_' + user.id);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && parsed.workId === workId) outline = parsed;
+          if (parsed && parsed.workId === workId && parsed.createdBy === user.id) outline = parsed;
         }
       } catch (_) { }
 

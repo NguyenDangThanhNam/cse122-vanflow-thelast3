@@ -25,10 +25,17 @@
     }
   }
 
+  function getCurrentUserId() {
+    const user = global.VanFlowAuth && typeof global.VanFlowAuth.getCurrentUser === 'function'
+      ? global.VanFlowAuth.getCurrentUser()
+      : null;
+    return (user && user.id) ? user.id : 'guest';
+  }
+
   function applyReadingFontSize(excerptEl) {
     if (!excerptEl) return;
     try {
-      const raw = global.localStorage.getItem('vanflow_user_settings');
+      const raw = global.localStorage.getItem('vanflow_user_settings_' + getCurrentUserId());
       if (!raw) return;
       const settings = JSON.parse(raw);
       const map = { small: '0.95rem', medium: '1.125rem', large: '1.3rem' };
@@ -36,6 +43,50 @@
         excerptEl.style.fontSize = map[settings.fontSize];
       }
     } catch (_) { }
+  }
+
+  async function mergeInteractiveLabFromSeed(worksList) {
+    if (!Array.isArray(worksList) || !worksList.length) return worksList;
+    const needsMerge = worksList.some(function (w) { return !w.interactiveLab; });
+    if (!needsMerge) return worksList;
+
+    try {
+      let resp = await global.fetch('../db.json');
+      if (!resp.ok) resp = await global.fetch('./db.json');
+      if (!resp.ok) return worksList;
+      const seed = await resp.json();
+      if (!seed || !Array.isArray(seed.works)) return worksList;
+
+      const seedMap = {};
+      seed.works.forEach(function (sw) {
+        if (sw && sw.id && sw.interactiveLab) seedMap[sw.id] = sw.interactiveLab;
+      });
+
+      let mergedAny = false;
+      worksList.forEach(function (w) {
+        if (w && !w.interactiveLab && seedMap[w.id]) {
+          w.interactiveLab = seedMap[w.id];
+          mergedAny = true;
+        }
+      });
+
+      if (mergedAny) {
+        const storageKey = (global.VanFlowAPI && global.VanFlowAPI.STORAGE_KEY) || 'vanflow_db_v1';
+        const rawDb = global.localStorage.getItem(storageKey);
+        if (rawDb) {
+          const parsed = JSON.parse(rawDb);
+          if (parsed && Array.isArray(parsed.works)) {
+            parsed.works.forEach(function (lw) {
+              if (lw && !lw.interactiveLab && seedMap[lw.id]) {
+                lw.interactiveLab = seedMap[lw.id];
+              }
+            });
+            global.localStorage.setItem(storageKey, JSON.stringify(parsed));
+          }
+        }
+      }
+    } catch (_) { }
+    return worksList;
   }
 
   async function initWorkMapPage() {
@@ -67,7 +118,7 @@
         global.VanFlowAPI.getAll('workNodes'),
         global.VanFlowAPI.getAll('characters')
       ]);
-      works = res[0] || [];
+      works = await mergeInteractiveLabFromSeed(res[0] || []);
       allNodes = res[1] || [];
       allChars = res[2] || [];
     } catch (err) {
@@ -120,7 +171,7 @@
     function loadSavedNote(workId) {
       if (!savedNoteBox || !savedNoteText) return;
       try {
-        const note = global.localStorage.getItem('vanflow_ai_notes_' + workId);
+        const note = global.localStorage.getItem('vanflow_ai_notes_' + getCurrentUserId() + '_' + workId);
         if (note) {
           savedNoteText.textContent = note;
           savedNoteBox.hidden = false;
@@ -371,6 +422,423 @@
       }
     }
 
+    const labMount = document.getElementById('vf-lab-mount');
+    const legacyPanel = document.getElementById('vf-legacy-map-panel');
+    let labState = {
+      scenes: [],
+      activeIndex: 0,
+      activePov: 'all',
+      isSwapped: false,
+      xrayAll: false,
+      motifStartSelected: false,
+      motifConnected: false
+    };
+
+    function buildLabSkeletonHtml() {
+      return (
+        '<section id="vf-lab-root" class="vf-lab-wrapper" aria-label="Phòng thí nghiệm tương tác trực quan">' +
+        '  <div class="vf-lab-topbar">' +
+        '    <div id="vf-lab-scene-tabs" class="vf-lab-tabs" role="tablist"></div>' +
+        '    <div id="vf-lab-pov-bar" class="vf-lab-pov-group" role="group" aria-label="Đổi vai góc nhìn"></div>' +
+        '  </div>' +
+        '  <p class="vf-lab-hint">Chọn từng cảnh (hoặc bấm cụm chữ tô sáng bên trái) và thử đổi vai góc nhìn từng nhân vật.</p>' +
+        '  <div id="vf-lab-stage" class="vf-lab-stage" data-atmosphere="warm" data-swapped="false">' +
+        '    <div class="vf-lab-stage-head">' +
+        '      <span id="vf-lab-scene-title" class="vf-lab-scene-title"></span>' +
+        '      <button type="button" id="vf-lab-xray-toggle-all" class="vf-lab-btn-ghost" aria-pressed="false">Soi tất cả tâm lý</button>' +
+        '    </div>' +
+        '    <p class="vf-lab-hint">Kéo biểu tượng kính lúp đè lên thẻ nhân vật để soi thấu nội tâm (hoặc bấm \'Soi tất cả tâm lý\').</p>' +
+        '    <div id="vf-lab-char-grid" class="vf-lab-char-grid"></div>' +
+        '    <div id="vf-lab-xray-lens" class="vf-lab-xray-lens" role="button" tabindex="0" title="Kính soi tâm lý" aria-label="Kéo kính lúp soi tâm lý qua nhân vật">' +
+        '      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>' +
+        '    </div>' +
+        '  </div>' +
+        '  <div id="vf-lab-swap-panel" class="vf-lab-panel">' +
+        '    <p class="vf-lab-hint">Gạt công tắc sang phải để thử thay đổi chi tiết gốc và quan sát sự biến đổi không khí tác phẩm.</p>' +
+        '    <label class="vf-lab-switch-row" for="vf-lab-swap-input">' +
+        '      <span id="vf-lab-swap-orig-label" class="vf-lab-swap-label"></span>' +
+        '      <input type="checkbox" id="vf-lab-swap-input" role="switch" class="vf-lab-switch-input" />' +
+        '      <span id="vf-lab-swap-alt-label" class="vf-lab-swap-label"></span>' +
+        '    </label>' +
+        '    <div id="vf-lab-swap-result" class="vf-lab-result-box"></div>' +
+        '  </div>' +
+        '  <div id="vf-lab-motif-panel" class="vf-lab-panel">' +
+        '    <div class="vf-lab-motif-title">Nối 2 đầu chi tiết để thấy sự biến đổi</div>' +
+        '    <p class="vf-lab-hint">Bấm lần lượt vào 2 ô (hoặc kéo thả nối từ trái sang phải) để mở khóa quy luật biến đổi.</p>' +
+        '    <div class="vf-lab-motif-board">' +
+        '      <button type="button" id="vf-lab-motif-start" class="vf-lab-motif-node" data-node="start"></button>' +
+        '      <svg id="vf-lab-motif-svg" class="vf-lab-motif-svg" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">' +
+        '        <path id="vf-lab-motif-path" d="M 4 20 C 40 20, 80 20, 116 20" />' +
+        '      </svg>' +
+        '      <button type="button" id="vf-lab-motif-end" class="vf-lab-motif-node" data-node="end"></button>' +
+        '    </div>' +
+        '    <div id="vf-lab-motif-insight" class="vf-lab-result-box" hidden></div>' +
+        '  </div>' +
+        '</section>'
+      );
+    }
+
+    function setLabPov(povId) {
+      labState.activePov = povId || 'all';
+      const scene = labState.scenes[labState.activeIndex];
+      const stageEl = document.getElementById('vf-lab-stage');
+      const povBar = document.getElementById('vf-lab-pov-bar');
+      if (!scene || !stageEl) return;
+
+      if (povBar) {
+        povBar.querySelectorAll('[data-pov]').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-pov') === labState.activePov);
+        });
+      }
+
+      const cards = document.querySelectorAll('#vf-lab-char-grid .vf-lab-char-card');
+      if (labState.activePov === 'all') {
+        cards.forEach(function (card) {
+          card.classList.remove('is-pov-focused', 'is-pov-dimmed');
+        });
+        stageEl.dataset.atmosphere = labState.isSwapped
+          ? scene.detailSwap.alteredAtmosphere
+          : scene.detailSwap.originalAtmosphere;
+        return;
+      }
+
+      const targetChar = (scene.characters || []).find(function (c) { return c.id === labState.activePov; });
+      cards.forEach(function (card) {
+        const isTarget = card.getAttribute('data-char-id') === labState.activePov;
+        card.classList.toggle('is-pov-focused', isTarget);
+        card.classList.toggle('is-pov-dimmed', !isTarget);
+      });
+      if (!labState.isSwapped && targetChar && targetChar.povAtmosphere) {
+        stageEl.dataset.atmosphere = targetChar.povAtmosphere;
+      }
+    }
+
+    function initXrayLensDrag(stageEl, lensEl) {
+      if (!stageEl || !lensEl) return;
+      let dragging = false;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      function updateXrayHits() {
+        const lensRect = lensEl.getBoundingClientRect();
+        const cx = lensRect.left + lensRect.width / 2;
+        const cy = lensRect.top + lensRect.height / 2;
+        stageEl.querySelectorAll('.vf-lab-char-card').forEach(function (card) {
+          const r = card.getBoundingClientRect();
+          const hit = cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom;
+          card.classList.toggle('is-xray-revealed', labState.xrayAll || hit);
+        });
+      }
+
+      lensEl.onpointerdown = function (e) {
+        dragging = true;
+        lensEl.setPointerCapture(e.pointerId);
+        const stageRect = stageEl.getBoundingClientRect();
+        const lensRect = lensEl.getBoundingClientRect();
+        const currentLeft = lensRect.left - stageRect.left;
+        const currentTop = lensRect.top - stageRect.top;
+        lensEl.style.left = currentLeft + 'px';
+        lensEl.style.top = currentTop + 'px';
+        lensEl.style.bottom = 'auto';
+        lensEl.style.transform = 'none';
+        offsetX = e.clientX - lensRect.left;
+        offsetY = e.clientY - lensRect.top;
+      };
+
+      lensEl.onpointermove = function (e) {
+        if (!dragging) return;
+        const stageRect = stageEl.getBoundingClientRect();
+        const lensRect = lensEl.getBoundingClientRect();
+        const maxLeft = Math.max(0, stageRect.width - lensRect.width);
+        const maxTop = Math.max(0, stageRect.height - lensRect.height);
+        const nextLeft = Math.min(maxLeft, Math.max(0, e.clientX - stageRect.left - offsetX));
+        const nextTop = Math.min(maxTop, Math.max(0, e.clientY - stageRect.top - offsetY));
+        lensEl.style.left = nextLeft + 'px';
+        lensEl.style.top = nextTop + 'px';
+        updateXrayHits();
+      };
+
+      function stopDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        try { lensEl.releasePointerCapture(e.pointerId); } catch (_) { }
+      }
+
+      lensEl.onpointerup = stopDrag;
+      lensEl.onpointercancel = stopDrag;
+    }
+
+    function toggleDetailSwap(isChecked) {
+      const scene = labState.scenes[labState.activeIndex];
+      const stageEl = document.getElementById('vf-lab-stage');
+      const resultEl = document.getElementById('vf-lab-swap-result');
+      if (!scene || !stageEl || !resultEl) return;
+
+      labState.isSwapped = Boolean(isChecked);
+      stageEl.dataset.swapped = String(labState.isSwapped);
+      if (labState.isSwapped) {
+        stageEl.dataset.atmosphere = scene.detailSwap.alteredAtmosphere;
+        resultEl.textContent = scene.detailSwap.alteredConsequence;
+      } else {
+        stageEl.dataset.atmosphere = scene.detailSwap.originalAtmosphere;
+        resultEl.textContent = scene.detailSwap.originalConsequence;
+      }
+    }
+
+    function bindMotifConnector(motifData) {
+      const startBtn = document.getElementById('vf-lab-motif-start');
+      const endBtn = document.getElementById('vf-lab-motif-end');
+      const pathEl = document.getElementById('vf-lab-motif-path');
+      const insightEl = document.getElementById('vf-lab-motif-insight');
+      if (!startBtn || !endBtn || !pathEl || !insightEl || !motifData) return;
+
+      function completeConnection() {
+        labState.motifConnected = true;
+        labState.motifStartSelected = false;
+        startBtn.classList.remove('is-selected');
+        endBtn.classList.remove('is-selected');
+        startBtn.classList.add('is-connected');
+        endBtn.classList.add('is-connected');
+        pathEl.classList.add('is-connected');
+        insightEl.hidden = false;
+        insightEl.textContent = motifData.transformationInsight || '';
+      }
+
+      let selectedSide = null;
+      function handleNodeClick(side) {
+        if (labState.motifConnected) return;
+        if (!selectedSide) {
+          selectedSide = side;
+          labState.motifStartSelected = true;
+          startBtn.classList.toggle('is-selected', side === 'start');
+          endBtn.classList.toggle('is-selected', side === 'end');
+        } else if (selectedSide !== side) {
+          selectedSide = null;
+          completeConnection();
+        } else {
+          selectedSide = null;
+          labState.motifStartSelected = false;
+          startBtn.classList.remove('is-selected');
+          endBtn.classList.remove('is-selected');
+        }
+      }
+
+      startBtn.onclick = function () { handleNodeClick('start'); };
+      endBtn.onclick = function () { handleNodeClick('end'); };
+
+      let dragFrom = null;
+      function onNodePointerDown(side, e) {
+        if (labState.motifConnected) return;
+        dragFrom = side;
+        try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) { }
+      }
+      function onNodePointerUp(side, e) {
+        if (!dragFrom || labState.motifConnected) { dragFrom = null; return; }
+        const targetEl = document.elementFromPoint(e.clientX, e.clientY);
+        const otherBtn = dragFrom === 'start' ? endBtn : startBtn;
+        if (targetEl && (targetEl === otherBtn || otherBtn.contains(targetEl))) {
+          completeConnection();
+        }
+        dragFrom = null;
+      }
+
+      startBtn.onpointerdown = function (e) { onNodePointerDown('start', e); };
+      endBtn.onpointerdown = function (e) { onNodePointerDown('end', e); };
+      startBtn.onpointerup = function (e) { onNodePointerUp('start', e); };
+      endBtn.onpointerup = function (e) { onNodePointerUp('end', e); };
+    }
+
+    function renderLabScene(index) {
+      const scenes = labState.scenes || [];
+      const scene = scenes[index];
+      if (!scene) return;
+
+      labState.activeIndex = index;
+      labState.activePov = 'all';
+      labState.isSwapped = false;
+      labState.xrayAll = false;
+      labState.motifStartSelected = false;
+      labState.motifConnected = false;
+
+      const tabsEl = document.getElementById('vf-lab-scene-tabs');
+      const povBarEl = document.getElementById('vf-lab-pov-bar');
+      const stageEl = document.getElementById('vf-lab-stage');
+      const titleElLab = document.getElementById('vf-lab-scene-title');
+      const xrayAllBtn = document.getElementById('vf-lab-xray-toggle-all');
+      const charGridEl = document.getElementById('vf-lab-char-grid');
+      const lensEl = document.getElementById('vf-lab-xray-lens');
+      const swapOrigEl = document.getElementById('vf-lab-swap-orig-label');
+      const swapAltEl = document.getElementById('vf-lab-swap-alt-label');
+      const swapInputEl = document.getElementById('vf-lab-swap-input');
+      const swapResultEl = document.getElementById('vf-lab-swap-result');
+      const motifStartEl = document.getElementById('vf-lab-motif-start');
+      const motifEndEl = document.getElementById('vf-lab-motif-end');
+      const motifPathEl = document.getElementById('vf-lab-motif-path');
+      const motifInsightEl = document.getElementById('vf-lab-motif-insight');
+
+      if (tabsEl) {
+        tabsEl.innerHTML = scenes.map(function (sc, idx) {
+          const isAct = idx === index;
+          return '<button type="button" class="vf-lab-tab-btn' + (isAct ? ' is-active' : '') + '" role="tab" aria-selected="' + isAct + '" data-scene-idx="' + idx + '">' + escapeHtml(sc.title) + '</button>';
+        }).join('');
+        tabsEl.querySelectorAll('[data-scene-idx]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            renderLabScene(Number(btn.getAttribute('data-scene-idx')));
+          });
+        });
+      }
+
+      if (povBarEl) {
+        povBarEl.innerHTML =
+          '<button type="button" class="vf-lab-pov-btn is-active" data-pov="all">Toàn cảnh</button>' +
+          (scene.characters || []).map(function (c) {
+            return '<button type="button" class="vf-lab-pov-btn" data-pov="' + escapeHtml(c.id) + '">' + escapeHtml(c.name) + '</button>';
+          }).join('');
+        povBarEl.querySelectorAll('[data-pov]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setLabPov(btn.getAttribute('data-pov'));
+          });
+        });
+      }
+
+      if (stageEl) {
+        stageEl.dataset.atmosphere = (scene.detailSwap && scene.detailSwap.originalAtmosphere) || 'warm';
+        stageEl.dataset.swapped = 'false';
+      }
+      if (titleElLab) titleElLab.textContent = scene.title;
+      if (xrayAllBtn) {
+        xrayAllBtn.setAttribute('aria-pressed', 'false');
+        xrayAllBtn.textContent = 'Soi tất cả tâm lý';
+        xrayAllBtn.onclick = function () {
+          labState.xrayAll = !labState.xrayAll;
+          xrayAllBtn.setAttribute('aria-pressed', String(labState.xrayAll));
+          xrayAllBtn.textContent = labState.xrayAll ? 'Ẩn soi tâm lý' : 'Soi tất cả tâm lý';
+          document.querySelectorAll('#vf-lab-char-grid .vf-lab-char-card').forEach(function (card) {
+            card.classList.toggle('is-xray-revealed', labState.xrayAll);
+          });
+        };
+      }
+
+      if (charGridEl) {
+        charGridEl.innerHTML = (scene.characters || []).map(function (c) {
+          const metric = Math.max(0, Math.min(100, Number(c.emotionMetric) || 0));
+          return (
+            '<article class="vf-lab-char-card" data-char-id="' + escapeHtml(c.id) + '">' +
+            '  <div class="vf-lab-char-header">' +
+            '    <span class="vf-lab-char-name">' + escapeHtml(c.name) + '</span>' +
+            '    <span class="vf-lab-role-tag">' + escapeHtml(c.roleTag) + '</span>' +
+            '  </div>' +
+            '  <div class="vf-lab-surface-box">' + escapeHtml(c.surfaceText) + '</div>' +
+            '  <div class="vf-lab-inner-box">' +
+            '    <div>' + escapeHtml(c.innerText) + '</div>' +
+            '    <div class="vf-lab-meter-track"><div class="vf-lab-meter-fill" style="width:' + metric + '%"></div></div>' +
+            '  </div>' +
+            '  <div class="vf-lab-pov-bubble">' + escapeHtml(c.povMonologue) + '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      if (lensEl) {
+        lensEl.style.left = '';
+        lensEl.style.top = '';
+        lensEl.style.bottom = '';
+        lensEl.style.transform = '';
+        initXrayLensDrag(stageEl, lensEl);
+      }
+
+      if (scene.detailSwap) {
+        if (swapOrigEl) swapOrigEl.textContent = scene.detailSwap.originalLabel;
+        if (swapAltEl) swapAltEl.textContent = scene.detailSwap.alteredLabel;
+        if (swapInputEl) {
+          swapInputEl.checked = false;
+          swapInputEl.onchange = function () {
+            toggleDetailSwap(swapInputEl.checked);
+          };
+        }
+        if (swapResultEl) swapResultEl.textContent = scene.detailSwap.originalConsequence;
+      }
+
+      if (scene.motifLink) {
+        if (motifStartEl) {
+          motifStartEl.classList.remove('is-selected', 'is-connected');
+          motifStartEl.innerHTML = '<strong>' + escapeHtml(scene.motifLink.startPoint.label) + '</strong><span>' + escapeHtml(scene.motifLink.startPoint.detail) + '</span>';
+        }
+        if (motifEndEl) {
+          motifEndEl.classList.remove('is-selected', 'is-connected');
+          motifEndEl.innerHTML = '<strong>' + escapeHtml(scene.motifLink.endPoint.label) + '</strong><span>' + escapeHtml(scene.motifLink.endPoint.detail) + '</span>';
+        }
+        if (motifPathEl) motifPathEl.classList.remove('is-connected');
+        if (motifInsightEl) {
+          motifInsightEl.hidden = true;
+          motifInsightEl.textContent = '';
+        }
+        bindMotifConnector(scene.motifLink);
+      }
+
+      excerptEl.querySelectorAll('.vf-lab-anchor').forEach(function (mk) {
+        mk.classList.toggle('is-active', mk.getAttribute('data-scene-id') === scene.id);
+      });
+    }
+
+    function injectLeftColumnAnchors(readingContainer, scenes) {
+      if (!readingContainer || !Array.isArray(scenes)) return;
+      scenes.forEach(function (scene, idx) {
+        const phrase = scene && scene.excerptAnchorText;
+        if (!phrase) return;
+        const walker = document.createTreeWalker(readingContainer, NodeFilter.SHOW_TEXT, null);
+        let textNode = walker.nextNode();
+        while (textNode) {
+          const parentEl = textNode.parentElement;
+          if (!parentEl || !parentEl.closest('.vf-lab-anchor')) {
+            const pos = textNode.nodeValue.indexOf(phrase);
+            if (pos !== -1) {
+              const before = textNode.nodeValue.slice(0, pos);
+              const match = textNode.nodeValue.slice(pos, pos + phrase.length);
+              const after = textNode.nodeValue.slice(pos + phrase.length);
+              const mark = document.createElement('mark');
+              mark.className = 'vf-lab-anchor';
+              mark.setAttribute('data-scene-id', scene.id);
+              mark.setAttribute('tabindex', '0');
+              mark.setAttribute('role', 'button');
+              mark.textContent = match;
+
+              const activate = function () {
+                renderLabScene(idx);
+                readingContainer.querySelectorAll('.vf-lab-anchor').forEach(function (m) {
+                  m.classList.toggle('is-active', m === mark);
+                });
+                const mapBtn = document.querySelector('[data-mobile-tab="map"]');
+                if (global.innerWidth <= 768 && mapBtn) {
+                  mapBtn.click();
+                }
+                const labRoot = document.getElementById('vf-lab-root');
+                if (labRoot && global.innerWidth <= 960) {
+                  labRoot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              };
+
+              mark.addEventListener('click', activate);
+              mark.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  activate();
+                }
+              });
+
+              const frag = document.createDocumentFragment();
+              if (before) frag.appendChild(document.createTextNode(before));
+              frag.appendChild(mark);
+              if (after) frag.appendChild(document.createTextNode(after));
+              parentEl.replaceChild(frag, textNode);
+              break;
+            }
+          }
+          textNode = walker.nextNode();
+        }
+      });
+    }
+
     function renderWork(workId) {
       activeWorkId = workId;
       selectedNodeId = null;
@@ -385,6 +853,34 @@
       if (goOutlineLink) goOutlineLink.href = './student-outline.html?workId=' + encodeURIComponent(work.id);
 
       loadSavedNote(work.id);
+
+      const hasLab = Boolean(work.interactiveLab && Array.isArray(work.interactiveLab.scenes) && work.interactiveLab.scenes.length > 0 && labMount);
+      if (hasLab) {
+        excerptEl.querySelectorAll('.literary-anchor').forEach(function (span) {
+          const parent = span.parentNode;
+          if (!parent) return;
+          while (span.firstChild) {
+            parent.insertBefore(span.firstChild, span);
+          }
+          parent.removeChild(span);
+        });
+        excerptEl.normalize();
+
+        if (legacyPanel) legacyPanel.hidden = true;
+        labMount.hidden = false;
+        labMount.innerHTML = buildLabSkeletonHtml();
+        labState.scenes = work.interactiveLab.scenes;
+        injectLeftColumnAnchors(excerptEl, labState.scenes);
+        renderLabScene(0);
+        return;
+      }
+
+      if (legacyPanel) legacyPanel.hidden = false;
+      if (labMount) {
+        labMount.hidden = true;
+        labMount.innerHTML = '';
+      }
+
       renderSvgMap(work.id);
 
       excerptEl.querySelectorAll('.literary-anchor').forEach(function (span) {
@@ -597,7 +1093,7 @@
             document.getElementById('vf-ai3-close').addEventListener('click', closeAiModal);
             document.getElementById('vf-ai3-accept').addEventListener('click', function () {
               try {
-                global.localStorage.setItem('vanflow_ai_notes_' + work.id, summaryText);
+                global.localStorage.setItem('vanflow_ai_notes_' + getCurrentUserId() + '_' + work.id, summaryText);
               } catch (_) { }
               loadSavedNote(work.id);
               closeAiModal();

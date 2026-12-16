@@ -4,33 +4,36 @@
    ========================================================================== */
 
 :root {
-  /* Color Palette — Light Editorial Paper */
-  --bg-page: #FAF8F5;
+  /* Color Palette — Light Editorial Porcelain (Crisp & Clean) */
+  --bg-page: #F4F3EF;
+  --bg-sidebar: #ECEAE4;
+  --bg-topbar: #ECEAE4;
   --bg-surface: #FFFFFF;
-  --bg-surface-alt: #F3EFE8;
-  --bg-surface-hover: #EFE9DF;
-  --bg-inset: #EAE3D8;
-  --bg-surface-glass: rgba(255, 255, 255, 0.85);
-  --bg-header-glass: rgba(250, 248, 245, 0.86);
+  --bg-surface-alt: #F7F6F2;
+  --bg-surface-hover: #F4F3EF;
+  --bg-inset: #E6E4DD;
+  --bg-surface-glass: rgba(255, 255, 255, 0.92);
+  --bg-header-glass: rgba(236, 234, 228, 0.94);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 6px 16px rgba(24, 24, 27, 0.04);
 
   /* Text Hierarchy */
-  --text-primary: #1E293B;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
   --text-inverse: #FFFFFF;
 
   /* Brand & Literary Accents */
-  --accent-primary: #C2410C;         /* Đỏ son / gạch */
+  --accent-primary: #C84B11;         /* Cam đất */
   --accent-primary-hover: #9A3412;
-  --accent-primary-soft: rgba(194, 65, 12, 0.10);
+  --accent-primary-soft: rgba(200, 75, 17, 0.12);
 
   --accent-secondary: #0F766E;       /* Xanh ngọc trầm */
   --accent-secondary-hover: #115E59;
-  --accent-secondary-soft: rgba(15, 118, 110, 0.10);
+  --accent-secondary-soft: rgba(15, 118, 110, 0.12);
 
   /* Borders & Dividers */
-  --border-subtle: #E6DFD3;
-  --border-strong: #CFC4B2;
+  --border-subtle: rgba(24, 24, 27, 0.08);
+  --border-strong: #D4D2CC;
   --border-focus: #C2410C;
 
   /* Semantic Status Colors */
@@ -115,15 +118,18 @@
 
 /* Dark Sepia Mode */
 [data-theme="dark"] {
-  --bg-page: #14110F;
-  --bg-surface: #1E1916;
-  --bg-surface-alt: #28221E;
-  --bg-surface-hover: #28221E;
+  --bg-page: #11100E;
+  --bg-sidebar: #0D0C0A;
+  --bg-topbar: #0D0C0A;
+  --bg-surface: #211E1A;
+  --bg-surface-alt: #2A2621;
+  --bg-surface-hover: #2A2621;
   --bg-inset: #100D0B;
-  --bg-surface-glass: rgba(30, 25, 22, 0.86);
-  --bg-header-glass: rgba(20, 17, 15, 0.86);
+  --bg-surface-glass: rgba(33, 30, 26, 0.90);
+  --bg-header-glass: rgba(13, 12, 10, 0.92);
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.45);
 
-  --text-primary: #F4EFE6;
+  --text-primary: #F3EFEA;
   --text-secondary: #B8AFA6;
   --text-muted: #8C8278;
   --text-inverse: #14110F;
@@ -132,11 +138,11 @@
   --accent-primary-hover: #FB923C;
   --accent-primary-soft: rgba(234, 88, 12, 0.18);
 
-  --accent-secondary: #14B8A6;
-  --accent-secondary-hover: #2DD4BF;
-  --accent-secondary-soft: rgba(20, 184, 166, 0.16);
+  --accent-secondary: #2DD4BF;
+  --accent-secondary-hover: #5EEAD4;
+  --accent-secondary-soft: rgba(45, 212, 191, 0.16);
 
-  --border-subtle: #3A312B;
+  --border-subtle: #342F29;
   --border-strong: #4F433B;
   --border-focus: #EA580C;
 

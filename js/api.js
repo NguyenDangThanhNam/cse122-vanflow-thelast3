@@ -348,6 +348,18 @@
                       ],
     "systemUpdates":  [
                           {
+                              "id":  "upd-220",
+                              "version":  "v2.2.0",
+                              "releaseDate":  "2026-12-16",
+                              "title":  "Ra mắt Phòng thí nghiệm Tâm lý tương tác \u0026 Siết chặt phân quyền lớp học",
+                              "highlights":  [
+                                                 "Phòng thí nghiệm văn học tương tác (Kính lúp soi nội tâm, công tắc giả định biến đổi chi tiết và nối mạch motif) cho 14 tác phẩm trọng tâm.",
+                                                 "Bổ sung tác phẩm Chí Phèo (Nam Cao) với đầy đủ 5 cảnh phân tích diễn biến tâm lý.",
+                                                 "Cô lập dữ liệu chặt chẽ theo từng tài khoản và mã lớp mời; chặn truy cập chéo trang giáo viên."
+                                             ],
+                              "isLatest":  true
+                          },
+                          {
                               "id":  "upd-210",
                               "version":  "v2.1.0",
                               "releaseDate":  "2026-12-05",
@@ -359,15 +371,15 @@
                                                  "Đa dạng hóa bài tập (Viết luận, Lập dàn ý, Trắc nghiệm, Điền khuyết, Nối nhân vật) kèm bộ đếm thời gian.",
                                                  "Nâng cấp Hồ sơ cá nhân: đổi ảnh đại diện, tự động tạo avatar 2 chữ cái cuối, theo dõi trạng thái Online/Offline."
                                              ],
-                              "isLatest":  true
+                              "isLatest":  false
                           },
                           {
                               "id":  "upd-200",
                               "version":  "v2.0.0",
                               "releaseDate":  "2026-11-20",
-                              "title":  "Tích hợp Sơ đồ nhân vật SVG tương tác \u0026 Ngân hàng 13 tác phẩm THPT",
+                              "title":  "Tích hợp Sơ đồ nhân vật SVG tương tác \u0026 Ngân hàng 14 tác phẩm THPT",
                               "highlights":  [
-                                                 "Bổ sung 13 tác phẩm trọng tâm thuộc 6 thể loại Ngữ văn THPT.",
+                                                 "Bổ sung 14 tác phẩm trọng tâm thuộc 6 thể loại Ngữ văn THPT.",
                                                  "Tích hợp neo chú thích nghệ thuật trực tiếp trong văn bản tác phẩm."
                                              ],
                               "isLatest":  false

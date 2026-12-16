@@ -91,43 +91,44 @@
 
         if (!statsGrid || !pendingBody || !progressBody || !teacher) return;
 
-        const teacherClasses = parseClasses(teacher.class);
-        if (subtitleEl) {
-            subtitleEl.textContent = 'Phụ trách lớp: ' + (teacherClasses.length ? teacherClasses.join(', ') : 'Tất cả lớp') + ' • Theo dõi bài nộp và chấm điểm.';
-        }
-
         let users = [];
         let works = [];
         let tasks = [];
         let subs = [];
+        let myClasses = [];
+        let students = [];
 
         try {
             const res = await Promise.all([
                 global.VanFlowAPI.getAll('users'),
                 global.VanFlowAPI.getAll('works'),
                 global.VanFlowAPI.getAll('writingTasks'),
-                global.VanFlowAPI.getAll('essaySubmissions')
+                global.VanFlowAPI.getAll('essaySubmissions'),
+                global.VanFlowAuth.getTeacherClasses(teacher.id),
+                global.VanFlowAuth.getStudentsForTeacher(teacher.id)
             ]);
             users = res[0] || [];
             works = res[1] || [];
             tasks = res[2] || [];
             subs = res[3] || [];
+            myClasses = res[4] || [];
+            students = (res[5] || []).filter(function (u) { return u.status !== 'disabled'; });
         } catch (err) {
             pendingBody.innerHTML = '<tr><td colspan="4">' + escapeHtml(err.message) + '</td></tr>';
             return;
         }
 
-        const students = users.filter(function (u) {
-            if (u.role !== 'student' || u.status === 'disabled') return false;
-            if (teacherClasses.length === 0) return true;
-            return teacherClasses.indexOf(String(u.class || '').trim()) !== -1;
-        });
+        if (subtitleEl) {
+            const classNames = myClasses.map(function (c) { return c.name || c.code; }).filter(Boolean);
+            subtitleEl.textContent = 'Phụ trách lớp: ' + (classNames.length ? classNames.join(', ') : 'Chưa có lớp') + ' • Theo dõi bài nộp và chấm điểm.';
+        }
 
+        const myClassCodes = myClasses.map(function (c) { return String(c.code || '').trim().toUpperCase(); }).filter(Boolean);
         const myTasks = tasks.filter(function (t) {
             if (t.teacherId === teacher.id) return true;
-            if (teacherClasses.length === 0) return true;
-            const tClasses = parseClasses(t.classTarget);
-            return tClasses.some(function (c) { return teacherClasses.indexOf(c) !== -1; });
+            if (!myClassCodes.length || !t.classCode) return false;
+            const tCodes = String(t.classCode).split(',').map(function (s) { return s.trim().toUpperCase(); }).filter(Boolean);
+            return tCodes.some(function (tc) { return myClassCodes.indexOf(tc) !== -1; });
         });
 
         const myTaskIds = {};

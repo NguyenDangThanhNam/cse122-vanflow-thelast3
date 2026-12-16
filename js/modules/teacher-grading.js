@@ -216,17 +216,28 @@
         let tasks = [];
         let users = [];
         let submissions = [];
+        let myClasses = [];
 
         try {
             const res = await Promise.all([
                 global.VanFlowAPI.getAll('writingTasks'),
                 global.VanFlowAPI.getAll('users'),
-                global.VanFlowAPI.getAll('essaySubmissions')
+                global.VanFlowAPI.getAll('essaySubmissions'),
+                global.VanFlowAuth.getTeacherClasses(teacher.id)
             ]);
-            tasks = res[0] || [];
+            myClasses = res[3] || [];
+            const myClassCodes = myClasses.map(function (c) { return String(c.code || '').trim().toUpperCase(); }).filter(Boolean);
+            tasks = (res[0] || []).filter(function (t) {
+                if (t.teacherId === teacher.id) return true;
+                if (!myClassCodes.length || !t.classCode) return false;
+                const tCodes = String(t.classCode).split(',').map(function (s) { return s.trim().toUpperCase(); }).filter(Boolean);
+                return tCodes.some(function (tc) { return myClassCodes.indexOf(tc) !== -1; });
+            });
+            const myTaskIdSet = {};
+            tasks.forEach(function (t) { myTaskIdSet[t.id] = true; });
             users = res[1] || [];
             submissions = (res[2] || []).filter(function (s) {
-                return s.status === 'submitted' || s.status === 'late' || s.status === 'graded';
+                return myTaskIdSet[s.taskId] && (s.status === 'submitted' || s.status === 'late' || s.status === 'graded');
             });
         } catch (err) {
             subListBox.innerHTML = '<p class="form-error">' + escapeHtml(err.message) + '</p>';

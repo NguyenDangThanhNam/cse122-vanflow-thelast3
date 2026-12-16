@@ -18,7 +18,7 @@
 - `js/main.js` — App Shell (`VanFlowUI`), render header/sidebar/footer, theme, toast, thông báo, changelog, AI Drawer.
 - `js/modules/visitor-auth.js` — Logic cho `visitor-preview`, `login`, `register`, `forgot-password`, `403`, `404`.
 - `js/modules/student-basic.js` — Logic `student-dashboard`, `student-quiz`, `profile`, `settings`, `notifications`.
-- `js/modules/work-map.js` — Logic `student-work-view`: đọc tác phẩm, sơ đồ tư duy SVG tương tác, zoom/step, AI tóm tắt.
+- `js/modules/work-map.js` — Logic `student-work-view`: đọc tác phẩm, Phòng Thí Nghiệm Tương Tác Trực Quan (`#vf-lab-root`) + fallback sơ đồ SVG cũ, AI tóm tắt.
 - `js/modules/outline-builder.js` — Logic `student-outline`: lập dàn ý 3 phần, đồng bộ cây dàn ý, kiểm tra mạch lạc, AI1.
 - `js/modules/essay-editor.js` — Logic `student-writing`: trình soạn thảo bài văn, đếm từ/đoạn, lưu nháp/nộp bài, tham chiếu dàn ý.
 - `js/modules/teacher-manage.js` — Logic `teacher-dashboard`, `teacher-work-manage` (CRUD tác phẩm & node SVG), `teacher-outline-build`, `teacher-assignment`.
@@ -89,7 +89,7 @@
 - **Đăng nhập (`visitor-auth.js`)**: `initLoginPage()` → `VanFlowAuth.login()` / `VanFlowAuth.quickLogin()` → `VanFlowAPI.getAll('users')` → `setCurrentUser()`.
 - **Quản lý lớp (`auth.js` + inline)**: `joinClassByCode()` / `leaveClassByCode()` / `getTeacherClasses()` / `getStudentsForTeacher()` → gọi `VanFlowAPI.getAll('classes'|'users')` & `VanFlowAPI.update('users', ...)`.
 - **Học & Viết (`work-map.js` → `outline-builder.js` → `essay-editor.js`)**:
-  - `initWorkMapPage()` → `VanFlowAPI.getAll('works'|'workNodes'|'characters')` → `renderWork()` → `renderSvgMap()` → `stepNode()`.
+  - `initWorkMapPage()` → `VanFlowAPI.getAll('works'|'workNodes'|'characters')` → `mergeInteractiveLabFromSeed()` → `renderWork()` → nếu có `interactiveLab` chạy `injectLeftColumnAnchors()` + `renderLabScene()` (`setLabPov`, `initXrayLensDrag`, `toggleDetailSwap`, `bindMotifConnector`), ngược lại fallback `renderSvgMap()` → `stepNode()`.
   - `initOutlineBuilder()` → `persistOutline()` lưu vào `localStorage['vanflow_active_outline']` + `VanFlowAPI` → `student-writing.html` (`initEssayEditor()`) đọc lại `vanflow_active_outline` → `saveSubmission()` gọi `VanFlowAPI.create/update('essaySubmissions', ...)`.
 - **Giáo viên (`teacher-manage.js` & `teacher-grading.js`)**:
   - `initTeacherWorkManage()` → `renderWorksTable()` / `renderSvgBuilder()` → `VanFlowAPI.create/update/remove('works'|'workNodes', ...)`.
@@ -108,7 +108,7 @@
 - `learningProgress` (4): `{ id, studentId, workId, completedStages, percent, timeSpentMinutes, lastStudiedAt }`
 - `quizzes` (6): `{ id, workId, type, difficulty, question, options, answerIndex, explanation }`
 - `genres` (6): `{ id, name, description, status }`
-- `works` (13): `{ id, genreId, title, author, period, summary, content, theme, status, createdAt }`
+- `works` (14): `{ id, genreId, title, author, period, summary, content, theme, status, createdAt, interactiveLab? }`
 - `characters` (8): `{ id, workId, name, roleType, traits, description }`
 - `workNodes` (52): `{ id, workId, type, label, detail, quoteRef, x, y, connections, stage, stepOrder, mode }`
 - `outlines` (6): `{ id, workId, createdBy, title, promptTopic, sections }`
@@ -149,7 +149,7 @@
 ### Luồng Student (Đã hoàn thiện UI + logic client/mock DB)
 - **Dashboard & Tiến độ**: Xem KPI, bài tập theo lớp, biểu đồ điểm (`student-dashboard.html`), thống kê chi tiết điểm viết/quiz & bảng rubric (`student-progress.html`).
 - **Lớp học & Thi bấm giờ**: Tham gia lớp bằng mã mời (`student-classes.html`), mở khóa đề bằng `examCode`, làm bài thi đếm ngược có lưu nháp & tự khóa khi hết giờ (`student-exam.html`).
-- **Đọc tác phẩm & Sơ đồ SVG**: Đọc văn bản, lọc/tìm kiếm node, zoom/pan/step sơ đồ tư duy SVG, lưu ghi chú tóm tắt AI (`student-work-view.html`).
+- **Đọc tác phẩm & Phòng thí nghiệm tương tác**: Đọc văn bản có neo tương tác, thao tác Phòng Thí Nghiệm Tương Tác Trực Quan (đổi góc nhìn POV, kéo kính soi tâm lý, công tắc thử đổi chi tiết, nối dây hô ứng) hoặc fallback sơ đồ SVG cũ, lưu ghi chú tóm tắt AI (`student-work-view.html`).
 - **Lập dàn ý & Viết bài**: Lập dàn ý 3 phần, nạp dàn ý mẫu GV, đo độ mạch lạc, AI1 hỗ trợ (`student-outline.html`); soạn thảo bài văn, đếm từ/đoạn, lưu nháp/nộp bài (`student-writing.html`).
 - **Trắc nghiệm**: Làm quiz theo tác phẩm và xem phân tích kỹ năng (`student-quiz.html`).
 

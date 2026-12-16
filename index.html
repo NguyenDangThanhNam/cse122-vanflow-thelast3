@@ -67,7 +67,7 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">Phiên bản nền tảng</div>
-          <div class="stat-value" id="home-kpi-ver" style="font-size:1.45rem;">v2.1.0</div>
+          <div class="stat-value" id="home-kpi-ver" style="font-size:1.45rem;">v2.2.0</div>
           <div class="stat-meta"><a href="#" id="home-open-changelog">Xem nhật ký cập nhật &rarr;</a></div>
         </div>
       </section>
@@ -284,13 +284,17 @@
         let submissions = [];
         let outlines = [];
         let updates = [];
+        let teacherClasses = [];
 
         if (api && api.getAll) {
           try {
             tasks = await api.getAll('writingTasks');
-            submissions = await api.getAll('submissions');
+            submissions = await api.getAll('essaySubmissions');
             outlines = await api.getAll('outlines');
             updates = await api.getAll('systemUpdates');
+            if (user.role === 'teacher' && auth && typeof auth.getTeacherClasses === 'function') {
+              teacherClasses = await auth.getTeacherClasses(user.id);
+            }
           } catch (_) {}
         }
 
@@ -299,14 +303,23 @@
         }
         document.getElementById('home-open-changelog').onclick = function (e) {
           e.preventDefault();
-          if (ui && ui.openChangelogModal) ui.openChangelogModal(updates, (updates[0] && updates[0].version) || 'v2.1.0');
+          if (ui && ui.openChangelogModal) ui.openChangelogModal(updates, (updates[0] && updates[0].version) || 'v2.2.0');
         };
 
         if (user.role === 'student') {
-          const mySubs = submissions.filter(function (s) { return s.studentId === user.id && s.status !== 'draft'; });
-          const myOutlines = outlines.filter(function (o) { return o.studentId === user.id; });
-          const openTasks = tasks.filter(function (t) { return t.status === 'open'; });
-          const pct = openTasks.length > 0 ? Math.min(100, Math.round((mySubs.length / openTasks.length) * 100)) : 100;
+          const myTasks = tasks.filter(function (t) {
+            return auth && typeof auth.taskMatchesUserClasses === 'function'
+              ? auth.taskMatchesUserClasses(t, user)
+              : false;
+          });
+          const myTaskIds = {};
+          myTasks.forEach(function (t) { myTaskIds[t.id] = true; });
+          const mySubs = submissions.filter(function (s) {
+            return s.studentId === user.id && s.status !== 'draft' && myTaskIds[s.taskId];
+          });
+          const myOutlines = outlines.filter(function (o) { return o.createdBy === user.id; });
+          const openTasks = myTasks.filter(function (t) { return t.status === 'open'; });
+          const pct = openTasks.length > 0 ? Math.min(100, Math.round((mySubs.length / openTasks.length) * 100)) : 0;
 
           document.getElementById('home-kpi-2-val').textContent = openTasks.length;
           document.getElementById('home-kpi-3-val').textContent = mySubs.length + myOutlines.length;
@@ -315,15 +328,26 @@
           document.getElementById('home-progress-caption').textContent = 'Hoàn thành ' + mySubs.length + '/' + openTasks.length + ' bài viết được giao';
           document.getElementById('home-progress-sub').textContent = 'Đã lưu ' + myOutlines.length + ' dàn ý cá nhân trên hệ thống.';
         } else if (user.role === 'teacher') {
-          const submittedOnly = submissions.filter(function (s) { return s.status !== 'draft'; });
+          const myClassCodes = teacherClasses.map(function (c) { return String(c.code || '').trim().toUpperCase(); }).filter(Boolean);
+          const myTasks = tasks.filter(function (t) {
+            if (t.teacherId === user.id) return true;
+            if (!myClassCodes.length || !t.classCode) return false;
+            const tCodes = String(t.classCode).split(',').map(function (s) { return s.trim().toUpperCase(); }).filter(Boolean);
+            return tCodes.some(function (tc) { return myClassCodes.indexOf(tc) !== -1; });
+          });
+          const myTaskIds = {};
+          myTasks.forEach(function (t) { myTaskIds[t.id] = true; });
+          const submittedOnly = submissions.filter(function (s) {
+            return s.status !== 'draft' && myTaskIds[s.taskId];
+          });
           const graded = submittedOnly.filter(function (s) { return s.status === 'graded'; }).length;
-          const pct = submittedOnly.length > 0 ? Math.round((graded / submittedOnly.length) * 100) : 100;
+          const pct = submittedOnly.length > 0 ? Math.round((graded / submittedOnly.length) * 100) : 0;
 
-          document.getElementById('home-kpi-2-val').textContent = tasks.length;
+          document.getElementById('home-kpi-2-val').textContent = myTasks.length;
           document.getElementById('home-kpi-3-val').textContent = graded + '/' + submittedOnly.length;
           document.getElementById('home-progress-pct').textContent = pct + '%';
           document.getElementById('home-progress-bar').style.width = pct + '%';
-          document.getElementById('home-progress-caption').textContent = 'Tiến độ chấm bài toàn khối: ' + graded + '/' + submittedOnly.length;
+          document.getElementById('home-progress-caption').textContent = 'Tiến độ chấm bài lớp phụ trách: ' + graded + '/' + submittedOnly.length;
           document.getElementById('home-progress-sub').textContent = (submittedOnly.length - graded) + ' bài đang chờ giáo viên phản hồi.';
         } else {
           document.getElementById('home-kpi-2-val').textContent = tasks.length;

@@ -37,9 +37,16 @@
     return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
   }
 
+  function getSettingsKey() {
+    const user = global.VanFlowAuth && typeof global.VanFlowAuth.getCurrentUser === 'function'
+      ? global.VanFlowAuth.getCurrentUser()
+      : null;
+    return SETTINGS_KEY + '_' + (user && user.id ? user.id : 'guest');
+  }
+
   function loadSettings() {
     try {
-      const raw = global.localStorage.getItem(SETTINGS_KEY);
+      const raw = global.localStorage.getItem(getSettingsKey());
       if (raw) return JSON.parse(raw);
     } catch (_) { }
     return { fontSize: 'medium', deadlineReminder: true };
@@ -47,7 +54,7 @@
 
   function saveSettings(next) {
     try {
-      global.localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
+      global.localStorage.setItem(getSettingsKey(), JSON.stringify(next));
     } catch (_) { }
   }
 
@@ -90,6 +97,10 @@
     nameInput.value = fullUser.name || '';
     emailInput.value = fullUser.email || '';
     classInput.value = fullUser.class || '';
+    if (classInput) {
+      classInput.readOnly = true;
+      classInput.title = 'Vào mục Lớp học để tham gia hoặc rời lớp bằng mã mời.';
+    }
     if (roleBadge) {
       roleBadge.textContent = global.VanFlowAuth.getRoleLabel(fullUser.role);
       roleBadge.className = 'badge badge-' + fullUser.role;
@@ -149,8 +160,7 @@
       }
 
       const patch = {
-        name: nameInput.value.trim(),
-        class: classInput.value.trim()
+        name: nameInput.value.trim()
       };
       if (newPassInput.value) {
         patch.password = newPassInput.value;
@@ -218,18 +228,18 @@
   /* ------------------------------------------------------------------------
      3. Notifications Page (pages/notifications.html)
      ------------------------------------------------------------------------ */
-  function getReadIds() {
+  function getReadIds(userId) {
     try {
-      const raw = global.localStorage.getItem(READ_NOTIF_KEY);
+      const raw = global.localStorage.getItem(READ_NOTIF_KEY + '_' + (userId || 'guest'));
       return raw ? JSON.parse(raw) : [];
     } catch (_) {
       return [];
     }
   }
 
-  function saveReadIds(ids) {
+  function saveReadIds(userId, ids) {
     try {
-      global.localStorage.setItem(READ_NOTIF_KEY, JSON.stringify(ids));
+      global.localStorage.setItem(READ_NOTIF_KEY + '_' + (userId || 'guest'), JSON.stringify(ids));
     } catch (_) { }
   }
 
@@ -286,8 +296,12 @@
         }
       });
     } else if (user.role === 'teacher') {
+      const myTaskIds = {};
+      tasks.forEach(function (t) {
+        if (t.teacherId === user.id) myTaskIds[t.id] = true;
+      });
       subs.forEach(function (s) {
-        if (s.status === 'submitted') {
+        if (s.status === 'submitted' && myTaskIds[s.taskId]) {
           notifications.push({
             id: 'notif-submit-' + s.id,
             kind: 'Bài nộp mới',
@@ -312,7 +326,7 @@
     let filterMode = 'all';
 
     function render() {
-      const readIds = getReadIds();
+      const readIds = getReadIds(user.id);
       const visible = notifications.filter(function (n) {
         return filterMode === 'all' || readIds.indexOf(n.id) === -1;
       });
@@ -352,9 +366,9 @@
       listEl.querySelectorAll('[data-mark-read]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           const id = btn.getAttribute('data-mark-read');
-          const ids = getReadIds();
+          const ids = getReadIds(user.id);
           if (ids.indexOf(id) === -1) ids.push(id);
-          saveReadIds(ids);
+          saveReadIds(user.id, ids);
           render();
         });
       });
@@ -378,7 +392,7 @@
     }
     if (markAllBtn) {
       markAllBtn.addEventListener('click', function () {
-        saveReadIds(notifications.map(function (n) { return n.id; }));
+        saveReadIds(user.id, notifications.map(function (n) { return n.id; }));
         notify('Đã đánh dấu tất cả thông báo là đã đọc.', 'success');
         render();
       });

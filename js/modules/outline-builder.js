@@ -352,7 +352,7 @@
         saveBtn.disabled = true;
         try {
           const saved = await persistOutline();
-          global.localStorage.setItem(ACTIVE_OUTLINE_KEY, JSON.stringify(saved));
+          global.localStorage.setItem(ACTIVE_OUTLINE_KEY + '_' + user.id, JSON.stringify(saved));
           notify('Đã lưu dàn ý thành công!', 'success');
         } catch (err) {
           notify(err.message || 'Không thể lưu dàn ý.', 'error');
@@ -367,7 +367,7 @@
         toWritingBtn.disabled = true;
         try {
           const saved = await persistOutline();
-          global.localStorage.setItem(ACTIVE_OUTLINE_KEY, JSON.stringify(saved));
+          global.localStorage.setItem(ACTIVE_OUTLINE_KEY + '_' + user.id, JSON.stringify(saved));
           global.location.href = './student-writing.html?workId=' + encodeURIComponent(workSelect.value);
         } catch (err) {
           notify(err.message || 'Không thể chuyển trang.', 'error');
