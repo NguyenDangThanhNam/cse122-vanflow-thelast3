@@ -1260,20 +1260,105 @@
   global.addEventListener('resize', syncSidebarResponsiveState);
 
   /* ------------------------------------------------------------------------
-     Literature AI Assistant (Gemini via Puter.js + Instant DB RAG Engine)
+     Literature AI Assistant (3-Tier Hybrid: 0ms Local + Open-Meteo + Open AI)
      ------------------------------------------------------------------------ */
   const AI_MODE_STORAGE_KEY = 'vanflow_ai_mode';
   const AI_MODES = {
     'auto-hybrid': {
-      label: 'Tự động (Gemini AI + Ngữ liệu VănFlow)'
+      label: 'Tự động: Siêu nhanh + AI Trợ lý'
     },
     'offline-rag': {
-      label: 'Tra cứu chuẩn SGK (Siêu nhanh, 0 cần mạng)'
+      label: 'Tra cứu chuẩn SGK: Siêu nhanh, 0 cần mạng'
     }
   };
 
-  let puterLoadPromise = null;
   const aiChatHistory = [];
+  let lastActiveAiUserId = null;
+  let activeTypingTimer = null;
+
+  function cancelActiveTyping() {
+    if (activeTypingTimer) {
+      global.clearInterval(activeTypingTimer);
+      activeTypingTimer = null;
+    }
+  }
+
+  function animateBotReply(botBubble, fullText, msgsContainer) {
+    cancelActiveTyping();
+    const text = String(fullText || '');
+    return new Promise(function (resolve) {
+      if (!botBubble) {
+        resolve();
+        return;
+      }
+      if (!text) {
+        botBubble.textContent = '';
+        resolve();
+        return;
+      }
+
+      botBubble.textContent = 'Đang soạn phản hồi...';
+      if (msgsContainer) msgsContainer.scrollTop = msgsContainer.scrollHeight;
+
+      const startTimer = global.setTimeout(function () {
+        const len = text.length;
+        const targetMs = len <= 120 ? 600 : (len >= 600 ? 1600 : 600 + ((len - 120) / 480) * 1000);
+        const totalTicks = Math.max(10, Math.round(targetMs / 16));
+        const step = Math.max(1, Math.ceil(len / totalTicks));
+        let pos = 0;
+
+        activeTypingTimer = global.setInterval(function () {
+          if (!document.body.contains(botBubble)) {
+            cancelActiveTyping();
+            resolve();
+            return;
+          }
+          pos = Math.min(len, pos + step);
+          botBubble.textContent = text.slice(0, pos);
+          if (msgsContainer) msgsContainer.scrollTop = msgsContainer.scrollHeight;
+          if (pos >= len) {
+            cancelActiveTyping();
+            resolve();
+          }
+        }, 16);
+      }, 250);
+
+      // Allow cancellation during the 250ms initial pause
+      activeTypingTimer = startTimer;
+    });
+  }
+
+  function getActiveAiUserId() {
+    const u = (global.VanFlowAuth && typeof global.VanFlowAuth.getCurrentUser === 'function')
+      ? global.VanFlowAuth.getCurrentUser()
+      : null;
+    return (u && u.id) ? String(u.id) : 'guest';
+  }
+
+  function buildAiGreetingText() {
+    const u = (global.VanFlowAuth && typeof global.VanFlowAuth.getCurrentUser === 'function')
+      ? global.VanFlowAuth.getCurrentUser()
+      : null;
+    const name = u && u.name ? u.name : 'bạn';
+    return 'Chào ' + name + '! Mình là Trợ lý AI VănFlow. Bạn có thể tra cứu nhanh bài tập/tiến độ, xem thời tiết, tính toán hoặc hỏi phân tích tác phẩm & kiến thức phổ thông.';
+  }
+
+  function syncAiSessionWithUser() {
+    const uid = getActiveAiUserId();
+    if (lastActiveAiUserId !== null && lastActiveAiUserId !== uid) {
+      cancelActiveTyping();
+      aiChatHistory.length = 0;
+      const msgs = document.getElementById('vf-ai-messages');
+      if (msgs) {
+        msgs.innerHTML = '<div class="vf-ai-msg is-bot">' + escapeHtml(buildAiGreetingText()) + '</div>';
+      }
+    }
+    lastActiveAiUserId = uid;
+  }
+
+  global.addEventListener('vanflow:auth-changed', function () {
+    syncAiSessionWithUser();
+  });
 
   function getSelectedAIMode() {
     try {
@@ -1294,6 +1379,25 @@
     const el = document.getElementById('vf-local-ai-status');
     if (el && text) el.textContent = text;
   }
+
+  function getCurrentVietnamDateTimeInfo() {
+    const now = new Date();
+    const weekdays = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+    const pad = function (n) { return String(n).padStart(2, '0'); };
+    const dayName = weekdays[now.getDay()];
+    const dateStr = pad(now.getDate()) + '/' + pad(now.getMonth() + 1) + '/' + now.getFullYear();
+    const timeStr = pad(now.getHours()) + ':' + pad(now.getMinutes());
+    return {
+      dayName: dayName,
+      dateStr: dateStr,
+      timeStr: timeStr,
+      year: now.getFullYear(),
+      fullText: dayName + ', ngày ' + dateStr + ', lúc ' + timeStr + ' (giờ Việt Nam)'
+    };
+  }
+
+  let puterLoadPromise = null;
+  const PUTER_AI_MODELS = ['claude-sonnet-4', 'claude-3-7-sonnet', 'gpt-4o', 'gemini-2.5-flash'];
 
   function ensurePuterSDK() {
     if (global.puter && global.puter.ai && typeof global.puter.ai.chat === 'function') {
@@ -1319,6 +1423,17 @@
     return puterLoadPromise;
   }
 
+  function syncPuterAuthButton() {
+    const btn = document.getElementById('vf-ai-auth-btn');
+    if (!btn) return;
+    const isSignedIn = Boolean(
+      global.puter && global.puter.auth && typeof global.puter.auth.isSignedIn === 'function' && global.puter.auth.isSignedIn()
+    );
+    btn.textContent = isSignedIn ? 'AI đã kết nối' : 'Kết nối AI';
+    btn.style.background = isSignedIn ? 'rgba(16, 185, 129, 0.25)' : 'rgba(255, 255, 255, 0.14)';
+    btn.style.borderColor = isSignedIn ? 'rgba(16, 185, 129, 0.65)' : 'rgba(255, 255, 255, 0.45)';
+  }
+
   function normalizeVietnamese(str) {
     return String(str || '')
       .toLowerCase()
@@ -1332,6 +1447,14 @@
     const page = (document.body && document.body.dataset && document.body.dataset.page) || '';
     if (page === 'home') return '';
     const lines = [];
+    const selectWorkEl = document.getElementById('vf-work-select');
+    if (selectWorkEl && selectWorkEl.value) {
+      lines.push('workId đang chọn: ' + selectWorkEl.value);
+    }
+    const labSceneEl = document.getElementById('vf-lab-scene-title');
+    if (labSceneEl && labSceneEl.textContent.trim()) {
+      lines.push('Cảnh đang mở trong Phòng thí nghiệm: ' + labSceneEl.textContent.trim());
+    }
     const titleEl = document.querySelector('#vf-work-title, #wr-task-title, #se-exam-title');
     if (titleEl && titleEl.textContent.trim() && titleEl.textContent.trim() !== 'Đề bài') {
       lines.push('Tác phẩm/Đề bài đang mở: ' + titleEl.textContent.trim());
@@ -1348,14 +1471,18 @@
     const normQ = normalizeVietnamese(userMessage);
     const matchedWorks = [];
     const matchedOutlines = [];
+    const matchedChars = [];
 
     if (!global.VanFlowAPI || typeof global.VanFlowAPI.getAll !== 'function') {
-      return { works: matchedWorks, outlines: matchedOutlines };
+      return { works: matchedWorks, outlines: matchedOutlines, characters: matchedChars };
     }
 
     try {
-      const works = await global.VanFlowAPI.getAll('works');
-      const outlines = await global.VanFlowAPI.getAll('outlines');
+      const [works, outlines, characters] = await Promise.all([
+        global.VanFlowAPI.getAll('works'),
+        global.VanFlowAPI.getAll('outlines'),
+        global.VanFlowAPI.getAll('characters')
+      ]);
 
       const aliasTable = [
         { keys: ['mi', 'a phu', 'to hoai', 'hong ngai', 'dem tinh mua xuan'], workHint: 'vo chong a phu' },
@@ -1366,7 +1493,14 @@
         { keys: ['dat nuoc', 'nguyen khoa diem'], workHint: 'dat nuoc' },
         { keys: ['song da', 'nguoi lai do', 'nguyen tuan'], workHint: 'nguoi lai do song da' },
         { keys: ['chiec thuyen', 'phung', 'dau', 'nguyen minh chau'], workHint: 'chiec thuyen ngoai xa' },
-        { keys: ['hon truong ba', 'da hang thit', 'luu quang vu'], workHint: 'hon truong ba' }
+        { keys: ['hon truong ba', 'da hang thit', 'luu quang vu'], workHint: 'hon truong ba' },
+        { keys: ['chi pheo', 'nam cao', 'thi no', 'ba kien', 'chao hanh', 'vu dai'], workHint: 'chi pheo' },
+        { keys: ['vu nhu to', 'cuu trung dai', 'dan thiem', 'nguyen huy tuong'], workHint: 'vu nhu to' },
+        { keys: ['tuyen ngon doc lap', 'ho chi minh', 'ba dinh'], workHint: 'tuyen ngon doc lap' },
+        { keys: ['thoi dai trong thi ca', 'hoai thanh', 'tho moi'], workHint: 'mot thoi dai trong thi ca' },
+        { keys: ['trao duyen', 'thuy kieu', 'thuy van', 'kim trong'], workHint: 'trao duyen' },
+        { keys: ['chi khi anh hung', 'tu hai'], workHint: 'chi khi anh hung' },
+        { keys: ['song huong', 'hoang phu ngoc tuong'], workHint: 'ai da dat ten cho dong song' }
       ];
 
       let hint = '';
@@ -1377,28 +1511,91 @@
         }
       }
 
-      works.forEach(function (w) {
+      const selectEl = document.getElementById('vf-work-select') || document.getElementById('ol-work-select');
+      const urlWorkId = (new URLSearchParams(global.location.search)).get('workId');
+      const activeWorkId = (selectEl && selectEl.value) || urlWorkId || '';
+
+      (works || []).forEach(function (w) {
         const wNorm = normalizeVietnamese(w.title);
         const aNorm = normalizeVietnamese(w.author || '');
+        const isCurrentOpen = activeWorkId && w.id === activeWorkId && (
+          normQ.indexOf('dang mo') !== -1 ||
+          normQ.indexOf('tac pham nay') !== -1 ||
+          normQ.indexOf('bai nay') !== -1 ||
+          normQ.indexOf('phan tich') !== -1 ||
+          normQ.indexOf('tom tat') !== -1
+        );
         if (
+          isCurrentOpen ||
           (wNorm && normQ.indexOf(wNorm) !== -1) ||
           (aNorm && normQ.indexOf(aNorm) !== -1) ||
           (hint && wNorm.indexOf(hint) !== -1)
         ) {
-          matchedWorks.push(w);
+          if (!matchedWorks.some(function (mw) { return mw.id === w.id; })) {
+            matchedWorks.push(w);
+          }
         }
       });
 
       const workIds = matchedWorks.map(function (w) { return w.id; });
-      outlines.forEach(function (ol) {
+      (outlines || []).forEach(function (ol) {
         const olNorm = normalizeVietnamese(ol.title || '');
         if (workIds.indexOf(ol.workId) !== -1 || (hint && olNorm.indexOf(hint) !== -1)) {
           matchedOutlines.push(ol);
         }
       });
+      (characters || []).forEach(function (ch) {
+        if (workIds.indexOf(ch.workId) !== -1) {
+          matchedChars.push(ch);
+        }
+      });
     } catch (_) {}
 
-    return { works: matchedWorks, outlines: matchedOutlines };
+    return { works: matchedWorks, outlines: matchedOutlines, characters: matchedChars };
+  }
+
+  function formatDeepLiteratureContext(rag) {
+    if (!rag || !rag.works || !rag.works.length) return '';
+    const blocks = rag.works.map(function (w) {
+      const lines = [
+        '### Tác phẩm: ' + w.title + ' (' + (w.author || 'SGK Ngữ văn') + ' — ' + (w.period || '') + ')',
+        '- Chủ đề cốt lõi: ' + (w.theme || 'Đang cập nhật'),
+        '- Tóm tắt: ' + (w.summary || 'Đang cập nhật')
+      ];
+
+      const wChars = (rag.characters || []).filter(function (c) { return c.workId === w.id; });
+      if (wChars.length) {
+        lines.push('- Nhân vật chính: ' + wChars.map(function (c) {
+          return c.name + ' (' + c.roleType + ': ' + c.traits + ')';
+        }).join('; '));
+      }
+
+      const wOutlines = (rag.outlines || []).filter(function (o) { return o.workId === w.id; });
+      if (wOutlines.length) {
+        const ol = wOutlines[0];
+        const secStr = (ol.sections || []).map(function (s) {
+          return '[' + s.part + '] ' + s.point + (s.evidenceQuote ? ' (Dẫn chứng: "' + s.evidenceQuote + '")' : '');
+        }).join(' | ');
+        if (secStr) lines.push('- Dàn ý mẫu (' + (ol.title || '') + '): ' + secStr);
+      }
+
+      const scenes = (w.interactiveLab && Array.isArray(w.interactiveLab.scenes)) ? w.interactiveLab.scenes : [];
+      if (scenes.length) {
+        lines.push('- Các cảnh giải mã Phòng thí nghiệm tâm lý:');
+        scenes.forEach(function (sc) {
+          const charDeep = (sc.characters || []).map(function (c) {
+            return c.name + ' [' + c.surfaceText + ' -> ' + c.innerText + ']';
+          }).join('; ');
+          const swapStr = sc.detailSwap
+            ? ('Giả định: "' + sc.detailSwap.originalLabel + '" <-> "' + sc.detailSwap.alteredLabel + '" => ' + sc.detailSwap.originalConsequence)
+            : '';
+          const motifStr = sc.motifLink ? ('Motif: ' + sc.motifLink.transformationInsight) : '';
+          lines.push('  * ' + sc.title + (charDeep ? ' | ' + charDeep : '') + (swapStr ? ' | ' + swapStr : '') + (motifStr ? ' | ' + motifStr : ''));
+        });
+      }
+      return lines.join('\n');
+    });
+    return '\nDữ liệu phân tích chuyên sâu từ kho VănFlow:\n' + blocks.join('\n\n');
   }
 
   async function buildDeterministicLiteratureReply(userMessage) {
@@ -1461,30 +1658,181 @@
       );
     }
 
+    if (norm.indexOf('hom nay') !== -1 && (norm.indexOf('thu may') !== -1 || norm.indexOf('ngay may') !== -1 || norm.indexOf('ngay bao nhieu') !== -1 || norm.indexOf('may gio') !== -1 || norm.indexOf('nam nao') !== -1 || norm.indexOf('nam may') !== -1)) {
+      const dt = getCurrentVietnamDateTimeInfo();
+      return 'Hôm nay là ' + dt.fullText + '.';
+    }
+    if (norm.indexOf('may gio') !== -1 || norm.indexOf('gio hien tai') !== -1 || norm.indexOf('thoi gian hien tai') !== -1) {
+      const dt = getCurrentVietnamDateTimeInfo();
+      return 'Bây giờ là ' + dt.timeStr + ' (' + dt.dayName + ', ngày ' + dt.dateStr + ').';
+    }
+
+    // Basic math & percentage calculation (0ms)
+    const pctMatch = norm.match(/(\d+(?:[.,]\d+)?)\s*%\s*(?:cua|x|\*)\s*(\d+(?:[.,]\d+)?)/);
+    if (pctMatch) {
+      const p = Number(pctMatch[1].replace(',', '.'));
+      const base = Number(pctMatch[2].replace(',', '.'));
+      if (!Number.isNaN(p) && !Number.isNaN(base)) {
+        const res = (p / 100) * base;
+        return p + '% của ' + base.toLocaleString('vi-VN') + ' = ' + Number(res.toFixed(4)).toLocaleString('vi-VN');
+      }
+    }
+    const mathMatch = raw.match(/(?:^|\s)([\d\s+\-*/().]{3,})(?:\s|$|\?)/);
+    if (mathMatch && /[+\-*/]/.test(mathMatch[1]) && /\d/.test(mathMatch[1]) && !/[a-zA-Z]/.test(mathMatch[1])) {
+      try {
+        const expr = mathMatch[1].trim();
+        if (/^[\d\s+\-*/().]+$/.test(expr)) {
+          const val = Function('"use strict";return (' + expr + ')')();
+          if (typeof val === 'number' && Number.isFinite(val)) {
+            return 'Kết quả phép tính ' + expr + ' = ' + Number(val.toFixed(4)).toLocaleString('vi-VN');
+          }
+        }
+      } catch (_) {}
+    }
+
+    // Emotional / casual daily chat (0ms)
+    if (norm.indexOf('buon ngu') !== -1 || norm.indexOf('muon ngu') !== -1) {
+      return 'Nếu thấy buồn ngủ rồi thì bạn nên nghỉ ngơi hoặc chợp mắt 15–20 phút để đầu óc tỉnh táo lại nhé. Khi nào khỏe hơn quay lại ôn tiếp cùng mình!';
+    }
+    if (norm.indexOf('met') !== -1 || norm.indexOf('chan') !== -1 || norm.indexOf('cang thang') !== -1 || norm.indexOf('stress') !== -1) {
+      return 'Học tập liên tục dễ bị mệt và căng thẳng lắm. Bạn thử đứng dậy hít thở sâu, uống một ngụm nước mát và thư giãn 5 phút rồi mình cùng giải quyết tiếp từng phần nhỏ nhé!';
+    }
+    if (norm.indexOf('cam on') !== -1 || norm.indexOf('thanks') !== -1 || norm.indexOf('thank you') !== -1) {
+      return 'Không có gì đâu ' + userName + '! Rất vui được đồng hành cùng bạn trên VănFlow. Cần hỗ trợ gì thêm cứ nhắn mình nhé!';
+    }
+    if (norm.indexOf('tam biet') !== -1 || /\bbye\b/.test(norm)) {
+      return 'Tạm biệt ' + userName + '! Chúc bạn học tập thật hiệu quả và giữ gìn sức khỏe nhé.';
+    }
+
+    // Instant personal account / tasks / progress lookup (0ms)
+    const accountKeys = ['bai tap', 'han nop', 'deadline', 'kiem tra', 'diem so', 'tien do', 'dang doc', 'tac pham nao', 'dan y cua toi'];
+    if (accountKeys.some(function (k) { return norm.indexOf(k) !== -1; })) {
+      const rawCtx = await buildUserAccountContext();
+      return rawCtx.replace(
+        'Dữ liệu tài khoản đang đăng nhập (cập nhật thời gian thực):',
+        'Tổng hợp tình hình học tập & bài tập hiện tại của ' + userName + ':'
+      );
+    }
+
     const rag = await findRelevantLiteratureData(raw);
     if (rag.works.length > 0) {
       const parts = rag.works.map(function (w) {
         let block =
           'Tác phẩm: ' + w.title + ' — Tác giả: ' + (w.author || 'SGK Ngữ văn') + '\n' +
+          '• Chủ đề cốt lõi: ' + (w.theme || 'Đang cập nhật') + '\n' +
           '• Giá trị nội dung & nghệ thuật: ' + (w.summary || 'Đang cập nhật');
-        if (w.excerpt) {
-          block += '\n• Ngữ liệu tiêu biểu: "' + String(w.excerpt).slice(0, 320) + (String(w.excerpt).length > 320 ? '...' : '') + '"';
-        }
         return block;
       });
 
       if (rag.outlines.length > 0) {
         rag.outlines.forEach(function (ol) {
-          parts.push('Gợi ý dàn ý từ hệ thống (' + (ol.title || '') + '):\n' + (ol.body || JSON.stringify(ol.sections || '')));
+          const secText = (ol.sections || []).map(function (s) { return '[' + s.part + '] ' + s.point; }).join(' | ');
+          parts.push('Gợi ý dàn ý từ hệ thống (' + (ol.title || '') + '):\n' + (ol.body || secText));
         });
       }
 
       return parts.join('\n\n') + '\n\nBạn muốn mình triển khai chi tiết luận điểm nào từ tác phẩm trên?';
     }
 
+    if (getSelectedAIMode() === 'offline-rag') {
+      return (
+        'Hiện đang ở chế độ Tra cứu Offline (hỗ trợ 0ms dữ liệu tài khoản, 14 tác phẩm SGK, ngày giờ và tính toán cơ bản). ' +
+        'Để hỏi mọi chủ đề mở rộng hoặc phân tích chuyên sâu hơn, hãy chọn chế độ "Tự động: Siêu nhanh + AI Trợ lý" ở menu phía trên khi có mạng!'
+      );
+    }
     return (
-      'Mình chưa tìm thấy từ khóa tác phẩm cụ thể trong câu hỏi của bạn. ' +
-      'Hãy thử gõ tên tác phẩm hoặc nhân vật (ví dụ: "Phân tích nhân vật Tràng trong Vợ nhặt", "Lập dàn ý bài thơ Sóng", "Gợi ý mở bài hay") để mình hỗ trợ chính xác nhé!'
+      'Kết nối tới máy chủ AI mở rộng đang tạm gián đoạn, mình đang hỗ trợ nhanh bằng dữ liệu nội bộ ' +
+      '(bài tập, tiến độ 14 tác phẩm SGK, ngày giờ và tính toán cơ bản). Bạn thử gửi lại sau vài giây nhé!'
+    );
+  }
+
+  function tryInstantRoute1Reply(userMessage) {
+    const raw = String(userMessage || '').trim();
+    const norm = normalizeVietnamese(raw);
+    if (/^(xin chao|chao|hello|hi|hey|alo|chao ban|chao ad|chao tro ly)[!.?\s]*$/.test(norm)) return true;
+    if (norm.indexOf('ban la ai') !== -1 || norm.indexOf('lam duoc gi') !== -1) return true;
+    if (norm.indexOf('mo bai') !== -1 || norm.indexOf('tu tu') !== -1 || norm.indexOf('doc hieu') !== -1) return true;
+    if (norm.indexOf('buon ngu') !== -1 || norm.indexOf('muon ngu') !== -1 || norm.indexOf('met') !== -1 || norm.indexOf('chan') !== -1 || norm.indexOf('cang thang') !== -1 || norm.indexOf('stress') !== -1 || norm.indexOf('cam on') !== -1 || norm.indexOf('thanks') !== -1 || norm.indexOf('thank you') !== -1 || norm.indexOf('tam biet') !== -1 || /\bbye\b/.test(norm)) return true;
+    if (norm.indexOf('hom nay') !== -1 && (norm.indexOf('thu may') !== -1 || norm.indexOf('ngay may') !== -1 || norm.indexOf('ngay bao nhieu') !== -1 || norm.indexOf('may gio') !== -1 || norm.indexOf('nam nao') !== -1 || norm.indexOf('nam may') !== -1)) return true;
+    if (norm.indexOf('may gio') !== -1 || norm.indexOf('gio hien tai') !== -1 || norm.indexOf('thoi gian hien tai') !== -1) return true;
+    if (/(\d+(?:[.,]\d+)?)\s*%\s*(?:cua|x|\*)\s*(\d+(?:[.,]\d+)?)/.test(norm)) return true;
+    const mathMatch = raw.match(/(?:^|\s)([\d\s+\-*/().]{3,})(?:\s|$|\?)/);
+    if (mathMatch && /[+\-*/]/.test(mathMatch[1]) && /\d/.test(mathMatch[1]) && !/[a-zA-Z]/.test(mathMatch[1])) return true;
+    const accountKeys = ['bai tap', 'han nop', 'deadline', 'kiem tra', 'diem so', 'tien do', 'dang doc', 'tac pham nao', 'dan y cua toi'];
+    if (accountKeys.some(function (k) { return norm.indexOf(k) !== -1; })) return true;
+    return false;
+  }
+
+  function translateWeatherCode(code) {
+    const c = Number(code);
+    if (c === 0) return 'Trời quang, nắng đẹp';
+    if (c === 1 || c === 2) return 'Ít mây, có nắng nhẹ';
+    if (c === 3) return 'Nhiều mây, âm u';
+    if (c === 45 || c === 48) return 'Có sương mù';
+    if (c >= 51 && c <= 57) return 'Mưa phùn nhẹ';
+    if (c >= 61 && c <= 67) return 'Có mưa vừa đến mưa to';
+    if (c >= 80 && c <= 82) return 'Mưa rào rải rác';
+    if (c >= 95) return 'Có dông, sấm chớp';
+    return 'Thời tiết ôn hòa';
+  }
+
+  async function fetchRealtimeWeatherReply(userMessage) {
+    const raw = String(userMessage || '').trim();
+    const norm = normalizeVietnamese(raw);
+    let placeName = 'Hà Nội';
+    let lat = 21.0285;
+    let lon = 105.8542;
+
+    const cityMatch = raw.match(/(?:o|tai|khu vuc|thanh pho|tinh)\s+([A-Za-zÀ-ỹ\s]{2,30}?)(?:\s+(?:hom nay|ngay mai|bay gio|the nao|ra sao)|\?|$)/i);
+    const extractedCity = cityMatch && cityMatch[1] ? cityMatch[1].trim() : '';
+
+    if (extractedCity && normalizeVietnamese(extractedCity) !== 'day') {
+      try {
+        const geoRes = await global.fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(extractedCity) + '&count=1&language=vi&format=json');
+        if (geoRes.ok) {
+          const geoData = await geoRes.json();
+          if (geoData && geoData.results && geoData.results[0]) {
+            lat = geoData.results[0].latitude;
+            lon = geoData.results[0].longitude;
+            placeName = geoData.results[0].name || extractedCity;
+          }
+        }
+      } catch (_) {}
+    } else if (typeof navigator !== 'undefined' && navigator.geolocation && norm.indexOf('ha noi') === -1) {
+      try {
+        const pos = await new Promise(function (resolve, reject) {
+          const t = global.setTimeout(function () { reject(new Error('timeout')); }, 2500);
+          navigator.geolocation.getCurrentPosition(function (p) {
+            global.clearTimeout(t);
+            resolve(p);
+          }, function (err) {
+            global.clearTimeout(t);
+            reject(err);
+          }, { timeout: 2500 });
+        });
+        if (pos && pos.coords) {
+          lat = pos.coords.latitude;
+          lon = pos.coords.longitude;
+          placeName = 'Vị trí hiện tại của bạn';
+        }
+      } catch (_) {}
+    }
+
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FHo_Chi_Minh&forecast_days=1';
+    const resp = await global.fetch(url);
+    if (!resp.ok) throw new Error('Không lấy được dữ liệu thời tiết.');
+    const data = await resp.json();
+    const cur = data.current || {};
+    const daily = data.daily || {};
+    const tMax = daily.temperature_2m_max ? daily.temperature_2m_max[0] : '—';
+    const tMin = daily.temperature_2m_min ? daily.temperature_2m_min[0] : '—';
+    const rainProb = daily.precipitation_probability_max ? daily.precipitation_probability_max[0] : 0;
+
+    return (
+      'Thời tiết hiện tại tại ' + placeName + ':\n' +
+      '• Trạng thái: ' + translateWeatherCode(cur.weather_code) + '\n' +
+      '• Nhiệt độ: ' + cur.temperature_2m + '°C (Cảm giác như ' + cur.apparent_temperature + '°C) • Trong ngày: ' + tMin + '°C – ' + tMax + '°C\n' +
+      '• Độ ẩm: ' + cur.relative_humidity_2m + '% • Gió: ' + cur.wind_speed_10m + ' km/h • Khả năng mưa: ' + rainProb + '%'
     );
   }
 
@@ -1511,128 +1859,230 @@
       '- Họ tên: ' + (user.name || user.username || 'Người dùng'),
       '- Email: ' + (user.email || 'Chưa cập nhật'),
       '- Vai trò: ' + (role === 'admin' ? 'Quản trị viên (Admin)' : role === 'teacher' ? 'Giáo viên' : 'Học sinh'),
-      '- Mã lớp tham gia / phụ trách: ' + (classCodes.length ? classCodes.join(', ') : 'Chưa tham gia lớp nào')
+      '- Lớp / Mã lớp: ' + (user.class || 'Chưa có') + ' (' + (classCodes.length ? classCodes.join(', ') : 'Chưa tham gia lớp nào') + ')'
     ];
 
-    const [assignments, submissions, outlines, quizResults] = await Promise.all([
-      safeAll('assignments'),
-      safeAll('submissions'),
+    if (user.essayAvg != null) {
+      lines.push('- Điểm viết trung bình hồ sơ: ' + user.essayAvg + '/10');
+    }
+
+    try {
+      const notifs = await getUnifiedNotifications();
+      const unreadCount = (notifs || []).filter(function (n) { return !n.isRead; }).length;
+      lines.push('- Thông báo chưa đọc: ' + unreadCount + ' / ' + (notifs || []).length);
+    } catch (_) {}
+
+    const [tasks, submissions, outlines, quizResults, works] = await Promise.all([
+      safeAll('writingTasks'),
+      safeAll('essaySubmissions'),
       safeAll('outlines'),
-      safeAll('quizResults')
+      safeAll('quizResults'),
+      safeAll('works')
     ]);
 
+    const nowMs = Date.now();
     if (role === 'student') {
-      const myAssigns = assignments.filter(function (a) {
-        const code = a.classCode || a.classId || '';
-        return !code || classCodes.includes(code);
+      const myTasks = (tasks || []).filter(function (t) {
+        return auth && typeof auth.taskMatchesUserClasses === 'function'
+          ? auth.taskMatchesUserClasses(t, user)
+          : false;
       });
-      const mySubs = submissions.filter(function (s) {
-        return s.studentId === user.id || s.userId === user.id || (user.email && s.studentEmail === user.email);
-      });
-      const myOutlines = outlines.filter(function (o) {
-        return o.studentId === user.id || o.userId === user.id;
-      });
-      const myQuizzes = quizResults.filter(function (q) {
-        return q.studentId === user.id || q.userId === user.id;
-      });
+      const mySubs = (submissions || []).filter(function (s) { return s.studentId === user.id; });
+      const myOutlines = (outlines || []).filter(function (o) { return o.createdBy === user.id; });
+      const myQuizzes = (quizResults || []).filter(function (q) { return q.studentId === user.id; });
 
-      lines.push('- Bài tập được giao (' + myAssigns.length + '):');
-      if (myAssigns.length === 0) {
-        lines.push('  + Hiện chưa có bài tập nào được giao.');
+      lines.push('- Bài tập & Kiểm tra của lớp (' + myTasks.length + '):');
+      if (myTasks.length === 0) {
+        lines.push('  + Hiện chưa có bài tập hoặc đề kiểm tra nào trong lớp của bạn.');
       } else {
-        myAssigns.slice(0, 10).forEach(function (a) {
-          const sub = mySubs.find(function (s) { return s.assignmentId === a.id; });
-          const status = sub
-            ? (sub.score !== undefined && sub.score !== null ? 'Đã chấm (' + sub.score + '/10)' : 'Đã nộp, chờ chấm')
-            : 'Chưa nộp';
-          lines.push('  + ' + (a.title || 'Bài tập') + ' | Lớp: ' + (a.classCode || 'Chung') + ' | Hạn: ' + (a.dueDate || 'Không giới hạn') + ' | Trạng thái: ' + status);
+        myTasks.slice(0, 12).forEach(function (t) {
+          const kind = (t.taskType === 'midterm' || t.taskType === 'final' || t.type === 'exam') ? 'Kiểm tra' : 'Luyện viết';
+          const sub = mySubs.find(function (s) { return s.taskId === t.id; });
+          let statusStr = '';
+          if (sub && sub.status === 'graded' && sub.scores && sub.scores.total != null) {
+            statusStr = 'Đã chấm (' + sub.scores.total + '/10' + (sub.teacherFeedback ? ' — Nhận xét: ' + sub.teacherFeedback : '') + ')';
+          } else if (sub && sub.status !== 'draft') {
+            statusStr = 'Đã nộp (chờ chấm)';
+          } else {
+            const dlMs = parseDeadlineMs(t.deadline);
+            if (!Number.isNaN(dlMs)) {
+              const diffH = Math.round((dlMs - nowMs) / 3600000);
+              statusStr = diffH >= 0 ? ('Chưa nộp (còn ~' + diffH + ' giờ)') : 'Chưa nộp (đã quá hạn)';
+            } else {
+              statusStr = 'Chưa nộp';
+            }
+          }
+          lines.push('  + [' + kind + '] ' + (t.title || 'Bài tập') + ' | Lớp: ' + (t.classCode || t.classTarget || 'Chung') + ' | Hạn: ' + formatDateTimeVN(t.deadline) + ' | ' + statusStr);
         });
       }
-      lines.push('- Số dàn ý đã lập: ' + myOutlines.length);
-      lines.push('- Số bài Quiz đã làm: ' + myQuizzes.length);
+
+      lines.push('- Số dàn ý cá nhân đã lưu: ' + myOutlines.length + ' | Số lượt Quiz đã làm: ' + myQuizzes.length);
+
+      const preloaded = { works: works, outlines: outlines, quizResults: quizResults, essaySubmissions: submissions, writingTasks: tasks };
+      const activeReads = [];
+      let completedWorksCount = 0;
+      for (let i = 0; i < (works || []).length; i++) {
+        const w = works[i];
+        let sec = 0;
+        let scr = 0;
+        try {
+          sec = Number(global.localStorage.getItem('vanflow_read_seconds_' + user.id + '_' + w.id) || 0);
+          scr = Number(global.localStorage.getItem('vanflow_scroll_pct_' + user.id + '_' + w.id) || 0);
+        } catch (_) {}
+        const labP = getWorkLabProgress(user.id, w);
+        const totalP = await calculateWorkProgress(user.id, w.id, preloaded);
+        if (totalP.total >= 100) completedWorksCount++;
+        if (sec > 0 || scr > 0 || labP.completedActions > 0 || totalP.total > 0) {
+          activeReads.push(w.title + ': ' + totalP.total + '% (Đọc ' + sec + '/120s, Cuộn ' + scr + '%, Lab ' + labP.completedActions + '/' + labP.totalActions + ')');
+        }
+      }
+      lines.push('- Tiến độ 14 tác phẩm: Đã hoàn thành ' + completedWorksCount + '/' + (works || []).length + ' tác phẩm.');
+      if (activeReads.length) {
+        lines.push('  + Đang học: ' + activeReads.slice(0, 6).join(' ; '));
+      }
     } else if (role === 'teacher') {
-      const myAssigns = assignments.filter(function (a) {
-        return a.teacherId === user.id || classCodes.includes(a.classCode || '');
+      const teacherClasses = (auth && typeof auth.getTeacherClasses === 'function')
+        ? await auth.getTeacherClasses(user.id)
+        : [];
+      const myCodes = teacherClasses.map(function (c) { return String(c.code || '').trim().toUpperCase(); }).filter(Boolean);
+      const myTasks = (tasks || []).filter(function (t) {
+        if (t.teacherId === user.id) return true;
+        if (!myCodes.length || !t.classCode) return false;
+        const tCodes = String(t.classCode).split(',').map(function (s) { return s.trim().toUpperCase(); }).filter(Boolean);
+        return tCodes.some(function (tc) { return myCodes.indexOf(tc) !== -1; });
       });
-      const pendingSubs = submissions.filter(function (s) {
-        return s.score === undefined || s.score === null;
+      const myTaskIds = {};
+      myTasks.forEach(function (t) { myTaskIds[t.id] = true; });
+      const pendingSubs = (submissions || []).filter(function (s) {
+        return s.status === 'submitted' && myTaskIds[s.taskId];
       });
-      lines.push('- Số đề bài đã giao: ' + myAssigns.length);
-      lines.push('- Số bài nộp đang chờ chấm: ' + pendingSubs.length);
+      lines.push('- Số lớp phụ trách: ' + teacherClasses.length + ' | Số đề bài đã giao: ' + myTasks.length);
+      lines.push('- Số bài nộp thuộc lớp phụ trách đang chờ chấm: ' + pendingSubs.length);
     } else if (role === 'admin') {
       const users = await safeAll('users');
       lines.push('- Tổng tài khoản hệ thống: ' + users.length);
-      lines.push('- Tổng đề bài tập: ' + assignments.length + ' | Tổng bài nộp: ' + submissions.length);
+      lines.push('- Tổng tác phẩm: ' + (works || []).length + ' | Tổng đề bài: ' + (tasks || []).length + ' | Tổng bài nộp: ' + (submissions || []).length);
     }
 
     return lines.join('\n');
   }
 
   async function askLiteratureAI(userMessage, onStreamToken) {
+    syncAiSessionWithUser();
     const mode = getSelectedAIMode();
     const norm = normalizeVietnamese(userMessage);
+    const isOnline = typeof navigator === 'undefined' || navigator.onLine !== false;
 
-    if (/^(xin chao|chao|hello|hi|hey|alo|chao ban|chao tro ly)[!.?\s]*$/.test(norm)) {
-      return await buildDeterministicLiteratureReply(userMessage);
+    // Tier 1: Instant 0ms local answers
+    if (tryInstantRoute1Reply(userMessage)) {
+      const instant = await buildDeterministicLiteratureReply(userMessage);
+      aiChatHistory.push({ role: 'user', content: userMessage });
+      aiChatHistory.push({ role: 'assistant', content: instant });
+      if (aiChatHistory.length > 8) aiChatHistory.splice(0, aiChatHistory.length - 8);
+      return instant;
+    }
+
+    // Tier 2: Realtime Weather via Open-Meteo (both modes when online)
+    const weatherKeys = ['thoi tiet', 'nhiet do', 'troi mua', 'troi nang', 'du bao thoi tiet'];
+    if (isOnline && weatherKeys.some(function (k) { return norm.indexOf(k) !== -1; })) {
+      try {
+        updateAIStatusText('Đang tra cứu thời tiết Open-Meteo...');
+        const weatherReply = await fetchRealtimeWeatherReply(userMessage);
+        updateAIStatusText(mode === 'offline-rag' ? 'Tra cứu chuẩn SGK' : 'AI Trợ lý • Sẵn sàng');
+        aiChatHistory.push({ role: 'user', content: userMessage });
+        aiChatHistory.push({ role: 'assistant', content: weatherReply });
+        if (aiChatHistory.length > 8) aiChatHistory.splice(0, aiChatHistory.length - 8);
+        return weatherReply;
+      } catch (_) {}
     }
 
     aiChatHistory.push({ role: 'user', content: userMessage });
     if (aiChatHistory.length > 8) aiChatHistory.splice(0, aiChatHistory.length - 8);
 
-    if (mode === 'auto-hybrid' && typeof navigator !== 'undefined' && navigator.onLine !== false) {
+    // Tier 3: Puter.js v2 Multi-model Fallback + Streaming
+    if (mode === 'auto-hybrid' && isOnline) {
       try {
-        updateAIStatusText('Đang kết nối Gemini AI...');
+        updateAIStatusText('Đang tải Puter AI...');
         const puter = await ensurePuterSDK();
-        const rag = await findRelevantLiteratureData(userMessage);
-        const pageCtx = detectActivePageLiteraryContext();
-        const userCtx = await buildUserAccountContext();
+        syncPuterAuthButton();
 
-        let ragText = '';
-        if (rag.works.length > 0) {
-          ragText = '\nDữ liệu chuẩn từ kho tác phẩm VănFlow:\n' + rag.works.map(function (w) {
-            return '- ' + w.title + ' (' + (w.author || '') + '): ' + (w.summary || '');
-          }).join('\n');
+        if (puter.auth && typeof puter.auth.isSignedIn === 'function' && !puter.auth.isSignedIn()) {
+          updateAIStatusText('Đang mở cửa sổ đăng nhập Puter (chỉ cần 1 lần)...');
+          try {
+            await puter.auth.signIn();
+            syncPuterAuthButton();
+          } catch (_) {
+            syncPuterAuthButton();
+            updateAIStatusText('Chưa kết nối Puter AI');
+            const authHint = 'Bạn đã đóng cửa sổ đăng nhập Puter. Khi cần dùng AI viết văn & giải đáp nâng cao, hãy bấm nút "Kết nối AI" trên thanh tiêu đề nhé (các tính năng tra cứu nhanh 0ms và thời tiết vẫn hoạt động bình thường).';
+            aiChatHistory.push({ role: 'assistant', content: authHint });
+            return authHint;
+          }
+          if (!puter.auth.isSignedIn()) {
+            updateAIStatusText('Chưa kết nối Puter AI');
+            const authHint2 = 'Bạn chưa hoàn tất đăng nhập Puter. Hãy bấm nút "Kết nối AI" ở góc trên để kích hoạt AI nâng cao, hoặc tiếp tục dùng tra cứu nhanh 0ms.';
+            aiChatHistory.push({ role: 'assistant', content: authHint2 });
+            return authHint2;
+          }
         }
+
+        const [rag, userCtx] = await Promise.all([
+          findRelevantLiteratureData(userMessage),
+          buildUserAccountContext()
+        ]);
+        const pageCtx = detectActivePageLiteraryContext();
+        const ragText = formatDeepLiteratureContext(rag);
+        const dtInfo = getCurrentVietnamDateTimeInfo();
 
         const systemInstruction =
-          'Bạn là Trợ lý AI Ngữ văn THPT trên nền tảng VănFlow. ' +
-          'Trả lời bằng tiếng Việt tự nhiên, mạch lạc, đúng kiến thức Ngữ văn Việt Nam, trình bày rõ ý bằng gạch đầu dòng. ' +
-          'Khi người dùng hỏi về thông tin cá nhân, lớp học, bài tập, hạn nộp, dàn ý hoặc điểm số của họ, hãy trả lời chính xác dựa trên Dữ liệu tài khoản đang đăng nhập bên dưới. Tuyệt đối không bịa đặt.' +
+          'Thời gian thực hiện tại: ' + dtInfo.fullText + '.\n' +
+          'Bạn là Trợ lý AI thông minh trên nền tảng học Ngữ văn VănFlow. ' +
+          'Khi người dùng hỏi về Ngữ văn THPT, tác phẩm, tâm lý nhân vật, hoặc bài tập/tiến độ cá nhân, hãy phân tích sâu sắc, bám sát Dữ liệu phân tích chuyên sâu từ kho VănFlow và Dữ liệu tài khoản đang đăng nhập bên dưới. ' +
+          'Khi người dùng hỏi các câu hỏi cơ bản ngoài việc học (kiến thức phổ thông, dịch thuật Anh-Việt, mẹo đời sống, công nghệ, trò chuyện thông thường), hãy trả lời tự nhiên, ngắn gọn, chính xác bằng tiếng Việt mà không từ chối máy móc.' +
           '\n\n' + userCtx +
           ragText +
-          (pageCtx ? '\nNgữ cảnh bài đang mở:\n' + pageCtx : '');
+          (pageCtx ? '\nNgữ cảnh trang đang mở:\n' + pageCtx : '');
 
-        const promptPayload =
-          systemInstruction + '\n\n' +
+        const messages = [{ role: 'system', content: systemInstruction }].concat(
           aiChatHistory.map(function (m) {
-            return (m.role === 'user' ? 'Học sinh: ' : 'Trợ lý VănFlow: ') + m.content;
-          }).join('\n') +
-          '\nTrợ lý VănFlow:';
+            return { role: m.role, content: m.content };
+          })
+        );
 
-        const response = await puter.ai.chat(promptPayload, {
-          model: 'gemini-2.5-flash',
-          stream: true
-        });
+        for (let i = 0; i < PUTER_AI_MODELS.length; i++) {
+          const modelName = PUTER_AI_MODELS[i];
+          try {
+            updateAIStatusText('Đang kết nối ' + modelName + '...');
+            const response = await puter.ai.chat(messages, {
+              model: modelName,
+              stream: true
+            });
 
-        let fullText = '';
-        if (response && typeof response[Symbol.asyncIterator] === 'function') {
-          for await (const part of response) {
-            const piece = (part && part.text) ? part.text : (typeof part === 'string' ? part : '');
-            if (piece) {
-              fullText += piece;
-              if (typeof onStreamToken === 'function') onStreamToken(fullText);
+            let fullText = '';
+            if (response && typeof response[Symbol.asyncIterator] === 'function') {
+              for await (const part of response) {
+                const piece = (part && part.text) ? part.text : (typeof part === 'string' ? part : '');
+                if (piece) {
+                  fullText += piece;
+                  if (typeof onStreamToken === 'function') onStreamToken(fullText);
+                }
+              }
+            } else if (response && response.message && response.message.content) {
+              fullText = String(response.message.content);
+              if (fullText && typeof onStreamToken === 'function') onStreamToken(fullText);
+            } else if (typeof response === 'string') {
+              fullText = response;
+              if (fullText && typeof onStreamToken === 'function') onStreamToken(fullText);
             }
-          }
-        } else if (response && response.message && response.message.content) {
-          fullText = String(response.message.content);
-        } else if (typeof response === 'string') {
-          fullText = response;
-        }
 
-        if (fullText.trim()) {
-          updateAIStatusText('Gemini AI • Sẵn sàng');
-          aiChatHistory.push({ role: 'assistant', content: fullText.trim() });
-          return fullText.trim();
+            if (fullText.trim()) {
+              updateAIStatusText(modelName + ' • Sẵn sàng');
+              aiChatHistory.push({ role: 'assistant', content: fullText.trim() });
+              return fullText.trim();
+            }
+          } catch (_) {
+            // Try next fallback model
+          }
         }
       } catch (_) {
         updateAIStatusText('Chế độ tra cứu ngữ liệu chuẩn');
@@ -1646,8 +2096,12 @@
 
   function ensureAIDrawer() {
     let drawer = document.getElementById('vf-ai-drawer');
-    if (drawer) return drawer;
+    if (drawer) {
+      syncAiSessionWithUser();
+      return drawer;
+    }
 
+    lastActiveAiUserId = getActiveAiUserId();
     const currentMode = getSelectedAIMode();
     const modeOptionsHtml = Object.keys(AI_MODES).map(function (id) {
       return '<option value="' + escapeHtml(id) + '"' + (id === currentMode ? ' selected' : '') + '>' + escapeHtml(AI_MODES[id].label) + '</option>';
@@ -1664,7 +2118,7 @@
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">' +
           '<div style="min-width:0;">' +
             '<div style="font-weight:700;font-size:0.95rem;line-height:1.3;">&#10024; Trợ lý AI Ngữ văn VănFlow</div>' +
-            '<div style="font-size:0.72rem;opacity:0.92;" id="vf-local-ai-status">Sẵn sàng hỗ trợ phân tích &amp; lập dàn ý</div>' +
+            '<div style="font-size:0.72rem;opacity:0.92;" id="vf-local-ai-status">Sẵn sàng hỗ trợ 3 tuyến thông minh</div>' +
           '</div>' +
           '<button type="button" class="modal-close" id="vf-ai-close" style="color:#fff;flex-shrink:0;">&times;</button>' +
         '</div>' +
@@ -1672,19 +2126,21 @@
           '<select id="vf-local-ai-model-select" style="flex:1;min-width:0;padding:0.28rem 0.45rem;border-radius:6px;border:1px solid rgba(255,255,255,0.35);background:rgba(0,0,0,0.22);color:#fff;font-size:0.74rem;">' +
             modeOptionsHtml +
           '</select>' +
+          '<button type="button" class="btn btn-outline btn-sm" id="vf-ai-auth-btn" style="color:#fff;border-color:rgba(255,255,255,0.45);font-size:0.72rem;padding:0.22rem 0.55rem;white-space:nowrap;">Kết nối AI</button>' +
           '<button type="button" class="btn btn-outline btn-sm" id="vf-local-ai-clear" style="color:#fff;border-color:rgba(255,255,255,0.45);font-size:0.72rem;padding:0.22rem 0.55rem;white-space:nowrap;">Làm mới</button>' +
         '</div>' +
       '</div>' +
       '<div class="vf-ai-messages" id="vf-ai-messages" style="flex:1;min-height:0;overflow-y:auto;">' +
-        '<div class="vf-ai-msg is-bot">Chào bạn! Mình là Trợ lý AI Ngữ văn của VănFlow. Bạn cần mình phân tích tác phẩm, giải mã nhân vật hay lập dàn ý cho đề văn nào hôm nay?</div>' +
+        '<div class="vf-ai-msg is-bot">' + escapeHtml(buildAiGreetingText()) + '</div>' +
       '</div>' +
       '<div class="vf-ai-chips" style="flex-shrink:0;">' +
-        '<button type="button" class="vf-ai-chip" data-ai-prompt="Phân tích diễn biến tâm lý nhân vật Mị trong đêm tình mùa xuân">Phân tích nhân vật Mị</button>' +
-        '<button type="button" class="vf-ai-chip" data-ai-prompt="Gợi ý 2 cách mở bài gián tiếp hay cho bài nghị luận văn học">Gợi ý mở bài hay</button>' +
-        '<button type="button" class="vf-ai-chip" data-ai-prompt="Hướng dẫn cách trả lời câu hỏi biện pháp tu từ đạt điểm tối đa">Mẹo làm câu tu từ</button>' +
+        '<button type="button" class="vf-ai-chip" data-ai-prompt="Bài tập và hạn nộp của tôi hiện tại thế nào?">Bài tập &amp; hạn nộp của tôi</button>' +
+        '<button type="button" class="vf-ai-chip" data-ai-prompt="Tiến độ đọc 14 tác phẩm của tôi hiện tại ra sao?">Tiến độ đọc 14 tác phẩm</button>' +
+        '<button type="button" class="vf-ai-chip" data-ai-prompt="Thời tiết hôm nay thế nào?">Thời tiết hôm nay</button>' +
+        '<button type="button" class="vf-ai-chip" data-ai-prompt="Phân tích sâu tác phẩm đang mở theo các lớp tâm lý">Phân tích tác phẩm đang mở</button>' +
       '</div>' +
       '<form class="vf-ai-form" id="vf-ai-form" style="flex-shrink:0;">' +
-        '<input type="text" class="form-control" id="vf-ai-input" placeholder="Nhập câu hỏi Ngữ văn hoặc dán đề bài..." autocomplete="off" />' +
+        '<input type="text" class="form-control" id="vf-ai-input" placeholder="Nhập câu hỏi Ngữ văn, bài tập, thời tiết hoặc kiến thức..." autocomplete="off" />' +
         '<button type="submit" class="btn btn-primary btn-sm" id="vf-ai-send">Gửi</button>' +
       '</form>';
 
@@ -1692,12 +2148,32 @@
 
     document.getElementById('vf-ai-close').addEventListener('click', toggleAIDrawer);
 
+    syncPuterAuthButton();
+    const authBtn = document.getElementById('vf-ai-auth-btn');
+    if (authBtn) {
+      authBtn.addEventListener('click', async function () {
+        try {
+          updateAIStatusText('Đang mở cửa sổ đăng nhập Puter...');
+          const puter = await ensurePuterSDK();
+          if (puter.auth && typeof puter.auth.signIn === 'function' && !puter.auth.isSignedIn()) {
+            await puter.auth.signIn();
+          }
+          syncPuterAuthButton();
+          updateAIStatusText('AI đã kết nối • Sẵn sàng');
+        } catch (_) {
+          syncPuterAuthButton();
+          updateAIStatusText('Chưa kết nối Puter AI');
+        }
+      });
+    }
+
     document.getElementById('vf-local-ai-model-select').addEventListener('change', function (e) {
       setSelectedAIMode(e.target.value);
-      updateAIStatusText(e.target.value === 'offline-rag' ? 'Tra cứu chuẩn SGK' : 'Tự động (Gemini + RAG)');
+      updateAIStatusText(e.target.value === 'offline-rag' ? 'Tra cứu chuẩn SGK (0ms)' : 'Tự động: Siêu nhanh + AI Trợ lý');
     });
 
     document.getElementById('vf-local-ai-clear').addEventListener('click', function () {
+      cancelActiveTyping();
       aiChatHistory.length = 0;
       const msgs = document.getElementById('vf-ai-messages');
       if (msgs) {
@@ -1730,20 +2206,26 @@
 
       const botBubble = document.createElement('div');
       botBubble.className = 'vf-ai-msg is-bot';
-      botBubble.textContent = 'Đang soạn gợi ý...';
+      botBubble.textContent = 'Đang kiểm tra dữ liệu...';
       msgs.appendChild(botBubble);
       msgs.scrollTop = msgs.scrollHeight;
       sendBtn.disabled = true;
 
       try {
+        let didStream = false;
         const reply = await askLiteratureAI(q, function (partialText) {
+          didStream = true;
           botBubble.textContent = partialText;
           msgs.scrollTop = msgs.scrollHeight;
         });
-        botBubble.textContent = reply;
+        if (!didStream) {
+          await animateBotReply(botBubble, reply, msgs);
+        } else {
+          botBubble.textContent = reply;
+        }
 
         const outlineEditor = document.getElementById('outline-body-input') || document.querySelector('main textarea:not([disabled])');
-        if (outlineEditor && reply.length > 90) {
+        if (outlineEditor && reply.length > 90 && document.body.contains(botBubble)) {
           const injectBtn = document.createElement('button');
           injectBtn.type = 'button';
           injectBtn.className = 'btn btn-outline btn-sm';

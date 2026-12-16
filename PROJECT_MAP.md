@@ -94,7 +94,7 @@
 - **Giáo viên (`teacher-manage.js` & `teacher-grading.js`)**:
   - `initTeacherWorkManage()` → `renderWorksTable()` / `renderSvgBuilder()` → `VanFlowAPI.create/update/remove('works'|'workNodes', ...)`.
   - `initTeacherGrading()` → `selectSubmission()` → `validateAndComputeTotal()` / `runAi2Analysis()` → `VanFlowAPI.update('essaySubmissions', ...)`.
-- **AI Drawer (`main.js`)**: `toggleAIDrawer()` / `openAIDrawer()` → `askLiteratureAI()` → `detectActivePageLiteraryContext()` + `findRelevantLiteratureData()` / `ensurePuterSDK()`.
+- **AI Drawer (`main.js`)**: `toggleAIDrawer()` / `openAIDrawer()` → `askLiteratureAI()` (3 tuyến: 0ms `buildDeterministicLiteratureReply()` / `fetchRealtimeWeatherReply()` Open-Meteo / Puter.js v2 Multi-model Fallback `['claude-sonnet-4', 'claude-3-7-sonnet', 'gpt-4o', 'gemini-2.5-flash']` + `ensurePuterSDK()`) + `detectActivePageLiteraryContext()` + `findRelevantLiteratureData()` + `buildUserAccountContext()`.
 
 ---
 

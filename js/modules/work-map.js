@@ -1372,7 +1372,7 @@
           '<button type="button" class="btn btn-primary" id="vf-ai3-run">Phân tích ngay</button>';
 
         document.getElementById('vf-ai3-cancel').addEventListener('click', closeAiModal);
-        document.getElementById('vf-ai3-run').addEventListener('click', function () {
+        document.getElementById('vf-ai3-run').addEventListener('click', async function () {
           const focusMode = document.getElementById('vf-ai3-focus').value;
           const focusLabels = {
             full: 'Toàn diện',
@@ -1388,54 +1388,67 @@
             '</div>';
           modalFooter.innerHTML = '';
 
-          setTimeout(function () {
-            const chars = allChars.filter(function (c) { return c.workId === work.id; });
-            const charListHtml = chars.map(function (c) {
-              return '<li><strong>' + escapeHtml(c.name) + '</strong> (' + escapeHtml(c.roleType) + '): ' + escapeHtml(c.traits) + '</li>';
-            }).join('');
+          let aiSummaryNote = '';
+          if (global.VanFlowUI && typeof global.VanFlowUI.askLiteratureAI === 'function') {
+            try {
+              aiSummaryNote = await global.VanFlowUI.askLiteratureAI(
+                'Tóm tắt ngắn gọn (3–4 gạch đầu dòng) tác phẩm "' + work.title + '" theo trọng tâm: ' + (focusLabels[focusMode] || 'Toàn diện') + '.'
+              );
+            } catch (_) {}
+          }
 
-            const summaryText = work.theme + ' — ' + work.summary;
+          const chars = allChars.filter(function (c) { return c.workId === work.id; });
+          const charListHtml = chars.map(function (c) {
+            return '<li><strong>' + escapeHtml(c.name) + '</strong> (' + escapeHtml(c.roleType) + '): ' + escapeHtml(c.traits) + '</li>';
+          }).join('');
 
-            let resultSections = '';
-            if (focusMode !== 'characters') {
-              resultSections +=
-                '<h3 style="font-size:1.05rem;">Chủ đề cốt lõi (' + escapeHtml(focusLabels[focusMode] || 'Toàn diện') + ')</h3>' +
-                '<p style="margin-bottom:' + (focusMode === 'full' ? '0.75rem' : '0') + ';">' + escapeHtml(work.theme) + '</p>';
-            }
-            if (focusMode !== 'theme') {
-              resultSections +=
-                '<h3 style="font-size:1.05rem;">Hệ thống nhân vật / hình tượng</h3>' +
-                '<ul style="margin:0;padding-left:1.25rem;">' + (charListHtml || '<li>Đang cập nhật nhân vật.</li>') + '</ul>';
-            }
+          const summaryText = aiSummaryNote || (work.theme + ' — ' + work.summary);
 
-            modalBody.innerHTML =
-              '<span class="badge badge-graded" style="margin-bottom:0.75rem;">Bước 3/3 • Result &amp; Explanation</span>' +
-              '<div class="card" style="margin-bottom:0.85rem;"><div class="card-body">' + resultSections + '</div></div>' +
-              '<div style="padding:0.75rem;background:var(--bg-surface-alt);border-left:3px solid var(--accent-secondary);border-radius:var(--radius-sm);">' +
-              '<strong style="font-size:0.85rem;color:var(--accent-secondary);">Giải thích cấu trúc tóm tắt:</strong>' +
-              '<p style="margin:0.25rem 0 0;font-size:0.86rem;color:var(--text-secondary);">Kết quả được trích xuất trực tiếp từ chủ đề tư tưởng và thuộc tính tính cách nhân vật của tác phẩm để phục vụ lập dàn ý nhanh.</p>' +
+          let resultSections = '';
+          if (focusMode !== 'characters') {
+            resultSections +=
+              '<h3 style="font-size:1.05rem;">Chủ đề cốt lõi (' + escapeHtml(focusLabels[focusMode] || 'Toàn diện') + ')</h3>' +
+              '<p style="margin-bottom:' + (focusMode === 'full' ? '0.75rem' : '0') + ';">' + escapeHtml(work.theme) + '</p>';
+          }
+          if (focusMode !== 'theme') {
+            resultSections +=
+              '<h3 style="font-size:1.05rem;">Hệ thống nhân vật / hình tượng</h3>' +
+              '<ul style="margin:0;padding-left:1.25rem;">' + (charListHtml || '<li>Đang cập nhật nhân vật.</li>') + '</ul>';
+          }
+          if (aiSummaryNote) {
+            resultSections +=
+              '<div style="margin-top:0.75rem;padding-top:0.65rem;border-top:1px solid var(--border-subtle);font-size:0.85rem;white-space:pre-line;">' +
+              '<strong>Tổng hợp từ Trợ lý AI:</strong>\n' + escapeHtml(aiSummaryNote) +
               '</div>';
+          }
 
-            modalFooter.innerHTML =
-              '<button type="button" class="btn btn-outline" id="vf-ai3-close">Đóng</button>' +
-              '<button type="button" class="btn btn-primary" id="vf-ai3-accept">Chấp nhận lưu ghi chú</button>';
+          modalBody.innerHTML =
+            '<span class="badge badge-graded" style="margin-bottom:0.75rem;">Bước 3/3 • Result &amp; Explanation</span>' +
+            '<div class="card" style="margin-bottom:0.85rem;"><div class="card-body">' + resultSections + '</div></div>' +
+            '<div style="padding:0.75rem;background:var(--bg-surface-alt);border-left:3px solid var(--accent-secondary);border-radius:var(--radius-sm);">' +
+            '<strong style="font-size:0.85rem;color:var(--accent-secondary);">Giải thích cấu trúc tóm tắt:</strong>' +
+            '<p style="margin:0.25rem 0 0;font-size:0.86rem;color:var(--text-secondary);">Kết quả được trích xuất trực tiếp từ chủ đề tư tưởng, thuộc tính nhân vật và tổng hợp ngữ liệu của tác phẩm để phục vụ lập dàn ý nhanh.</p>' +
+            '</div>';
 
-            document.getElementById('vf-ai3-close').addEventListener('click', closeAiModal);
-            document.getElementById('vf-ai3-accept').addEventListener('click', function () {
-              try {
-                global.localStorage.setItem('vanflow_ai_notes_' + getCurrentUserId() + '_' + work.id, summaryText);
-              } catch (_) { }
-              loadSavedNote(work.id);
-      startReadingTimer(work.id);
-      if (typeof global.requestAnimationFrame === 'function') {
-        global.requestAnimationFrame(updateScrollProgress);
-      } else {
-        updateScrollProgress();
-      }
-              closeAiModal();
-              notify('Đã lưu ghi chú tóm tắt AI-3 cho tác phẩm.', 'success');
-            });
-          }, 700);
+          modalFooter.innerHTML =
+            '<button type="button" class="btn btn-outline" id="vf-ai3-close">Đóng</button>' +
+            '<button type="button" class="btn btn-primary" id="vf-ai3-accept">Chấp nhận lưu ghi chú</button>';
+
+          document.getElementById('vf-ai3-close').addEventListener('click', closeAiModal);
+          document.getElementById('vf-ai3-accept').addEventListener('click', function () {
+            try {
+              global.localStorage.setItem('vanflow_ai_notes_' + getCurrentUserId() + '_' + work.id, summaryText);
+            } catch (_) { }
+            loadSavedNote(work.id);
+            startReadingTimer(work.id);
+            if (typeof global.requestAnimationFrame === 'function') {
+              global.requestAnimationFrame(updateScrollProgress);
+            } else {
+              updateScrollProgress();
+            }
+            closeAiModal();
+            notify('Đã lưu ghi chú tóm tắt AI-3 cho tác phẩm.', 'success');
+          });
         });
       });
     }
