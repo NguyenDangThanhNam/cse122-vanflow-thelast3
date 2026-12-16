@@ -67,7 +67,7 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">Phiên bản nền tảng</div>
-          <div class="stat-value" id="home-kpi-ver" style="font-size:1.45rem;">v2.2.0</div>
+          <div class="stat-value" id="home-kpi-ver" style="font-size:1.45rem;">v2.3.0</div>
           <div class="stat-meta"><a href="#" id="home-open-changelog">Xem nhật ký cập nhật &rarr;</a></div>
         </div>
       </section>
@@ -303,7 +303,7 @@
         }
         document.getElementById('home-open-changelog').onclick = function (e) {
           e.preventDefault();
-          if (ui && ui.openChangelogModal) ui.openChangelogModal(updates, (updates[0] && updates[0].version) || 'v2.2.0');
+          if (ui && ui.openChangelogModal) ui.openChangelogModal(updates, (updates[0] && updates[0].version) || 'v2.3.0');
         };
 
         if (user.role === 'student') {

@@ -348,6 +348,18 @@
                       ],
     "systemUpdates":  [
                           {
+                              "id":  "upd-230",
+                              "version":  "v2.3.0",
+                              "releaseDate":  "2026-12-17",
+                              "title":  "Nâng cấp Trợ lý AI lai (Hybrid 0ms + Puter đa model) & Hiệu ứng chạy chữ mượt",
+                              "highlights":  [
+                                                 "Trợ lý AI 3 tuyến: Tra cứu 0ms (bài tập, tiến độ 14 tác phẩm, ngày giờ, tính toán), Thời tiết Open-Meteo và Puter AI đa model (Claude Sonnet 4, GPT-4o, Gemini 2.5 Flash).",
+                                                 "Hiệu ứng gõ chữ mượt mà cho mọi câu trả lời và tự động làm mới lịch sử chat theo từng tài khoản.",
+                                                 "Đồng bộ AI-1 (Gợi ý dàn ý) và AI-3 (Tóm tắt tác phẩm) qua Trợ lý AI kèm fallback ngữ liệu SGK khi offline."
+                                             ],
+                              "isLatest":  true
+                          },
+                          {
                               "id":  "upd-220",
                               "version":  "v2.2.0",
                               "releaseDate":  "2026-12-16",
@@ -357,7 +369,7 @@
                                                  "Bổ sung tác phẩm Chí Phèo (Nam Cao) với đầy đủ 5 cảnh phân tích diễn biến tâm lý.",
                                                  "Cô lập dữ liệu chặt chẽ theo từng tài khoản và mã lớp mời; chặn truy cập chéo trang giáo viên."
                                              ],
-                              "isLatest":  true
+                              "isLatest":  false
                           },
                           {
                               "id":  "upd-210",

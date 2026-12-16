@@ -437,6 +437,18 @@
       }));
     }
 
+    const NEW_VERSION = 'v2.3.0';
+    pushUnique({
+      id: 'vf-release-' + NEW_VERSION,
+      userId: user.id,
+      type: 'system',
+      title: 'Cập nhật VănFlow ' + NEW_VERSION + ': Trợ lý AI lai & Hiệu ứng chạy chữ',
+      message: 'Ra mắt Trợ lý AI 3 tuyến (Tra cứu 0ms, Thời tiết Open-Meteo, Puter AI đa model), hiệu ứng gõ chữ mượt và đồng bộ AI-1, AI-3.',
+      link: 'index.html',
+      isRead: false,
+      createdAt: '2026-12-17T00:00:00Z'
+    });
+
     rawNotifs.forEach(function (n) {
       if (n.userId === user.id || n.userId === 'all') {
         pushUnique(n);
@@ -565,7 +577,7 @@
       readIds.push(notifId);
       saveLocalReadIds(uid, readIds);
     }
-    if (global.VanFlowAPI && typeof global.VanFlowAPI.update === 'function' && String(notifId).indexOf('auto-') !== 0) {
+    if (global.VanFlowAPI && typeof global.VanFlowAPI.update === 'function' && String(notifId).indexOf('auto-') !== 0 && String(notifId).indexOf('vf-release-') !== 0) {
       try {
         await global.VanFlowAPI.update('notifications', notifId, { isRead: true });
       } catch (_) {}
@@ -585,7 +597,7 @@
       if (readIds.indexOf(n.id) === -1) {
         readIds.push(n.id);
       }
-      if (!n.isRead && global.VanFlowAPI && typeof global.VanFlowAPI.update === 'function' && String(n.id).indexOf('auto-') !== 0) {
+      if (!n.isRead && global.VanFlowAPI && typeof global.VanFlowAPI.update === 'function' && String(n.id).indexOf('auto-') !== 0 && String(n.id).indexOf('vf-release-') !== 0) {
         try {
           await global.VanFlowAPI.update('notifications', n.id, { isRead: true });
         } catch (_) {}
@@ -625,7 +637,7 @@
     const existing = document.getElementById('vf-changelog-modal');
     if (existing) existing.remove();
 
-    const latest = updates[0] || { version: 'v2.2.0', title: 'Cập nhật hệ thống', highlights: [] };
+    const latest = updates[0] || { version: 'v2.3.0', title: 'Cập nhật hệ thống', highlights: [] };
     const auth = global.VanFlowAuth;
     const user = auth ? auth.getCurrentUser() : null;
     const seenKey = 'vanflow_whats_new_' + latest.version + '_' + (user ? user.id : 'guest');
@@ -908,7 +920,7 @@
     const roleLabel = auth ? auth.getRoleLabel(role) : 'Khách';
 
     const updates = await getSystemUpdates();
-    const currentVersion = (updates[0] && updates[0].version) || 'v2.2.0';
+    const currentVersion = (updates[0] && updates[0].version) || 'v2.3.0';
     const data = await loadWorkspaceShellData();
 
     renderLeftSidebar(updates, currentVersion, data.badges);
