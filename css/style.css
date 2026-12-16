@@ -2131,6 +2131,58 @@ body.has-left-sidebar .mobile-menu-btn {
   white-space: nowrap;
 }
 
+#vf-work-excerpt.literary-excerpt {
+  max-height: 480px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.vf-dual-progress-card {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card, var(--shadow-sm));
+}
+
+.vf-dual-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .vf-dual-progress-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vf-dual-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.vf-dual-progress-fill.is-emerald {
+  background: linear-gradient(90deg, #0F766E, #14B8A6);
+}
+
+.vf-dual-progress-fill.is-amber {
+  background: linear-gradient(90deg, #D97706, #F59E0B);
+}
+
+.vf-dual-progress-status {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
 .vf-lab-char-grid {
   display: grid;
   grid-template-columns: 1fr;

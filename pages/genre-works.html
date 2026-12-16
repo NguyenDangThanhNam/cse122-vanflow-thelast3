@@ -106,10 +106,13 @@
         let genreId = params.get('genreId') || '';
 
         try {
-          const [genres, works, progressList] = await Promise.all([
+          const [genres, works, outlines, quizResults, essaySubmissions, writingTasks] = await Promise.all([
             api.getAll('genres'),
             api.getAll('works'),
-            api.getAll('learningProgress')
+            api.getAll('outlines'),
+            api.getAll('quizResults'),
+            api.getAll('essaySubmissions'),
+            api.getAll('writingTasks')
           ]);
 
           const activeGenres = (genres || []).filter(function (g) { return g.status !== 'archived'; });
@@ -152,11 +155,20 @@
               ? './teacher-work-manage.html'
               : './visitor-preview.html';
 
-          listEl.innerHTML = genreWorks.map(function (w) {
-            const prog = (progressList || []).find(function (p) {
-              return p.workId === w.id && (!user || p.studentId === user.id);
-            });
-            const pct = prog && typeof prog.percent === 'number' ? prog.percent : 0;
+          const preloaded = {
+            works: works || [],
+            outlines: outlines || [],
+            quizResults: quizResults || [],
+            essaySubmissions: essaySubmissions || [],
+            writingTasks: writingTasks || []
+          };
+
+          const rowHtmlList = await Promise.all(genreWorks.map(async function (w) {
+            let pct = 0;
+            if (user && user.id && role === 'student' && typeof ui.calculateWorkProgress === 'function') {
+              const progRes = await ui.calculateWorkProgress(user.id, w.id, preloaded);
+              pct = progRes.total;
+            }
             const detailUrl = targetPage + '?workId=' + encodeURIComponent(w.id);
 
             return (
@@ -179,7 +191,8 @@
                 '</div>' +
               '</a>'
             );
-          }).join('');
+          }));
+          listEl.innerHTML = rowHtmlList.join('');
         } catch (err) {
           listEl.innerHTML = '<div class="state-panel state-error"><p>' + ui.escapeHtml(err.message) + '</p></div>';
         }

@@ -2028,6 +2028,121 @@
     initAppShell();
   }
 
+  function getWorkLabProgress(userId, work) {
+    const scenes = (work && work.interactiveLab && Array.isArray(work.interactiveLab.scenes))
+      ? work.interactiveLab.scenes
+      : [];
+    const expectedKeys = [];
+    scenes.forEach(function (sc, sIdx) {
+      const chars = Array.isArray(sc.characters) ? sc.characters : [];
+      chars.forEach(function (_, cIdx) {
+        expectedKeys.push('scene_' + sIdx + '_xray_' + cIdx);
+      });
+      if (sc.detailSwap) {
+        expectedKeys.push('scene_' + sIdx + '_toggle_0');
+      }
+      if (sc.motifLink) {
+        expectedKeys.push('scene_' + sIdx + '_motif_0');
+      }
+    });
+
+    const totalActions = expectedKeys.length;
+    if (!userId || !work || !work.id || totalActions === 0) {
+      return { completedActions: 0, totalActions: totalActions, interactionRatio: 0 };
+    }
+
+    let actObj = {};
+    try {
+      const rawAct = global.localStorage.getItem('vanflow_lab_actions_' + userId + '_' + work.id);
+      if (rawAct) actObj = JSON.parse(rawAct) || {};
+    } catch (_) { }
+
+    let completedActions = 0;
+    expectedKeys.forEach(function (k) {
+      if (actObj[k]) completedActions++;
+    });
+
+    const interactionRatio = Math.min(1, completedActions / totalActions);
+    return {
+      completedActions: completedActions,
+      totalActions: totalActions,
+      interactionRatio: interactionRatio
+    };
+  }
+
+  async function calculateWorkProgress(userId, workId, preloaded) {
+    if (!userId || !workId) {
+      return { total: 0, readingPct: 0, labPct: 0, outlinePct: 0, assessmentPct: 0, readSeconds: 0, isTwoMinDone: false };
+    }
+
+    let readSeconds = 0;
+    try {
+      readSeconds = Math.max(0, Number(global.localStorage.getItem('vanflow_read_seconds_' + userId + '_' + workId) || 0));
+    } catch (_) { }
+
+    const isTwoMinDone = readSeconds >= 120;
+    const readingPct = isTwoMinDone ? 20 : 0;
+
+    let worksList = preloaded && preloaded.works;
+    let outlines = preloaded && preloaded.outlines;
+    let quizResults = preloaded && preloaded.quizResults;
+    let essaySubmissions = preloaded && preloaded.essaySubmissions;
+    let writingTasks = preloaded && preloaded.writingTasks;
+
+    if (global.VanFlowAPI && typeof global.VanFlowAPI.getAll === 'function') {
+      try {
+        const fetches = await Promise.all([
+          worksList ? Promise.resolve(worksList) : global.VanFlowAPI.getAll('works'),
+          outlines ? Promise.resolve(outlines) : global.VanFlowAPI.getAll('outlines'),
+          quizResults ? Promise.resolve(quizResults) : global.VanFlowAPI.getAll('quizResults'),
+          essaySubmissions ? Promise.resolve(essaySubmissions) : global.VanFlowAPI.getAll('essaySubmissions'),
+          writingTasks ? Promise.resolve(writingTasks) : global.VanFlowAPI.getAll('writingTasks')
+        ]);
+        worksList = fetches[0] || [];
+        outlines = fetches[1] || [];
+        quizResults = fetches[2] || [];
+        essaySubmissions = fetches[3] || [];
+        writingTasks = fetches[4] || [];
+      } catch (_) {
+        worksList = worksList || [];
+        outlines = outlines || [];
+        quizResults = quizResults || [];
+        essaySubmissions = essaySubmissions || [];
+        writingTasks = writingTasks || [];
+      }
+    }
+
+    const workObj = (preloaded && preloaded.work) || (worksList || []).find(function (w) { return w.id === workId; }) || { id: workId };
+    const labProg = getWorkLabProgress(userId, workObj);
+    const labPct = isTwoMinDone ? Math.round(labProg.interactionRatio * 30) : 0;
+
+    const hasOutline = (outlines || []).some(function (o) {
+      return o.workId === workId && o.createdBy === userId;
+    });
+    const outlinePct = hasOutline ? 20 : 0;
+
+    const hasQuiz = (quizResults || []).some(function (q) {
+      return q.workId === workId && q.studentId === userId;
+    });
+    const taskWorkMap = {};
+    (writingTasks || []).forEach(function (t) { taskWorkMap[t.id] = t.workId; });
+    const hasEssay = (essaySubmissions || []).some(function (s) {
+      return s.studentId === userId && s.status !== 'draft' && taskWorkMap[s.taskId] === workId;
+    });
+    const assessmentPct = (hasQuiz || hasEssay) ? 30 : 0;
+
+    const total = Math.min(100, readingPct + labPct + outlinePct + assessmentPct);
+    return {
+      total: total,
+      readingPct: readingPct,
+      labPct: labPct,
+      outlinePct: outlinePct,
+      assessmentPct: assessmentPct,
+      readSeconds: readSeconds,
+      isTwoMinDone: isTwoMinDone
+    };
+  }
+
   global.VanFlowUI = {
     initTheme: initTheme,
     getTheme: getTheme,
@@ -2046,6 +2161,8 @@
     markAllNotificationsAsRead: markAllNotificationsAsRead,
     getNotificationPreferences: getNotificationPreferences,
     saveNotificationPreferences: saveNotificationPreferences,
+    getWorkLabProgress: getWorkLabProgress,
+    calculateWorkProgress: calculateWorkProgress,
     escapeHtml: escapeHtml
   };
 })(window);

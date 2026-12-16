@@ -160,6 +160,24 @@
         '<div>• Thân bài: <strong>' + bodyList.length + '</strong> luận điểm</div>' +
         '<div>• Kết bài: <strong>' + concCount + '</strong> ý</div>' +
         '</div>';
+
+      const olPctEl = document.getElementById('vf-ol-progress-pct');
+      const olBarEl = document.getElementById('vf-ol-progress-bar');
+      if (olPctEl || olBarEl) {
+        let olPct = 0;
+        if (workSelect && workSelect.value && ((topicInput && topicInput.value.trim()) || (titleInput && titleInput.value.trim()))) {
+          olPct += 20;
+        }
+        if (introCount > 0) olPct += 20;
+        if (bodyList.length >= 2 && missingEvidence.length === 0) olPct += 40;
+        else if (bodyList.length >= 1) olPct += 20;
+        if (concCount > 0) olPct += 20;
+        if (olPctEl) {
+          olPctEl.textContent = olPct + '%';
+          olPctEl.className = 'badge ' + (olPct >= 100 ? 'badge-graded' : 'badge-info');
+        }
+        if (olBarEl) olBarEl.style.width = olPct + '%';
+      }
     }
 
     let dragSrcId = null;
@@ -221,6 +239,15 @@
           updateCoherenceMeter();
         });
       });
+
+      if (topicInput && !topicInput.dataset.olProgBound) {
+        topicInput.dataset.olProgBound = '1';
+        topicInput.addEventListener('input', updateCoherenceMeter);
+      }
+      if (titleInput && !titleInput.dataset.olProgBound) {
+        titleInput.dataset.olProgBound = '1';
+        titleInput.addEventListener('input', updateCoherenceMeter);
+      }
 
       document.querySelectorAll('[data-del-sec]').forEach(function (btn) {
         btn.addEventListener('click', function () {

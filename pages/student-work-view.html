@@ -90,6 +90,29 @@
           </div>
           <button id="vf-ai-summary-btn" type="button" class="btn btn-secondary vf-work-ai-btn">AI Tóm tắt nhanh (AI-3)</button>
         </div>
+        <div id="vf-dual-progress-card" class="vf-dual-progress-card">
+          <div class="vf-dual-progress-grid">
+            <div class="vf-dual-progress-item">
+              <div class="vf-dual-progress-head">
+                <span>Tiến độ đọc &amp; thao tác tác phẩm</span>
+                <strong id="vf-prog-read-interact-pct">0%</strong>
+              </div>
+              <div class="progress-track">
+                <div id="vf-prog-read-interact-bar" class="progress-fill vf-dual-progress-fill is-emerald" style="width:0%;"></div>
+              </div>
+            </div>
+            <div class="vf-dual-progress-item">
+              <div class="vf-dual-progress-head">
+                <span>Thời gian đọc đã ghi nhận (<span id="vf-prog-time-clock">00:00 / 02:00</span>)</span>
+                <strong id="vf-prog-time-pct">0%</strong>
+              </div>
+              <div class="progress-track">
+                <div id="vf-prog-time-bar" class="progress-fill vf-dual-progress-fill is-amber" style="width:0%;"></div>
+              </div>
+            </div>
+          </div>
+          <p id="vf-dual-progress-status" class="vf-dual-progress-status">Hãy cuộn đọc hết đoạn trích, thao tác Phòng thí nghiệm và duy trì tương tác đủ 2 phút (tạm dừng nếu đứng yên quá 45 giây).</p>
+        </div>
       </div>
 
       <!-- Mobile Tabs -->

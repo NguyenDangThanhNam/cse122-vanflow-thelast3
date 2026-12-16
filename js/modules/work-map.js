@@ -47,9 +47,6 @@
 
   async function mergeInteractiveLabFromSeed(worksList) {
     if (!Array.isArray(worksList) || !worksList.length) return worksList;
-    const needsMerge = worksList.some(function (w) { return !w.interactiveLab; });
-    if (!needsMerge) return worksList;
-
     try {
       let resp = await global.fetch('../db.json');
       if (!resp.ok) resp = await global.fetch('./db.json');
@@ -59,13 +56,19 @@
 
       const seedMap = {};
       seed.works.forEach(function (sw) {
-        if (sw && sw.id && sw.interactiveLab) seedMap[sw.id] = sw.interactiveLab;
+        if (sw && sw.id) seedMap[sw.id] = sw;
       });
 
       let mergedAny = false;
       worksList.forEach(function (w) {
-        if (w && !w.interactiveLab && seedMap[w.id]) {
-          w.interactiveLab = seedMap[w.id];
+        const sw = w && seedMap[w.id];
+        if (!sw) return;
+        if (sw.interactiveLab && (!w.interactiveLab || !Array.isArray(w.interactiveLab.scenes) || (Array.isArray(sw.interactiveLab.scenes) && sw.interactiveLab.scenes.length > w.interactiveLab.scenes.length))) {
+          w.interactiveLab = sw.interactiveLab;
+          mergedAny = true;
+        }
+        if (sw.content && sw.content.length > String(w.content || '').length) {
+          w.content = sw.content;
           mergedAny = true;
         }
       });
@@ -77,9 +80,12 @@
           const parsed = JSON.parse(rawDb);
           if (parsed && Array.isArray(parsed.works)) {
             parsed.works.forEach(function (lw) {
-              if (lw && !lw.interactiveLab && seedMap[lw.id]) {
-                lw.interactiveLab = seedMap[lw.id];
+              const sw = lw && seedMap[lw.id];
+              if (!sw) return;
+              if (sw.interactiveLab && (!lw.interactiveLab || !Array.isArray(lw.interactiveLab.scenes) || (Array.isArray(sw.interactiveLab.scenes) && sw.interactiveLab.scenes.length > lw.interactiveLab.scenes.length))) {
+                lw.interactiveLab = sw.interactiveLab;
               }
+              if (sw.content && sw.content.length > String(lw.content || '').length) lw.content = sw.content;
             });
             global.localStorage.setItem(storageKey, JSON.stringify(parsed));
           }
@@ -424,6 +430,181 @@
 
     const labMount = document.getElementById('vf-lab-mount');
     const legacyPanel = document.getElementById('vf-legacy-map-panel');
+    const progReadInteractPctEl = document.getElementById('vf-prog-read-interact-pct');
+    const progReadInteractBarEl = document.getElementById('vf-prog-read-interact-bar');
+    const progTimeClockEl = document.getElementById('vf-prog-time-clock');
+    const progTimePctEl = document.getElementById('vf-prog-time-pct');
+    const progTimeBarEl = document.getElementById('vf-prog-time-bar');
+    const dualStatusEl = document.getElementById('vf-dual-progress-status');
+    let isWindowFocused = typeof document.hasFocus === 'function' ? document.hasFocus() : true;
+    let lastActivityAt = Date.now();
+    let readTimerHandle = null;
+
+    function markUserActivity() {
+      lastActivityAt = Date.now();
+    }
+
+    ['scroll', 'mousemove', 'mousedown', 'keydown', 'touchstart'].forEach(function (evtName) {
+      document.addEventListener(evtName, markUserActivity, { passive: true });
+    });
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return mm + ':' + ss;
+    }
+
+    function getReadSeconds(workId) {
+      try {
+        return Math.max(0, Number(global.localStorage.getItem('vanflow_read_seconds_' + getCurrentUserId() + '_' + workId) || 0));
+      } catch (_) {
+        return 0;
+      }
+    }
+
+    function setReadSeconds(workId, sec) {
+      try {
+        global.localStorage.setItem('vanflow_read_seconds_' + getCurrentUserId() + '_' + workId, String(Math.max(0, Math.floor(sec))));
+      } catch (_) { }
+    }
+
+    function getScrollPercent(workId) {
+      try {
+        return Math.max(0, Math.min(100, Number(global.localStorage.getItem('vanflow_scroll_pct_' + getCurrentUserId() + '_' + workId) || 0)));
+      } catch (_) {
+        return 0;
+      }
+    }
+
+    function setScrollPercent(workId, pct) {
+      try {
+        const prev = getScrollPercent(workId);
+        const next = Math.max(prev, Math.min(100, Math.round(pct)));
+        global.localStorage.setItem('vanflow_scroll_pct_' + getCurrentUserId() + '_' + workId, String(next));
+      } catch (_) { }
+    }
+
+    function getLabActionsDoneCount(workId) {
+      try {
+        const raw = global.localStorage.getItem('vanflow_lab_actions_' + getCurrentUserId() + '_' + workId);
+        if (!raw) return 0;
+        const obj = JSON.parse(raw);
+        let cnt = 0;
+        if (obj.xray) cnt++;
+        if (obj.swap) cnt++;
+        if (obj.motif) cnt++;
+        return cnt;
+      } catch (_) {
+        return 0;
+      }
+    }
+
+    function recordLabAction(actionKey) {
+      if (!activeWorkId) return;
+      const key = 'vanflow_lab_actions_' + getCurrentUserId() + '_' + activeWorkId;
+      try {
+        const raw = global.localStorage.getItem(key);
+        const obj = raw ? JSON.parse(raw) : {};
+        if (!obj[actionKey]) {
+          obj[actionKey] = true;
+          global.localStorage.setItem(key, JSON.stringify(obj));
+        }
+      } catch (_) { }
+      refreshWorkProgressBadge();
+    }
+
+    function refreshWorkProgressBadge() {
+      if (!activeWorkId) return;
+      const scrollRatio = getScrollPercent(activeWorkId) / 100;
+      const currentWork = works.find(function (w) { return w.id === activeWorkId; }) || { id: activeWorkId };
+      const labProg = (global.VanFlowUI && typeof global.VanFlowUI.getWorkLabProgress === 'function')
+        ? global.VanFlowUI.getWorkLabProgress(getCurrentUserId(), currentWork)
+        : { completedActions: 0, totalActions: 0, interactionRatio: 0 };
+
+      const bar1Pct = Math.min(100, Math.round(scrollRatio * 50 + labProg.interactionRatio * 50));
+
+      const totalBadgeEl = document.getElementById('vf-lab-total-badge');
+      if (totalBadgeEl) {
+        totalBadgeEl.textContent = 'Tổng thao tác bài này: ' + labProg.completedActions + ' / ' + labProg.totalActions + ' mục';
+        totalBadgeEl.className = 'badge ' + (labProg.totalActions > 0 && labProg.completedActions >= labProg.totalActions ? 'badge-graded' : 'badge-info');
+      }
+
+      const readSeconds = getReadSeconds(activeWorkId);
+      const bar2Pct = Math.min(100, Math.round((readSeconds / 120) * 100));
+
+      if (progReadInteractPctEl) progReadInteractPctEl.textContent = bar1Pct + '%';
+      if (progReadInteractBarEl) progReadInteractBarEl.style.width = bar1Pct + '%';
+      if (progTimeClockEl) progTimeClockEl.textContent = formatMMSS(Math.min(120, readSeconds)) + ' / 02:00';
+      if (progTimePctEl) progTimePctEl.textContent = bar2Pct + '%';
+      if (progTimeBarEl) progTimeBarEl.style.width = bar2Pct + '%';
+
+      if (dualStatusEl) {
+        if (bar1Pct >= 100 && readSeconds >= 120) {
+          dualStatusEl.textContent = 'Đã hoàn thành 100% đọc & tương tác tác phẩm này ✓';
+          dualStatusEl.style.color = 'var(--status-success)';
+        } else if (bar1Pct >= 100 && readSeconds < 120) {
+          dualStatusEl.textContent = 'Đã cuộn & thao tác xong, nhưng còn thiếu khoảng ' + (120 - readSeconds) + ' giây đọc. Thời gian chỉ tính khi trang đang mở và có thao tác trong 45 giây gần nhất.';
+          dualStatusEl.style.color = 'var(--status-warning)';
+        } else if (readSeconds >= 120 && bar1Pct < 100) {
+          dualStatusEl.textContent = 'Đã đủ 2 phút đọc, hãy cuộn hết đoạn trích và hoàn thành Phòng thí nghiệm để đạt 100%.';
+          dualStatusEl.style.color = 'var(--accent-secondary)';
+        } else {
+          dualStatusEl.textContent = 'Hãy cuộn đọc hết đoạn trích, thao tác Phòng thí nghiệm và duy trì tương tác đủ 2 phút (tạm dừng nếu đứng yên quá 45 giây).';
+          dualStatusEl.style.color = 'var(--text-secondary)';
+        }
+      }
+    }
+
+    function updateScrollProgress() {
+      if (!excerptEl || !activeWorkId) return;
+      const maxScroll = excerptEl.scrollHeight - excerptEl.clientHeight;
+      if (maxScroll <= 5) {
+        setScrollPercent(activeWorkId, 100);
+      } else {
+        const currentRatio = Math.min(1, Math.max(0, excerptEl.scrollTop / Math.max(1, maxScroll - 4)));
+        setScrollPercent(activeWorkId, Math.round(currentRatio * 100));
+      }
+      refreshWorkProgressBadge();
+    }
+
+    if (excerptEl) {
+      excerptEl.addEventListener('scroll', function () {
+        markUserActivity();
+        updateScrollProgress();
+      }, { passive: true });
+    }
+
+    function startReadingTimer(workId) {
+      if (readTimerHandle) {
+        global.clearInterval(readTimerHandle);
+        readTimerHandle = null;
+      }
+      lastActivityAt = Date.now();
+      refreshWorkProgressBadge();
+
+      readTimerHandle = global.setInterval(function () {
+        const isActive = (Date.now() - lastActivityAt) <= 45000;
+        if (document.visibilityState !== 'visible' || !isWindowFocused || !isActive) return;
+        const prev = getReadSeconds(workId);
+        const next = prev + 1;
+        setReadSeconds(workId, next);
+        refreshWorkProgressBadge();
+        if (prev < 120 && next >= 120) {
+          notify('Đã đủ 2 phút đọc! Đã mở khóa điểm Đọc & Phòng thí nghiệm.', 'success');
+        }
+      }, 1000);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') {
+        isWindowFocused = typeof document.hasFocus === 'function' ? document.hasFocus() : true;
+        markUserActivity();
+      }
+    });
+    global.addEventListener('focus', function () { isWindowFocused = true; markUserActivity(); });
+    global.addEventListener('blur', function () { isWindowFocused = false; });
+
     let labState = {
       scenes: [],
       activeIndex: 0,
@@ -462,7 +643,10 @@
       return (
         '<section id="vf-lab-root" class="vf-lab-wrapper" aria-label="Phòng thí nghiệm tương tác trực quan">' +
         '  <div class="vf-lab-topbar">' +
-        '    <div id="vf-lab-scene-tabs" class="vf-lab-tabs" role="tablist"></div>' +
+        '    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">' +
+        '      <div id="vf-lab-scene-tabs" class="vf-lab-tabs" role="tablist"></div>' +
+        '      <span id="vf-lab-total-badge" class="badge badge-info">Tổng thao tác bài này: 0 / 0 mục</span>' +
+        '    </div>' +
         '    <div id="vf-lab-pov-bar" class="vf-lab-pov-group" role="group" aria-label="Đổi vai góc nhìn"></div>' +
         '  </div>' +
         '  <p class="vf-lab-hint">Chọn từng cảnh (hoặc bấm cụm chữ tô sáng bên trái) và thử đổi vai góc nhìn từng nhân vật.</p>' +
@@ -557,13 +741,14 @@
         const cx = lensRect.left + lensRect.width / 2;
         const cy = lensRect.top + lensRect.height / 2;
         let unlockedChanged = false;
-        stageEl.querySelectorAll('.vf-lab-char-card').forEach(function (card) {
+        stageEl.querySelectorAll('.vf-lab-char-card').forEach(function (card, cIdx) {
           const cid = card.getAttribute('data-char-id');
           const r = card.getBoundingClientRect();
           const hit = cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom;
           if (hit && cid && !labState.unlockedCharIds[cid]) {
             labState.unlockedCharIds[cid] = true;
             unlockedChanged = true;
+            recordLabAction('scene_' + labState.activeIndex + '_xray_' + cIdx);
           }
           const isUnlocked = Boolean(cid && labState.unlockedCharIds[cid]);
           card.classList.toggle('is-xray-unlocked', isUnlocked);
@@ -623,6 +808,7 @@
       labState.isSwapped = Boolean(isChecked);
       stageEl.dataset.swapped = String(labState.isSwapped);
       if (labState.isSwapped) {
+        recordLabAction('scene_' + labState.activeIndex + '_toggle_0');
         stageEl.dataset.atmosphere = scene.detailSwap.alteredAtmosphere;
         resultEl.textContent = scene.detailSwap.alteredConsequence;
       } else {
@@ -656,6 +842,7 @@
         insightEl.innerHTML =
           '<div class="vf-lab-insight-title">Quy luật biến đổi nghệ thuật</div>' +
           '<div>' + escapeHtml(motifData.transformationInsight || '') + '</div>';
+        recordLabAction('scene_' + labState.activeIndex + '_motif_0');
       }
 
       let selectedSide = null;
@@ -825,7 +1012,10 @@
           xrayAllBtn.setAttribute('aria-pressed', String(labState.xrayAll));
           xrayAllBtn.textContent = labState.xrayAll ? 'Ẩn soi tâm lý' : 'Soi tất cả tâm lý';
           if (labState.xrayAll) {
-            (scene.characters || []).forEach(function (c) { labState.unlockedCharIds[c.id] = true; });
+            (scene.characters || []).forEach(function (c, cIdx) {
+              labState.unlockedCharIds[c.id] = true;
+              recordLabAction('scene_' + labState.activeIndex + '_xray_' + cIdx);
+            });
           }
           document.querySelectorAll('#vf-lab-char-grid .vf-lab-char-card').forEach(function (card) {
             const cid = card.getAttribute('data-char-id');
@@ -987,6 +1177,12 @@
       if (goOutlineLink) goOutlineLink.href = './student-outline.html?workId=' + encodeURIComponent(work.id);
 
       loadSavedNote(work.id);
+      startReadingTimer(work.id);
+      if (typeof global.requestAnimationFrame === 'function') {
+        global.requestAnimationFrame(updateScrollProgress);
+      } else {
+        updateScrollProgress();
+      }
 
       const hasLab = Boolean(work.interactiveLab && Array.isArray(work.interactiveLab.scenes) && work.interactiveLab.scenes.length > 0 && labMount);
       if (hasLab) {
@@ -1230,6 +1426,12 @@
                 global.localStorage.setItem('vanflow_ai_notes_' + getCurrentUserId() + '_' + work.id, summaryText);
               } catch (_) { }
               loadSavedNote(work.id);
+      startReadingTimer(work.id);
+      if (typeof global.requestAnimationFrame === 'function') {
+        global.requestAnimationFrame(updateScrollProgress);
+      } else {
+        updateScrollProgress();
+      }
               closeAiModal();
               notify('Đã lưu ghi chú tóm tắt AI-3 cho tác phẩm.', 'success');
             });
