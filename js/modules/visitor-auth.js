@@ -349,8 +349,27 @@
           '</g>';
       });
 
+      let vbX = 0;
+      let vbY = 0;
+      let vbW = 800;
+      let vbH = 500;
+      if (nodes.length > 0) {
+        const xs = nodes.map(function (n) { return Number(n.x) || 0; });
+        const ys = nodes.map(function (n) { return Number(n.y) || 0; });
+        const minX = Math.min.apply(null, xs) - 80;
+        const maxX = Math.max.apply(null, xs) + 80;
+        const minY = Math.min.apply(null, ys) - 60;
+        const maxY = Math.max.apply(null, ys) + 60;
+        vbX = minX;
+        vbY = minY;
+        vbW = Math.max(320, maxX - minX);
+        vbH = Math.max(240, maxY - minY);
+      }
+      svgEl.setAttribute('viewBox', vbX + ' ' + vbY + ' ' + vbW + ' ' + vbH);
+      svgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+
       svgEl.innerHTML =
-        '<rect x="0" y="0" width="800" height="500" rx="12" fill="var(--bg-surface-alt)" />' +
+        '<rect x="' + vbX + '" y="' + vbY + '" width="' + vbW + '" height="' + vbH + '" rx="12" fill="var(--bg-surface-alt)" />' +
         edgesSvg +
         nodesSvg;
 

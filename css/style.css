@@ -2093,14 +2093,79 @@ body.has-left-sidebar .mobile-menu-btn {
   color: var(--text-primary);
 }
 
+.vf-work-page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.vf-work-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.vf-work-search-wrap {
+  width: 240px;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.vf-work-select-wrap {
+  width: 340px;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.vf-work-select-wrap .form-select {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vf-work-ai-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .vf-lab-char-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--space-3);
+  align-items: stretch;
+}
+
+.vf-xray-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .vf-lab-char-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vf-xray-col {
+    display: contents;
+  }
+
+  .vf-xray-col:nth-child(1) > .vf-lab-char-card { grid-column: 1; grid-row: 1; }
+  .vf-xray-col:nth-child(1) > .vf-lab-decoded-card { grid-column: 1; grid-row: 2; }
+  .vf-xray-col:nth-child(2) > .vf-lab-char-card { grid-column: 2; grid-row: 1; }
+  .vf-xray-col:nth-child(2) > .vf-lab-decoded-card { grid-column: 2; grid-row: 2; }
 }
 
 .vf-lab-char-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 148px;
   padding: var(--space-3);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
@@ -2176,13 +2241,24 @@ body.has-left-sidebar .mobile-menu-btn {
   border-radius: var(--radius-full);
   background-color: var(--bg-surface-alt);
   overflow: hidden;
+  opacity: 0.45;
+  transition: opacity 220ms ease;
 }
 
 .vf-lab-meter-fill {
+  width: 0%;
   height: 100%;
   border-radius: var(--radius-full);
   background: linear-gradient(90deg, #D97706, #0F766E);
-  transition: width 240ms ease;
+  transition: width 280ms ease;
+}
+
+.vf-lab-char-card.is-xray-revealed .vf-lab-meter-track {
+  opacity: 1;
+}
+
+.vf-lab-char-card.is-xray-revealed .vf-lab-meter-fill {
+  width: var(--vf-metric, 85%);
 }
 
 .vf-lab-pov-bubble {
@@ -2210,20 +2286,119 @@ body.has-left-sidebar .mobile-menu-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
   padding: 0;
   border-radius: 50%;
-  border: 2px solid #0F766E;
-  background: rgba(15, 118, 110, 0.16);
+  border: 2.5px solid #0F766E;
+  background: radial-gradient(circle at 35% 35%, rgba(20, 184, 166, 0.28), rgba(15, 118, 110, 0.14));
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
-  color: var(--text-primary);
+  color: #0F766E;
   cursor: grab;
   user-select: none;
   touch-action: none;
   z-index: 5;
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.16), 0 6px 16px rgba(15, 118, 110, 0.24);
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+[data-theme="dark"] .vf-lab-xray-lens {
+  color: #2DD4BF;
+  border-color: #2DD4BF;
+  box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.18), 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.vf-lab-xray-lens.is-dragging {
+  cursor: grabbing;
+  box-shadow: 0 0 0 6px rgba(15, 118, 110, 0.28), 0 10px 24px rgba(15, 118, 110, 0.35);
+}
+
+.vf-lab-stage-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.vf-lab-xray-counter {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.vf-lab-xray-counter.is-complete {
+  border-color: #0F766E;
+  color: #0F766E;
+  background-color: rgba(15, 118, 110, 0.10);
+}
+
+.vf-lab-char-card.is-xray-unlocked .vf-lab-char-name::after {
+  content: ' ✓';
+  color: #0F766E;
+  font-weight: 800;
+}
+
+.vf-lab-decoded-card {
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(15, 118, 110, 0.35);
+  background-color: var(--bg-surface);
   box-shadow: var(--shadow-sm);
+}
+
+.vf-lab-decoded-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.75rem;
+}
+
+.vf-lab-decoded-tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.vf-lab-tier-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-alt);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.vf-lab-tier-row.is-deep {
+  border-left: 3px solid #0F766E;
+  background-color: rgba(15, 118, 110, 0.08);
+}
+
+.vf-lab-tier-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.vf-lab-tier-row.is-deep .vf-lab-tier-label {
+  color: #0F766E;
+}
+
+.vf-lab-tier-arrow {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1;
 }
 
 .vf-lab-xray-lens:active {
@@ -2310,6 +2485,7 @@ body.has-left-sidebar .mobile-menu-btn {
 }
 
 .vf-lab-motif-board {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 100px minmax(0, 1fr);
   align-items: center;
@@ -2317,6 +2493,7 @@ body.has-left-sidebar .mobile-menu-btn {
 }
 
 .vf-lab-motif-node {
+  position: relative;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);
   border: 1.5px dashed var(--border-strong);
@@ -2325,7 +2502,108 @@ body.has-left-sidebar .mobile-menu-btn {
   font-size: var(--text-xs);
   text-align: left;
   cursor: pointer;
+  touch-action: none;
   transition: all var(--transition-fast);
+}
+
+.vf-lab-port {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--bg-surface);
+  border: 2.5px solid #D97706;
+  transform: translateY(-50%);
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
+  pointer-events: none;
+}
+
+.vf-lab-port-right {
+  right: -7px;
+}
+
+.vf-lab-port-left {
+  left: -7px;
+}
+
+.vf-lab-motif-node.is-connected .vf-lab-port,
+.vf-lab-motif-node.is-snap-ready .vf-lab-port {
+  border-color: #0F766E;
+  background-color: #0F766E;
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.25);
+}
+
+.vf-lab-motif-node.is-snap-ready {
+  border-style: solid;
+  border-color: #0F766E;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.22);
+}
+
+.vf-lab-motif-wire-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vf-lab-motif-link-badge {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: all 220ms ease;
+}
+
+.vf-lab-motif-link-badge.is-connected {
+  border-color: #0F766E;
+  background-color: #0F766E;
+  color: #FFFFFF;
+  box-shadow: 0 0 12px rgba(15, 118, 110, 0.45);
+}
+
+.vf-lab-motif-drag-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 4;
+}
+
+#vf-lab-motif-drag-path {
+  fill: none;
+  stroke: #D97706;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+}
+
+@keyframes vfLabWirePulse {
+  0% { filter: drop-shadow(0 0 2px rgba(15, 118, 110, 0.3)); }
+  50% { filter: drop-shadow(0 0 8px rgba(20, 184, 166, 0.75)); }
+  100% { filter: drop-shadow(0 0 2px rgba(15, 118, 110, 0.3)); }
+}
+
+.vf-lab-motif-insight-box {
+  border-left: 4px solid #0F766E;
+}
+
+.vf-lab-insight-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0F766E;
+  margin-bottom: 0.25rem;
 }
 
 .vf-lab-motif-node strong {
@@ -2370,6 +2648,7 @@ body.has-left-sidebar .mobile-menu-btn {
   stroke: #0F766E;
   stroke-width: 3;
   stroke-dasharray: none;
+  animation: vfLabWirePulse 1.8s ease-in-out infinite;
 }
 
 @media (max-width: 640px) {

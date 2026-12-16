@@ -430,9 +430,33 @@
       activePov: 'all',
       isSwapped: false,
       xrayAll: false,
+      unlockedCharIds: {},
       motifStartSelected: false,
       motifConnected: false
     };
+
+    function updateXrayDecodedPanel() {
+      const scene = labState.scenes[labState.activeIndex];
+      const counterEl = document.getElementById('vf-lab-xray-counter');
+      if (!scene) return;
+      const chars = scene.characters || [];
+      let unlockedCount = 0;
+
+      chars.forEach(function (c) {
+        const isOpen = labState.xrayAll || Boolean(labState.unlockedCharIds[c.id]);
+        if (isOpen) unlockedCount++;
+        const col = document.querySelector('.vf-xray-col[data-xray-col="' + c.id + '"]');
+        if (col) {
+          const decodedCard = col.querySelector('.vf-lab-decoded-card');
+          if (decodedCard) decodedCard.hidden = !isOpen;
+        }
+      });
+
+      if (counterEl) {
+        counterEl.textContent = 'Đã giải mã: ' + unlockedCount + '/' + chars.length + ' lớp tâm lý';
+        counterEl.classList.toggle('is-complete', chars.length > 0 && unlockedCount === chars.length);
+      }
+    }
 
     function buildLabSkeletonHtml() {
       return (
@@ -445,12 +469,15 @@
         '  <div id="vf-lab-stage" class="vf-lab-stage" data-atmosphere="warm" data-swapped="false">' +
         '    <div class="vf-lab-stage-head">' +
         '      <span id="vf-lab-scene-title" class="vf-lab-scene-title"></span>' +
-        '      <button type="button" id="vf-lab-xray-toggle-all" class="vf-lab-btn-ghost" aria-pressed="false">Soi tất cả tâm lý</button>' +
+        '      <div class="vf-lab-stage-actions">' +
+        '        <span id="vf-lab-xray-counter" class="vf-lab-xray-counter">Đã giải mã: 0/0 lớp tâm lý</span>' +
+        '        <button type="button" id="vf-lab-xray-toggle-all" class="vf-lab-btn-ghost" aria-pressed="false">Soi tất cả tâm lý</button>' +
+        '      </div>' +
         '    </div>' +
         '    <p class="vf-lab-hint">Kéo biểu tượng kính lúp đè lên thẻ nhân vật để soi thấu nội tâm (hoặc bấm \'Soi tất cả tâm lý\').</p>' +
         '    <div id="vf-lab-char-grid" class="vf-lab-char-grid"></div>' +
         '    <div id="vf-lab-xray-lens" class="vf-lab-xray-lens" role="button" tabindex="0" title="Kính soi tâm lý" aria-label="Kéo kính lúp soi tâm lý qua nhân vật">' +
-        '      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>' +
+        '      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>' +
         '    </div>' +
         '  </div>' +
         '  <div id="vf-lab-swap-panel" class="vf-lab-panel">' +
@@ -465,14 +492,20 @@
         '  <div id="vf-lab-motif-panel" class="vf-lab-panel">' +
         '    <div class="vf-lab-motif-title">Nối 2 đầu chi tiết để thấy sự biến đổi</div>' +
         '    <p class="vf-lab-hint">Bấm lần lượt vào 2 ô (hoặc kéo thả nối từ trái sang phải) để mở khóa quy luật biến đổi.</p>' +
-        '    <div class="vf-lab-motif-board">' +
+        '    <div id="vf-lab-motif-board" class="vf-lab-motif-board">' +
         '      <button type="button" id="vf-lab-motif-start" class="vf-lab-motif-node" data-node="start"></button>' +
-        '      <svg id="vf-lab-motif-svg" class="vf-lab-motif-svg" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">' +
-        '        <path id="vf-lab-motif-path" d="M 4 20 C 40 20, 80 20, 116 20" />' +
-        '      </svg>' +
+        '      <div class="vf-lab-motif-wire-wrap">' +
+        '        <svg id="vf-lab-motif-svg" class="vf-lab-motif-svg" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">' +
+        '          <path id="vf-lab-motif-path" d="M 4 20 C 40 20, 80 20, 116 20" />' +
+        '        </svg>' +
+        '        <span id="vf-lab-motif-link-badge" class="vf-lab-motif-link-badge" aria-hidden="true">&#128279;</span>' +
+        '      </div>' +
         '      <button type="button" id="vf-lab-motif-end" class="vf-lab-motif-node" data-node="end"></button>' +
+        '      <svg id="vf-lab-motif-drag-svg" class="vf-lab-motif-drag-svg" aria-hidden="true">' +
+        '        <path id="vf-lab-motif-drag-path" d="" />' +
+        '      </svg>' +
         '    </div>' +
-        '    <div id="vf-lab-motif-insight" class="vf-lab-result-box" hidden></div>' +
+        '    <div id="vf-lab-motif-insight" class="vf-lab-result-box vf-lab-motif-insight-box" hidden></div>' +
         '  </div>' +
         '</section>'
       );
@@ -523,15 +556,27 @@
         const lensRect = lensEl.getBoundingClientRect();
         const cx = lensRect.left + lensRect.width / 2;
         const cy = lensRect.top + lensRect.height / 2;
+        let unlockedChanged = false;
         stageEl.querySelectorAll('.vf-lab-char-card').forEach(function (card) {
+          const cid = card.getAttribute('data-char-id');
           const r = card.getBoundingClientRect();
           const hit = cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom;
-          card.classList.toggle('is-xray-revealed', labState.xrayAll || hit);
+          if (hit && cid && !labState.unlockedCharIds[cid]) {
+            labState.unlockedCharIds[cid] = true;
+            unlockedChanged = true;
+          }
+          const isUnlocked = Boolean(cid && labState.unlockedCharIds[cid]);
+          card.classList.toggle('is-xray-unlocked', isUnlocked);
+          card.classList.toggle('is-xray-revealed', labState.xrayAll || isUnlocked || hit);
         });
+        if (unlockedChanged) {
+          updateXrayDecodedPanel();
+        }
       }
 
       lensEl.onpointerdown = function (e) {
         dragging = true;
+        lensEl.classList.add('is-dragging');
         lensEl.setPointerCapture(e.pointerId);
         const stageRect = stageEl.getBoundingClientRect();
         const lensRect = lensEl.getBoundingClientRect();
@@ -561,6 +606,7 @@
       function stopDrag(e) {
         if (!dragging) return;
         dragging = false;
+        lensEl.classList.remove('is-dragging');
         try { lensEl.releasePointerCapture(e.pointerId); } catch (_) { }
       }
 
@@ -586,22 +632,30 @@
     }
 
     function bindMotifConnector(motifData) {
+      const boardEl = document.getElementById('vf-lab-motif-board');
       const startBtn = document.getElementById('vf-lab-motif-start');
       const endBtn = document.getElementById('vf-lab-motif-end');
       const pathEl = document.getElementById('vf-lab-motif-path');
+      const linkBadge = document.getElementById('vf-lab-motif-link-badge');
+      const dragSvg = document.getElementById('vf-lab-motif-drag-svg');
+      const dragPath = document.getElementById('vf-lab-motif-drag-path');
       const insightEl = document.getElementById('vf-lab-motif-insight');
       if (!startBtn || !endBtn || !pathEl || !insightEl || !motifData) return;
 
       function completeConnection() {
         labState.motifConnected = true;
         labState.motifStartSelected = false;
-        startBtn.classList.remove('is-selected');
-        endBtn.classList.remove('is-selected');
+        startBtn.classList.remove('is-selected', 'is-snap-ready');
+        endBtn.classList.remove('is-selected', 'is-snap-ready');
         startBtn.classList.add('is-connected');
         endBtn.classList.add('is-connected');
         pathEl.classList.add('is-connected');
+        if (linkBadge) linkBadge.classList.add('is-connected');
+        if (dragPath) dragPath.setAttribute('d', '');
         insightEl.hidden = false;
-        insightEl.textContent = motifData.transformationInsight || '';
+        insightEl.innerHTML =
+          '<div class="vf-lab-insight-title">Quy luật biến đổi nghệ thuật</div>' +
+          '<div>' + escapeHtml(motifData.transformationInsight || '') + '</div>';
       }
 
       let selectedSide = null;
@@ -627,16 +681,70 @@
       endBtn.onclick = function () { handleNodeClick('end'); };
 
       let dragFrom = null;
+      let didDragMove = false;
+
+      function getAnchorCoords(side) {
+        if (!boardEl) return { x: 0, y: 0 };
+        const bRect = boardEl.getBoundingClientRect();
+        const elRect = (side === 'start' ? startBtn : endBtn).getBoundingClientRect();
+        return {
+          x: (side === 'start' ? elRect.right : elRect.left) - bRect.left,
+          y: (elRect.top + elRect.height / 2) - bRect.top
+        };
+      }
+
       function onNodePointerDown(side, e) {
         if (labState.motifConnected) return;
         dragFrom = side;
+        didDragMove = false;
         try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) { }
       }
+
+      function onNodePointerMove(side, e) {
+        if (!dragFrom || labState.motifConnected || !boardEl || !dragPath) return;
+        didDragMove = true;
+        const bRect = boardEl.getBoundingClientRect();
+        const origin = getAnchorCoords(dragFrom);
+        const otherSide = dragFrom === 'start' ? 'end' : 'start';
+        const target = getAnchorCoords(otherSide);
+        const otherBtn = dragFrom === 'start' ? endBtn : startBtn;
+
+        let px = e.clientX - bRect.left;
+        let py = e.clientY - bRect.top;
+        const dist = Math.hypot(px - target.x, py - target.y);
+        const snapped = dist <= 38;
+        if (snapped) {
+          px = target.x;
+          py = target.y;
+        }
+        otherBtn.classList.toggle('is-snap-ready', snapped);
+
+        const c1x = origin.x + (px - origin.x) * 0.5;
+        const c2x = px - (px - origin.x) * 0.5;
+        if (dragSvg) {
+          dragSvg.setAttribute('viewBox', '0 0 ' + Math.max(1, bRect.width) + ' ' + Math.max(1, bRect.height));
+        }
+        dragPath.setAttribute('d', 'M ' + origin.x.toFixed(1) + ' ' + origin.y.toFixed(1) + ' C ' + c1x.toFixed(1) + ' ' + origin.y.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + py.toFixed(1) + ', ' + px.toFixed(1) + ' ' + py.toFixed(1));
+      }
+
       function onNodePointerUp(side, e) {
         if (!dragFrom || labState.motifConnected) { dragFrom = null; return; }
-        const targetEl = document.elementFromPoint(e.clientX, e.clientY);
+        const otherSide = dragFrom === 'start' ? 'end' : 'start';
         const otherBtn = dragFrom === 'start' ? endBtn : startBtn;
-        if (targetEl && (targetEl === otherBtn || otherBtn.contains(targetEl))) {
+        otherBtn.classList.remove('is-snap-ready');
+        if (dragPath) dragPath.setAttribute('d', '');
+
+        let snapped = false;
+        if (boardEl && didDragMove) {
+          const bRect = boardEl.getBoundingClientRect();
+          const target = getAnchorCoords(otherSide);
+          const px = e.clientX - bRect.left;
+          const py = e.clientY - bRect.top;
+          snapped = Math.hypot(px - target.x, py - target.y) <= 38;
+        }
+
+        const targetEl = document.elementFromPoint(e.clientX, e.clientY);
+        if (snapped || (targetEl && (targetEl === otherBtn || otherBtn.contains(targetEl)))) {
           completeConnection();
         }
         dragFrom = null;
@@ -644,6 +752,8 @@
 
       startBtn.onpointerdown = function (e) { onNodePointerDown('start', e); };
       endBtn.onpointerdown = function (e) { onNodePointerDown('end', e); };
+      startBtn.onpointermove = function (e) { onNodePointerMove('start', e); };
+      endBtn.onpointermove = function (e) { onNodePointerMove('end', e); };
       startBtn.onpointerup = function (e) { onNodePointerUp('start', e); };
       endBtn.onpointerup = function (e) { onNodePointerUp('end', e); };
     }
@@ -657,6 +767,7 @@
       labState.activePov = 'all';
       labState.isSwapped = false;
       labState.xrayAll = false;
+      labState.unlockedCharIds = {};
       labState.motifStartSelected = false;
       labState.motifConnected = false;
 
@@ -713,28 +824,49 @@
           labState.xrayAll = !labState.xrayAll;
           xrayAllBtn.setAttribute('aria-pressed', String(labState.xrayAll));
           xrayAllBtn.textContent = labState.xrayAll ? 'Ẩn soi tâm lý' : 'Soi tất cả tâm lý';
+          if (labState.xrayAll) {
+            (scene.characters || []).forEach(function (c) { labState.unlockedCharIds[c.id] = true; });
+          }
           document.querySelectorAll('#vf-lab-char-grid .vf-lab-char-card').forEach(function (card) {
-            card.classList.toggle('is-xray-revealed', labState.xrayAll);
+            const cid = card.getAttribute('data-char-id');
+            const isUnlocked = Boolean(cid && labState.unlockedCharIds[cid]);
+            card.classList.toggle('is-xray-unlocked', isUnlocked);
+            card.classList.toggle('is-xray-revealed', labState.xrayAll || isUnlocked);
           });
+          updateXrayDecodedPanel();
         };
       }
+      updateXrayDecodedPanel();
 
       if (charGridEl) {
         charGridEl.innerHTML = (scene.characters || []).map(function (c) {
           const metric = Math.max(0, Math.min(100, Number(c.emotionMetric) || 0));
           return (
-            '<article class="vf-lab-char-card" data-char-id="' + escapeHtml(c.id) + '">' +
-            '  <div class="vf-lab-char-header">' +
-            '    <span class="vf-lab-char-name">' + escapeHtml(c.name) + '</span>' +
-            '    <span class="vf-lab-role-tag">' + escapeHtml(c.roleTag) + '</span>' +
+            '<div class="vf-xray-col" data-xray-col="' + escapeHtml(c.id) + '">' +
+            '  <article class="vf-lab-char-card" data-char-id="' + escapeHtml(c.id) + '">' +
+            '    <div class="vf-lab-char-main">' +
+            '      <div class="vf-lab-char-header">' +
+            '        <span class="vf-lab-char-name">' + escapeHtml(c.name) + '</span>' +
+            '        <span class="vf-lab-role-tag">' + escapeHtml(c.roleTag) + '</span>' +
+            '      </div>' +
+            '      <div class="vf-lab-surface-box">' + escapeHtml(c.surfaceText) + '</div>' +
+            '      <div class="vf-lab-inner-box">' + escapeHtml(c.innerText) + '</div>' +
+            '    </div>' +
+            '    <div class="vf-lab-meter-track"><div class="vf-lab-meter-fill" style="--vf-metric:' + metric + '%"></div></div>' +
+            '    <div class="vf-lab-pov-bubble">' + escapeHtml(c.povMonologue) + '</div>' +
+            '  </article>' +
+            '  <div class="vf-lab-decoded-card" hidden>' +
+            '    <div class="vf-lab-decoded-head">' +
+            '      <strong>Giải mã tâm lý</strong>' +
+            '      <span class="vf-lab-role-tag">' + escapeHtml(c.name) + '</span>' +
+            '    </div>' +
+            '    <div class="vf-lab-decoded-tiers">' +
+            '      <div class="vf-lab-tier-row"><span class="vf-lab-tier-label">Biểu hiện bề mặt</span><span class="vf-lab-tier-text">' + escapeHtml(String(c.surfaceText || '').replace(/^Vỏ bọc:\s*/i, '')) + '</span></div>' +
+            '      <div class="vf-lab-tier-arrow" aria-hidden="true">&darr;</div>' +
+            '      <div class="vf-lab-tier-row is-deep"><span class="vf-lab-tier-label">Chiều sâu vô thức</span><span class="vf-lab-tier-text">' + escapeHtml(String(c.innerText || '').replace(/^Lõi tâm lý:\s*/i, '')) + '</span></div>' +
+            '    </div>' +
             '  </div>' +
-            '  <div class="vf-lab-surface-box">' + escapeHtml(c.surfaceText) + '</div>' +
-            '  <div class="vf-lab-inner-box">' +
-            '    <div>' + escapeHtml(c.innerText) + '</div>' +
-            '    <div class="vf-lab-meter-track"><div class="vf-lab-meter-fill" style="width:' + metric + '%"></div></div>' +
-            '  </div>' +
-            '  <div class="vf-lab-pov-bubble">' + escapeHtml(c.povMonologue) + '</div>' +
-            '</article>'
+            '</div>'
           );
         }).join('');
       }
@@ -760,13 +892,15 @@
       }
 
       if (scene.motifLink) {
+        const linkBadgeEl = document.getElementById('vf-lab-motif-link-badge');
+        if (linkBadgeEl) linkBadgeEl.classList.remove('is-connected');
         if (motifStartEl) {
-          motifStartEl.classList.remove('is-selected', 'is-connected');
-          motifStartEl.innerHTML = '<strong>' + escapeHtml(scene.motifLink.startPoint.label) + '</strong><span>' + escapeHtml(scene.motifLink.startPoint.detail) + '</span>';
+          motifStartEl.classList.remove('is-selected', 'is-connected', 'is-snap-ready');
+          motifStartEl.innerHTML = '<strong>' + escapeHtml(scene.motifLink.startPoint.label) + '</strong><span>' + escapeHtml(scene.motifLink.startPoint.detail) + '</span><span class="vf-lab-port vf-lab-port-right" aria-hidden="true"></span>';
         }
         if (motifEndEl) {
-          motifEndEl.classList.remove('is-selected', 'is-connected');
-          motifEndEl.innerHTML = '<strong>' + escapeHtml(scene.motifLink.endPoint.label) + '</strong><span>' + escapeHtml(scene.motifLink.endPoint.detail) + '</span>';
+          motifEndEl.classList.remove('is-selected', 'is-connected', 'is-snap-ready');
+          motifEndEl.innerHTML = '<strong>' + escapeHtml(scene.motifLink.endPoint.label) + '</strong><span>' + escapeHtml(scene.motifLink.endPoint.detail) + '</span><span class="vf-lab-port vf-lab-port-left" aria-hidden="true"></span>';
         }
         if (motifPathEl) motifPathEl.classList.remove('is-connected');
         if (motifInsightEl) {

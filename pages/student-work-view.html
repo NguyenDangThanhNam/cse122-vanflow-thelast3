@@ -72,23 +72,23 @@
     <header id="app-header" class="app-header"></header>
 
     <main class="app-main container" data-state-container>
-      <div class="page-header">
+      <div class="page-header vf-work-page-header">
         <div>
           <span class="page-kicker">Khám phá tác phẩm 2 chiều</span>
           <h1 id="vf-work-title">Đọc tác phẩm &amp; Bản đồ tư duy</h1>
           <p id="vf-work-meta" class="page-desc">Chọn tác phẩm để đối chiếu văn bản với sơ đồ nhân vật, sự kiện và chủ
             đề.</p>
         </div>
-        <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;align-items:flex-end;">
-          <div style="min-width:190px;">
+        <div class="vf-work-toolbar">
+          <div class="vf-work-search-wrap">
             <label for="vf-work-search-input" class="form-label">Tìm nhanh tác phẩm</label>
             <input id="vf-work-search-input" type="search" class="form-control" placeholder="Nhập tên tác phẩm...">
           </div>
-          <div style="min-width:230px;">
+          <div class="vf-work-select-wrap">
             <label for="vf-work-select" class="form-label">Tác phẩm</label>
             <select id="vf-work-select" class="form-select"></select>
           </div>
-          <button id="vf-ai-summary-btn" type="button" class="btn btn-secondary">AI Tóm tắt nhanh (AI-3)</button>
+          <button id="vf-ai-summary-btn" type="button" class="btn btn-secondary vf-work-ai-btn">AI Tóm tắt nhanh (AI-3)</button>
         </div>
       </div>
 
