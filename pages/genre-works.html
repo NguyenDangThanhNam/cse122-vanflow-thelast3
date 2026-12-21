@@ -5,12 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Danh sách Tác phẩm theo Thể loại — VănFlow</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
   <style>
     .genre-works-stack {
       display: flex;
@@ -68,7 +69,7 @@
     <main class="app-main container" data-state-container>
       <div class="page-header">
         <div>
-          <span class="page-kicker" id="gw-kicker">Danh mục thể loại Ngữ văn</span>
+          <span class="page-kicker" id="gw-kicker">Danh mục thể loại Văn học</span>
           <h1 id="gw-title">Tác phẩm theo thể loại</h1>
           <p id="gw-desc" class="page-desc">Chọn một tác phẩm bên dưới để đọc ngữ liệu và tương tác trên sơ đồ SVG.</p>
         </div>
@@ -88,8 +89,9 @@
   </div>
 
   <script src="../js/api.js"></script>
-  <script src="../js/auth.js"></script>
-  <script src="../js/main.js"></script>
+  <script src="../js/auth.js?v=2.3.0-ui1"></script>
+  <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
   <script>
     (function () {
       document.addEventListener('DOMContentLoaded', async function () {

@@ -15,13 +15,15 @@
 - `docs/team-assignment.md` — Phân công thành viên nhóm.
 - `js/api.js` — Tầng Data Access (`VanFlowAPI`), tự động chọn `json-server` hoặc `localStorage` fallback + seed từ `db.json`.
 - `js/auth.js` — Tầng Auth & RBAC (`VanFlowAuth`), đăng nhập/đăng xuất, quản lý lớp học, guard `requireRole`.
+- `js/icons.js` — Bộ icon SVG nét mảnh đơn sắc (`window.VanFlowIcons`) và logo mark `VănFlow` dùng chung toàn hệ thống.
+- `assets/logo.svg` — Logo SVG mới (sách mở + ngòi bút máy cách điệu chữ `V`) dùng cho header/sidebar và favicon.
 - `js/main.js` — App Shell (`VanFlowUI`), render header/sidebar/footer, theme, toast, thông báo, changelog, AI Drawer.
 - `js/modules/visitor-auth.js` — Logic cho `visitor-preview`, `login`, `register`, `forgot-password`, `403`, `404`.
 - `js/modules/student-basic.js` — Logic `student-dashboard`, `student-quiz`, `profile`, `settings`, `notifications`.
 - `js/modules/work-map.js` — Logic `student-work-view`: đọc tác phẩm, Phòng Thí Nghiệm Tương Tác Trực Quan (`#vf-lab-root`) + fallback sơ đồ SVG cũ, AI tóm tắt.
 - `js/modules/outline-builder.js` — Logic `student-outline`: lập dàn ý 3 phần, đồng bộ cây dàn ý, kiểm tra mạch lạc, AI1.
 - `js/modules/essay-editor.js` — Logic `student-writing`: trình soạn thảo bài văn, đếm từ/đoạn, lưu nháp/nộp bài, tham chiếu dàn ý.
-- `js/modules/teacher-manage.js` — Logic `teacher-dashboard`, `teacher-work-manage` (CRUD tác phẩm & node SVG), `teacher-outline-build`, `teacher-assignment`.
+- `js/modules/teacher-manage.js` — Logic `teacher-dashboard`, `teacher-work-manage` (CRUD tác phẩm & Trình biên tập Cảnh tương tác 2 cột, gửi đề xuất GV / xuất bản trực tiếp Admin), `teacher-outline-build`, `teacher-assignment`.
 - `js/modules/teacher-grading.js` — Logic `teacher-grading`: chấm điểm rubric 3 tiêu chí, quick tags, nhận xét, AI2 phân tích bài làm.
 - `js/modules/admin.js` — Logic `admin-dashboard`, `admin-user-management`, `admin-config` (quản lý thể loại & cấu hình hệ thống).
 - `pages/403.html` — Trang báo lỗi không có quyền truy cập.
@@ -34,7 +36,7 @@
 - `pages/profile.html` — Trang hồ sơ cá nhân, đổi mật khẩu, avatar và sổ tay ghi chú theo vai trò.
 - `pages/settings.html` — Trang cài đặt giao diện (theme, cỡ chữ, nhắc hạn).
 - `pages/notifications.html` — Trung tâm thông báo, lọc theo trạng thái/loại/từ khóa và cấu hình nhận thông báo.
-- `pages/student-dashboard.html` — Bảng điều khiển học sinh: KPI, bài tập cần làm, biểu đồ điểm, badge lớp học.
+- `pages/student-dashboard.html` — Bảng điều khiển sinh viên: KPI, bài tập cần làm, biểu đồ điểm, badge lớp học.
 - `pages/student-classes.html` — Tham gia lớp bằng mã mời, xem lớp đã vào, mở khóa đề thi và đi tới làm bài.
 - `pages/student-work-view.html` — Đọc tác phẩm văn học và tương tác sơ đồ tư duy SVG.
 - `pages/student-outline.html` — Xây dựng dàn ý bài viết, xem dàn ý mẫu GV, chấm độ mạch lạc & AI Tutor.
@@ -42,16 +44,17 @@
 - `pages/student-exam.html` — Phòng thi bấm giờ trực tuyến (`se-start-gate`, đếm ngược phiên thi & hạn nộp).
 - `pages/student-quiz.html` — Làm bài trắc nghiệm theo tác phẩm và xem phân tích kỹ năng.
 - `pages/student-progress.html` — Thống kê tiến độ học tập, điểm trung bình viết/quiz, bảng rubric và lịch sử nộp bài.
-- `pages/teacher-dashboard.html` — Bảng điều khiển giáo viên: thống kê, bài chờ chấm, tiến độ học sinh.
-- `pages/teacher-classes.html` — Tạo và quản lý lớp học của giáo viên (`vf-tc-create-form`).
-- `pages/teacher-work-manage.html` — Quản lý tác phẩm và trình kéo-thả/nối node sơ đồ SVG (`vf-teacher-svg`).
+- `pages/teacher-dashboard.html` — Bảng điều khiển giảng viên: thống kê, bài chờ chấm, tiến độ sinh viên.
+- `pages/teacher-classes.html` — Tạo và quản lý lớp học của giảng viên (`vf-tc-create-form`).
+- `pages/teacher-work-manage.html` — Quản lý tác phẩm và Trình biên tập Cảnh tương tác 2 cột (bôi đen tạo cảnh, preview trực tiếp, lưu đề xuất / xuất bản).
 - `pages/teacher-outline-build.html` — Tạo và quản lý dàn ý mẫu cho từng tác phẩm.
 - `pages/teacher-assignment.html` — Giao bài tập hoặc tạo đề thi bấm giờ (`form-create-exam`) kèm mã đề & lớp mục tiêu.
 - `pages/teacher-grading.html` — Chấm điểm bài nộp theo rubric, gắn quick tags, nhận xét và chạy AI2.
 - `pages/admin-dashboard.html` — Bảng điều khiển quản trị viên: thống kê hệ thống, biểu đồ role/thể loại, hoạt động gần đây.
+- `pages/admin-moderation.html` — Trang Kiểm duyệt cảnh tương tác độc lập (lọc trạng thái, diff Trước–Sau, duyệt/từ chối đề xuất GV).
 - `pages/admin-user-management.html` — Quản lý tài khoản người dùng (CRUD, lọc, xem chi tiết hồ sơ).
 - `pages/admin-classes.html` — Danh sách toàn bộ lớp học trong hệ thống (tìm kiếm, điều hướng chi tiết).
-- `pages/admin-class-detail.html` — Chi tiết lớp học: sửa thông tin, khóa/mở/xóa lớp, thêm/xóa học sinh, xem bài nộp.
+- `pages/admin-class-detail.html` — Chi tiết lớp học: sửa thông tin, khóa/mở/xóa lớp, thêm/xóa sinh viên, xem bài nộp.
 - `pages/admin-config.html` — Quản lý thể loại văn học, cấu hình hệ thống (từ tối thiểu, thang điểm, AI) và phát hành changelog.
 
 ---
@@ -91,7 +94,7 @@
 - **Học & Viết (`work-map.js` → `outline-builder.js` → `essay-editor.js`)**:
   - `initWorkMapPage()` → `VanFlowAPI.getAll('works'|'workNodes'|'characters')` → `mergeInteractiveLabFromSeed()` → `renderWork()` → nếu có `interactiveLab` chạy `injectLeftColumnAnchors()` + `renderLabScene()` (`setLabPov`, `initXrayLensDrag`, `toggleDetailSwap`, `bindMotifConnector`), ngược lại fallback `renderSvgMap()` → `stepNode()`.
   - `initOutlineBuilder()` → `persistOutline()` lưu vào `localStorage['vanflow_active_outline']` + `VanFlowAPI` → `student-writing.html` (`initEssayEditor()`) đọc lại `vanflow_active_outline` → `saveSubmission()` gọi `VanFlowAPI.create/update('essaySubmissions', ...)`.
-- **Giáo viên (`teacher-manage.js` & `teacher-grading.js`)**:
+- **Giảng viên (`teacher-manage.js` & `teacher-grading.js`)**:
   - `initTeacherWorkManage()` → `renderWorksTable()` / `renderSvgBuilder()` → `VanFlowAPI.create/update/remove('works'|'workNodes', ...)`.
   - `initTeacherGrading()` → `selectSubmission()` → `validateAndComputeTotal()` / `runAi2Analysis()` → `VanFlowAPI.update('essaySubmissions', ...)`.
 - **AI Drawer (`main.js`)**: `toggleAIDrawer()` / `openAIDrawer()` → `askLiteratureAI()` (3 tuyến: 0ms `buildDeterministicLiteratureReply()` / `fetchRealtimeWeatherReply()` Open-Meteo / Puter.js v2 Multi-model Fallback `['claude-sonnet-4', 'claude-3-7-sonnet', 'gpt-4o', 'gemini-2.5-flash']` + `ensurePuterSDK()`) + `detectActivePageLiteraryContext()` + `findRelevantLiteratureData()` + `buildUserAccountContext()`.
@@ -127,6 +130,9 @@
   - `vanflow_ai_mode`: chế độ AI Drawer (`main.js`).
   - `vanflow_system_config`: cấu hình hệ thống từ Admin (`admin.js`, `teacher-grading.js`).
 - **Theo user / ngữ cảnh (`localStorage`)**:
+  - `vanflow_scene_proposals`: danh sách đề xuất tạo/sửa cảnh tương tác từ Giảng viên (`pending`/`approved`/`rejected`).
+  - `vanflow_approved_scenes`: bản đồ override `{ [workId]: Scene[] }` đã được QTV duyệt hoặc xuất bản trực tiếp, tự động gộp vào `work-map.js` và trình biên tập.
+  - `vanflow_public_notifications`: thông báo xuất bản công khai (`targetRole: 'all'`) và thông báo từ chối riêng (`targetUserId`).
   - `vanflow_read_notifications` & `vanflow_read_notifications_<userId|guest>`: ID thông báo đã đọc.
   - `vanflow_notif_prefs_<userId>`: tùy chọn nhận thông báo.
   - `vanflow_seen_version_<userId|guest>`: phiên bản changelog đã xem.
@@ -154,8 +160,8 @@
 - **Trắc nghiệm**: Làm quiz theo tác phẩm và xem phân tích kỹ năng (`student-quiz.html`).
 
 ### Luồng Teacher (Đã hoàn thiện UI + logic client/mock DB)
-- **Dashboard & Lớp học**: Xem thống kê tổng quan, danh sách bài chờ chấm, tiến độ học sinh (`teacher-dashboard.html`); tạo và quản lý lớp học kèm mã lớp (`teacher-classes.html`).
-- **Quản lý tác phẩm & Sơ đồ SVG**: CRUD tác phẩm văn học, chèn anchor, trình dựng & kéo-thả node/kết nối trên canvas SVG (`teacher-work-manage.html`).
+- **Dashboard & Lớp học**: Xem thống kê tổng quan, danh sách bài chờ chấm, tiến độ sinh viên (`teacher-dashboard.html`); tạo và quản lý lớp học kèm mã lớp (`teacher-classes.html`).
+- **Quản lý tác phẩm & Cảnh tương tác**: CRUD tác phẩm văn học, Trình biên tập Cảnh tương tác 2 cột (bôi đen tạo cảnh với `occurrenceIndex`, preview trực tiếp, gửi đề xuất chờ QTV duyệt cho GV hoặc xuất bản trực tiếp cho QTV) (`teacher-work-manage.html`).
 - **Dàn ý mẫu & Giao bài/Đề thi**: Tạo/sửa dàn ý mẫu theo tác phẩm (`teacher-outline-build.html`); giao bài viết hoặc tạo đề thi bấm giờ kèm mã đề & hạn nộp (`teacher-assignment.html`).
 - **Chấm bài**: Lọc bài nộp theo đề/trạng thái, chấm điểm theo rubric 3 tiêu chí, gắn quick tags, viết nhận xét và chạy AI2 phân tích bài làm (`teacher-grading.html`).
 

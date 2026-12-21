@@ -4,13 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quản lý Lớp học — VănFlow Giáo viên</title>
+  <title>Quản lý Lớp học — VănFlow Giảng viên</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
 </head>
 
 <body data-base-path="../" data-page="teacher-classes">
@@ -22,7 +23,7 @@
         <div>
           <span class="page-kicker">Giảng dạy &amp; Quản lý lớp</span>
           <h1>Lớp học phụ trách</h1>
-          <p class="page-desc">Tạo lớp mới để sinh Mã mời lớp học, theo dõi sĩ số và danh sách chi tiết học sinh trong từng lớp.</p>
+          <p class="page-desc">Tạo lớp mới để sinh Mã mời lớp học, theo dõi sĩ số và danh sách chi tiết sinh viên trong từng lớp.</p>
         </div>
         <a href="./teacher-assignment.html" class="btn btn-outline">Đi tới Giao bài &amp; Kiểm tra &rarr;</a>
       </div>
@@ -58,8 +59,9 @@
   </div>
 
   <script src="../js/api.js"></script>
-  <script src="../js/auth.js"></script>
-  <script src="../js/main.js"></script>
+  <script src="../js/auth.js?v=2.3.0-ui1"></script>
+  <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
   <script>
     (function () {
       document.addEventListener('DOMContentLoaded', async function () {
@@ -97,7 +99,7 @@
             });
 
             const rowsHtml = !students.length
-              ? '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Chưa có học sinh nào tham gia lớp này.</td></tr>'
+              ? '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Chưa có sinh viên nào tham gia lớp này.</td></tr>'
               : students.map(function (st) {
                   return (
                     '<tr>' +
@@ -114,7 +116,7 @@
                 '<div class="card-header" style="flex-wrap:wrap;gap:0.5rem;">' +
                   '<div>' +
                     '<h2 class="card-title">' + ui.escapeHtml(cls.name) + '</h2>' +
-                    '<div style="font-size:0.82rem;color:var(--text-secondary);">Mã mời lớp: <code>' + ui.escapeHtml(upCode) + '</code> • Tổng sĩ số: <strong>' + students.length + ' học sinh</strong></div>' +
+                    '<div style="font-size:0.82rem;color:var(--text-secondary);">Mã mời lớp: <code>' + ui.escapeHtml(upCode) + '</code> • Tổng sĩ số: <strong>' + students.length + ' sinh viên</strong></div>' +
                   '</div>' +
                   '<div style="display:flex;gap:0.5rem;align-items:center;">' +
                     '<span class="badge badge-' + (cls.status === 'locked' ? 'warning' : 'active') + '">' + (cls.status === 'locked' ? 'Đang khóa' : 'Đang mở') + '</span>' +
@@ -180,7 +182,7 @@
             await api.create('notifications', {
               targetRole: 'admin',
               type: 'system',
-              title: 'Giáo viên tạo lớp học mới',
+              title: 'Giảng viên tạo lớp học mới',
               message: current.name + ' vừa tạo lớp "' + name + '" (Mã: ' + code + ').',
               createdAt: new Date().toISOString(),
               isRead: false

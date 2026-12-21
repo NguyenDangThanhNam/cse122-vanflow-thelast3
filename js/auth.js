@@ -14,8 +14,8 @@
 
   const ROLE_LABELS = {
     guest: 'Khách',
-    student: 'Học sinh',
-    teacher: 'Giáo viên',
+    student: 'Sinh viên',
+    teacher: 'Giảng viên',
     admin: 'Quản trị viên'
   };
 
@@ -301,12 +301,12 @@
   async function joinClassByCode(inviteCode) {
     const code = String(inviteCode || '').trim().toUpperCase();
     if (!code) {
-      throw new Error('Vui lòng nhập mã lớp do giáo viên cung cấp.');
+      throw new Error('Vui lòng nhập mã lớp do giảng viên cung cấp.');
     }
 
     const current = getCurrentUser();
     if (!current || current.role !== 'student') {
-      throw new Error('Chỉ tài khoản Học sinh mới có thể tham gia lớp bằng mã mời.');
+      throw new Error('Chỉ tài khoản Sinh viên mới có thể tham gia lớp bằng mã mời.');
     }
 
     const classes = await global.VanFlowAPI.getAll('classes');

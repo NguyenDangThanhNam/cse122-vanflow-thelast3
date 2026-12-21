@@ -1,4 +1,4 @@
-VĂNFLOW - HỆ THỐNG HỖ TRỢ GIẢNG DẠY VÀ HỌC TẬP MÔN NGỮ VĂN THPT
+VĂNFLOW - HỆ THỐNG HỖ TRỢ GIẢNG DẠY VÀ HỌC TẬP MÔN Văn học & Nghị luận
 
 
 
@@ -12,15 +12,15 @@ Kho mã nguồn: https://github.com/NguyenDangThanhNam/cse122-vanflow-thelast3
 
 1\. GIỚI THIỆU DỰ ÁN
 
-VănFlow là ứng dụng Web Frontend đa vai trò hỗ trợ giảng dạy và học tập môn Ngữ văn bậc THPT. Hệ thống giải quyết trực tiếp các khó khăn trong việc tiếp cận tác phẩm văn học dài và rèn luyện kỹ năng viết văn nghị luận:
+VănFlow là ứng dụng Web Frontend đa vai trò hỗ trợ giảng dạy và học tập môn Văn học bậc THPT. Hệ thống giải quyết trực tiếp các khó khăn trong việc tiếp cận tác phẩm văn học dài và rèn luyện kỹ năng viết văn nghị luận:
 
 \- Trực quan hóa tác phẩm: Chuyển đổi nội dung văn bản thành bản đồ nhân vật và chuỗi sự kiện tương tác bằng DOM và SVG.
 
-\- Hỗ trợ lập dàn ý và viết bài: Cung cấp khung gợi ý luận điểm, luận cứ theo từng bước để học sinh triển khai bài nghị luận mạch lạc.
+\- Hỗ trợ lập dàn ý và viết bài: Cung cấp khung gợi ý luận điểm, luận cứ theo từng bước để sinh viên triển khai bài nghị luận mạch lạc.
 
-\- Số hóa quy trình giao và chấm bài: Giáo viên đăng tải học liệu, giao đề có hạn nộp, chấm điểm và phản hồi trực tiếp trên hệ thống.
+\- Số hóa quy trình giao và chấm bài: Giảng viên đăng tải học liệu, giao đề có hạn nộp, chấm điểm và phản hồi trực tiếp trên hệ thống.
 
-\- Ôn tập nhanh: Hệ thống câu hỏi trắc nghiệm (Quiz) kèm giải thích chi tiết giúp học sinh tự đánh giá mức độ hiểu bài.
+\- Ôn tập nhanh: Hệ thống câu hỏi trắc nghiệm (Quiz) kèm giải thích chi tiết giúp sinh viên tự đánh giá mức độ hiểu bài.
 
 
 
@@ -78,9 +78,9 @@ Vai trò Quản trị viên (Phụ trách: SV1 - Nguyễn Đăng Thành Nam)
 
 
 
-Vai trò Học sinh (Phụ trách: SV2 - Hoàng Gia Lương)
+Vai trò Sinh viên (Phụ trách: SV2 - Hoàng Gia Lương)
 
-7\. Dashboard Học sinh: pages/student-dashboard.html (Quyền: Đọc)
+7\. Dashboard Sinh viên: pages/student-dashboard.html (Quyền: Đọc)
 
 8\. Khám phá tác phẩm và Sơ đồ: pages/student-work-view.html (Quyền: Đọc)
 
@@ -92,9 +92,9 @@ Vai trò Học sinh (Phụ trách: SV2 - Hoàng Gia Lương)
 
 
 
-Vai trò Giáo viên (Phụ trách: SV3 - Bùi Thành Đạt)
+Vai trò Giảng viên (Phụ trách: SV3 - Bùi Thành Đạt)
 
-12\. Dashboard Giáo viên: pages/teacher-dashboard.html (Quyền: Đọc)
+12\. Dashboard Giảng viên: pages/teacher-dashboard.html (Quyền: Đọc)
 
 13\. Quản lý tác phẩm và Bản đồ: pages/teacher-work-manage.html (Quyền: Tạo, Đọc, Sửa, Xóa)
 

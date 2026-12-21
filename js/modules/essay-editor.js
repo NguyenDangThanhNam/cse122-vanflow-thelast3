@@ -100,7 +100,7 @@
           '<a class="btn btn-primary btn-sm" href="./student-classes.html">Vào mục Lớp học để nhập mã tham gia &rarr;</a>';
       }
       if (lockHintEl) {
-        lockHintEl.textContent = 'Hãy tham gia lớp học bằng mã mời từ giáo viên để mở khóa khung viết bài.';
+        lockHintEl.textContent = 'Hãy tham gia lớp học bằng mã mời từ giảng viên để mở khóa khung viết bài.';
       }
       editorEl.readOnly = true;
       draftBtn.disabled = true;
@@ -216,7 +216,7 @@
       } else if (status === 'graded') {
         subStatusEl.className = 'badge badge-graded';
         subStatusEl.textContent = activeSubmission && activeSubmission.isLate ? 'Đã chấm điểm (Nộp muộn)' : 'Đã chấm điểm';
-        lockHintEl.textContent = 'Giáo viên đã chấm điểm và phản hồi bài viết này.';
+        lockHintEl.textContent = 'Giảng viên đã chấm điểm và phản hồi bài viết này.';
       } else {
         subStatusEl.className = 'badge badge-empty';
         subStatusEl.textContent = 'Chưa làm';
@@ -235,7 +235,7 @@
         gradedPanel.style.display = '';
         gradedPanel.innerHTML =
           '<div class="card-header">' +
-          '<h2 class="card-title">Kết quả chấm bài từ giáo viên</h2>' +
+          '<h2 class="card-title">Kết quả chấm bài từ giảng viên</h2>' +
           '<span class="badge badge-graded">Tổng điểm: ' + escapeHtml(sc.total) + '/10</span>' +
           '</div>' +
           '<div class="card-body">' +
@@ -265,7 +265,7 @@
       }
 
       if (targetStatus === 'submitted') {
-        const confirmed = global.confirm('Sau khi nộp chính thức, bài viết sẽ bị khóa chỉnh sửa để giáo viên chấm điểm. Bạn chắc chắn muốn nộp?');
+        const confirmed = global.confirm('Sau khi nộp chính thức, bài viết sẽ bị khóa chỉnh sửa để giảng viên chấm điểm. Bạn chắc chắn muốn nộp?');
         if (!confirmed) return;
       }
 

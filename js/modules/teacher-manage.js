@@ -113,118 +113,133 @@
             subs = res[3] || [];
             myClasses = res[4] || [];
             students = (res[5] || []).filter(function (u) { return u.status !== 'disabled'; });
-        } catch (err) {
-            pendingBody.innerHTML = '<tr><td colspan="4">' + escapeHtml(err.message) + '</td></tr>';
-            return;
-        }
 
-        if (subtitleEl) {
             const classNames = myClasses.map(function (c) { return c.name || c.code; }).filter(Boolean);
-            subtitleEl.textContent = 'Phụ trách lớp: ' + (classNames.length ? classNames.join(', ') : 'Chưa có lớp') + ' • Theo dõi bài nộp và chấm điểm.';
-        }
+            const classDisplay = classNames.length ? classNames.join(', ') : 'Chưa có lớp';
 
-        const myClassCodes = myClasses.map(function (c) { return String(c.code || '').trim().toUpperCase(); }).filter(Boolean);
-        const myTasks = tasks.filter(function (t) {
-            if (t.teacherId === teacher.id) return true;
-            if (!myClassCodes.length || !t.classCode) return false;
-            const tCodes = String(t.classCode).split(',').map(function (s) { return s.trim().toUpperCase(); }).filter(Boolean);
-            return tCodes.some(function (tc) { return myClassCodes.indexOf(tc) !== -1; });
-        });
+            if (subtitleEl) {
+                subtitleEl.textContent = 'Phụ trách lớp: ' + classDisplay + ' • Theo dõi bài nộp và chấm điểm.';
+            }
 
-        const myTaskIds = {};
-        myTasks.forEach(function (t) { myTaskIds[t.id] = t; });
-
-        const workMap = {};
-        works.forEach(function (w) { workMap[w.id] = w; });
-
-        const userMap = {};
-        users.forEach(function (u) { userMap[u.id] = u; });
-
-        const relevantSubs = subs.filter(function (s) { return Boolean(myTaskIds[s.taskId]); });
-        const pendingSubs = relevantSubs
-            .filter(function (s) { return s.status === 'submitted'; })
-            .sort(function (a, b) {
-                return new Date(b.submittedAt || 0) - new Date(a.submittedAt || 0);
+            const myClassCodes = myClasses.map(function (c) { return String(c.code || '').trim().toUpperCase(); }).filter(Boolean);
+            const myTasks = tasks.filter(function (t) {
+                if (t.teacherId === teacher.id) return true;
+                if (!myClassCodes.length || !t.classCode) return false;
+                const tCodes = String(t.classCode).split(',').map(function (s) { return s.trim().toUpperCase(); }).filter(Boolean);
+                return tCodes.some(function (tc) { return myClassCodes.indexOf(tc) !== -1; });
             });
 
-        const gradedSubs = relevantSubs.filter(function (s) {
-            return s.status === 'graded' && s.scores && s.scores.total != null;
-        });
+            const myTaskIds = {};
+            myTasks.forEach(function (t) { myTaskIds[t.id] = t; });
 
-        const classAvg = gradedSubs.length
-            ? (gradedSubs.reduce(function (sum, s) { return sum + Number(s.scores.total); }, 0) / gradedSubs.length).toFixed(2)
-            : (students.length
-                ? (students.reduce(function (sum, st) { return sum + Number(st.essayAvg || 0); }, 0) / students.length).toFixed(2)
-                : '—');
+            const userMap = {};
+            users.forEach(function (u) { userMap[u.id] = u; });
 
-        const openTasksCount = myTasks.filter(function (t) { return t.status === 'open'; }).length;
-
-        statsGrid.innerHTML =
-            '<div class="stat-card"><div class="stat-label">Tổng số học sinh</div><div class="stat-value">' + students.length + '</div><div class="stat-meta">Lớp: ' + escapeHtml(teacherClasses.join(', ') || 'Toàn khối') + '</div></div>' +
-            '<div class="stat-card"><div class="stat-label">Bài tập đang mở</div><div class="stat-value">' + openTasksCount + '</div><div class="stat-meta">Tổng ' + myTasks.length + ' đề đã giao</div></div>' +
-            '<div class="stat-card"><div class="stat-label">Bài viết chờ chấm</div><div class="stat-value" style="color:var(--accent-primary);">' + pendingSubs.length + '</div><div class="stat-meta">Cần phản hồi điểm</div></div>' +
-            '<div class="stat-card"><div class="stat-label">Điểm trung bình lớp</div><div class="stat-value" style="color:var(--accent-secondary);">' + escapeHtml(classAvg) + '</div><div class="stat-meta">Thang điểm 10 (' + gradedSubs.length + ' bài đã chấm)</div></div>';
-
-        if (pendingBadge) {
-            pendingBadge.textContent = pendingSubs.length + ' bài chờ chấm';
-        }
-
-        if (pendingSubs.length === 0) {
-            pendingBody.innerHTML =
-                '<tr><td colspan="4" style="text-align:center;padding:1.5rem;color:var(--text-muted);">' +
-                'Hiện không có bài viết mới nào đang chờ chấm.' +
-                '</td></tr>';
-        } else {
-            pendingBody.innerHTML = pendingSubs.map(function (s) {
-                const st = userMap[s.studentId];
-                const tsk = myTaskIds[s.taskId];
-                return (
-                    '<tr>' +
-                    '<td><strong>' + escapeHtml(st ? st.name : s.studentId) + '</strong><br><span class="badge badge-info">Lớp ' + escapeHtml(st ? st.class : '—') + '</span></td>' +
-                    '<td>' + escapeHtml(tsk ? tsk.title : s.taskId) + '</td>' +
-                    '<td><strong>' + escapeHtml(s.wordCount || 0) + ' từ</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">' + formatDateTime(s.submittedAt) + '</span></td>' +
-                    '<td><a class="btn btn-primary btn-sm" href="./teacher-grading.html?submissionId=' + encodeURIComponent(s.id) + '">Chấm bài</a></td>' +
-                    '</tr>'
-                );
-            }).join('');
-        }
-
-        if (myTasks.length === 0) {
-            progressBody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:1.5rem;color:var(--text-muted);">Chưa có bài tập nào được giao.</td></tr>';
-        } else {
-            progressBody.innerHTML = myTasks.map(function (t) {
-                const targetClasses = parseClasses(t.classTarget);
-                const classStudents = users.filter(function (u) {
-                    return u.role === 'student' && u.status !== 'disabled' &&
-                        (targetClasses.length === 0 || targetClasses.indexOf(String(u.class || '').trim()) !== -1);
+            const relevantSubs = subs.filter(function (s) { return Boolean(myTaskIds[s.taskId]); });
+            const pendingSubs = relevantSubs
+                .filter(function (s) { return s.status === 'submitted'; })
+                .sort(function (a, b) {
+                    return new Date(b.submittedAt || 0) - new Date(a.submittedAt || 0);
                 });
-                const totalSt = Math.max(1, classStudents.length);
-                const taskSubs = subs.filter(function (s) {
-                    return s.taskId === t.id && (s.status === 'submitted' || s.status === 'graded');
-                });
-                const taskGraded = taskSubs.filter(function (s) { return s.status === 'graded' && s.scores && s.scores.total != null; });
-                const pct = Math.min(100, Math.round((taskSubs.length / totalSt) * 100));
-                const avgTask = taskGraded.length
-                    ? (taskGraded.reduce(function (sum, s) { return sum + Number(s.scores.total); }, 0) / taskGraded.length).toFixed(1) + '/10'
-                    : '—';
 
-                return (
-                    '<tr>' +
-                    '<td>' +
-                    '<a href="./teacher-assignment.html?taskId=' + encodeURIComponent(t.id) + '" style="font-weight:700;">' + escapeHtml(t.title) + '</a><br>' +
-                    '<span style="font-size:0.75rem;color:var(--text-muted);">Lớp ' + escapeHtml(t.classTarget) + ' • ' + (t.status === 'open' ? 'Đang mở' : 'Đã đóng') + '</span>' +
-                    '</td>' +
-                    '<td>' + formatDateOnly(t.deadline) + '</td>' +
-                    '<td style="min-width:130px;">' +
-                    '<div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:600;">' +
-                    '<span>' + taskSubs.length + '/' + classStudents.length + ' HS</span><span>' + pct + '%</span>' +
-                    '</div>' +
-                    '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
-                    '</td>' +
-                    '<td><strong>' + escapeHtml(avgTask) + '</strong></td>' +
-                    '</tr>'
-                );
-            }).join('');
+            const gradedSubs = relevantSubs.filter(function (s) {
+                return s.status === 'graded' && s.scores && s.scores.total != null;
+            });
+
+            const classAvg = gradedSubs.length
+                ? (gradedSubs.reduce(function (sum, s) { return sum + Number(s.scores.total); }, 0) / gradedSubs.length).toFixed(2)
+                : (students.length
+                    ? (students.reduce(function (sum, st) { return sum + Number(st.essayAvg || 0); }, 0) / students.length).toFixed(2)
+                    : '—');
+
+            const openTasksCount = myTasks.filter(function (t) { return t.status === 'open'; }).length;
+
+            statsGrid.innerHTML =
+                '<div class="stat-card"><div class="stat-label">Tổng số sinh viên</div><div class="stat-value">' + students.length + '</div><div class="stat-meta">Lớp: ' + escapeHtml(classDisplay) + '</div></div>' +
+                '<div class="stat-card"><div class="stat-label">Bài tập đang mở</div><div class="stat-value">' + openTasksCount + '</div><div class="stat-meta">Tổng ' + myTasks.length + ' đề đã giao</div></div>' +
+                '<div class="stat-card"><div class="stat-label">Bài viết chờ chấm</div><div class="stat-value" style="color:var(--accent-primary);">' + pendingSubs.length + '</div><div class="stat-meta">Cần phản hồi điểm</div></div>' +
+                '<div class="stat-card"><div class="stat-label">Điểm trung bình lớp</div><div class="stat-value" style="color:var(--accent-secondary);">' + escapeHtml(classAvg) + '</div><div class="stat-meta">Thang điểm 10 (' + gradedSubs.length + ' bài đã chấm)</div></div>';
+
+            if (pendingBadge) {
+                pendingBadge.textContent = pendingSubs.length + ' bài chờ chấm';
+            }
+
+            if (pendingSubs.length === 0) {
+                pendingBody.innerHTML =
+                    '<tr><td colspan="4" style="text-align:center;padding:1.5rem;color:var(--text-muted);">' +
+                    'Hiện không có bài viết mới nào đang chờ chấm.' +
+                    '</td></tr>';
+            } else {
+                pendingBody.innerHTML = pendingSubs.map(function (s) {
+                    const st = userMap[s.studentId];
+                    const tsk = myTaskIds[s.taskId];
+                    return (
+                        '<tr>' +
+                        '<td><strong>' + escapeHtml(st ? st.name : s.studentId) + '</strong><br><span class="badge badge-info">Lớp ' + escapeHtml(st ? st.class : '—') + '</span></td>' +
+                        '<td>' + escapeHtml(tsk ? tsk.title : s.taskId) + '</td>' +
+                        '<td><strong>' + escapeHtml(s.wordCount || 0) + ' từ</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">' + formatDateTime(s.submittedAt) + '</span></td>' +
+                        '<td><a class="btn btn-primary btn-sm" href="./teacher-grading.html?submissionId=' + encodeURIComponent(s.id) + '">Chấm bài</a></td>' +
+                        '</tr>'
+                    );
+                }).join('');
+            }
+
+            if (myTasks.length === 0) {
+                progressBody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:1.5rem;color:var(--text-muted);">Chưa có bài tập nào được giao.</td></tr>';
+            } else {
+                progressBody.innerHTML = myTasks.map(function (t) {
+                    const targetClasses = parseClasses(t.classTarget);
+                    const classStudents = students.filter(function (u) {
+                        return targetClasses.length === 0 || targetClasses.indexOf(String(u.class || '').trim()) !== -1;
+                    });
+                    const totalSt = Math.max(1, classStudents.length);
+                    const taskSubs = subs.filter(function (s) {
+                        return s.taskId === t.id && (s.status === 'submitted' || s.status === 'graded');
+                    });
+                    const taskGraded = taskSubs.filter(function (s) { return s.status === 'graded' && s.scores && s.scores.total != null; });
+                    const pct = Math.min(100, Math.round((taskSubs.length / totalSt) * 100));
+                    const avgTask = taskGraded.length
+                        ? (taskGraded.reduce(function (sum, s) { return sum + Number(s.scores.total); }, 0) / taskGraded.length).toFixed(1) + '/10'
+                        : '—';
+
+                    return (
+                        '<tr>' +
+                        '<td>' +
+                        '<a href="./teacher-assignment.html?taskId=' + encodeURIComponent(t.id) + '" style="font-weight:700;">' + escapeHtml(t.title) + '</a><br>' +
+                        '<span style="font-size:0.75rem;color:var(--text-muted);">Lớp ' + escapeHtml(t.classTarget || t.classCode || '—') + ' • ' + (t.status === 'open' ? 'Đang mở' : 'Đã đóng') + '</span>' +
+                        '</td>' +
+                        '<td>' + formatDateOnly(t.deadline) + '</td>' +
+                        '<td style="min-width:130px;">' +
+                        '<div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:600;">' +
+                        '<span>' + taskSubs.length + '/' + classStudents.length + ' HS</span><span>' + pct + '%</span>' +
+                        '</div>' +
+                        '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
+                        '</td>' +
+                        '<td><strong>' + escapeHtml(avgTask) + '</strong></td>' +
+                        '</tr>'
+                    );
+                }).join('');
+            }
+        } catch (err) {
+            const msg = escapeHtml((err && err.message) || 'Không thể tải dữ liệu bảng điều khiển.');
+            statsGrid.innerHTML =
+                '<div class="stat-card" style="grid-column:1 / -1;text-align:center;">' +
+                '<div class="stat-label">Lỗi tải dữ liệu</div>' +
+                '<p style="margin:0.5rem 0;color:var(--text-secondary);">' + msg + '</p>' +
+                '<button type="button" class="btn btn-primary btn-sm" id="vf-td-retry-btn">Thử tải lại</button>' +
+                '</div>';
+            pendingBody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:1.25rem;color:var(--text-muted);">Không thể tải danh sách bài chờ chấm.</td></tr>';
+            progressBody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:1.25rem;color:var(--text-muted);">Không thể tải tiến độ bài tập.</td></tr>';
+            const retryBtn = document.getElementById('vf-td-retry-btn');
+            if (retryBtn) {
+                retryBtn.addEventListener('click', function () {
+                    initTeacherDashboard();
+                });
+            }
+        } finally {
+            if (statsGrid.querySelector('.skeleton')) {
+                statsGrid.innerHTML = '<div class="stat-card"><div class="stat-label">Tổng số sinh viên</div><div class="stat-value">0</div></div>';
+            }
         }
     }
 
@@ -232,7 +247,12 @@
        2. TEACHER WORK MANAGE & SVG BUILDER (pages/teacher-work-manage.html)
        ======================================================================== */
     async function initTeacherWorkManage() {
-        if (!global.VanFlowAuth.requireRole(['teacher'])) return;
+        if (!global.VanFlowAuth.requireRole(['teacher', 'admin'])) return;
+
+        const currentUser = global.VanFlowAuth.getCurrentUser();
+        const isAdmin = currentUser && currentUser.role === 'admin';
+        const modQuickLink = document.getElementById('vf-admin-mod-quicklink');
+        if (modQuickLink) modQuickLink.hidden = !isAdmin;
 
         const searchInput = document.getElementById('vf-wm-search');
         const genreFilter = document.getElementById('vf-wm-genre-filter');
@@ -251,40 +271,58 @@
         const wmPeriod = document.getElementById('wm-work-period');
         const wmSummary = document.getElementById('wm-work-summary');
         const wmTheme = document.getElementById('wm-work-theme');
+        const wmFullTextUrl = document.getElementById('wm-work-fulltext-url');
         const wmContent = document.getElementById('wm-work-content');
         const anchorSelect = document.getElementById('vf-insert-anchor-select');
         const anchorBtn = document.getElementById('vf-insert-anchor-btn');
 
-        // SVG Builder elements
+        // Interactive Scene Editor elements
         const mapWorkSelect = document.getElementById('vf-map-work-select');
-        const addNodeBtn = document.getElementById('vf-map-add-node-btn');
-        const svgEl = document.getElementById('vf-teacher-svg');
-        const dragHint = document.getElementById('vf-svg-drag-hint');
-        const nodeFormTitle = document.getElementById('vf-node-form-title');
-        const nodeForm = document.getElementById('vf-node-form');
-        const ndId = document.getElementById('nd-id');
-        const ndLabel = document.getElementById('nd-label');
-        const ndType = document.getElementById('nd-type');
-        const ndX = document.getElementById('nd-x');
-        const ndY = document.getElementById('nd-y');
-        const ndDetail = document.getElementById('nd-detail');
-        const ndQuote = document.getElementById('nd-quote');
-        const nodeDeleteBtn = document.getElementById('vf-node-delete-btn');
+        const newSceneBtn = document.getElementById('vf-se-new-scene-btn');
+        const previewLink = document.getElementById('vf-se-preview-link');
+        const roleBanner = document.getElementById('vf-se-role-banner');
+        const pendingCountBadge = document.getElementById('vf-se-pending-count');
+        const excerptBox = document.getElementById('vf-se-excerpt-box');
+        const selectionFab = document.getElementById('vf-selection-fab');
+        const scenePillsEl = document.getElementById('vf-se-scene-pills');
+        const livePreviewEl = document.getElementById('vf-se-live-preview');
+        const seForm = document.getElementById('vf-se-form');
+        const seSceneId = document.getElementById('se-scene-id');
+        const seOccurrence = document.getElementById('se-occurrence-index');
+        const seTitle = document.getElementById('se-title');
+        const seHighlight = document.getElementById('se-highlight');
+        const seAddCharBtn = document.getElementById('vf-se-add-char-btn');
+        const seCharsList = document.getElementById('vf-se-chars-list');
+        const seSwapOrig = document.getElementById('se-swap-orig');
+        const seSwapAlt = document.getElementById('se-swap-alt');
+        const seSwapOrigCons = document.getElementById('se-swap-orig-cons');
+        const seSwapAltCons = document.getElementById('se-swap-alt-cons');
+        const seMotifStart = document.getElementById('se-motif-start');
+        const seMotifEnd = document.getElementById('se-motif-end');
+        const seMotifInsight = document.getElementById('se-motif-insight');
+        const seChangeSummary = document.getElementById('se-change-summary');
+        const seSubmitBtn = document.getElementById('vf-se-submit-btn');
 
-        // Connections Manager elements
-        const connPanel = document.getElementById('vf-conn-panel');
-        const connTargetSelect = document.getElementById('vf-conn-target-select');
-        const connLabelInput = document.getElementById('vf-conn-label-input');
-        const connAddBtn = document.getElementById('vf-conn-add-btn');
-        const connList = document.getElementById('vf-conn-list');
+        if (!worksBody || !excerptBox || !seForm) return;
 
-        if (!worksBody || !svgEl) return;
+        if (roleBanner) {
+            roleBanner.textContent = isAdmin
+                ? 'Chế độ QTV: Xuất bản trực tiếp lên kho công khai'
+                : 'Chế độ Giảng viên: Lưu & gửi đề xuất chờ QTV duyệt';
+        }
+        if (seSubmitBtn) {
+            seSubmitBtn.textContent = isAdmin ? 'Xuất bản trực tiếp' : 'Lưu & gửi QTV duyệt';
+        }
 
         let genres = [];
         let works = [];
         let allNodes = [];
-        let selectedMapWorkId = '';
-        let selectedNodeId = null;
+        const urlParams = new URLSearchParams(global.location.search);
+        let currentWorkId = urlParams.get('workId') || '';
+        let activeSceneId = null;
+        let editingChars = [];
+        let pendingFabText = '';
+        let pendingFabOccurrence = 0;
 
         try {
             const res = await Promise.all([
@@ -293,7 +331,11 @@
                 global.VanFlowAPI.getAll('workNodes')
             ]);
             genres = res[0] || [];
-            works = res[1] || [];
+            works = (res[1] || []).map(function (w) {
+                return (global.VanFlowUI && typeof global.VanFlowUI.mergeApprovedScenesIntoWork === 'function')
+                    ? global.VanFlowUI.mergeApprovedScenesIntoWork(w)
+                    : w;
+            });
             allNodes = res[2] || [];
         } catch (err) {
             worksBody.innerHTML = '<tr><td colspan="6">' + escapeHtml(err.message) + '</td></tr>';
@@ -302,6 +344,25 @@
 
         const genreMap = {};
         genres.forEach(function (g) { genreMap[g.id] = g.name; });
+
+        function getCurrentWork() {
+            return works.find(function (w) { return w.id === currentWorkId; }) || works[0] || null;
+        }
+
+        function getWorkScenes(work) {
+            if (!work) return [];
+            return (work.interactiveLab && Array.isArray(work.interactiveLab.scenes))
+                ? work.interactiveLab.scenes.slice()
+                : [];
+        }
+
+        function getVisiblePendingProposals(workId) {
+            if (!global.VanFlowUI || typeof global.VanFlowUI.getSceneProposals !== 'function') return [];
+            return global.VanFlowUI.getSceneProposals().filter(function (p) {
+                if (!p || p.status !== 'pending' || p.workId !== workId) return false;
+                return isAdmin || p.submittedById === (currentUser && currentUser.id);
+            });
+        }
 
         function populateGenreDropdowns() {
             const opts = genres.map(function (g) {
@@ -316,10 +377,13 @@
             mapWorkSelect.innerHTML = works.map(function (w) {
                 return '<option value="' + escapeHtml(w.id) + '">' + escapeHtml(w.title) + ' — ' + escapeHtml(w.author) + '</option>';
             }).join('');
-            if (!selectedMapWorkId || !works.some(function (w) { return w.id === selectedMapWorkId; })) {
-                selectedMapWorkId = works[0] ? works[0].id : '';
+            if (!currentWorkId || !works.some(function (w) { return w.id === currentWorkId; })) {
+                currentWorkId = works[0] ? works[0].id : '';
             }
-            mapWorkSelect.value = selectedMapWorkId;
+            mapWorkSelect.value = currentWorkId;
+            if (previewLink && currentWorkId) {
+                previewLink.href = './student-work-view.html?workId=' + encodeURIComponent(currentWorkId);
+            }
         }
 
         function renderWorksTable() {
@@ -342,19 +406,25 @@
             }
 
             worksBody.innerHTML = filtered.map(function (w) {
-                const nodeCount = allNodes.filter(function (n) { return n.workId === w.id; }).length;
+                const sceneCount = getWorkScenes(w).length;
                 const isArchived = w.status === 'archived';
+                const isSelected = w.id === currentWorkId;
+                const ftUrl = /^https?:\/\/.+/i.test(String(w.fullTextUrl || '').trim()) ? String(w.fullTextUrl).trim() : '';
+                const extIcon = (global.VanFlowIcons && global.VanFlowIcons.renderIcon) ? global.VanFlowIcons.renderIcon('externalLink') : '';
+                const ftHtml = ftUrl
+                    ? '<div style="margin-top:0.2rem;"><a class="vf-inline-btn-icon" style="font-size:0.75rem;color:var(--accent-secondary);" href="' + escapeHtml(ftUrl) + '" target="_blank" rel="noopener noreferrer">' + extIcon + ' Đọc toàn văn</a></div>'
+                    : '<div style="margin-top:0.2rem;font-size:0.73rem;color:var(--text-muted);">Chưa gắn link toàn văn</div>';
                 return (
-                    '<tr>' +
-                    '<td><strong>' + escapeHtml(w.title) + '</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">' + escapeHtml(w.author) + '</span></td>' +
+                    '<tr' + (isSelected ? ' style="background:var(--bg-surface-alt);"' : '') + '>' +
+                    '<td><strong>' + escapeHtml(w.title) + '</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">' + escapeHtml(w.author) + '</span>' + ftHtml + '</td>' +
                     '<td><span class="badge badge-info">' + escapeHtml(genreMap[w.genreId] || 'Văn học') + '</span></td>' +
                     '<td>' + escapeHtml(w.period || '—') + '</td>' +
-                    '<td><strong>' + nodeCount + '</strong> node</td>' +
+                    '<td><strong>' + sceneCount + '</strong> cảnh</td>' +
                     '<td><span class="badge ' + (isArchived ? 'badge-archived' : 'badge-published') + '">' + (isArchived ? 'Đã lưu trữ' : 'Đang xuất bản') + '</span></td>' +
                     '<td>' +
                     '<div style="display:flex;gap:0.35rem;flex-wrap:wrap;">' +
                     '<button type="button" class="btn btn-outline btn-sm" data-edit-work="' + escapeHtml(w.id) + '">Sửa</button>' +
-                    '<button type="button" class="btn btn-secondary btn-sm" data-map-work="' + escapeHtml(w.id) + '">Sơ đồ SVG</button>' +
+                    '<button type="button" class="btn ' + (isSelected ? 'btn-primary' : 'btn-secondary') + ' btn-sm" data-map-work="' + escapeHtml(w.id) + '">Biên tập cảnh</button>' +
                     '<button type="button" class="btn btn-ghost btn-sm" data-toggle-archive="' + escapeHtml(w.id) + '">' + (isArchived ? 'Khôi phục' : 'Lưu trữ') + '</button>' +
                     '</div>' +
                     '</td>' +
@@ -370,12 +440,13 @@
 
             worksBody.querySelectorAll('[data-map-work]').forEach(function (btn) {
                 btn.addEventListener('click', function () {
-                    selectedMapWorkId = btn.getAttribute('data-map-work');
-                    selectedNodeId = null;
-                    if (mapWorkSelect) mapWorkSelect.value = selectedMapWorkId;
-                    resetNodeForm();
-                    renderSvgBuilder();
-                    const sec = document.getElementById('vf-svg-builder-section');
+                    currentWorkId = btn.getAttribute('data-map-work');
+                    activeSceneId = null;
+                    if (mapWorkSelect) mapWorkSelect.value = currentWorkId;
+                    if (previewLink) previewLink.href = './student-work-view.html?workId=' + encodeURIComponent(currentWorkId);
+                    renderWorksTable();
+                    renderSceneEditor();
+                    const sec = document.getElementById('vf-scene-editor-section');
                     if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 });
             });
@@ -406,6 +477,8 @@
             document.getElementById('err-wm-title').textContent = '';
             document.getElementById('err-wm-author').textContent = '';
             document.getElementById('err-wm-genre').textContent = '';
+            const errFt = document.getElementById('err-wm-fulltext-url');
+            if (errFt) errFt.textContent = '';
 
             const work = workId ? works.find(function (w) { return w.id === workId; }) : null;
             if (work) {
@@ -417,6 +490,7 @@
                 wmPeriod.value = work.period || '';
                 wmSummary.value = work.summary || '';
                 wmTheme.value = work.theme || '';
+                if (wmFullTextUrl) wmFullTextUrl.value = work.fullTextUrl || '';
                 wmContent.value = work.content || '';
             } else {
                 workModalTitle.textContent = 'Thêm tác phẩm mới';
@@ -427,6 +501,7 @@
                 wmPeriod.value = '';
                 wmSummary.value = '';
                 wmTheme.value = '';
+                if (wmFullTextUrl) wmFullTextUrl.value = '';
                 wmContent.value = '';
             }
 
@@ -498,6 +573,15 @@
                     document.getElementById('err-wm-genre').textContent = '';
                 }
 
+                const fullTextVal = wmFullTextUrl ? wmFullTextUrl.value.trim() : '';
+                const errFtEl = document.getElementById('err-wm-fulltext-url');
+                if (fullTextVal && !/^https?:\/\/.+/i.test(fullTextVal)) {
+                    if (errFtEl) errFtEl.textContent = 'Link phải bắt đầu bằng http:// hoặc https:// (hoặc để trống).';
+                    ok = false;
+                } else if (errFtEl) {
+                    errFtEl.textContent = '';
+                }
+
                 if (!ok) return;
 
                 const payload = {
@@ -507,6 +591,7 @@
                     period: wmPeriod.value.trim(),
                     summary: wmSummary.value.trim(),
                     theme: wmTheme.value.trim(),
+                    fullTextUrl: fullTextVal,
                     content: wmContent.value.trim() || '<p>' + escapeHtml(wmSummary.value.trim()) + '</p>',
                     status: 'published'
                 };
@@ -522,12 +607,12 @@
                     } else {
                         const created = await global.VanFlowAPI.create('works', payload);
                         works.push(created);
-                        selectedMapWorkId = created.id;
+                        currentWorkId = created.id;
                         notify('Đã thêm tác phẩm mới vào kho ngữ liệu!', 'success');
                     }
                     populateMapWorkDropdown();
                     renderWorksTable();
-                    renderSvgBuilder();
+                    renderSceneEditor();
                     closeWorkModal();
                 } catch (err) {
                     notify(err.message, 'error');
@@ -541,349 +626,416 @@
         if (statusFilter) statusFilter.addEventListener('change', renderWorksTable);
 
         /* ----------------------------------------------------------------------
-           SVG Node & Connection Builder
+           Interactive Scene Editor (2-column, Teacher Proposal / Admin Publish)
            ---------------------------------------------------------------------- */
-        function resetNodeForm() {
-            selectedNodeId = null;
-            ndId.value = '';
-            ndLabel.value = '';
-            ndType.value = 'character';
-            ndX.value = 260;
-            ndY.value = 220;
-            ndDetail.value = '';
-            ndQuote.value = '';
-            document.getElementById('err-nd-label').textContent = '';
-            nodeFormTitle.textContent = 'Thêm node mới';
-            if (nodeDeleteBtn) nodeDeleteBtn.hidden = true;
-            if (connPanel) connPanel.hidden = true;
+        function createEmptyChar() {
+            return {
+                id: 'char_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                name: '',
+                roleTag: '',
+                surfaceText: 'Vỏ bọc: ',
+                innerText: 'Lõi tâm lý: ',
+                emotionMetric: 80,
+                povMonologue: '',
+                povAtmosphere: 'warm'
+            };
         }
 
-        function selectNodeForEdit(nodeId) {
-            const node = allNodes.find(function (n) { return n.id === nodeId && n.workId === selectedMapWorkId; });
-            if (!node) {
-                resetNodeForm();
-                return;
-            }
-            selectedNodeId = node.id;
-            ndId.value = node.id;
-            ndLabel.value = node.label || '';
-            ndType.value = node.type || 'character';
-            ndX.value = node.x;
-            ndY.value = node.y;
-            ndDetail.value = node.detail || '';
-            ndQuote.value = node.quoteRef || '';
-            document.getElementById('err-nd-label').textContent = '';
-            nodeFormTitle.textContent = 'Chỉnh sửa: ' + node.label;
-            if (nodeDeleteBtn) nodeDeleteBtn.hidden = false;
-            renderConnectionsManager(node);
-            renderSvgBuilder();
+        function renderLivePreview() {
+            if (!livePreviewEl) return;
+            const titleVal = seTitle ? seTitle.value.trim() : '';
+            const firstChar = editingChars[0] || {};
+            const origLabel = seSwapOrig ? seSwapOrig.value.trim() : '';
+            const altLabel = seSwapAlt ? seSwapAlt.value.trim() : '';
+            const mStart = seMotifStart ? seMotifStart.value.trim() : '';
+            const mEnd = seMotifEnd ? seMotifEnd.value.trim() : '';
+            livePreviewEl.innerHTML =
+                '<div class="card-body" style="padding:0.75rem 0.9rem;">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.4rem;flex-wrap:wrap;">' +
+                '<strong style="font-size:0.86rem;">Xem trước: ' + escapeHtml(titleVal || 'Cảnh chưa đặt tên') + '</strong>' +
+                '<span class="badge badge-info">' + editingChars.length + ' nhân vật</span>' +
+                '</div>' +
+                '<div style="font-size:0.8rem;color:var(--text-secondary);line-height:1.45;">' +
+                '<div><strong>Thẻ tiêu biểu:</strong> ' + escapeHtml(firstChar.name || '—') + (firstChar.roleTag ? ' (' + escapeHtml(firstChar.roleTag) + ')' : '') + '</div>' +
+                '<div><strong>Vỏ bọc &rarr; Lõi:</strong> ' + escapeHtml(firstChar.surfaceText || '—') + ' &rarr; ' + escapeHtml(firstChar.innerText || '—') + '</div>' +
+                '<div><strong>Công tắc:</strong> ' + escapeHtml(origLabel || '—') + ' &harr; ' + escapeHtml(altLabel || '—') + '</div>' +
+                '<div><strong>Motif:</strong> ' + escapeHtml(mStart || '—') + ' &rarr; ' + escapeHtml(mEnd || '—') + '</div>' +
+                '</div>' +
+                '</div>';
         }
 
-        function renderConnectionsManager(node) {
-            if (!connPanel || !connTargetSelect || !connList) return;
-            const workNodes = allNodes.filter(function (n) { return n.workId === selectedMapWorkId; });
-            const otherNodes = workNodes.filter(function (n) { return n.id !== node.id; });
-
-            connPanel.hidden = false;
-            connTargetSelect.innerHTML = otherNodes.length
-                ? otherNodes.map(function (n) {
-                    return '<option value="' + escapeHtml(n.id) + '">' + escapeHtml(n.label) + '</option>';
-                }).join('')
-                : '<option value="">Cần thêm node khác để nối</option>';
-
-            const conns = Array.isArray(node.connections) ? node.connections : [];
-            if (conns.length === 0) {
-                connList.innerHTML = '<p style="font-size:0.78rem;color:var(--text-muted);margin:0;">Chưa có đường nối nào từ node này.</p>';
-                return;
-            }
-
-            const nodeById = {};
-            workNodes.forEach(function (n) { nodeById[n.id] = n; });
-
-            connList.innerHTML = conns.map(function (c, idx) {
-                const target = nodeById[c.targetId];
+        function renderCharsEditor() {
+            if (!seCharsList) return;
+            if (!editingChars.length) editingChars = [createEmptyChar()];
+            seCharsList.innerHTML = editingChars.map(function (c, idx) {
                 return (
-                    '<div class="conn-item">' +
-                    '<span>&rarr; <strong>' + escapeHtml(target ? target.label : c.targetId) + '</strong>' +
-                    (c.relationLabel ? ' <span class="badge badge-info">' + escapeHtml(c.relationLabel) + '</span>' : '') +
-                    '</span>' +
-                    '<button type="button" class="btn btn-ghost btn-sm" data-del-conn="' + idx + '" style="color:var(--status-danger);padding:0.15rem 0.45rem;">Xóa</button>' +
+                    '<div class="vf-char-editor-card" data-char-idx="' + idx + '">' +
+                    '<div class="vf-char-editor-head">' +
+                    '<strong>Nhân vật #' + (idx + 1) + '</strong>' +
+                    (editingChars.length > 1
+                        ? '<button type="button" class="btn btn-danger btn-sm" data-rm-char="' + idx + '">Xóa</button>'
+                        : '') +
+                    '</div>' +
+                    '<div class="grid grid-2" style="gap:0.45rem;margin-bottom:0.4rem;">' +
+                    '<input type="text" class="form-control" data-char-field="name" data-idx="' + idx + '" value="' + escapeHtml(c.name || '') + '" placeholder="Tên nhân vật / Chủ thể">' +
+                    '<input type="text" class="form-control" data-char-field="roleTag" data-idx="' + idx + '" value="' + escapeHtml(c.roleTag || '') + '" placeholder="Vai trò ngắn">' +
+                    '</div>' +
+                    '<input type="text" class="form-control" style="margin-bottom:0.4rem;" data-char-field="surfaceText" data-idx="' + idx + '" value="' + escapeHtml(c.surfaceText || '') + '" placeholder="Vỏ bọc: Biểu hiện bên ngoài">' +
+                    '<input type="text" class="form-control" data-char-field="innerText" data-idx="' + idx + '" value="' + escapeHtml(c.innerText || '') + '" placeholder="Lõi tâm lý: Nội tâm sâu kín">' +
                     '</div>'
                 );
             }).join('');
 
-            connList.querySelectorAll('[data-del-conn]').forEach(function (btn) {
-                btn.addEventListener('click', async function () {
-                    const idx = Number(btn.getAttribute('data-del-conn'));
-                    const nextConns = (node.connections || []).filter(function (_, i) { return i !== idx; });
-                    try {
-                        const updated = await global.VanFlowAPI.update('workNodes', node.id, { connections: nextConns });
-                        const globalIdx = allNodes.findIndex(function (n) { return n.id === node.id; });
-                        if (globalIdx !== -1) allNodes[globalIdx] = updated;
-                        renderConnectionsManager(updated);
-                        renderSvgBuilder();
-                        notify('Đã xóa đường nối quan hệ.', 'info', 1800);
-                    } catch (err) {
-                        notify(err.message, 'error');
+            seCharsList.querySelectorAll('[data-char-field]').forEach(function (inp) {
+                inp.addEventListener('input', function () {
+                    const idx = Number(inp.getAttribute('data-idx'));
+                    const field = inp.getAttribute('data-char-field');
+                    if (editingChars[idx]) {
+                        editingChars[idx][field] = inp.value;
+                        renderLivePreview();
                     }
+                });
+            });
+
+            seCharsList.querySelectorAll('[data-rm-char]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const idx = Number(btn.getAttribute('data-rm-char'));
+                    editingChars.splice(idx, 1);
+                    renderCharsEditor();
+                    renderLivePreview();
                 });
             });
         }
 
-        if (connAddBtn) {
-            connAddBtn.addEventListener('click', async function () {
-                if (!selectedNodeId) return;
-                const node = allNodes.find(function (n) { return n.id === selectedNodeId; });
-                const targetId = connTargetSelect.value;
-                const relationLabel = connLabelInput.value.trim() || 'Liên kết';
-                if (!node || !targetId) {
-                    notify('Vui lòng chọn node đích hợp lệ.', 'warning');
-                    return;
-                }
-                const currentConns = Array.isArray(node.connections) ? node.connections.slice() : [];
-                if (currentConns.some(function (c) { return c.targetId === targetId; })) {
-                    notify('Đã tồn tại đường nối tới node này.', 'warning');
-                    return;
-                }
-                currentConns.push({ targetId: targetId, relationLabel: relationLabel });
-                try {
-                    const updated = await global.VanFlowAPI.update('workNodes', node.id, { connections: currentConns });
-                    const idx = allNodes.findIndex(function (n) { return n.id === node.id; });
-                    if (idx !== -1) allNodes[idx] = updated;
-                    connLabelInput.value = '';
-                    renderConnectionsManager(updated);
-                    renderSvgBuilder();
-                    notify('Đã tạo đường nối quan hệ mới!', 'success');
-                } catch (err) {
-                    notify(err.message, 'error');
-                }
-            });
+        function loadSceneIntoForm(scene, isNew, presetText, presetOcc) {
+            const sc = scene || {};
+            activeSceneId = isNew ? null : (sc.id || null);
+            if (seSceneId) seSceneId.value = isNew ? '' : (sc.id || '');
+            if (seOccurrence) seOccurrence.value = String(presetOcc != null ? presetOcc : (sc.occurrenceIndex || 0));
+            if (seTitle) seTitle.value = sc.title || '';
+            if (seHighlight) seHighlight.value = presetText || sc.excerptAnchorText || '';
+            editingChars = (Array.isArray(sc.characters) && sc.characters.length)
+                ? sc.characters.map(function (c) { return Object.assign({}, c); })
+                : [createEmptyChar()];
+            const ds = sc.detailSwap || {};
+            if (seSwapOrig) seSwapOrig.value = ds.originalLabel || '';
+            if (seSwapAlt) seSwapAlt.value = ds.alteredLabel || '';
+            if (seSwapOrigCons) seSwapOrigCons.value = ds.originalConsequence || '';
+            if (seSwapAltCons) seSwapAltCons.value = ds.alteredConsequence || '';
+            const ml = sc.motifLink || {};
+            if (seMotifStart) seMotifStart.value = (ml.startPoint && ml.startPoint.label) || '';
+            if (seMotifEnd) seMotifEnd.value = (ml.endPoint && ml.endPoint.label) || '';
+            if (seMotifInsight) seMotifInsight.value = ml.transformationInsight || '';
+            if (seChangeSummary) seChangeSummary.value = '';
+            renderCharsEditor();
+            renderLivePreview();
         }
 
-        function renderSvgBuilder() {
-            const nodes = allNodes.filter(function (n) { return n.workId === selectedMapWorkId; });
-            const nodeById = {};
-            nodes.forEach(function (n) { nodeById[n.id] = n; });
-
-            // Detect bidirectional edges to separate quadratic Bezier control points
-            const pairCounts = {};
-            nodes.forEach(function (src) {
-                (src.connections || []).forEach(function (conn) {
-                    const key = [src.id, conn.targetId].sort().join('::');
-                    pairCounts[key] = (pairCounts[key] || 0) + 1;
-                });
+        function injectEditorHighlights(work, scenes, pendingProps) {
+            if (!excerptBox || !work) return;
+            excerptBox.innerHTML = work.content || '<p>' + escapeHtml(work.summary || '') + '</p>';
+            excerptBox.querySelectorAll('.literary-anchor').forEach(function (span) {
+                const parent = span.parentNode;
+                if (!parent) return;
+                while (span.firstChild) parent.insertBefore(span.firstChild, span);
+                parent.removeChild(span);
             });
+            excerptBox.normalize();
 
-            let edgesSvg = '';
-            nodes.forEach(function (src) {
-                (src.connections || []).forEach(function (conn) {
-                    const dst = nodeById[conn.targetId];
-                    if (!dst) return;
-                    const pairKey = [src.id, dst.id].sort().join('::');
-                    const isBidirectional = pairCounts[pairKey] > 1;
-
-                    const dx = dst.x - src.x;
-                    const dy = dst.y - src.y;
-                    const len = Math.sqrt(dx * dx + dy * dy) || 1;
-                    const nx = -dy / len;
-                    const ny = dx / len;
-                    const offset = isBidirectional ? 34 : 0;
-
-                    const ctrlX = (src.x + dst.x) / 2 + nx * offset;
-                    const ctrlY = (src.y + dst.y) / 2 + ny * offset;
-                    const labelX = 0.25 * src.x + 0.5 * ctrlX + 0.25 * dst.x;
-                    const labelY = 0.25 * src.y + 0.5 * ctrlY + 0.25 * dst.y;
-                    const lbl = conn.relationLabel || '';
-                    const boxW = Math.max(58, lbl.length * 6.5 + 14);
-
-                    edgesSvg +=
-                        '<path d="M ' + src.x + ' ' + src.y + ' Q ' + ctrlX.toFixed(1) + ' ' + ctrlY.toFixed(1) + ' ' + dst.x + ' ' + dst.y + '" fill="none" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#vf-teacher-arrow)" />' +
-                        (lbl
-                            ? '<rect x="' + (labelX - boxW / 2).toFixed(1) + '" y="' + (labelY - 11).toFixed(1) + '" width="' + boxW.toFixed(1) + '" height="20" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)" />' +
-                            '<text x="' + labelX.toFixed(1) + '" y="' + (labelY + 3).toFixed(1) + '" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="600">' + escapeHtml(lbl) + '</text>'
-                            : '');
-                });
-            });
-
-            let nodesSvg = '';
-            nodes.forEach(function (n) {
-                const fill = n.type === 'character' ? 'var(--accent-primary)' : n.type === 'event' ? 'var(--accent-secondary)' : '#B45309';
-                const isSelected = n.id === selectedNodeId;
-                nodesSvg +=
-                    '<g class="svg-node svg-node-draggable ' + (isSelected ? 'is-selected' : '') + '" data-drag-node="' + escapeHtml(n.id) + '">' +
-                    '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + (isSelected ? '40' : '34') + '" fill="' + fill + '" fill-opacity="' + (isSelected ? '0.28' : '0.16') + '" stroke="' + fill + '" stroke-width="' + (isSelected ? '3.5' : '2') + '" />' +
-                    '<circle cx="' + n.x + '" cy="' + n.y + '" r="8" fill="' + fill + '" />' +
-                    '<text x="' + n.x + '" y="' + (n.y + 54) + '" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">' + escapeHtml(n.label) + '</text>' +
-                    '</g>';
-            });
-
-            svgEl.innerHTML =
-                '<defs>' +
-                '<marker id="vf-teacher-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
-                '<path d="M 0 1 L 10 5 L 0 9 z" fill="var(--border-strong)" />' +
-                '</marker>' +
-                '</defs>' +
-                '<rect x="0" y="0" width="800" height="500" rx="12" fill="var(--bg-surface-alt)" />' +
-                edgesSvg +
-                nodesSvg;
-
-            // Bind Drag & Click on SVG Nodes
-            svgEl.querySelectorAll('[data-drag-node]').forEach(function (g) {
-                const id = g.getAttribute('data-drag-node');
-                g.addEventListener('pointerdown', function (ev) {
-                    ev.preventDefault();
-                    const node = allNodes.find(function (n) { return n.id === id; });
-                    if (!node) return;
-
-                    if (selectedNodeId !== id) {
-                        selectNodeForEdit(id);
-                    }
-
-                    const rect = svgEl.getBoundingClientRect();
-                    if (!rect.width || !rect.height) return;
-
-                    let moved = false;
-                    function onMove(moveEv) {
-                        moved = true;
-                        const svgX = Math.round(((moveEv.clientX - rect.left) / rect.width) * 800);
-                        const svgY = Math.round(((moveEv.clientY - rect.top) / rect.height) * 500);
-                        node.x = Math.max(45, Math.min(755, svgX));
-                        node.y = Math.max(45, Math.min(445, svgY));
-                        ndX.value = node.x;
-                        ndY.value = node.y;
-                        if (dragHint) {
-                            dragHint.textContent = 'Đang kéo: (' + node.x + ', ' + node.y + ')';
-                        }
-                        renderSvgBuilder();
-                    }
-
-                    async function onUp() {
-                        global.removeEventListener('pointermove', onMove);
-                        global.removeEventListener('pointerup', onUp);
-                        if (dragHint) {
-                            dragHint.textContent = 'Khung tọa độ: 800 × 500';
-                        }
-                        if (moved) {
-                            try {
-                                await global.VanFlowAPI.update('workNodes', node.id, { x: node.x, y: node.y });
-                                notify('Đã lưu vị trí node (' + node.x + ', ' + node.y + ').', 'info', 1600);
-                            } catch (err) {
-                                notify(err.message, 'error');
+            function wrapPhrase(phrase, occIdx, sceneId, isPending) {
+                if (!phrase) return;
+                const walker = document.createTreeWalker(excerptBox, NodeFilter.SHOW_TEXT, null);
+                let textNode = walker.nextNode();
+                let seen = 0;
+                while (textNode) {
+                    const p = textNode.parentElement;
+                    if (!p || !p.closest('.vf-lab-anchor')) {
+                        let startIdx = 0;
+                        while (startIdx < textNode.nodeValue.length) {
+                            const pos = textNode.nodeValue.indexOf(phrase, startIdx);
+                            if (pos === -1) break;
+                            if (seen === (occIdx || 0)) {
+                                const before = textNode.nodeValue.slice(0, pos);
+                                const match = textNode.nodeValue.slice(pos, pos + phrase.length);
+                                const after = textNode.nodeValue.slice(pos + phrase.length);
+                                const mark = document.createElement('mark');
+                                mark.className = 'vf-lab-anchor' + (isPending ? ' is-pending' : '') + (sceneId === activeSceneId ? ' is-active' : '');
+                                mark.textContent = match;
+                                if (isPending) mark.title = 'Chờ QTV duyệt';
+                                mark.addEventListener('click', function () {
+                                    if (isPending) {
+                                        const prop = pendingProps.find(function (pr) { return pr.sceneId === sceneId; });
+                                        if (prop && prop.proposedData) loadSceneIntoForm(prop.proposedData, false);
+                                    } else {
+                                        const sc = scenes.find(function (s) { return s.id === sceneId; });
+                                        if (sc) {
+                                            loadSceneIntoForm(sc, false);
+                                            renderScenePills(scenes, pendingProps);
+                                        }
+                                    }
+                                });
+                                const frag = document.createDocumentFragment();
+                                if (before) frag.appendChild(document.createTextNode(before));
+                                frag.appendChild(mark);
+                                if (after) frag.appendChild(document.createTextNode(after));
+                                p.replaceChild(frag, textNode);
+                                return;
                             }
+                            seen++;
+                            startIdx = pos + phrase.length;
                         }
                     }
+                    textNode = walker.nextNode();
+                }
+            }
 
-                    global.addEventListener('pointermove', onMove);
-                    global.addEventListener('pointerup', onUp);
+            scenes.forEach(function (sc) {
+                wrapPhrase(sc.excerptAnchorText, sc.occurrenceIndex || 0, sc.id, false);
+            });
+            pendingProps.forEach(function (pr) {
+                const pd = pr.proposedData;
+                if (pd && pd.excerptAnchorText) {
+                    wrapPhrase(pd.excerptAnchorText, pd.occurrenceIndex || 0, pr.sceneId, true);
+                }
+            });
+        }
+
+        function renderScenePills(scenes, pendingProps) {
+            if (!scenePillsEl) return;
+            const pills = scenes.map(function (sc, idx) {
+                const isAct = sc.id === activeSceneId;
+                return '<button type="button" class="vf-scene-pill' + (isAct ? ' is-active' : '') + '" data-se-pill="' + escapeHtml(sc.id) + '">Cảnh ' + (idx + 1) + '</button>';
+            });
+            pendingProps.forEach(function (pr) {
+                pills.push('<button type="button" class="vf-scene-pill is-pending" data-se-prop="' + escapeHtml(pr.id) + '">Chờ QTV duyệt: ' + escapeHtml((pr.proposedData && pr.proposedData.title) || pr.sceneId) + '</button>');
+            });
+            scenePillsEl.innerHTML = pills.join('');
+
+            scenePillsEl.querySelectorAll('[data-se-pill]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const sid = btn.getAttribute('data-se-pill');
+                    const sc = scenes.find(function (s) { return s.id === sid; });
+                    if (sc) {
+                        loadSceneIntoForm(sc, false);
+                        renderScenePills(scenes, pendingProps);
+                    }
+                });
+            });
+
+            scenePillsEl.querySelectorAll('[data-se-prop]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const pid = btn.getAttribute('data-se-prop');
+                    const pr = pendingProps.find(function (x) { return x.id === pid; });
+                    if (pr && pr.proposedData) {
+                        loadSceneIntoForm(pr.proposedData, false);
+                    }
                 });
             });
         }
+
+        function renderSceneEditor() {
+            const work = getCurrentWork();
+            if (!work) return;
+            const scenes = getWorkScenes(work);
+            const pendingProps = getVisiblePendingProposals(work.id);
+
+            if (pendingCountBadge) {
+                pendingCountBadge.textContent = pendingProps.length + ' chờ duyệt';
+                pendingCountBadge.className = pendingProps.length ? 'badge badge-submitted' : 'badge badge-empty';
+            }
+
+            if (!activeSceneId || !scenes.some(function (s) { return s.id === activeSceneId; })) {
+                activeSceneId = scenes[0] ? scenes[0].id : null;
+            }
+            const activeScene = scenes.find(function (s) { return s.id === activeSceneId; }) || null;
+            injectEditorHighlights(work, scenes, pendingProps);
+            renderScenePills(scenes, pendingProps);
+            if (activeScene) {
+                loadSceneIntoForm(activeScene, false);
+            } else {
+                loadSceneIntoForm({ title: 'Cảnh ' + (scenes.length + 1) + ': ' }, true);
+            }
+        }
+
+        function hideSelectionFab() {
+            if (selectionFab) selectionFab.hidden = true;
+        }
+
+        function handleTextSelection() {
+            if (!excerptBox || !selectionFab) return;
+            const sel = global.getSelection ? global.getSelection() : null;
+            const text = sel ? sel.toString().trim() : '';
+            if (!text || text.length < 3 || !sel.rangeCount || !excerptBox.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+                hideSelectionFab();
+                return;
+            }
+            const fullText = excerptBox.textContent || '';
+            const firstPos = fullText.indexOf(text);
+            let occ = 0;
+            if (firstPos !== -1) {
+                const range = sel.getRangeAt(0);
+                const preRange = document.createRange();
+                preRange.selectNodeContents(excerptBox);
+                preRange.setEnd(range.startContainer, range.startOffset);
+                const beforeText = preRange.toString();
+                let searchPos = 0;
+                while ((searchPos = beforeText.indexOf(text, searchPos)) !== -1) {
+                    occ++;
+                    searchPos += text.length;
+                }
+            }
+            pendingFabText = text;
+            pendingFabOccurrence = occ;
+            selectionFab.hidden = false;
+        }
+
+        excerptBox.addEventListener('mouseup', handleTextSelection);
+        excerptBox.addEventListener('touchend', function () {
+            global.setTimeout(handleTextSelection, 120);
+        });
+
+        if (selectionFab) {
+            selectionFab.addEventListener('click', function () {
+                const work = getCurrentWork();
+                const scenes = getWorkScenes(work);
+                loadSceneIntoForm({
+                    title: 'Cảnh ' + (scenes.length + 1) + ': ' + pendingFabText.slice(0, 28)
+                }, true, pendingFabText, pendingFabOccurrence);
+                hideSelectionFab();
+                if (seTitle) seTitle.focus();
+                notify('Đã điền đoạn trích vào form tạo cảnh mới.', 'info');
+            });
+        }
+
+        if (newSceneBtn) {
+            newSceneBtn.addEventListener('click', function () {
+                const work = getCurrentWork();
+                const scenes = getWorkScenes(work);
+                loadSceneIntoForm({ title: 'Cảnh ' + (scenes.length + 1) + ': ' }, true);
+                if (seTitle) seTitle.focus();
+            });
+        }
+
+        if (seAddCharBtn) {
+            seAddCharBtn.addEventListener('click', function () {
+                editingChars.push(createEmptyChar());
+                renderCharsEditor();
+                renderLivePreview();
+            });
+        }
+
+        [seTitle, seHighlight, seSwapOrig, seSwapAlt, seMotifStart, seMotifEnd].forEach(function (el) {
+            if (el) el.addEventListener('input', renderLivePreview);
+        });
 
         if (mapWorkSelect) {
             mapWorkSelect.addEventListener('change', function () {
-                selectedMapWorkId = mapWorkSelect.value;
-                resetNodeForm();
-                renderSvgBuilder();
+                currentWorkId = mapWorkSelect.value;
+                activeSceneId = null;
+                if (previewLink) previewLink.href = './student-work-view.html?workId=' + encodeURIComponent(currentWorkId);
+                renderWorksTable();
+                renderSceneEditor();
             });
         }
 
-        if (addNodeBtn) {
-            addNodeBtn.addEventListener('click', function () {
-                resetNodeForm();
-                renderSvgBuilder();
-                ndLabel.focus();
-            });
-        }
-
-        if (nodeForm) {
-            nodeForm.addEventListener('submit', async function (e) {
-                e.preventDefault();
-                const labelVal = ndLabel.value.trim();
-                if (!labelVal) {
-                    document.getElementById('err-nd-label').textContent = 'Vui lòng nhập nhãn node.';
-                    return;
+        seForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const work = getCurrentWork();
+            if (!work) return;
+            const titleVal = seTitle ? seTitle.value.trim() : '';
+            const hlVal = seHighlight ? seHighlight.value.trim() : '';
+            if (!titleVal || !hlVal) {
+                notify('Vui lòng nhập đầy đủ tiêu đề cảnh và cụm từ neo trong văn bản.', 'warning');
+                return;
+            }
+            const scenes = getWorkScenes(work);
+            const existingId = seSceneId ? seSceneId.value.trim() : '';
+            const isCreate = !existingId;
+            const sceneId = existingId || ('scene_' + Date.now());
+            const prevScene = isCreate ? null : (scenes.find(function (s) { return s.id === existingId; }) || null);
+            const scenePayload = {
+                id: sceneId,
+                title: titleVal,
+                excerptAnchorText: hlVal,
+                occurrenceIndex: Number(seOccurrence ? seOccurrence.value : 0) || 0,
+                detailSwap: {
+                    originalLabel: (seSwapOrig ? seSwapOrig.value.trim() : '') || 'Chi tiết nguyên tác',
+                    alteredLabel: (seSwapAlt ? seSwapAlt.value.trim() : '') || 'Chi tiết giả định',
+                    originalAtmosphere: (prevScene && prevScene.detailSwap && prevScene.detailSwap.originalAtmosphere) || 'cold',
+                    alteredAtmosphere: (prevScene && prevScene.detailSwap && prevScene.detailSwap.alteredAtmosphere) || 'tense',
+                    originalConsequence: (seSwapOrigCons ? seSwapOrigCons.value.trim() : '') || '',
+                    alteredConsequence: (seSwapAltCons ? seSwapAltCons.value.trim() : '') || ''
+                },
+                characters: editingChars.map(function (c, idx) {
+                    return {
+                        id: c.id || ('char_' + Date.now() + '_' + idx),
+                        name: c.name || 'Nhân vật',
+                        roleTag: c.roleTag || '',
+                        surfaceText: c.surfaceText || 'Vỏ bọc: ',
+                        innerText: c.innerText || 'Lõi tâm lý: ',
+                        emotionMetric: Number(c.emotionMetric) || 80,
+                        povMonologue: c.povMonologue || '',
+                        povAtmosphere: c.povAtmosphere || 'warm'
+                    };
+                }),
+                motifLink: {
+                    startPoint: { label: (seMotifStart ? seMotifStart.value.trim() : '') || 'Điểm đầu', detail: '' },
+                    endPoint: { label: (seMotifEnd ? seMotifEnd.value.trim() : '') || 'Điểm cuối', detail: '' },
+                    transformationInsight: (seMotifInsight ? seMotifInsight.value.trim() : '') || ''
                 }
-                document.getElementById('err-nd-label').textContent = '';
+            };
 
-                const xVal = Math.max(45, Math.min(755, Number(ndX.value) || 240));
-                const yVal = Math.max(45, Math.min(445, Number(ndY.value) || 220));
+            if (isAdmin) {
+                global.VanFlowUI.saveApprovedSceneOverride(work.id, scenePayload);
+                global.VanFlowUI.mergeApprovedScenesIntoWork(work);
+                global.VanFlowUI.pushPublicNotification({
+                    id: 'pub-admin-scene-' + Date.now(),
+                    userId: 'all',
+                    targetRole: 'all',
+                    type: 'system',
+                    title: 'Cập nhật cảnh tương tác: ' + work.title,
+                    message: 'Quản trị viên vừa xuất bản "' + scenePayload.title + '".',
+                    link: 'pages/student-work-view.html?workId=' + encodeURIComponent(work.id),
+                    isRead: false,
+                    createdAt: new Date().toISOString()
+                });
+                activeSceneId = scenePayload.id;
+                renderWorksTable();
+                renderSceneEditor();
+                notify('Đã xuất bản trực tiếp cảnh tương tác lên kho công khai!', 'success');
+                return;
+            }
 
-                try {
-                    if (ndId.value) {
-                        const updated = await global.VanFlowAPI.update('workNodes', ndId.value, {
-                            label: labelVal,
-                            type: ndType.value,
-                            x: xVal,
-                            y: yVal,
-                            detail: ndDetail.value.trim(),
-                            quoteRef: ndQuote.value.trim()
-                        });
-                        const idx = allNodes.findIndex(function (n) { return n.id === ndId.value; });
-                        if (idx !== -1) allNodes[idx] = updated;
-                        selectNodeForEdit(updated.id);
-                        notify('Đã cập nhật node trên sơ đồ!', 'success');
-                    } else {
-                        const created = await global.VanFlowAPI.create('workNodes', {
-                            workId: selectedMapWorkId,
-                            type: ndType.value,
-                            label: labelVal,
-                            detail: ndDetail.value.trim(),
-                            quoteRef: ndQuote.value.trim(),
-                            x: xVal,
-                            y: yVal,
-                            connections: []
-                        });
-                        allNodes.push(created);
-                        renderWorksTable();
-                        selectNodeForEdit(created.id);
-                        notify('Đã thêm node mới vào sơ đồ SVG!', 'success');
-                    }
-                } catch (err) {
-                    notify(err.message, 'error');
-                }
+            const proposals = global.VanFlowUI.getSceneProposals();
+            proposals.unshift({
+                id: 'prop_' + Date.now(),
+                workId: work.id,
+                workTitle: work.title,
+                sceneId: sceneId,
+                action: isCreate ? 'create' : 'update',
+                status: 'pending',
+                submittedById: currentUser ? currentUser.id : 'teacher',
+                submittedByName: (currentUser && currentUser.name) || 'Giảng viên',
+                submittedAt: new Date().toISOString(),
+                changeSummary: (seChangeSummary ? seChangeSummary.value.trim() : '') || (isCreate ? 'Đề xuất tạo cảnh mới' : 'Đề xuất cập nhật nội dung cảnh'),
+                previousData: prevScene,
+                proposedData: scenePayload,
+                rejectReason: ''
             });
-        }
-
-        if (nodeDeleteBtn) {
-            nodeDeleteBtn.addEventListener('click', async function () {
-                if (!selectedNodeId) return;
-                const targetId = selectedNodeId;
-                try {
-                    await global.VanFlowAPI.remove('workNodes', targetId);
-                    allNodes = allNodes.filter(function (n) { return n.id !== targetId; });
-
-                    // Clean up dangling connections pointing to the deleted node
-                    const affected = allNodes.filter(function (n) {
-                        return n.workId === selectedMapWorkId &&
-                            Array.isArray(n.connections) &&
-                            n.connections.some(function (c) { return c.targetId === targetId; });
-                    });
-
-                    for (let i = 0; i < affected.length; i += 1) {
-                        const item = affected[i];
-                        const cleaned = item.connections.filter(function (c) { return c.targetId !== targetId; });
-                        const upd = await global.VanFlowAPI.update('workNodes', item.id, { connections: cleaned });
-                        const idx = allNodes.findIndex(function (n) { return n.id === item.id; });
-                        if (idx !== -1) allNodes[idx] = upd;
-                    }
-
-                    resetNodeForm();
-                    renderWorksTable();
-                    renderSvgBuilder();
-                    notify('Đã xóa node và các liên kết liên quan.', 'info');
-                } catch (err) {
-                    notify(err.message, 'error');
-                }
-            });
-        }
+            global.VanFlowUI.saveSceneProposals(proposals);
+            renderSceneEditor();
+            notify('Đã gửi đề xuất cảnh tương tác tới QTV để kiểm duyệt!', 'success');
+        });
 
         populateGenreDropdowns();
         populateMapWorkDropdown();
         renderWorksTable();
-        resetNodeForm();
-        renderSvgBuilder();
+        renderSceneEditor();
+        global.addEventListener('vanflow:proposals-updated', renderSceneEditor);
+        global.addEventListener('vanflow:scenes-updated', renderSceneEditor);
     }
 
+    /* ========================================================================
     /* ========================================================================
        3. TEACHER SAMPLE OUTLINE BUILDER (pages/teacher-outline-build.html)
        ======================================================================== */
@@ -1152,7 +1304,7 @@
                     const created = await global.VanFlowAPI.create('outlines', payload);
                     outlines.push(created);
                     loadOutlineIntoEditor(created);
-                    notify('Đã tạo dàn ý mẫu mới cho học sinh tham khảo!', 'success');
+                    notify('Đã tạo dàn ý mẫu mới cho sinh viên tham khảo!', 'success');
                 }
             } catch (err) {
                 notify(err.message, 'error');
@@ -1386,7 +1538,7 @@
             });
 
             if (filteredRows.length === 0) {
-                trackStudentsBody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:1.5rem;color:var(--text-muted);">Không có học sinh nào khớp bộ lọc.</td></tr>';
+                trackStudentsBody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:1.5rem;color:var(--text-muted);">Không có sinh viên nào khớp bộ lọc.</td></tr>';
                 return;
             }
 

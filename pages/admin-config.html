@@ -5,12 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Danh mục Thể loại &amp; Cấu hình Hệ thống — VănFlow</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/tokens.css">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+    <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+    <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
     <style>
         .cfg-grid {
             display: grid;
@@ -140,7 +141,7 @@
                             <div class="form-group">
                                 <label class="form-label" for="cfg-max-score">Thang điểm mặc định</label>
                                 <select id="cfg-max-score" class="form-select">
-                                    <option value="10">Thang điểm 10 (Chuẩn THPT)</option>
+                                    <option value="10">Thang điểm 10 (Chuẩn Văn học)</option>
                                     <option value="20">Thang điểm 20</option>
                                     <option value="100">Thang điểm 100</option>
                                 </select>
@@ -151,7 +152,7 @@
                                     <label for="cfg-ai-enabled"
                                         style="font-weight:600;font-size:0.88rem;cursor:pointer;display:block;">Bật tính
                                         năng AI toàn hệ thống</label>
-                                    <span style="font-size:0.76rem;color:var(--text-muted);">Cho phép dùng Trợ lý AI Ngữ văn &amp; Gợi ý dàn ý.</span>
+                                    <span style="font-size:0.76rem;color:var(--text-muted);">Cho phép dùng Trợ lý AI Văn học &amp; Gợi ý dàn ý.</span>
                                 </div>
                                 <input id="cfg-ai-enabled" type="checkbox" checked>
                             </div>
@@ -160,7 +161,7 @@
                                 <div>
                                     <label for="cfg-ai-grading"
                                         style="font-weight:600;font-size:0.88rem;cursor:pointer;display:block;">Cho phép
-                                        AI hỗ trợ chấm sơ bộ cho Giáo viên</label>
+                                        AI hỗ trợ chấm sơ bộ cho Giảng viên</label>
                                     <span style="font-size:0.76rem;color:var(--text-muted);">Hiển thị phân tích lặp từ
                                         và đề xuất điểm Rubric.</span>
                                 </div>
@@ -220,9 +221,10 @@
     </div>
 
     <script src="../js/api.js"></script>
-    <script src="../js/auth.js"></script>
-    <script src="../js/main.js"></script>
-    <script src="../js/modules/admin.js"></script>
+    <script src="../js/auth.js?v=2.3.0-ui1"></script>
+    <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
+    <script src="../js/modules/admin.js?v=2.3.0-ui1"></script>
     <script>
       (function () {
         document.getElementById('vf-release-form').addEventListener('submit', async function (e) {

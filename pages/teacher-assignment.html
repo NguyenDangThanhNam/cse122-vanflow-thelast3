@@ -5,12 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Giao bài &amp; Kiểm tra định kì — VănFlow</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
   <style>
     .teacher-subnav {
       display: flex;
@@ -63,9 +64,9 @@
     <header id="app-header" class="app-header"></header>
 
     <main class="app-main container" data-state-container>
-      <nav class="teacher-subnav" aria-label="Điều hướng phân hệ Giáo viên">
+      <nav class="teacher-subnav" aria-label="Điều hướng phân hệ Giảng viên">
         <a class="btn btn-ghost btn-sm" href="./teacher-dashboard.html">Tổng quan lớp</a>
-        <a class="btn btn-ghost btn-sm" href="./teacher-work-manage.html">Tác phẩm &amp; Sơ đồ SVG</a>
+        <a class="btn btn-ghost btn-sm" href="./teacher-work-manage.html">Tác phẩm &amp; Cảnh tương tác</a>
         <a class="btn btn-ghost btn-sm" href="./teacher-outline-build.html">Dàn ý mẫu</a>
         <a class="btn btn-primary btn-sm" href="./teacher-assignment.html">Giao bài &amp; Kiểm tra định kì</a>
         <a class="btn btn-ghost btn-sm" href="./teacher-grading.html">Chấm bài viết</a>
@@ -82,8 +83,8 @@
 
       <!-- Mode Switch Tabs -->
       <div class="ta-mode-tabs" role="tablist">
-        <button type="button" class="btn btn-primary" data-ta-tab="exam">&#9201; Tạo bài kiểm tra Giữa / Cuối kì</button>
-        <button type="button" class="btn btn-outline" data-ta-tab="assignment">&#128221; Giao bài luyện viết thường</button>
+        <button type="button" class="btn btn-primary" data-ta-tab="exam"><svg class="vf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg> Tạo bài kiểm tra Giữa / Cuối kì</button>
+        <button type="button" class="btn btn-outline" data-ta-tab="assignment"><svg class="vf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Giao bài luyện viết thường</button>
       </div>
 
       <!-- UNIFIED WORKSPACE: EXAM / REGULAR ASSIGNMENT -->
@@ -177,8 +178,9 @@
   </div>
 
   <script src="../js/api.js"></script>
-  <script src="../js/auth.js"></script>
-  <script src="../js/main.js"></script>
+  <script src="../js/auth.js?v=2.3.0-ui1"></script>
+  <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
   <script>
     (function () {
       function pad(n) {
@@ -389,7 +391,7 @@
                     termBadge +
                     '<span class="badge ' + statusCls + '">' + statusText + '</span>' +
                     '<span class="badge ' + (autoLock ? 'badge-teacher' : 'badge-open') + '">' + (autoLock ? 'Tự khóa' : 'Cho phép nộp muộn') + '</span>' +
-                    (isExam && t.durationMinutes ? '<span class="badge badge-info">&#9201; ' + t.durationMinutes + ' phút</span>' : '') +
+                    (isExam && t.durationMinutes ? '<span class="badge badge-info"><svg class="vf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg> ' + t.durationMinutes + ' phút</span>' : '') +
                     (isExam && t.examCode ? '<span class="badge badge-teacher">Mã thi: ' + ui.escapeHtml(t.examCode) + '</span>' : '') +
                   '</div>' +
                   '<span class="badge ' + (expired ? 'badge-error' : (lateOpen ? 'badge-warning' : 'badge-open')) + '" data-live-countdown="' + dlMs + '">' + formatCountdown(dlMs) + '</span>' +

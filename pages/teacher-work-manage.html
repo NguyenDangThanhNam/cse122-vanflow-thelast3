@@ -5,12 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quản lý Tác phẩm &amp; Dựng Sơ đồ SVG — VănFlow</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/tokens.css">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+    <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+    <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
     <style>
         .teacher-subnav {
             display: flex;
@@ -64,20 +65,20 @@
         <header id="app-header" class="app-header"></header>
 
         <main class="app-main container" data-state-container>
-            <nav class="teacher-subnav" aria-label="Điều hướng phân hệ Giáo viên">
+            <nav class="teacher-subnav" aria-label="Điều hướng phân hệ Giảng viên">
                 <a class="btn btn-ghost btn-sm" href="./teacher-dashboard.html">Tổng quan lớp</a>
-                <a class="btn btn-primary btn-sm" href="./teacher-work-manage.html">Tác phẩm &amp; Sơ đồ SVG</a>
+                <a class="btn btn-primary btn-sm" href="./teacher-work-manage.html">Tác phẩm &amp; Cảnh tương tác</a>
                 <a class="btn btn-ghost btn-sm" href="./teacher-outline-build.html">Dàn ý mẫu</a>
                 <a class="btn btn-ghost btn-sm" href="./teacher-assignment.html">Giao bài &amp; Theo dõi</a>
                 <a class="btn btn-ghost btn-sm" href="./teacher-grading.html">Chấm bài viết</a>
+                <a id="vf-admin-mod-quicklink" class="btn btn-outline btn-sm" href="./admin-moderation.html" hidden>Kiểm duyệt QTV</a>
             </nav>
 
             <div class="page-header">
                 <div>
-                    <span class="page-kicker">Kho ngữ liệu &amp; Học liệu trực quan</span>
-                    <h1>Quản lý Tác phẩm &amp; Bản đồ SVG</h1>
-                    <p class="page-desc">Thêm mới, chỉnh sửa, lưu trữ tác phẩm và thiết kế mạng lưới nhân vật – sự kiện
-                        tương tác đồng bộ cho học sinh.</p>
+                    <span class="page-kicker">Kho ngữ liệu &amp; Phòng thí nghiệm Tâm lý</span>
+                    <h1>Quản lý Tác phẩm &amp; Biên tập Cảnh tương tác</h1>
+                    <p class="page-desc">Thêm mới, chỉnh sửa, lưu trữ tác phẩm và biên tập các cảnh Phòng thí nghiệm tâm lý trực tiếp trên đoạn trích văn bản.</p>
                 </div>
                 <button id="vf-wm-add-btn" type="button" class="btn btn-primary">+ Thêm tác phẩm mới</button>
             </div>
@@ -106,7 +107,7 @@
                                 <th>Tác phẩm</th>
                                 <th>Thể loại</th>
                                 <th>Giai đoạn</th>
-                                <th>Số node SVG</th>
+                                <th>Số cảnh Lab</th>
                                 <th>Trạng thái</th>
                                 <th>Thao tác</th>
                             </tr>
@@ -122,111 +123,101 @@
                 </div>
             </section>
 
-            <!-- Interactive SVG Node & Relation Builder -->
-            <section id="vf-svg-builder-section" class="card">
+            <!-- Interactive Scene Editor (2-column) -->
+            <section id="vf-scene-editor-section" class="card">
                 <div class="card-header" style="flex-wrap:wrap;">
                     <div>
-                        <h2 class="card-title">Trình dựng Bản đồ Nhân vật &amp; Sự kiện (SVG)</h2>
-                        <span class="form-hint" style="margin:0;">Kéo thả trực tiếp các node trên khung SVG hoặc nhập
-                            tọa độ (x, y) để căn chỉnh.</span>
+                        <h2 class="card-title">Trình biên tập Cảnh tương tác (Phòng thí nghiệm Tâm lý)</h2>
+                        <span class="form-hint" style="margin:0;">Bôi đen cụm từ trong văn bản bên trái để tạo cảnh mới, hoặc chọn cảnh bên phải để chỉnh sửa &amp; xem trước trực tiếp.</span>
                     </div>
                     <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
                         <select id="vf-map-work-select" class="form-select" style="min-width:250px;"></select>
-                        <button id="vf-map-add-node-btn" type="button" class="btn btn-secondary btn-sm">+ Thêm node
-                            mới</button>
+                        <button id="vf-se-new-scene-btn" type="button" class="btn btn-secondary btn-sm">+ Tạo cảnh mới</button>
+                        <a id="vf-se-preview-link" class="btn btn-outline btn-sm" href="./student-work-view.html" target="_blank">Xem trước bản SV &rarr;</a>
                     </div>
                 </div>
 
                 <div class="card-body">
-                    <div class="svg-builder-grid">
-                        <!-- Left: SVG Live Preview Canvas -->
+                    <div id="vf-se-role-banner" class="badge badge-info" style="margin-bottom:0.85rem;">Chế độ biên tập</div>
+                    <div class="vf-editor-grid">
+                        <!-- Left: Excerpt with Highlight Pills & Selection FAB -->
                         <div>
-                            <div
-                                style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.6rem;flex-wrap:wrap;">
-                                <div style="display:flex;gap:0.45rem;font-size:0.78rem;font-weight:600;">
-                                    <span style="color:var(--accent-primary);">● Nhân vật</span>
-                                    <span style="color:var(--accent-secondary);">● Sự kiện</span>
-                                    <span style="color:#B45309;">● Chủ đề</span>
-                                </div>
-                                <span id="vf-svg-drag-hint" class="badge badge-info">Khung tọa độ: 800 × 500</span>
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.5rem;flex-wrap:wrap;">
+                                <strong style="font-size:0.9rem;">Ngữ liệu văn bản (bôi đen để tạo cảnh)</strong>
+                                <span id="vf-se-pending-count" class="badge badge-empty">0 chờ duyệt</span>
                             </div>
-                            <svg id="vf-teacher-svg" viewBox="0 0 800 500"
-                                style="width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--border-strong);user-select:none;"
-                                aria-label="Khung dựng sơ đồ SVG"></svg>
+                            <div id="vf-se-excerpt-box" class="vf-editor-excerpt"></div>
+                            <button type="button" id="vf-selection-fab" class="vf-selection-fab" hidden>＋ Tạo cảnh từ đoạn đã chọn</button>
                         </div>
 
-                        <!-- Right: Node & Connections Inspector -->
-                        <div
-                            style="background:var(--bg-surface-alt);padding:var(--space-4);border-radius:var(--radius-md);border:1px solid var(--border-subtle);">
-                            <div
-                                style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
-                                <h3 id="vf-node-form-title" style="margin:0;font-size:1.05rem;">Thêm node mới</h3>
-                                <button id="vf-node-delete-btn" type="button" class="btn btn-danger btn-sm" hidden>Xóa
-                                    node</button>
-                            </div>
+                        <!-- Right: Scene Pills, Live Preview & Editor Form -->
+                        <div>
+                            <div id="vf-se-scene-pills" class="vf-scene-pills"></div>
 
-                            <form id="vf-node-form" novalidate>
-                                <input type="hidden" id="nd-id">
+                            <!-- Live Mini Preview -->
+                            <div id="vf-se-live-preview" class="card" style="margin-bottom:0.85rem;background:var(--bg-surface-alt);"></div>
 
+                            <!-- Editor Form -->
+                            <form id="vf-se-form" class="vf-editor-form-box" novalidate>
+                                <input type="hidden" id="se-scene-id">
+                                <input type="hidden" id="se-occurrence-index" value="0">
                                 <div class="form-group" style="margin-bottom:0.65rem;">
-                                    <label class="form-label" for="nd-label">Nhãn hiển thị trên sơ đồ</label>
-                                    <input id="nd-label" type="text" class="form-control"
-                                        placeholder="Ví dụ: Nghệ sĩ Phùng" required>
-                                    <span id="err-nd-label" class="form-error"></span>
+                                    <label class="form-label" for="se-title">Tiêu đề cảnh *</label>
+                                    <input id="se-title" type="text" class="form-control" placeholder="Ví dụ: Cảnh 1: Tiếng chửi đầu làng Vũ Đại" required>
                                 </div>
-
-                                <div class="grid grid-3" style="gap:0.5rem;margin-bottom:0.65rem;">
-                                    <div>
-                                        <label class="form-label" for="nd-type">Loại node</label>
-                                        <select id="nd-type" class="form-select">
-                                            <option value="character">Nhân vật</option>
-                                            <option value="event">Sự kiện</option>
-                                            <option value="theme">Chủ đề</option>
-                                        </select>
-                                    </div>
-                                    <div>
-                                        <label class="form-label" for="nd-x">Tọa độ X</label>
-                                        <input id="nd-x" type="number" min="45" max="755" class="form-control"
-                                            value="240">
-                                    </div>
-                                    <div>
-                                        <label class="form-label" for="nd-y">Tọa độ Y</label>
-                                        <input id="nd-y" type="number" min="45" max="445" class="form-control"
-                                            value="220">
-                                    </div>
-                                </div>
-
                                 <div class="form-group" style="margin-bottom:0.65rem;">
-                                    <label class="form-label" for="nd-detail">Phân tích ý nghĩa chi tiết</label>
-                                    <textarea id="nd-detail" class="form-textarea" style="min-height:76px;"
-                                        placeholder="Giải thích vai trò của nhân vật / sự kiện này..."></textarea>
+                                    <label class="form-label" for="se-highlight">Cụm từ neo trong văn bản (excerptAnchorText) *</label>
+                                    <input id="se-highlight" type="text" class="form-control" placeholder="Bôi đen bên trái hoặc nhập nguyên văn..." required>
                                 </div>
 
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin:0.75rem 0 0.45rem;">
+                                    <strong style="font-size:0.86rem;">Thẻ nhân vật soi tâm lý</strong>
+                                    <button type="button" id="vf-se-add-char-btn" class="btn btn-outline btn-sm">+ Thêm nhân vật</button>
+                                </div>
+                                <div id="vf-se-chars-list"></div>
+
+                                <div class="grid grid-2" style="gap:0.5rem;margin-top:0.65rem;">
+                                    <div class="form-group" style="margin-bottom:0.45rem;">
+                                        <label class="form-label" for="se-swap-orig">Chi tiết gốc (Công tắc trái)</label>
+                                        <input id="se-swap-orig" type="text" class="form-control" placeholder="Chi tiết trong nguyên tác...">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom:0.45rem;">
+                                        <label class="form-label" for="se-swap-alt">Chi tiết giả định (Công tắc phải)</label>
+                                        <input id="se-swap-alt" type="text" class="form-control" placeholder="Nếu đổi chi tiết thành...">
+                                    </div>
+                                </div>
+                                <div class="grid grid-2" style="gap:0.5rem;">
+                                    <div class="form-group" style="margin-bottom:0.45rem;">
+                                        <label class="form-label" for="se-swap-orig-cons">Hệ quả nguyên tác</label>
+                                        <textarea id="se-swap-orig-cons" class="form-textarea" style="min-height:60px;" placeholder="Ý nghĩa của chi tiết gốc..."></textarea>
+                                    </div>
+                                    <div class="form-group" style="margin-bottom:0.45rem;">
+                                        <label class="form-label" for="se-swap-alt-cons">Hệ quả khi đảo chiều</label>
+                                        <textarea id="se-swap-alt-cons" class="form-textarea" style="min-height:60px;" placeholder="Biến đổi không khí nếu thay đổi..."></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-2" style="gap:0.5rem;margin-top:0.35rem;">
+                                    <div class="form-group" style="margin-bottom:0.45rem;">
+                                        <label class="form-label" for="se-motif-start">Motif điểm đầu</label>
+                                        <input id="se-motif-start" type="text" class="form-control" placeholder="Ví dụ: Tiếng chửi cô độc">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom:0.45rem;">
+                                        <label class="form-label" for="se-motif-end">Motif điểm cuối</label>
+                                        <input id="se-motif-end" type="text" class="form-control" placeholder="Ví dụ: Khát vọng lương thiện">
+                                    </div>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0.65rem;">
+                                    <label class="form-label" for="se-motif-insight">Quy luật biến đổi nghệ thuật</label>
+                                    <textarea id="se-motif-insight" class="form-textarea" style="min-height:58px;" placeholder="Phân tích sự chuyển hóa giữa 2 đầu motif..."></textarea>
+                                </div>
                                 <div class="form-group" style="margin-bottom:0.85rem;">
-                                    <label class="form-label" for="nd-quote">Dẫn chứng nguyên văn</label>
-                                    <input id="nd-quote" type="text" class="form-control"
-                                        placeholder="Trích dẫn ngắn trong tác phẩm...">
+                                    <label class="form-label" for="se-change-summary">Tóm tắt thay đổi (hiển thị cho QTV duyệt)</label>
+                                    <input id="se-change-summary" type="text" class="form-control" placeholder="Ví dụ: Bổ sung chiều sâu vô thức của nhân vật...">
                                 </div>
 
-                                <button type="submit" class="btn btn-primary" style="width:100%;">Lưu thông tin
-                                    node</button>
+                                <button type="submit" id="vf-se-submit-btn" class="btn btn-primary" style="width:100%;">Lưu &amp; gửi QTV duyệt</button>
                             </form>
-
-                            <!-- Connections Manager (visible when editing an existing node) -->
-                            <div id="vf-conn-panel"
-                                style="margin-top:var(--space-4);padding-top:var(--space-4);border-top:1px solid var(--border-strong);"
-                                hidden>
-                                <h4 style="font-size:0.92rem;margin-bottom:0.5rem;">Đường nối quan hệ từ node này</h4>
-                                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.6rem;">
-                                    <select id="vf-conn-target-select" class="form-select"
-                                        style="flex:1;min-width:130px;"></select>
-                                    <input id="vf-conn-label-input" type="text" class="form-control"
-                                        placeholder="Nhãn quan hệ (vd: Đối đầu)" style="flex:1;min-width:130px;">
-                                    <button id="vf-conn-add-btn" type="button" class="btn btn-secondary btn-sm">+
-                                        Nối</button>
-                                </div>
-                                <div id="vf-conn-list"></div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -287,6 +278,13 @@
                             placeholder="Tư tưởng cốt lõi mà tác phẩm gửi gắm...">
                     </div>
 
+                    <div class="form-group">
+                        <label class="form-label" for="wm-work-fulltext-url">Link đọc toàn văn (URL)</label>
+                        <input id="wm-work-fulltext-url" type="url" class="form-control"
+                            placeholder="https://... (để trống nếu chưa có nguồn xác thực)">
+                        <span id="err-wm-fulltext-url" class="form-error"></span>
+                    </div>
+
                     <div class="form-group" style="margin-bottom:0;">
                         <div
                             style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
@@ -314,10 +312,11 @@
         </div>
     </div>
 
-    <script src="../js/api.js"></script>
-    <script src="../js/auth.js"></script>
-    <script src="../js/main.js"></script>
-    <script src="../js/modules/teacher-manage.js"></script>
+    <script src="../js/api.js?v=2.3.0"></script>
+    <script src="../js/auth.js?v=2.3.0-ui1"></script>
+    <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
+    <script src="../js/modules/teacher-manage.js?v=2.3.0-ui1"></script>
 </body>
 
 </html>

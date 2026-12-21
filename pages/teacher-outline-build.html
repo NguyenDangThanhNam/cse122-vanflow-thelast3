@@ -5,12 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Xây dựng Khung Dàn Ý Mẫu — VănFlow</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/tokens.css">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+    <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+    <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
     <style>
         .teacher-subnav {
             display: flex;
@@ -74,9 +75,9 @@
         <header id="app-header" class="app-header"></header>
 
         <main class="app-main container" data-state-container>
-            <nav class="teacher-subnav" aria-label="Điều hướng phân hệ Giáo viên">
+            <nav class="teacher-subnav" aria-label="Điều hướng phân hệ Giảng viên">
                 <a class="btn btn-ghost btn-sm" href="./teacher-dashboard.html">Tổng quan lớp</a>
-                <a class="btn btn-ghost btn-sm" href="./teacher-work-manage.html">Tác phẩm &amp; Sơ đồ SVG</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-work-manage.html">Tác phẩm &amp; Cảnh tương tác</a>
                 <a class="btn btn-primary btn-sm" href="./teacher-outline-build.html">Dàn ý mẫu</a>
                 <a class="btn btn-ghost btn-sm" href="./teacher-assignment.html">Giao bài &amp; Theo dõi</a>
                 <a class="btn btn-ghost btn-sm" href="./teacher-grading.html">Chấm bài viết</a>
@@ -87,7 +88,7 @@
                     <span class="page-kicker">Ngân hàng học liệu nghị luận</span>
                     <h1>Xây dựng Khung Dàn Ý Mẫu</h1>
                     <p class="page-desc">Thiết kế hệ thống Mở – Thân – Kết kèm luận cứ và dẫn chứng chuẩn xác làm tài
-                        liệu tham khảo cho học sinh.</p>
+                        liệu tham khảo cho sinh viên.</p>
                 </div>
                 <button id="vf-ob-new-btn" type="button" class="btn btn-primary">+ Tạo dàn ý mẫu mới</button>
             </div>
@@ -187,9 +188,10 @@
     </div>
 
     <script src="../js/api.js"></script>
-    <script src="../js/auth.js"></script>
-    <script src="../js/main.js"></script>
-    <script src="../js/modules/teacher-manage.js"></script>
+    <script src="../js/auth.js?v=2.3.0-ui1"></script>
+    <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
+    <script src="../js/modules/teacher-manage.js?v=2.3.0-ui1"></script>
 </body>
 
 </html>

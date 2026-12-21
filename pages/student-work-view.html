@@ -5,12 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Đọc tác phẩm &amp; Bản đồ SVG — VănFlow</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
   <style>
     .work-split-grid {
       display: grid;
@@ -89,6 +90,7 @@
             <select id="vf-work-select" class="form-select"></select>
           </div>
           <button id="vf-ai-summary-btn" type="button" class="btn btn-secondary vf-work-ai-btn">AI Tóm tắt nhanh (AI-3)</button>
+          <a id="vf-work-fulltext-btn" class="btn btn-outline vf-work-ai-btn vf-inline-btn-icon" href="#" target="_blank" rel="noopener noreferrer" hidden>Đọc toàn văn</a>
         </div>
         <div id="vf-dual-progress-card" class="vf-dual-progress-card">
           <div class="vf-dual-progress-grid">
@@ -218,10 +220,11 @@
     </div>
   </div>
 
-  <script src="../js/api.js"></script>
-  <script src="../js/auth.js"></script>
-  <script src="../js/main.js"></script>
-  <script src="../js/modules/work-map.js"></script>
+  <script src="../js/api.js?v=2.3.0"></script>
+  <script src="../js/auth.js?v=2.3.0-ui1"></script>
+  <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
+  <script src="../js/modules/work-map.js?v=2.3.0-ui1"></script>
 </body>
 
 </html>

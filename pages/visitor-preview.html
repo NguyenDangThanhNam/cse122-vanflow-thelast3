@@ -4,13 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Xem thử Tác phẩm &amp; Bản đồ SVG — VănFlow</title>
+  <title>Xem thử Tác phẩm &amp; Phòng thí nghiệm Tâm lý — VănFlow</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
 </head>
 
 <body data-base-path="../" data-page="visitor-preview">
@@ -21,9 +22,8 @@
       <div class="page-header">
         <div>
           <span class="page-kicker">Trải nghiệm dành cho Khách</span>
-          <h1 id="vf-preview-title">Đọc trích đoạn &amp; Bản đồ SVG</h1>
-          <p id="vf-preview-meta" class="page-desc">Chọn tác phẩm mẫu để xem trích đoạn liên kết trực tiếp với sơ đồ
-            nhân vật/sự kiện.</p>
+          <h1 id="vf-preview-title">Đọc trích đoạn &amp; Phòng thí nghiệm Tâm lý</h1>
+          <p id="vf-preview-meta" class="page-desc">Chọn tác phẩm mẫu để trải nghiệm Cảnh 1 của Phòng thí nghiệm Tâm lý tương tác trực tiếp trên văn bản.</p>
         </div>
         <div style="min-width:260px;">
           <label for="vf-preview-work-select" class="form-label">Chọn tác phẩm xem thử</label>
@@ -36,7 +36,10 @@
         <section class="card">
           <div class="card-header">
             <h2 class="card-title">Trích đoạn văn bản</h2>
-            <span class="badge badge-info">Nhấn cụm gạch chân</span>
+            <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+              <a id="vf-preview-fulltext-btn" class="btn btn-outline btn-sm vf-inline-btn-icon" href="#" target="_blank" rel="noopener noreferrer" hidden>Đọc toàn văn</a>
+              <span class="badge badge-info">Nhấn cụm gạch chân</span>
+            </div>
           </div>
           <div class="card-body">
             <div id="vf-preview-excerpt" class="literary-excerpt">
@@ -47,45 +50,34 @@
           </div>
         </section>
 
-        <!-- Right: Interactive SVG Map & Node Detail -->
+        <!-- Right: Scene 1 Interactive Lab Preview -->
         <section class="card">
           <div class="card-header">
-            <h2 class="card-title">Sơ đồ nhân vật &amp; sự kiện (SVG)</h2>
-            <button type="button" id="vf-reset-demo-btn" class="btn btn-outline btn-sm"
-              style="white-space:nowrap;flex-shrink:0;" title="Đồng bộ lại dữ liệu mẫu mới nhất">Làm mới dữ liệu
-              mẫu</button>
+            <h2 class="card-title">Phòng thí nghiệm Tâm lý (Bản xem thử)</h2>
+            <span class="badge badge-info">Dùng thử Cảnh 1</span>
           </div>
           <div class="card-body">
-            <div style="position:relative;">
-              <span id="vf-svg-tooltip" class="badge badge-warning"
-                style="display:none;position:absolute;top:12px;left:12px;z-index:2;pointer-events:none;">Hover
-                node</span>
-              <svg id="vf-preview-svg" viewBox="0 0 800 500"
-                style="width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--border-subtle);user-select:none;"
-                aria-label="Sơ đồ tác phẩm"></svg>
-            </div>
-            <div id="vf-node-detail"
-              style="margin-top:var(--space-4);padding:var(--space-4);background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-md);">
-              <p class="page-desc">Nhấn vào một node trên sơ đồ để xem chi tiết.</p>
+            <div id="vf-preview-lab-root">
+              <div class="skeleton skeleton-card"></div>
             </div>
 
-            <!-- Teaser Gate for Interactive Psychology Lab (v2.2.0) -->
-            <div style="margin-top:var(--space-4);padding:var(--space-4);border-radius:var(--radius-md);border:1px dashed var(--accent-primary);background:var(--bg-surface-alt);position:relative;overflow:hidden;">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;">
-                <strong style="font-size:0.95rem;color:var(--text-primary);">Phòng thí nghiệm Tâm lý tương tác (v2.2.0)</strong>
+            <!-- Teaser Gate for full Interactive Psychology Lab (v2.3.0) -->
+            <div class="vf-teaser-gate">
+              <div class="vf-teaser-gate-head">
+                <strong class="vf-teaser-gate-title">Phòng thí nghiệm Tâm lý tương tác (v2.3.0)</strong>
                 <span class="badge badge-warning">Chỉ dành cho Thành viên</span>
               </div>
-              <p style="margin:0 0 0.75rem;font-size:0.84rem;color:var(--text-secondary);line-height:1.5;">
-                Trải nghiệm <strong>Kính lúp soi nội tâm</strong> nhân vật, <strong>Công tắc giả định chi tiết</strong> thay đổi bầu không khí tác phẩm và <strong>Nối mạch motif</strong> từ mở đầu đến kết cục.
+              <p class="vf-teaser-gate-desc">
+                Đăng nhập để mở khóa toàn bộ các cảnh phân tích tâm lý, <strong>Kính lúp soi nội tâm</strong>, <strong>Công tắc giả định chi tiết</strong> và <strong>Nối mạch motif</strong> từ mở đầu đến kết cục trên cả 14 tác phẩm.
               </p>
-              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:0.65rem 0.85rem;border-radius:var(--radius-sm);background:var(--bg-surface);border:1px solid var(--border-subtle);">
-                <span style="font-size:0.8rem;color:var(--text-muted);filter:blur(0.4px);user-select:none;">&#128274; Kính soi tâm lý &bull; Đổi vai góc nhìn &bull; Nối dây hô ứng</span>
+              <div class="vf-teaser-gate-bar">
+                <span class="vf-teaser-gate-blur vf-inline-btn-icon"><svg class="vf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Mở khóa toàn bộ cảnh &bull; Đổi vai góc nhìn &bull; Lưu tiến độ</span>
                 <a class="btn btn-primary btn-sm" href="./login.html">Đăng nhập / Đăng ký ngay &rarr;</a>
               </div>
             </div>
           </div>
           <div class="card-footer" style="flex-wrap:wrap;">
-            <span style="font-size:0.85rem;color:var(--text-secondary);">Đăng nhập tài khoản <strong>Học sinh</strong>
+            <span style="font-size:0.85rem;color:var(--text-secondary);">Đăng nhập tài khoản <strong>Sinh viên</strong>
               để mở khóa lập dàn ý &amp; nộp bài viết.</span>
             <a class="btn btn-primary btn-sm" href="./login.html">Đăng nhập ngay</a>
           </div>
@@ -96,10 +88,11 @@
     <footer id="app-footer" class="app-footer"></footer>
   </div>
 
-  <script src="../js/api.js"></script>
-  <script src="../js/auth.js"></script>
-  <script src="../js/main.js"></script>
-  <script src="../js/modules/visitor-auth.js"></script>
+  <script src="../js/api.js?v=2.3.0"></script>
+  <script src="../js/auth.js?v=2.3.0-ui1"></script>
+  <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
+  <script src="../js/modules/visitor-auth.js?v=2.3.0-ui1"></script>
 </body>
 
 </html>

@@ -5,12 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kiểm tra Giữa &amp; Cuối kì — VănFlow</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
   <style>
     .exam-grid {
       display: grid;
@@ -83,7 +84,7 @@
         <div>
           <span class="page-kicker">Phòng thi định kì trực tuyến</span>
           <h1>Bài kiểm tra Giữa kì &amp; Cuối kì</h1>
-          <p class="page-desc">Các đề kiểm tra do giáo viên đăng cho lớp sẽ tự động hiển thị tại đây kèm bộ đếm thời gian và tự khóa khi quá hạn.</p>
+          <p class="page-desc">Các đề kiểm tra do giảng viên đăng cho lớp sẽ tự động hiển thị tại đây kèm bộ đếm thời gian và tự khóa khi quá hạn.</p>
         </div>
         <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
           <span class="badge badge-teacher">Tổng đề: <strong id="tab-exam-count" style="margin-left:0.25rem;">0</strong></span>
@@ -166,8 +167,9 @@
   </div>
 
   <script src="../js/api.js"></script>
-  <script src="../js/auth.js"></script>
-  <script src="../js/main.js"></script>
+  <script src="../js/auth.js?v=2.3.0-ui1"></script>
+  <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
   <script>
     (function () {
       let selectedExamId = '';

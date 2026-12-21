@@ -4,41 +4,45 @@
    ========================================================================== */
 
 :root {
-  /* Color Palette — Light Editorial Porcelain (Crisp & Clean) */
-  --bg-page: #F4F3EF;
-  --bg-sidebar: #ECEAE4;
-  --bg-topbar: #ECEAE4;
-  --bg-surface: #FFFFFF;
-  --bg-surface-alt: #F7F6F2;
-  --bg-surface-hover: #F4F3EF;
-  --bg-inset: #E6E4DD;
-  --bg-surface-glass: rgba(255, 255, 255, 0.92);
-  --bg-header-glass: rgba(236, 234, 228, 0.94);
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 6px 16px rgba(24, 24, 27, 0.04);
+  /* Color Palette — Light Mode: Navy Slate Sidebar + Cool Light EdTech */
+  --bg-page: #EEF2F7;
+  --bg-sidebar: #1E293B;
+  --bg-topbar: #FFFFFF;
+  --bg-surface: #FAFBFD;
+  --bg-surface-alt: #F1F5F9;
+  --bg-surface-hover: #E2E8F0;
+  --bg-inset: #E2E8F0;
+  --bg-surface-glass: rgba(250, 251, 253, 0.94);
+  --bg-header-glass: rgba(255, 255, 255, 0.96);
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05);
 
-  /* Text Hierarchy */
-  --text-primary: #18181B;
-  --text-secondary: #52525B;
-  --text-muted: #71717A;
+  /* Text Hierarchy (WCAG AA >= 4.5:1) */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
   --text-inverse: #FFFFFF;
 
   /* Brand & Literary Accents */
-  --accent-primary: #C84B11;         /* Cam đất */
-  --accent-primary-hover: #9A3412;
-  --accent-primary-soft: rgba(200, 75, 17, 0.12);
+  --accent-primary: #EA580C;         /* CTA Cam tươi sạch */
+  --accent-primary-hover: #C2410C;
+  --accent-primary-soft: #FFEDD5;
 
-  --accent-secondary: #0F766E;       /* Xanh ngọc trầm */
-  --accent-secondary-hover: #115E59;
-  --accent-secondary-soft: rgba(15, 118, 110, 0.12);
+  --accent-secondary: #0F766E;       /* Xanh ngọc AI / Tiến độ */
+  --accent-secondary-hover: #0D9488;
+  --accent-secondary-soft: #CCFBF1;
+
+  --accent-cobalt: #1D4ED8;          /* Cobalt Link / Focus / Tab */
+  --accent-cobalt-hover: #1E40AF;
+  --accent-cobalt-soft: #DBEAFE;
 
   /* Borders & Dividers */
-  --border-subtle: rgba(24, 24, 27, 0.08);
-  --border-strong: #D4D2CC;
-  --border-focus: #C2410C;
+  --border-subtle: #D5DEE9;
+  --border-strong: #CBD5E1;
+  --border-focus: #1D4ED8;
 
   /* Semantic Status Colors */
-  --status-info: #0284C7;
-  --status-info-bg: #E0F2FE;
+  --status-info: #1D4ED8;
+  --status-info-bg: #DBEAFE;
   --status-success: #15803D;
   --status-success-bg: #DCFCE7;
   --status-warning: #B45309;
@@ -94,14 +98,14 @@
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-xs: 0 1px 2px rgba(30, 41, 59, 0.05);
-  --shadow-sm: 0 2px 6px rgba(30, 41, 59, 0.06);
-  --shadow-md: 0 8px 20px rgba(30, 41, 59, 0.08);
-  --shadow-lg: 0 18px 40px rgba(30, 41, 59, 0.14);
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.11);
 
   /* Skeleton Shimmer */
-  --skeleton-base: #EAE3D8;
-  --skeleton-highlight: #F6F2EB;
+  --skeleton-base: #E2E8F0;
+  --skeleton-highlight: #F1F5F9;
 
   /* Z-index Layers */
   --z-sidebar: 40;

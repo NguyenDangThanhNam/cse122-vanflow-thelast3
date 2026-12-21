@@ -101,7 +101,7 @@
             '<div class="stat-card">' +
             '<div class="stat-label">Tổng người dùng</div>' +
             '<div class="stat-value">' + users.length + '</div>' +
-            '<div class="stat-meta">' + students.length + ' HS • ' + teachers.length + ' GV • ' + admins.length + ' Admin</div>' +
+            '<div class="stat-meta">' + students.length + ' SV • ' + teachers.length + ' GV • ' + admins.length + ' Admin</div>' +
             '</div>' +
             '<div class="stat-card">' +
             '<div class="stat-label">Tổng tác phẩm</div>' +
@@ -125,8 +125,8 @@
         // 1. User Role Distribution Chart
         const totalU = Math.max(1, users.length);
         const roleSeries = [
-            { label: 'Học sinh (Student)', count: students.length, color: 'var(--status-info)' },
-            { label: 'Giáo viên (Teacher)', count: teachers.length, color: 'var(--accent-secondary)' },
+            { label: 'Sinh viên (Student)', count: students.length, color: 'var(--status-info)' },
+            { label: 'Giảng viên (Teacher)', count: teachers.length, color: 'var(--accent-secondary)' },
             { label: 'Quản trị viên (Admin)', count: admins.length, color: 'var(--accent-primary)' }
         ];
 
@@ -198,8 +198,8 @@
                 logs.push({
                     time: s.gradedAt,
                     badge: '<span class="badge badge-graded">Công bố điểm</span>',
-                    actor: gv ? gv.name : 'Giáo viên',
-                    detail: 'Chấm điểm ' + (s.scores ? s.scores.total : '—') + '/10 cho học sinh ' + (st ? st.name : s.studentId) + '.'
+                    actor: gv ? gv.name : 'Giảng viên',
+                    detail: 'Chấm điểm ' + (s.scores ? s.scores.total : '—') + '/10 cho sinh viên ' + (st ? st.name : s.studentId) + '.'
                 });
             }
         });
@@ -223,7 +223,7 @@
                 logs.push({
                     time: t.createdAt,
                     badge: '<span class="badge badge-teacher">Giao đề bài</span>',
-                    actor: gv ? gv.name : 'Giáo viên',
+                    actor: gv ? gv.name : 'Giảng viên',
                     detail: 'Tạo bài tập “' + t.title + '” cho lớp ' + t.classTarget + '.'
                 });
             }
@@ -248,6 +248,177 @@
                 );
             }).join('');
         }
+    }
+
+    /* ========================================================================
+       1B. ADMIN SCENE MODERATION (pages/admin-moderation.html)
+       ======================================================================== */
+    function initAdminModeration() {
+        if (!global.VanFlowAuth.requireRole(['admin'])) return;
+
+        let activeFilter = 'all';
+        const filterBtns = document.querySelectorAll('[data-mod-filter]');
+
+        function renderModerationQueue() {
+            const listHost = document.getElementById('vf-ad-moderation-list');
+            const modBadge = document.getElementById('vf-ad-mod-badge');
+            const navBadge = document.getElementById('vf-ad-mod-nav-badge');
+            if (!listHost || !global.VanFlowUI || typeof global.VanFlowUI.getSceneProposals !== 'function') return;
+
+            const allProposals = global.VanFlowUI.getSceneProposals().slice().sort(function (a, b) {
+                if (a.status === 'pending' && b.status !== 'pending') return -1;
+                if (a.status !== 'pending' && b.status === 'pending') return 1;
+                return new Date(b.submittedAt || 0) - new Date(a.submittedAt || 0);
+            });
+            const pendingCount = allProposals.filter(function (p) { return p.status === 'pending'; }).length;
+
+            [modBadge, navBadge].forEach(function (b) {
+                if (!b) return;
+                b.textContent = String(pendingCount);
+                b.hidden = pendingCount === 0;
+            });
+
+            const filtered = activeFilter === 'all'
+                ? allProposals
+                : allProposals.filter(function (p) { return p.status === activeFilter; });
+
+            if (filtered.length === 0) {
+                listHost.innerHTML = '<div style="text-align:center;padding:1.5rem;color:var(--text-muted);">Không có đề xuất nào khớp bộ lọc hiện tại.</div>';
+                return;
+            }
+
+            listHost.innerHTML = filtered.map(function (p) {
+                const statusBadge = p.status === 'pending'
+                    ? '<span class="badge badge-submitted">Chờ QTV duyệt</span>'
+                    : (p.status === 'approved'
+                        ? '<span class="badge badge-graded">Đã duyệt &amp; xuất bản</span>'
+                        : '<span class="badge badge-error">Đã từ chối</span>');
+                const prev = p.previousData || {};
+                const next = p.proposedData || {};
+                const prevSwap = prev.detailSwap || {};
+                const nextSwap = next.detailSwap || {};
+                const prevMotif = prev.motifLink || {};
+                const nextMotif = next.motifLink || {};
+                const prevChar = (prev.characters && prev.characters[0]) || {};
+                const nextChar = (next.characters && next.characters[0]) || {};
+
+                return (
+                    '<article class="vf-proposal-card" data-proposal-id="' + escapeHtml(p.id) + '">' +
+                    '<div class="vf-proposal-head">' +
+                    '<div>' +
+                    '<strong>' + escapeHtml(p.workTitle || p.workId) + '</strong> • ' + escapeHtml(next.title || p.sceneId) + ' ' +
+                    '<span class="badge badge-info">' + (p.action === 'create' ? 'Tạo mới' : 'Chỉnh sửa') + '</span> ' + statusBadge +
+                    '<div class="form-hint" style="margin:0.25rem 0 0;">Người gửi: <strong>' + escapeHtml(p.submittedByName || 'Giảng viên') + '</strong> • ' + formatDateTime(p.submittedAt) + (p.changeSummary ? ' • Tóm tắt: ' + escapeHtml(p.changeSummary) : '') + '</div>' +
+                    '</div>' +
+                    '</div>' +
+                    '<div class="vf-proposal-diff">' +
+                    '<div class="vf-proposal-col is-before">' +
+                    '<div class="vf-proposal-col-title">Trước (bản hiện tại)</div>' +
+                    (p.action === 'create'
+                        ? '<div class="form-hint">Cảnh mới (chưa có trong bản công khai).</div>'
+                        : '<div><strong>Cụm neo:</strong> ' + escapeHtml(prev.excerptAnchorText || '—') + '</div>' +
+                          '<div><strong>Vỏ bọc:</strong> ' + escapeHtml(prevChar.surfaceText || '—') + '</div>' +
+                          '<div><strong>Lõi tâm lý:</strong> ' + escapeHtml(prevChar.innerText || '—') + '</div>' +
+                          '<div><strong>Công tắc:</strong> ' + escapeHtml(prevSwap.originalLabel || '—') + ' ↔ ' + escapeHtml(prevSwap.alteredLabel || '—') + '</div>' +
+                          '<div><strong>Motif:</strong> ' + escapeHtml((prevMotif.startPoint && prevMotif.startPoint.label) || '—') + ' → ' + escapeHtml((prevMotif.endPoint && prevMotif.endPoint.label) || '—') + '</div>') +
+                    '</div>' +
+                    '<div class="vf-proposal-col is-after">' +
+                    '<div class="vf-proposal-col-title">Sau (đề xuất của GV)</div>' +
+                    '<div><strong>Cụm neo:</strong> ' + escapeHtml(next.excerptAnchorText || '—') + '</div>' +
+                    '<div><strong>Vỏ bọc:</strong> ' + escapeHtml(nextChar.surfaceText || '—') + '</div>' +
+                    '<div><strong>Lõi tâm lý:</strong> ' + escapeHtml(nextChar.innerText || '—') + '</div>' +
+                    '<div><strong>Công tắc:</strong> ' + escapeHtml(nextSwap.originalLabel || '—') + ' ↔ ' + escapeHtml(nextSwap.alteredLabel || '—') + '</div>' +
+                    '<div><strong>Motif:</strong> ' + escapeHtml((nextMotif.startPoint && nextMotif.startPoint.label) || '—') + ' → ' + escapeHtml((nextMotif.endPoint && nextMotif.endPoint.label) || '—') + '</div>' +
+                    '</div>' +
+                    '</div>' +
+                    (p.status === 'pending'
+                        ? '<div class="vf-proposal-actions">' +
+                          '<input type="text" class="form-control vf-reject-input" data-reject-reason="' + escapeHtml(p.id) + '" placeholder="Lý do từ chối (nếu từ chối)...">' +
+                          '<button type="button" class="btn btn-danger btn-sm" data-reject-btn="' + escapeHtml(p.id) + '">Từ chối</button>' +
+                          '<button type="button" class="btn btn-primary btn-sm" data-approve-btn="' + escapeHtml(p.id) + '">Duyệt &amp; Xuất bản công khai</button>' +
+                          '</div>'
+                        : (p.status === 'rejected' && p.rejectReason
+                            ? '<div class="form-hint" style="margin-top:0.5rem;color:var(--status-danger);">Lý do từ chối: ' + escapeHtml(p.rejectReason) + '</div>'
+                            : '')) +
+                    '</article>'
+                );
+            }).join('');
+
+            listHost.querySelectorAll('[data-approve-btn]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const pid = btn.getAttribute('data-approve-btn');
+                    const list = global.VanFlowUI.getSceneProposals();
+                    const prop = list.find(function (item) { return item.id === pid; });
+                    if (!prop || !prop.proposedData) return;
+
+                    prop.status = 'approved';
+                    prop.reviewedAt = new Date().toISOString();
+                    global.VanFlowUI.saveApprovedSceneOverride(prop.workId, prop.proposedData);
+                    global.VanFlowUI.saveSceneProposals(list);
+                    global.VanFlowUI.pushPublicNotification({
+                        id: 'pub-scene-' + prop.id,
+                        userId: 'all',
+                        targetRole: 'all',
+                        type: 'system',
+                        title: 'Cập nhật cảnh tương tác: ' + (prop.workTitle || prop.workId),
+                        message: 'QTV đã duyệt đề xuất của ' + (prop.submittedByName || 'Giảng viên') + ' cho "' + (prop.proposedData.title || prop.sceneId) + '"' + (prop.changeSummary ? ' (' + prop.changeSummary + ')' : '') + '.',
+                        link: 'pages/student-work-view.html?workId=' + encodeURIComponent(prop.workId),
+                        isRead: false,
+                        createdAt: new Date().toISOString()
+                    });
+                    notify('Đã duyệt và xuất bản công khai cảnh tương tác!', 'success');
+                    renderModerationQueue();
+                });
+            });
+
+            listHost.querySelectorAll('[data-reject-btn]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const pid = btn.getAttribute('data-reject-btn');
+                    const reasonEl = listHost.querySelector('[data-reject-reason="' + pid + '"]');
+                    const reason = reasonEl ? reasonEl.value.trim() : '';
+                    if (!reason) {
+                        notify('Vui lòng nhập lý do từ chối để giảng viên chỉnh sửa lại.', 'warning');
+                        if (reasonEl) reasonEl.focus();
+                        return;
+                    }
+                    const list = global.VanFlowUI.getSceneProposals();
+                    const prop = list.find(function (item) { return item.id === pid; });
+                    if (!prop) return;
+
+                    prop.status = 'rejected';
+                    prop.rejectReason = reason;
+                    prop.reviewedAt = new Date().toISOString();
+                    global.VanFlowUI.saveSceneProposals(list);
+                    global.VanFlowUI.pushPublicNotification({
+                        id: 'pub-reject-' + prop.id,
+                        targetUserId: prop.submittedById,
+                        type: 'system',
+                        title: 'Đề xuất cảnh bị từ chối: ' + (prop.workTitle || prop.workId),
+                        message: 'Cảnh "' + ((prop.proposedData && prop.proposedData.title) || prop.sceneId) + '" chưa được duyệt. Lý do: ' + reason,
+                        link: 'pages/teacher-work-manage.html?workId=' + encodeURIComponent(prop.workId),
+                        isRead: false,
+                        createdAt: new Date().toISOString()
+                    });
+                    notify('Đã từ chối đề xuất và gửi phản hồi cho giảng viên.', 'info');
+                    renderModerationQueue();
+                });
+            });
+        }
+
+        filterBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                activeFilter = btn.getAttribute('data-mod-filter') || 'all';
+                filterBtns.forEach(function (b) {
+                    const isAct = b === btn;
+                    b.classList.toggle('btn-primary', isAct);
+                    b.classList.toggle('btn-outline', !isAct);
+                });
+                renderModerationQueue();
+            });
+        });
+
+        renderModerationQueue();
+        global.addEventListener('vanflow:proposals-updated', renderModerationQueue);
     }
 
     /* ========================================================================
@@ -295,8 +466,8 @@
 
         function roleBadgeHtml(role) {
             if (role === 'admin') return '<span class="badge badge-admin">Quản trị viên</span>';
-            if (role === 'teacher') return '<span class="badge badge-teacher">Giáo viên</span>';
-            return '<span class="badge badge-student">Học sinh</span>';
+            if (role === 'teacher') return '<span class="badge badge-teacher">Giảng viên</span>';
+            return '<span class="badge badge-student">Sinh viên</span>';
         }
 
         function renderUsersTable() {
@@ -721,6 +892,7 @@
     function init() {
         const page = getPageType();
         if (page === 'admin-dashboard') initAdminDashboard();
+        else if (page === 'admin-moderation') initAdminModeration();
         else if (page === 'admin-user-management') initAdminUserManagement();
         else if (page === 'admin-config') initAdminConfig();
     }

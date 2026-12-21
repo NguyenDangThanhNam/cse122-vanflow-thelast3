@@ -4,13 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trang chủ — VănFlow Ngữ văn THPT</title>
+  <title>Trang chủ — VănFlow Văn học & Nghị luận</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=2.3.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/tokens.css">
-  <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/responsive.css">
+  <link rel="stylesheet" href="./css/tokens.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="./css/style.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="./css/responsive.css?v=2.3.0-light2">
 </head>
 
 <body data-base-path="./" data-page="home">
@@ -19,22 +20,22 @@
 
     <main class="app-main container" data-state-container>
       <!-- Welcome Hero Banner (Workspace Hub) -->
-      <section class="card" style="margin-bottom:var(--space-6);background:linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-alt) 100%);">
+      <section class="card hero-card" style="margin-bottom:var(--space-6);">
         <div class="card-body" style="padding:var(--space-8);display:flex;align-items:center;justify-content:space-between;gap:var(--space-6);flex-wrap:wrap;">
           <div style="max-width:640px;">
-            <span class="page-kicker" id="home-date-kicker">NỀN TẢNG DẠY &amp; HỌC NGỮ VĂN THPT • CSE122</span>
+            <span class="page-kicker" id="home-date-kicker">NỀN TẢNG DẠY &amp; HỌC VĂN HỌC &amp; NGHỊ LUẬN • CSE122</span>
             <h1 id="home-welcome-title" style="font-size:2.05rem;margin-bottom:var(--space-3);">Chào mừng trở lại với VănFlow</h1>
             <p id="home-welcome-desc" class="page-desc" style="margin-bottom:var(--space-5);">
-              Không gian rèn luyện tư duy nghị luận văn học, lập dàn ý 3 phần chuẩn cấu trúc, theo dõi tiến trình học tập theo lớp mã mời và tra cứu cùng Trợ lý AI Ngữ văn.
+              Không gian rèn luyện tư duy nghị luận văn học, lập dàn ý 3 phần chuẩn cấu trúc, theo dõi tiến trình học tập theo lớp mã mời và tra cứu cùng Trợ lý AI Văn học.
             </p>
             <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;">
               <a id="home-primary-cta" href="./pages/student-dashboard.html" class="btn btn-primary">Vào không gian làm việc &rarr;</a>
-              <button type="button" id="home-ai-cta" class="btn btn-secondary">&#10024; Hỏi Trợ lý AI Ngữ văn</button>
+              <button type="button" id="home-ai-cta" class="btn btn-secondary"><svg class="vf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/></svg> Hỏi Trợ lý AI Văn học</button>
               <a id="home-secondary-cta" href="./pages/profile.html" class="btn btn-outline">Hồ sơ &amp; Mã lớp</a>
             </div>
           </div>
 
-          <div style="min-width:260px;flex:1;max-width:340px;padding:var(--space-5);border-radius:var(--radius-lg);background:var(--bg-surface);border:1px solid var(--border-subtle);">
+          <div style="min-width:260px;flex:1;max-width:340px;padding:var(--space-5);border-radius:var(--radius-lg);background:var(--bg-surface-alt);border:1px solid var(--border-subtle);">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem;">
               <span style="font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);">Tiến trình hoạt động</span>
               <span id="home-progress-pct" class="badge badge-active">0%</span>
@@ -76,7 +77,7 @@
       <section style="margin-bottom:var(--space-6);">
         <div class="page-header" style="margin-bottom:var(--space-4);">
           <div>
-            <span class="page-kicker">Quy trình rèn luyện chuẩn THPT</span>
+            <span class="page-kicker">Quy trình rèn luyện nghị luận</span>
             <h2 style="margin:0;">4 Bước Làm Chủ Tư Duy Nghị Luận</h2>
           </div>
           <a id="home-progress-link" href="./pages/student-progress.html" class="btn btn-outline btn-sm">Xem chi tiết tiến trình &rarr;</a>
@@ -86,8 +87,8 @@
           <article class="card">
             <div class="card-body">
               <span class="badge badge-info" style="margin-bottom:0.65rem;">Bước 01</span>
-              <h3 style="font-size:1.05rem;">Đọc hiểu &amp; Sơ đồ SVG</h3>
-              <p class="page-desc" style="font-size:0.84rem;">Khám phá ngữ liệu trong kho tác phẩm theo thể loại, đối chiếu dẫn chứng trực tiếp lên sơ đồ nhân vật.</p>
+              <h3 style="font-size:1.05rem;">Đọc hiểu &amp; Cảnh tương tác</h3>
+              <p class="page-desc" style="font-size:0.84rem;">Khám phá ngữ liệu trong kho tác phẩm theo thể loại, đối chiếu dẫn chứng trực tiếp trên Phòng thí nghiệm tâm lý &amp; dẫn chứng tương tác.</p>
             </div>
           </article>
 
@@ -95,7 +96,7 @@
             <div class="card-body">
               <span class="badge badge-submitted" style="margin-bottom:0.65rem;">Bước 02</span>
               <h3 style="font-size:1.05rem;">Lập dàn ý 3 phần</h3>
-              <p class="page-desc" style="font-size:0.84rem;">Xây dựng luận điểm Mở bài – Thân bài – Kết bài có sự hỗ trợ gợi ý cấu trúc từ Trợ lý AI Ngữ văn.</p>
+              <p class="page-desc" style="font-size:0.84rem;">Xây dựng luận điểm Mở bài – Thân bài – Kết bài có sự hỗ trợ gợi ý cấu trúc từ Trợ lý AI Văn học.</p>
             </div>
           </article>
 
@@ -103,7 +104,7 @@
             <div class="card-body">
               <span class="badge badge-draft" style="margin-bottom:0.65rem;">Bước 03</span>
               <h3 style="font-size:1.05rem;">Viết bài theo lớp mã mời</h3>
-              <p class="page-desc" style="font-size:0.84rem;">Nhận đề bài riêng từ giáo viên bộ môn thông qua mã lớp khép kín, soạn thảo và kiểm đếm số từ tự động.</p>
+              <p class="page-desc" style="font-size:0.84rem;">Nhận đề bài riêng từ giảng viên bộ môn thông qua mã lớp khép kín, soạn thảo và kiểm đếm số từ tự động.</p>
             </div>
           </article>
 
@@ -138,15 +139,15 @@
           <div class="card-body" style="font-size:0.88rem;color:var(--text-secondary);">
             <div style="margin-bottom:0.85rem;padding-bottom:0.85rem;border-bottom:1px solid var(--border-subtle);">
               <strong style="color:var(--text-primary);display:block;margin-bottom:0.2rem;">1. Lớp học khép kín bằng Mã mời</strong>
-              Học sinh nhập mã lớp do giáo viên cung cấp trong trang Hồ sơ để mở khóa đúng đề bài của lớp mình.
+              Sinh viên nhập mã lớp do giảng viên cung cấp trong trang Hồ sơ để mở khóa đúng đề bài của lớp mình.
             </div>
             <div style="margin-bottom:0.85rem;padding-bottom:0.85rem;border-bottom:1px solid var(--border-subtle);">
               <strong style="color:var(--text-primary);display:block;margin-bottom:0.2rem;">2. Tra cứu khóa theo Thể loại văn học</strong>
               Thanh tìm kiếm nhanh (<code>Ctrl + K</code>) chỉ gợi ý và lọc theo Thể loại để đảm bảo lộ trình tiếp cận ngữ liệu.
             </div>
             <div>
-              <strong style="color:var(--text-primary);display:block;margin-bottom:0.2rem;">3. Trợ lý AI chuyên biệt Ngữ văn</strong>
-              Hỗ trợ giải thích biện pháp tu từ, định hướng phân tích đề mở của giáo viên và từ chối các câu hỏi ngoài môn Ngữ văn.
+              <strong style="color:var(--text-primary);display:block;margin-bottom:0.2rem;">3. Trợ lý AI chuyên biệt Văn học</strong>
+              Hỗ trợ giải thích biện pháp tu từ, định hướng phân tích đề mở của giảng viên và từ chối các câu hỏi ngoài môn Văn học.
             </div>
           </div>
         </div>
@@ -157,8 +158,9 @@
   </div>
 
   <script src="./js/api.js"></script>
-  <script src="./js/auth.js"></script>
-  <script src="./js/main.js"></script>
+  <script src="./js/auth.js?v=2.3.0-ui1"></script>
+  <script src="js/icons.js?v=2.3.0-light2"></script>
+    <script src="./js/main.js?v=2.3.0-light2"></script>
   <script>
     (function () {
       const ROLE_HERO_CONFIG = {
@@ -166,7 +168,7 @@
           title: function (name) {
             return 'Chào ' + name + ', sẵn sàng chinh phục bài văn hôm nay chưa?';
           },
-          desc: 'Không gian rèn luyện tư duy nghị luận văn học, lập dàn ý 3 phần chuẩn cấu trúc, làm bài kiểm tra định kì theo lớp mã mời và tra cứu cùng Trợ lý AI Ngữ văn.',
+          desc: 'Không gian rèn luyện tư duy nghị luận văn học, lập dàn ý 3 phần chuẩn cấu trúc, làm bài kiểm tra định kì theo lớp mã mời và tra cứu cùng Trợ lý AI Văn học.',
           primaryText: 'Vào Không gian học tập →',
           primaryHref: './pages/student-dashboard.html',
           secondaryText: 'Hồ sơ & Mã lớp',
@@ -190,7 +192,7 @@
           kpi2Label: 'Đề bài & Kiểm tra đã giao',
           kpi2Meta: 'Đang quản lý trên hệ thống',
           kpi3Label: 'Bài đã chấm Rubric',
-          kpi3Meta: 'Tiến độ phản hồi học sinh'
+          kpi3Meta: 'Tiến độ phản hồi sinh viên'
         },
         admin: {
           title: function (name) {
@@ -209,9 +211,9 @@
         },
         guest: {
           title: function () {
-            return 'Chào mừng đến với VănFlow — Học Ngữ văn trực quan & có cấu trúc';
+            return 'Chào mừng đến với VănFlow — Học Văn học trực quan & có cấu trúc';
           },
-          desc: 'Khám phá sơ đồ tư duy tác phẩm, luyện lập dàn ý 3 phần chuẩn thang điểm và trải nghiệm Trợ lý AI Ngữ văn THPT.',
+          desc: 'Khám phá sơ đồ tư duy tác phẩm, luyện lập dàn ý 3 phần chuẩn thang điểm và trải nghiệm Trợ lý AI Văn học & Nghị luận.',
           primaryText: 'Khám phá kho tác phẩm →',
           primaryHref: './pages/visitor-preview.html',
           secondaryText: 'Đăng nhập tài khoản',
@@ -348,7 +350,7 @@
           document.getElementById('home-progress-pct').textContent = pct + '%';
           document.getElementById('home-progress-bar').style.width = pct + '%';
           document.getElementById('home-progress-caption').textContent = 'Tiến độ chấm bài lớp phụ trách: ' + graded + '/' + submittedOnly.length;
-          document.getElementById('home-progress-sub').textContent = (submittedOnly.length - graded) + ' bài đang chờ giáo viên phản hồi.';
+          document.getElementById('home-progress-sub').textContent = (submittedOnly.length - graded) + ' bài đang chờ giảng viên phản hồi.';
         } else {
           document.getElementById('home-kpi-2-val').textContent = tasks.length;
           document.getElementById('home-kpi-3-val').textContent = submissions.length;

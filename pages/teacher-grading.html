@@ -5,12 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chấm bài viết &amp; Rubric — VănFlow</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/tokens.css">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+    <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+    <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
     <style>
         .teacher-subnav {
             display: flex;
@@ -180,9 +181,9 @@
         <header id="app-header" class="app-header"></header>
 
         <main class="app-main container" data-state-container>
-            <nav class="teacher-subnav" aria-label="Điều hướng phân hệ Giáo viên">
+            <nav class="teacher-subnav" aria-label="Điều hướng phân hệ Giảng viên">
                 <a class="btn btn-ghost btn-sm" href="./teacher-dashboard.html">Tổng quan lớp</a>
-                <a class="btn btn-ghost btn-sm" href="./teacher-work-manage.html">Tác phẩm &amp; Sơ đồ SVG</a>
+                <a class="btn btn-ghost btn-sm" href="./teacher-work-manage.html">Tác phẩm &amp; Cảnh tương tác</a>
                 <a class="btn btn-ghost btn-sm" href="./teacher-outline-build.html">Dàn ý mẫu</a>
                 <a class="btn btn-ghost btn-sm" href="./teacher-assignment.html">Giao bài &amp; Theo dõi</a>
                 <a class="btn btn-primary btn-sm" href="./teacher-grading.html">Chấm bài viết</a>
@@ -192,7 +193,7 @@
                 <div>
                     <span class="page-kicker">Đánh giá năng lực nghị luận &amp; Trợ lý AI-2</span>
                     <h1>Chấm Bài Viết theo Rubric 3 Tiêu Chí</h1>
-                    <p class="page-desc">Đọc bài làm học sinh, đối chiếu gợi ý phân tích sơ bộ từ AI-2 và công bố điểm
+                    <p class="page-desc">Đọc bài làm sinh viên, đối chiếu gợi ý phân tích sơ bộ từ AI-2 và công bố điểm
                         số cùng nhận xét chi tiết.</p>
                 </div>
                 <div id="vf-tg-ai-status-pill"></div>
@@ -224,7 +225,7 @@
                         </div>
                         <div class="form-group" style="margin-bottom:0.75rem;">
                             <input id="vf-tg-search" type="search" class="form-control"
-                                placeholder="Tìm tên học sinh, lớp...">
+                                placeholder="Tìm tên sinh viên, lớp...">
                         </div>
 
                         <div id="vf-tg-sub-list" class="sub-queue-list">
@@ -252,7 +253,7 @@
                             style="display:none;padding:0.85rem;margin-bottom:var(--space-4);background:var(--bg-surface-alt);border-left:3px solid var(--accent-secondary);border-radius:var(--radius-sm);font-size:0.88rem;">
                         </div>
                         <div id="vf-tg-essay-body" class="essay-reader-sheet">
-                            Vui lòng chọn bài viết của học sinh ở cột bên trái để bắt đầu đọc và chấm điểm.
+                            Vui lòng chọn bài viết của sinh viên ở cột bên trái để bắt đầu đọc và chấm điểm.
                         </div>
                     </div>
                 </section>
@@ -325,7 +326,7 @@
                             <!-- Detailed Teacher Comment -->
                             <div class="form-group">
                                 <label class="form-label" for="tg-feedback" style="font-size:0.84rem;">Nhận xét chi tiết
-                                    của Giáo viên</label>
+                                    của Giảng viên</label>
                                 <textarea id="tg-feedback" class="form-textarea" style="min-height:92px;"
                                     placeholder="Ghi nhận điểm sáng, chỉ ra chỗ cần khắc phục về lập luận hoặc diễn đạt..."></textarea>
                             </div>
@@ -364,8 +365,9 @@
     </div>
 
     <script src="../js/api.js"></script>
-    <script src="../js/auth.js"></script>
-    <script src="../js/main.js"></script>
+    <script src="../js/auth.js?v=2.3.0-ui1"></script>
+    <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
     <script src="../js/modules/teacher-grading.js"></script>
 </body>
 

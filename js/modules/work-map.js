@@ -96,7 +96,7 @@
   }
 
   async function initWorkMapPage() {
-    if (!global.VanFlowAuth.requireRole(['student'])) return;
+    if (!global.VanFlowAuth.requireRole(['student', 'teacher', 'admin'])) return;
 
     const workSelect = document.getElementById('vf-work-select');
     const searchInput = document.getElementById('vf-work-search-input');
@@ -125,6 +125,9 @@
         global.VanFlowAPI.getAll('characters')
       ]);
       works = await mergeInteractiveLabFromSeed(res[0] || []);
+      if (global.VanFlowUI && typeof global.VanFlowUI.mergeApprovedScenesIntoWork === 'function') {
+        works.forEach(function (w) { global.VanFlowUI.mergeApprovedScenesIntoWork(w); });
+      }
       allNodes = res[1] || [];
       allChars = res[2] || [];
     } catch (err) {
@@ -682,7 +685,7 @@
         '        <svg id="vf-lab-motif-svg" class="vf-lab-motif-svg" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">' +
         '          <path id="vf-lab-motif-path" d="M 4 20 C 40 20, 80 20, 116 20" />' +
         '        </svg>' +
-        '        <span id="vf-lab-motif-link-badge" class="vf-lab-motif-link-badge" aria-hidden="true">&#128279;</span>' +
+        '        <span id="vf-lab-motif-link-badge" class="vf-lab-motif-link-badge" aria-hidden="true">' + ((global.VanFlowIcons && global.VanFlowIcons.renderIcon) ? global.VanFlowIcons.renderIcon('link') : '') + '</span>' +
         '      </div>' +
         '      <button type="button" id="vf-lab-motif-end" class="vf-lab-motif-node" data-node="end"></button>' +
         '      <svg id="vf-lab-motif-drag-svg" class="vf-lab-motif-drag-svg" aria-hidden="true">' +
@@ -870,15 +873,63 @@
       let dragFrom = null;
       let didDragMove = false;
 
+      function isVerticalMotifLayout() {
+        return global.innerWidth <= 768;
+      }
+
       function getAnchorCoords(side) {
         if (!boardEl) return { x: 0, y: 0 };
         const bRect = boardEl.getBoundingClientRect();
         const elRect = (side === 'start' ? startBtn : endBtn).getBoundingClientRect();
+        if (isVerticalMotifLayout()) {
+          return {
+            x: (elRect.left + elRect.width / 2) - bRect.left,
+            y: (side === 'start' ? elRect.bottom : elRect.top) - bRect.top
+          };
+        }
         return {
           x: (side === 'start' ? elRect.right : elRect.left) - bRect.left,
           y: (elRect.top + elRect.height / 2) - bRect.top
         };
       }
+
+      function buildCurvePath(origin, target) {
+        if (isVerticalMotifLayout()) {
+          const c1y = origin.y + (target.y - origin.y) * 0.5;
+          const c2y = target.y - (target.y - origin.y) * 0.5;
+          return 'M ' + origin.x.toFixed(1) + ' ' + origin.y.toFixed(1) +
+            ' C ' + origin.x.toFixed(1) + ' ' + c1y.toFixed(1) +
+            ', ' + target.x.toFixed(1) + ' ' + c2y.toFixed(1) +
+            ', ' + target.x.toFixed(1) + ' ' + target.y.toFixed(1);
+        }
+        const c1x = origin.x + (target.x - origin.x) * 0.5;
+        const c2x = target.x - (target.x - origin.x) * 0.5;
+        return 'M ' + origin.x.toFixed(1) + ' ' + origin.y.toFixed(1) +
+          ' C ' + c1x.toFixed(1) + ' ' + origin.y.toFixed(1) +
+          ', ' + c2x.toFixed(1) + ' ' + target.y.toFixed(1) +
+          ', ' + target.x.toFixed(1) + ' ' + target.y.toFixed(1);
+      }
+
+      function updateStaticMotifWire() {
+        if (!boardEl || !dragSvg || !pathEl) return;
+        const bRect = boardEl.getBoundingClientRect();
+        if (bRect.width <= 0 || bRect.height <= 0) return;
+        dragSvg.setAttribute('viewBox', '0 0 ' + bRect.width.toFixed(1) + ' ' + bRect.height.toFixed(1));
+        const origin = getAnchorCoords('start');
+        const target = getAnchorCoords('end');
+        pathEl.setAttribute('d', buildCurvePath(origin, target));
+      }
+
+      if (global.requestAnimationFrame) {
+        global.requestAnimationFrame(updateStaticMotifWire);
+      } else {
+        updateStaticMotifWire();
+      }
+      if (global._vfMotifResizeHandler) {
+        global.removeEventListener('resize', global._vfMotifResizeHandler);
+      }
+      global._vfMotifResizeHandler = updateStaticMotifWire;
+      global.addEventListener('resize', global._vfMotifResizeHandler);
 
       function onNodePointerDown(side, e) {
         if (labState.motifConnected) return;
@@ -906,12 +957,10 @@
         }
         otherBtn.classList.toggle('is-snap-ready', snapped);
 
-        const c1x = origin.x + (px - origin.x) * 0.5;
-        const c2x = px - (px - origin.x) * 0.5;
         if (dragSvg) {
           dragSvg.setAttribute('viewBox', '0 0 ' + Math.max(1, bRect.width) + ' ' + Math.max(1, bRect.height));
         }
-        dragPath.setAttribute('d', 'M ' + origin.x.toFixed(1) + ' ' + origin.y.toFixed(1) + ' C ' + c1x.toFixed(1) + ' ' + origin.y.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + py.toFixed(1) + ', ' + px.toFixed(1) + ' ' + py.toFixed(1));
+        dragPath.setAttribute('d', buildCurvePath(origin, { x: px, y: py }));
       }
 
       function onNodePointerUp(side, e) {
@@ -1175,6 +1224,19 @@
       if (summaryEl) summaryEl.textContent = work.summary;
       excerptEl.innerHTML = work.content || '<p>' + escapeHtml(work.summary) + '</p>';
       if (goOutlineLink) goOutlineLink.href = './student-outline.html?workId=' + encodeURIComponent(work.id);
+
+      const fullTextBtn = document.getElementById('vf-work-fulltext-btn');
+      if (fullTextBtn) {
+        const ftUrl = String(work.fullTextUrl || '').trim();
+        if (/^https?:\/\/.+/i.test(ftUrl)) {
+          const extIcon = (global.VanFlowIcons && global.VanFlowIcons.renderIcon) ? global.VanFlowIcons.renderIcon('externalLink') : '';
+          fullTextBtn.href = ftUrl;
+          fullTextBtn.innerHTML = extIcon + ' Đọc toàn văn';
+          fullTextBtn.hidden = false;
+        } else {
+          fullTextBtn.hidden = true;
+        }
+      }
 
       loadSavedNote(work.id);
       startReadingTimer(work.id);
@@ -1455,6 +1517,15 @@
 
     populateWorkSelect('');
     renderWork(activeWorkId);
+
+    global.addEventListener('vanflow:scenes-updated', function (ev) {
+      const updatedWorkId = ev && ev.detail && ev.detail.workId;
+      const w = works.find(function (item) { return item.id === (updatedWorkId || activeWorkId); });
+      if (w && global.VanFlowUI && typeof global.VanFlowUI.mergeApprovedScenesIntoWork === 'function') {
+        global.VanFlowUI.mergeApprovedScenesIntoWork(w);
+        if (w.id === activeWorkId) renderWork(activeWorkId);
+      }
+    });
   }
 
   if (document.readyState === 'loading') {

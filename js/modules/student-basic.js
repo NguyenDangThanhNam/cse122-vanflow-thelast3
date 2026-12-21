@@ -290,7 +290,7 @@
             kind: 'Đã chấm điểm',
             badge: 'badge-graded',
             title: 'Bài viết đã có điểm: ' + scoreText,
-            detail: s.teacherFeedback || 'Giáo viên đã nhận xét bài viết của bạn.',
+            detail: s.teacherFeedback || 'Giảng viên đã nhận xét bài viết của bạn.',
             href: './student-essay.html?taskId=' + encodeURIComponent(s.taskId)
           });
         }
@@ -306,8 +306,8 @@
             id: 'notif-submit-' + s.id,
             kind: 'Bài nộp mới',
             badge: 'badge-submitted',
-            title: 'Học sinh đã nộp bài (' + (s.wordCount || 0) + ' từ)',
-            detail: 'Mã bài nộp: ' + s.id + ' • Đang chờ giáo viên chấm điểm.',
+            title: 'Sinh viên đã nộp bài (' + (s.wordCount || 0) + ' từ)',
+            detail: 'Mã bài nộp: ' + s.id + ' • Đang chờ giảng viên chấm điểm.',
             href: './teacher-grading.html?submissionId=' + encodeURIComponent(s.id)
           });
         }
@@ -455,7 +455,7 @@
       : '—';
 
     statsGrid.innerHTML =
-      '<div class="stat-card"><div class="stat-label">Tác phẩm hiện có</div><div class="stat-value">' + works.length + '</div><div class="stat-meta">Kho ngữ liệu THPT</div></div>' +
+      '<div class="stat-card"><div class="stat-label">Tác phẩm hiện có</div><div class="stat-value">' + works.length + '</div><div class="stat-meta">Kho ngữ liệu Văn học</div></div>' +
       '<div class="stat-card"><div class="stat-label">Bài viết đã nộp</div><div class="stat-value">' + submittedCount + '</div><div class="stat-meta">Tổng ' + tasks.length + ' bài được giao</div></div>' +
       '<div class="stat-card"><div class="stat-label">Điểm viết TB</div><div class="stat-value">' + escapeHtml(avgEssay) + '</div><div class="stat-meta">Thang điểm 10</div></div>' +
       '<div class="stat-card"><div class="stat-label">Điểm Quiz TB</div><div class="stat-value">' + escapeHtml(avgQuiz) + '</div><div class="stat-meta">' + quizzes.length + ' lượt làm bài</div></div>';
@@ -847,7 +847,7 @@
         resultPanel.innerHTML =
           '<div class="card-header"><h2 class="card-title">Kết quả trắc nghiệm</h2><span class="badge badge-graded">' + score10 + '/10 điểm (' + correctCount + '/' + questions.length + ' câu)</span></div>' +
           '<div class="card-body">' +
-          '<p style="margin-bottom:1rem;">Phân tích tỷ lệ chính xác theo 3 kỹ năng Ngữ văn:</p>' +
+          '<p style="margin-bottom:1rem;">Phân tích tỷ lệ chính xác theo 3 kỹ năng Văn học:</p>' +
           renderSkillBar('Đọc hiểu nội dung', pctReading, 'var(--accent-primary)') +
           renderSkillBar('Phân tích nhân vật', pctChar, 'var(--accent-secondary)') +
           renderSkillBar('Biện pháp nghệ thuật', pctArt, '#B45309') +

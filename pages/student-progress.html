@@ -5,12 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tiến trình học tập — VănFlow</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
   <style>
     .prog-bar-chart {
       display: flex;
@@ -76,9 +77,9 @@
     <main class="app-main container" data-state-container>
       <div class="page-header">
         <div>
-          <span class="page-kicker">Phân tích năng lực Ngữ văn</span>
+          <span class="page-kicker">Phân tích năng lực Văn học</span>
           <h1>Tiến trình học tập cá nhân</h1>
-          <p class="page-desc">Theo dõi tỷ lệ hoàn thành bài tập theo lớp mã mời, biểu đồ điểm nghị luận qua từng bài viết, điểm trắc nghiệm và nhận xét Rubric từ giáo viên.</p>
+          <p class="page-desc">Theo dõi tỷ lệ hoàn thành bài tập theo lớp mã mời, biểu đồ điểm nghị luận qua từng bài viết, điểm trắc nghiệm và nhận xét Rubric từ giảng viên.</p>
         </div>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
           <a class="btn btn-outline" href="./student-outline.html">Lập dàn ý mới</a>
@@ -157,7 +158,7 @@
                 <th>Số từ</th>
                 <th>Trạng thái</th>
                 <th>Điểm Rubric</th>
-                <th>Nhận xét giáo viên</th>
+                <th>Nhận xét giảng viên</th>
               </tr>
             </thead>
             <tbody id="sp-submissions-body">
@@ -199,8 +200,9 @@
   </div>
 
   <script src="../js/api.js"></script>
-  <script src="../js/auth.js"></script>
-  <script src="../js/main.js"></script>
+  <script src="../js/auth.js?v=2.3.0-ui1"></script>
+  <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
   <script>
     (function () {
       async function initStudentProgress() {
@@ -255,7 +257,7 @@
         // Render Score Bar Chart
         const chartHost = document.getElementById('sp-chart-container');
         if (!gradedSubs.length) {
-          chartHost.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--text-muted);font-size:0.86rem;">Chưa có bài viết nào được giáo viên chấm điểm để vẽ biểu đồ.</div>';
+          chartHost.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--text-muted);font-size:0.86rem;">Chưa có bài viết nào được giảng viên chấm điểm để vẽ biểu đồ.</div>';
         } else {
           chartHost.innerHTML = '<div class="prog-bar-chart">' +
             gradedSubs.map(function (s, idx) {
@@ -277,7 +279,7 @@
         // Render Rubric Competency Bars
         const rubricHost = document.getElementById('sp-rubric-summary');
         if (!gradedSubs.length) {
-          rubricHost.innerHTML = '<p class="page-desc" style="font-size:0.85rem;">Sau khi giáo viên chấm Rubric 3 tiêu chí (Nội dung, Bố cục, Diễn đạt), hệ thống sẽ tự động tổng hợp điểm mạnh/yếu của bạn tại đây.</p>';
+          rubricHost.innerHTML = '<p class="page-desc" style="font-size:0.85rem;">Sau khi giảng viên chấm Rubric 3 tiêu chí (Nội dung, Bố cục, Diễn đạt), hệ thống sẽ tự động tổng hợp điểm mạnh/yếu của bạn tại đây.</p>';
         } else {
           let contentSum = 0, structSum = 0, exprSum = 0, validRubricCount = 0;
           gradedSubs.forEach(function (s) {
@@ -365,7 +367,7 @@
               : (q.score != null ? Math.round((Number(q.score) / 10) * totalQ) : 0);
             return (
               '<tr>' +
-                '<td><strong>' + ui.escapeHtml(w ? w.title : 'Đề tổng hợp Ngữ văn') + '</strong></td>' +
+                '<td><strong>' + ui.escapeHtml(w ? w.title : 'Đề tổng hợp Văn học') + '</strong></td>' +
                 '<td>' + correctQ + '/' + totalQ + ' câu</td>' +
                 '<td><span class="badge badge-graded">' + q.score + '/10đ</span></td>' +
                 '<td>' + ui.escapeHtml(dateStr) + '</td>' +

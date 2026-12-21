@@ -5,12 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Thông báo &amp; Cài đặt kênh nhận — VănFlow</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
   <style>
     .notif-layout {
       display: grid;
@@ -93,8 +94,8 @@
           <p class="page-desc" id="notif-role-desc">Theo dõi bài tập được giao, kết quả chấm điểm Rubric và cập nhật hệ thống theo đúng vai trò của bạn.</p>
         </div>
         <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
-          <span id="notif-role-badge" class="badge badge-student">Học sinh</span>
-          <button type="button" class="btn btn-primary btn-sm" id="notif-mark-all-btn">&#10003; Đánh dấu tất cả đã đọc</button>
+          <span id="notif-role-badge" class="badge badge-student">Sinh viên</span>
+          <button type="button" class="btn btn-primary btn-sm" id="notif-mark-all-btn"><svg class="vf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Đánh dấu tất cả đã đọc</button>
         </div>
       </div>
 
@@ -188,8 +189,9 @@
   </div>
 
   <script src="../js/api.js"></script>
-  <script src="../js/auth.js"></script>
-  <script src="../js/main.js"></script>
+  <script src="../js/auth.js?v=2.3.0-ui1"></script>
+  <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
   <script>
     (function () {
       let statusFilter = 'all';
@@ -198,11 +200,11 @@
 
       const ROLE_NOTIFICATION_CONFIG = {
         student: {
-          kicker: 'Trung tâm thông báo Học sinh',
+          kicker: 'Trung tâm thông báo Sinh viên',
           desc: 'Chỉ hiển thị bài tập thuộc các lớp bạn đã tham gia bằng mã mời, kết quả chấm điểm và thông báo hệ thống.',
           channels: [
-            { key: 'deadline', label: 'Bài tập mới & Hạn nộp', desc: 'Nhắc khi giáo viên giao đề mới hoặc sắp đến hạn nộp bài của lớp.' },
-            { key: 'grade', label: 'Điểm số & Nhận xét Rubric', desc: 'Báo ngay khi bài nghị luận của bạn được giáo viên chấm điểm.' },
+            { key: 'deadline', label: 'Bài tập mới & Hạn nộp', desc: 'Nhắc khi giảng viên giao đề mới hoặc sắp đến hạn nộp bài của lớp.' },
+            { key: 'grade', label: 'Điểm số & Nhận xét Rubric', desc: 'Báo ngay khi bài nghị luận của bạn được giảng viên chấm điểm.' },
             { key: 'system', label: 'Cập nhật nền tảng VănFlow', desc: 'Thông báo tính năng mới và thay đổi hệ thống.' }
           ],
           typeOptions: [
@@ -213,11 +215,11 @@
           ]
         },
         teacher: {
-          kicker: 'Trung tâm thông báo Giáo viên',
-          desc: 'Theo dõi số lượng bài viết học sinh mới nộp chờ chấm Rubric và các cập nhật công cụ giảng dạy.',
+          kicker: 'Trung tâm thông báo Giảng viên',
+          desc: 'Theo dõi số lượng bài viết sinh viên mới nộp chờ chấm Rubric và các cập nhật công cụ giảng dạy.',
           channels: [
-            { key: 'grading', label: 'Bài nộp mới chờ chấm', desc: 'Thông báo khi học sinh trong các lớp bạn phụ trách nộp bài.' },
-            { key: 'system', label: 'Cập nhật nền tảng VănFlow', desc: 'Thông báo tính năng mới dành cho phân hệ giáo viên.' }
+            { key: 'grading', label: 'Bài nộp mới chờ chấm', desc: 'Thông báo khi sinh viên trong các lớp bạn phụ trách nộp bài.' },
+            { key: 'system', label: 'Cập nhật nền tảng VănFlow', desc: 'Thông báo tính năng mới dành cho phân hệ giảng viên.' }
           ],
           typeOptions: [
             { value: 'all', label: 'Tất cả phân loại' },
@@ -343,14 +345,14 @@
               : '<div style="color:var(--status-warning);margin-bottom:0.6rem;">Bạn chưa nhập mã lớp nào. Vào trang Hồ sơ để tham gia lớp học.</div>') +
             '<a href="./profile.html" class="btn btn-outline btn-sm">Quản lý mã lớp trong Hồ sơ &rarr;</a>';
         } else if (role === 'teacher') {
-          scopeBadge.textContent = 'Phân hệ Giáo viên';
+          scopeBadge.textContent = 'Phân hệ Giảng viên';
           scopeDetail.innerHTML =
-            '<p style="margin-bottom:0.5rem;">Giáo viên <strong>' + ui.escapeHtml(user.name) + '</strong> chỉ nhận thông báo liên quan đến bài nộp của học sinh thuộc đề bài bạn phụ trách và cập nhật hệ thống.</p>' +
+            '<p style="margin-bottom:0.5rem;">Giảng viên <strong>' + ui.escapeHtml(user.name) + '</strong> chỉ nhận thông báo liên quan đến bài nộp của sinh viên thuộc đề bài bạn phụ trách và cập nhật hệ thống.</p>' +
             '<a href="./teacher-grading.html" class="btn btn-outline btn-sm">Mở khu vực Chấm bài Rubric &rarr;</a>';
         } else {
           scopeBadge.textContent = 'Phân hệ Quản trị';
           scopeDetail.innerHTML =
-            '<p style="margin-bottom:0.5rem;">Quản trị viên <strong>' + ui.escapeHtml(user.name) + '</strong> nhận cảnh báo bảo mật tài khoản và báo cáo vận hành toàn hệ thống (tự động ẩn thông báo bài tập học sinh).</p>' +
+            '<p style="margin-bottom:0.5rem;">Quản trị viên <strong>' + ui.escapeHtml(user.name) + '</strong> nhận cảnh báo bảo mật tài khoản và báo cáo vận hành toàn hệ thống (tự động ẩn thông báo bài tập sinh viên).</p>' +
             '<a href="./admin-user-management.html" class="btn btn-outline btn-sm">Kiểm tra danh sách tài khoản &rarr;</a>';
         }
 
@@ -424,7 +426,7 @@
               '<div style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:0.4rem;">' +
                 (!n.isRead
                   ? '<button type="button" class="btn btn-outline btn-sm" data-read-one="' + ui.escapeHtml(n.id) + '">Đánh dấu đã đọc</button>'
-                  : '<span style="font-size:0.76rem;color:var(--text-muted);font-weight:600;">&#10003; Đã xem</span>') +
+                  : '<span style="font-size:0.76rem;color:var(--text-muted);font-weight:600;"><svg class="vf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Đã xem</span>') +
               '</div>' +
             '</article>'
           );

@@ -31,7 +31,7 @@
                       "dob":  "1995-04-12",
                       "gender":  "Nam",
                       "school":  "Hệ thống Giáo dục VănFlow",
-                      "bio":  "Quản trị viên kỹ thuật và điều phối kho học liệu Ngữ văn THPT.",
+                      "bio":  "Quản trị viên kỹ thuật và điều phối kho học liệu Văn học & Nghị luận.",
                       "essayAvg":  null,
                       "studyMinutes":  420,
                       "streakDays":  15,
@@ -62,7 +62,7 @@
                       "dob":  "1988-11-20",
                       "gender":  "Nữ",
                       "school":  "THPT Chuyên Chu Văn An",
-                      "bio":  "Tổ trưởng chuyên môn Ngữ văn khối 12. Đam mê khơi gợi tư duy phản biện văn học.",
+                      "bio":  "Tổ trưởng chuyên môn Văn học khối 12. Đam mê khơi gợi tư duy phản biện văn học.",
                       "essayAvg":  null,
                       "studyMinutes":  960,
                       "streakDays":  22,
@@ -90,7 +90,7 @@
                       "dob":  "1990-06-15",
                       "gender":  "Nam",
                       "school":  "THPT Phan Đình Phùng",
-                      "bio":  "Giáo viên Ngữ văn THPT. Chuyên đề Văn học hiện đại và Nghị luận xã hội.",
+                      "bio":  "Giảng viên Văn học & Nghị luận. Chuyên đề Văn học hiện đại và Nghị luận xã hội.",
                       "essayAvg":  null,
                       "studyMinutes":  740,
                       "streakDays":  9,
@@ -117,7 +117,7 @@
                       "dob":  "2008-03-18",
                       "gender":  "Nữ",
                       "school":  "THPT Chuyên Chu Văn An",
-                      "bio":  "Mục tiêu 9+ Ngữ văn kỳ thi Tốt nghiệp THPT 2026.",
+                      "bio":  "Mục tiêu 9+ Văn học kỳ thi tốt nghiệp 2026.",
                       "essayAvg":  8.75,
                       "studyMinutes":  750,
                       "streakDays":  12,
@@ -259,7 +259,7 @@
                         "name":  "Lớp 12A1 - Chuyên Văn \u0026 D01",
                         "teacherId":  "usr-teacher-1",
                         "teacherName":  "Cô Trần Thị Thanh Mai",
-                        "description":  "Lớp ôn luyện chuyên sâu Ngữ văn 12 học kỳ I.",
+                        "description":  "Lớp ôn luyện chuyên sâu Văn học 12 học kỳ I.",
                         "status":  "active",
                         "createdAt":  "2026-08-25T08:00:00Z"
                     },
@@ -276,7 +276,7 @@
                     {
                         "id":  "cls-3",
                         "code":  "VF-12A3",
-                        "name":  "Lớp 12A3 - Ngữ văn Cơ bản",
+                        "name":  "Lớp 12A3 - Văn học Cơ bản",
                         "teacherId":  "usr-teacher-2",
                         "teacherName":  "Thầy Lê Hoàng Nam",
                         "description":  "Hệ thống hóa kiến thức tác phẩm và luyện đề trắc nghiệm.",
@@ -329,7 +329,7 @@
                               "id":  "ntf-4",
                               "userId":  "usr-teacher-1",
                               "type":  "deadline",
-                              "title":  "Học sinh Đặng Đức Huy vừa nộp bài",
+                              "title":  "Sinh viên Đặng Đức Huy vừa nộp bài",
                               "message":  "Bài nộp cho đề \u0027Nghị luận: Sức sống tiềm tàng của nhân vật Mị\u0027 đang chờ chấm.",
                               "link":  "pages/teacher-grading.html",
                               "isRead":  false,
@@ -340,7 +340,7 @@
                               "userId":  "all",
                               "type":  "system",
                               "title":  "Cập nhật hệ thống VănFlow v2.1.0",
-                              "message":  "Ra mắt Trợ lý AI Ngữ văn, bộ đếm thời gian học 5 chặng và quản lý lớp học theo mã mời.",
+                              "message":  "Ra mắt Trợ lý AI Văn học, bộ đếm thời gian học 5 chặng và quản lý lớp học theo mã mời.",
                               "link":  "pages/notifications.html",
                               "isRead":  false,
                               "createdAt":  "2026-12-05T07:00:00Z"
@@ -367,7 +367,7 @@
                               "highlights":  [
                                                  "Phòng thí nghiệm văn học tương tác (Kính lúp soi nội tâm, công tắc giả định biến đổi chi tiết và nối mạch motif) cho 14 tác phẩm trọng tâm.",
                                                  "Bổ sung tác phẩm Chí Phèo (Nam Cao) với đầy đủ 5 cảnh phân tích diễn biến tâm lý.",
-                                                 "Cô lập dữ liệu chặt chẽ theo từng tài khoản và mã lớp mời; chặn truy cập chéo trang giáo viên."
+                                                 "Cô lập dữ liệu chặt chẽ theo từng tài khoản và mã lớp mời; chặn truy cập chéo trang giảng viên."
                                              ],
                               "isLatest":  false
                           },
@@ -378,8 +378,8 @@
                               "title":  "Nâng cấp Không gian học tập Editorial, Trợ lý AI \u0026 Lớp học Mã mời",
                               "highlights":  [
                                                  "Giao diện Sidebar + Topbar chuẩn hiện đại, hỗ trợ chuyển đổi Sáng (Giấy ấm) và Tối (Dark Sepia).",
-                                                 "Quản lý lớp học khép kín theo mã mời (VD: VF-12A1); giáo viên chỉ quản lý học sinh thuộc lớp mình tạo.",
-                                                 "Trợ lý AI Ngữ văn hỗ trợ hỏi đáp bài tập và tự động dựng dàn ý chi tiết đẩy thẳng vào trình soạn thảo.",
+                                                 "Quản lý lớp học khép kín theo mã mời (VD: VF-12A1); giảng viên chỉ quản lý sinh viên thuộc lớp mình tạo.",
+                                                 "Trợ lý AI Văn học hỗ trợ hỏi đáp bài tập và tự động dựng dàn ý chi tiết đẩy thẳng vào trình soạn thảo.",
                                                  "Đa dạng hóa bài tập (Viết luận, Lập dàn ý, Trắc nghiệm, Điền khuyết, Nối nhân vật) kèm bộ đếm thời gian.",
                                                  "Nâng cấp Hồ sơ cá nhân: đổi ảnh đại diện, tự động tạo avatar 2 chữ cái cuối, theo dõi trạng thái Online/Offline."
                                              ],
@@ -389,9 +389,9 @@
                               "id":  "upd-200",
                               "version":  "v2.0.0",
                               "releaseDate":  "2026-11-20",
-                              "title":  "Tích hợp Sơ đồ nhân vật SVG tương tác \u0026 Ngân hàng 14 tác phẩm THPT",
+                              "title":  "Tích hợp Sơ đồ nhân vật SVG tương tác \u0026 Ngân hàng tác phẩm văn học",
                               "highlights":  [
-                                                 "Bổ sung 14 tác phẩm trọng tâm thuộc 6 thể loại Ngữ văn THPT.",
+                                                 "Bổ sung 14 tác phẩm trọng tâm thuộc 6 thể loại Văn học & Nghị luận.",
                                                  "Tích hợp neo chú thích nghệ thuật trực tiếp trong văn bản tác phẩm."
                                              ],
                               "isLatest":  false

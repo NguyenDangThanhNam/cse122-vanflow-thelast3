@@ -5,12 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quản lý Người dùng &amp; Hồ sơ — VănFlow</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/tokens.css">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+    <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+    <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
 </head>
 
 <body data-base-path="../" data-page="admin-user-management">
@@ -22,7 +23,7 @@
                 <div>
                     <span class="page-kicker">Phân quyền &amp; Kiểm tra hồ sơ</span>
                     <h1>Quản Lý Tài Khoản &amp; Hồ Sơ Người Dùng</h1>
-                    <p class="page-desc">Tạo tài khoản mới, phân bổ vai trò (Học sinh, Giáo viên, Admin), xem chi tiết hồ sơ cá nhân từng người dùng và vô hiệu hóa/kích hoạt lại tài khoản.</p>
+                    <p class="page-desc">Tạo tài khoản mới, phân bổ vai trò (Sinh viên, Giảng viên, Admin), xem chi tiết hồ sơ cá nhân từng người dùng và vô hiệu hóa/kích hoạt lại tài khoản.</p>
                 </div>
                 <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
                     <button id="vf-au-inspect-select-btn" type="button" class="btn btn-outline">Xem hồ sơ chi tiết</button>
@@ -41,8 +42,8 @@
                             style="width:220px;">
                         <select id="vf-au-role-filter" class="form-select" style="width:165px;">
                             <option value="">Tất cả vai trò</option>
-                            <option value="student">Học sinh (Student)</option>
-                            <option value="teacher">Giáo viên (Teacher)</option>
+                            <option value="student">Sinh viên (Student)</option>
+                            <option value="teacher">Giảng viên (Teacher)</option>
                             <option value="admin">Quản trị (Admin)</option>
                         </select>
                         <select id="vf-au-status-filter" class="form-select" style="width:170px;">
@@ -131,8 +132,8 @@
                         <div class="form-group" style="margin-bottom:0;">
                             <label class="form-label" for="au-role">Vai trò *</label>
                             <select id="au-role" class="form-select">
-                                <option value="student">Học sinh (student)</option>
-                                <option value="teacher">Giáo viên (teacher)</option>
+                                <option value="student">Sinh viên (student)</option>
+                                <option value="teacher">Giảng viên (teacher)</option>
                                 <option value="admin">Quản trị viên (admin)</option>
                             </select>
                         </div>
@@ -170,9 +171,10 @@
     </div>
 
     <script src="../js/api.js"></script>
-    <script src="../js/auth.js"></script>
-    <script src="../js/main.js"></script>
-    <script src="../js/modules/admin.js"></script>
+    <script src="../js/auth.js?v=2.3.0-ui1"></script>
+    <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
+    <script src="../js/modules/admin.js?v=2.3.0-ui1"></script>
     <script>
       (function () {
         async function showAllUserProfilesModal(filterEmail) {

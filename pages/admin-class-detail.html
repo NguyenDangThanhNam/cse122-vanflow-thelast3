@@ -5,14 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chi tiết Lớp học — VănFlow Admin</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
 </head>
 
 <body data-base-path="../" data-page="admin-class-detail">
@@ -24,7 +25,7 @@
         <div>
           <span class="page-kicker">Quản trị lớp học (Chỉ quyền quản trị, khóa quyền chuyên môn)</span>
           <h1 id="acd-title">Chi tiết Lớp học</h1>
-          <p id="acd-subtitle" class="page-desc">Xem sĩ số, danh sách học sinh, lịch sử nộp bài, bảng điểm và điều phối
+          <p id="acd-subtitle" class="page-desc">Xem sĩ số, danh sách sinh viên, lịch sử nộp bài, bảng điểm và điều phối
             nhân sự lớp.</p>
         </div>
         <a href="./admin-classes.html" class="btn btn-outline">&larr; Danh sách lớp học</a>
@@ -47,7 +48,7 @@
               <input id="acd-code" type="text" class="form-control" style="text-transform:uppercase;" required>
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label" for="acd-teacher">Giáo viên phụ trách</label>
+              <label class="form-label" for="acd-teacher">Giảng viên phụ trách</label>
               <select id="acd-teacher" class="form-select"></select>
             </div>
             <div
@@ -67,7 +68,7 @@
         <!-- Student Roster + Add/Kick -->
         <section class="card">
           <div class="card-header">
-            <h2 class="card-title">Danh sách học sinh (<span id="acd-student-count">0</span>)</h2>
+            <h2 class="card-title">Danh sách sinh viên (<span id="acd-student-count">0</span>)</h2>
           </div>
           <div class="card-body">
             <form id="acd-add-student-form" style="display:flex;gap:0.5rem;margin-bottom:1rem;">
@@ -99,7 +100,7 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Học sinh</th>
+                  <th>Sinh viên</th>
                   <th>Bài tập / Đề</th>
                   <th>Trạng thái</th>
                   <th>Điểm</th>
@@ -116,8 +117,9 @@
   </div>
 
   <script src="../js/api.js"></script>
-  <script src="../js/auth.js"></script>
-  <script src="../js/main.js"></script>
+  <script src="../js/auth.js?v=2.3.0-ui1"></script>
+  <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
   <script>
     (function () {
       document.addEventListener('DOMContentLoaded', async function () {
@@ -174,14 +176,14 @@
           document.getElementById('acd-student-count').textContent = enrolledStudents.length;
           const addSel = document.getElementById('acd-add-student-select');
           addSel.innerHTML = !otherStudents.length
-            ? '<option value="">-- Không còn học sinh khả dụng --</option>'
+            ? '<option value="">-- Không còn sinh viên khả dụng --</option>'
             : otherStudents.map(function (s) {
               return '<option value="' + ui.escapeHtml(s.id) + '">' + ui.escapeHtml(s.name) + ' (' + ui.escapeHtml(s.email) + ')</option>';
             }).join('');
 
           const stBody = document.getElementById('acd-students-tbody');
           stBody.innerHTML = !enrolledStudents.length
-            ? '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);">Chưa có học sinh trong lớp.</td></tr>'
+            ? '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);">Chưa có sinh viên trong lớp.</td></tr>'
             : enrolledStudents.map(function (s) {
               return (
                 '<tr>' +
@@ -196,7 +198,7 @@
             btn.addEventListener('click', async function () {
               const uid = btn.getAttribute('data-uid');
               await auth.leaveClassByCode(upCode, uid);
-              ui.toast('Đã kick học sinh khỏi lớp (lịch sử bài nộp vẫn được giữ nguyên).', 'info');
+              ui.toast('Đã kick sinh viên khỏi lớp (lịch sử bài nộp vẫn được giữ nguyên).', 'info');
               await loadAndRender();
             });
           });

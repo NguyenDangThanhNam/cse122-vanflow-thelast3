@@ -5,12 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lớp học của tôi — VănFlow</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
 </head>
 
 <body data-base-path="../" data-page="student-classes">
@@ -22,7 +23,7 @@
         <div>
           <span class="page-kicker">Không gian lớp học</span>
           <h1>Lớp học &amp; Bài tập của tôi</h1>
-          <p class="page-desc">Tham gia lớp bằng mã mời của giáo viên, làm bài tập thường hoặc nhập mã bài thi để vào phòng kiểm tra.</p>
+          <p class="page-desc">Tham gia lớp bằng mã mời của giảng viên, làm bài tập thường hoặc nhập mã bài thi để vào phòng kiểm tra.</p>
         </div>
       </div>
 
@@ -34,7 +35,7 @@
         </div>
         <div class="card-body">
           <div id="vf-sc-empty-notice" style="display:none;margin-bottom:0.85rem;padding:0.75rem 1rem;border-radius:var(--radius-md);background:var(--status-warning-bg);color:var(--status-warning);font-size:0.88rem;font-weight:600;">
-            Bạn chưa tham gia lớp học nào. Hãy nhập mã mời lớp do giáo viên cung cấp để mở khóa bài tập và đề kiểm tra.
+            Bạn chưa tham gia lớp học nào. Hãy nhập mã mời lớp do giảng viên cung cấp để mở khóa bài tập và đề kiểm tra.
           </div>
           <form id="vf-sc-join-form" style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;">
             <input id="vf-sc-invite-input" type="text" class="form-control" placeholder="Nhập mã mời lớp (VD: VF-12A1)" style="max-width:320px;text-transform:uppercase;" required>
@@ -51,8 +52,9 @@
   </div>
 
   <script src="../js/api.js"></script>
-  <script src="../js/auth.js"></script>
-  <script src="../js/main.js"></script>
+  <script src="../js/auth.js?v=2.3.0-ui1"></script>
+  <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
   <script>
     (function () {
       document.addEventListener('DOMContentLoaded', async function () {
@@ -173,7 +175,7 @@
                 '<div class="card-header" style="flex-wrap:wrap;gap:0.5rem;">' +
                   '<div>' +
                     '<h2 class="card-title">' + ui.escapeHtml(cls.name) + '</h2>' +
-                    '<div style="font-size:0.82rem;color:var(--text-secondary);">Giáo viên phụ trách: <strong>' + ui.escapeHtml(cls.teacherName || 'Chưa cập nhật') + '</strong> • Tổng sĩ số: <strong>' + memberCount + ' học sinh</strong></div>' +
+                    '<div style="font-size:0.82rem;color:var(--text-secondary);">Giảng viên phụ trách: <strong>' + ui.escapeHtml(cls.teacherName || 'Chưa cập nhật') + '</strong> • Tổng sĩ số: <strong>' + memberCount + ' sinh viên</strong></div>' +
                   '</div>' +
                   '<span class="badge badge-info">Mã lớp: ' + ui.escapeHtml(upCode) + '</span>' +
                 '</div>' +

@@ -5,12 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hồ sơ cá nhân — VănFlow</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
 </head>
 
 <body data-base-path="../" data-page="profile">
@@ -24,7 +25,7 @@
           <h1>Hồ sơ cá nhân</h1>
           <p class="page-desc" id="prof-subtitle">Quản lý ảnh đại diện, trạng thái hoạt động, thông tin định danh và mật khẩu bảo mật.</p>
         </div>
-        <span id="prof-role-badge" class="badge badge-student">Học sinh</span>
+        <span id="prof-role-badge" class="badge badge-student">Sinh viên</span>
       </div>
 
       <div class="grid grid-2" style="align-items:start;">
@@ -151,8 +152,9 @@
   </div>
 
   <script src="../js/api.js"></script>
-  <script src="../js/auth.js"></script>
-  <script src="../js/main.js"></script>
+  <script src="../js/auth.js?v=2.3.0-ui1"></script>
+  <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
   <script src="../js/modules/student-basic.js"></script>
   <script>
     (function () {
@@ -171,7 +173,7 @@
           placeholder: 'Ghi chú tiến độ giảng dạy các lớp, lưu ý chấm bài Rubric hoặc ý tưởng ra đề kiểm tra...',
           btnText: '+ Lưu ghi chú giảng dạy',
           emptyText: 'Chưa có ghi chú giảng dạy nào.',
-          savedToast: 'Đã lưu ghi chú vào sổ tay giáo viên.'
+          savedToast: 'Đã lưu ghi chú vào sổ tay giảng viên.'
         },
         admin: {
           title: 'Nhật ký vận hành & Kiểm duyệt hệ thống',
@@ -405,15 +407,15 @@
 
           // CASE 2: TEACHER
           if (freshUser.role === 'teacher') {
-            document.getElementById('prof-kicker').textContent = 'Hồ sơ Giáo viên bộ môn';
-            document.getElementById('prof-subtitle').textContent = 'Quản lý thông tin giảng viên, danh sách lớp phụ trách và mã mời cấp cho học sinh.';
+            document.getElementById('prof-kicker').textContent = 'Hồ sơ Giảng viên bộ môn';
+            document.getElementById('prof-subtitle').textContent = 'Quản lý thông tin giảng viên, danh sách lớp phụ trách và mã mời cấp cho sinh viên.';
             cardTitle.textContent = 'Lớp học phụ trách & Mã mời';
             cardBadge.className = 'badge badge-teacher';
-            cardBadge.textContent = 'Giáo viên chủ quản';
+            cardBadge.textContent = 'Giảng viên chủ quản';
 
             const myClasses = classrooms.filter(function (c) { return c.teacherId === freshUser.id; });
             const listHtml = !myClasses.length
-              ? '<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.85rem;">Bạn chưa tạo mã lớp riêng nào. Nhấn nút bên dưới để tạo lớp và cấp mã cho học sinh.</div>'
+              ? '<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.85rem;">Bạn chưa tạo mã lớp riêng nào. Nhấn nút bên dưới để tạo lớp và cấp mã cho sinh viên.</div>'
               : myClasses.map(function (c) {
                   const memberCount = users.filter(function (u) {
                     return u.role === 'student' && Array.isArray(u.classCodes) && u.classCodes.indexOf(c.inviteCode) !== -1;
@@ -422,7 +424,7 @@
                     '<div style="padding:0.7rem 0.85rem;border-radius:var(--radius-md);background:var(--bg-surface-alt);border:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">' +
                       '<div>' +
                         '<strong>' + ui.escapeHtml(c.name) + '</strong>' +
-                        '<div style="font-size:0.75rem;color:var(--text-muted);">Mã mời: <code>' + ui.escapeHtml(c.inviteCode) + '</code> • ' + memberCount + ' học sinh</div>' +
+                        '<div style="font-size:0.75rem;color:var(--text-muted);">Mã mời: <code>' + ui.escapeHtml(c.inviteCode) + '</code> • ' + memberCount + ' sinh viên</div>' +
                       '</div>' +
                       '<button type="button" class="btn btn-outline btn-sm" data-copy-invite="' + ui.escapeHtml(c.inviteCode) + '">Sao chép mã</button>' +
                     '</div>'
@@ -431,7 +433,7 @@
 
             cardBody.innerHTML =
               '<p class="page-desc" style="font-size:0.84rem;margin-bottom:0.85rem;">' +
-                'Chia sẻ <strong>Mã mời lớp học</strong> bên dưới để học sinh nhập vào hồ sơ và mở khóa bài tập riêng của lớp.' +
+                'Chia sẻ <strong>Mã mời lớp học</strong> bên dưới để sinh viên nhập vào hồ sơ và mở khóa bài tập riêng của lớp.' +
               '</p>' +
               listHtml +
               '<div style="margin-top:0.75rem;">' +

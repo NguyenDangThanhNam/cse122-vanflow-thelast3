@@ -11,28 +11,49 @@
   let currentPageState = 'normal';
   let originalContentHtml = null;
 
+  function iconSvg(name, cls) {
+    if (global.VanFlowIcons && typeof global.VanFlowIcons.renderIcon === 'function') {
+      return global.VanFlowIcons.renderIcon(name, cls);
+    }
+    return '';
+  }
+
+  function wordmarkHtml() {
+    if (global.VanFlowIcons && typeof global.VanFlowIcons.renderWordmark === 'function') {
+      return global.VanFlowIcons.renderWordmark();
+    }
+    return '<span class="vf-wordmark"><span class="vf-wordmark-van">Văn</span><span class="vf-wordmark-flow">Flow</span></span>';
+  }
+
+  function logoMarkSvg(size) {
+    if (global.VanFlowIcons && typeof global.VanFlowIcons.renderLogoMark === 'function') {
+      return global.VanFlowIcons.renderLogoMark(size || 30);
+    }
+    return '<img src="' + escapeHtml(resolveUrl('assets/logo.svg?v=2.3.0')) + '" width="' + (size || 30) + '" height="' + (size || 30) + '" alt="VănFlow" class="vf-logo-svg" />';
+  }
+
   const SIDEBAR_GROUPS_BY_ROLE = {
     student: [
       {
         heading: 'Học tập & Rèn luyện',
         items: [
-          { icon: '&#8962;', label: 'Trang chủ', href: 'index.html' },
-          { icon: '&#9783;', label: 'Tổng quan học tập', href: 'pages/student-dashboard.html' },
-          { icon: '&#127979;', label: 'Lớp học', href: 'pages/student-classes.html' },
-          { icon: '&#128214;', label: 'Học tác phẩm', href: 'pages/student-work-view.html' },
-          { icon: '&#9998;', label: 'Lập dàn ý 3 phần', href: 'pages/student-outline.html' },
-          { icon: '&#128221;', label: 'Luyện viết & Nộp bài', href: 'pages/student-writing.html', badgeKey: 'openTasks' },
-          { icon: '&#9201;', label: 'Kiểm tra Giữa & Cuối kì', href: 'pages/student-exam.html', badgeKey: 'openExams' },
-          { icon: '&#10004;', label: 'Luyện tập trắc nghiệm', href: 'pages/student-quiz.html' },
-          { icon: '&#128200;', label: 'Tiến trình học tập', href: 'pages/student-progress.html' }
+          { icon: 'home', label: 'Trang chủ', href: 'index.html' },
+          { icon: 'dashboard', label: 'Tổng quan học tập', href: 'pages/student-dashboard.html' },
+          { icon: 'school', label: 'Lớp học', href: 'pages/student-classes.html' },
+          { icon: 'bookOpen', label: 'Học tác phẩm', href: 'pages/student-work-view.html' },
+          { icon: 'pen', label: 'Lập dàn ý 3 phần', href: 'pages/student-outline.html' },
+          { icon: 'fileText', label: 'Luyện viết & Nộp bài', href: 'pages/student-writing.html', badgeKey: 'openTasks' },
+          { icon: 'timer', label: 'Kiểm tra Giữa & Cuối kì', href: 'pages/student-exam.html', badgeKey: 'openExams' },
+          { icon: 'checkCircle', label: 'Luyện tập trắc nghiệm', href: 'pages/student-quiz.html' },
+          { icon: 'chart', label: 'Tiến trình học tập', href: 'pages/student-progress.html' }
         ]
       },
       {
         heading: 'Công cụ & Cá nhân',
         items: [
-          { icon: '&#128276;', label: 'Thông báo', href: 'pages/notifications.html', badgeKey: 'unreadNotifs' },
-          { icon: '&#128100;', label: 'Hồ sơ cá nhân', href: 'pages/profile.html' },
-          { icon: '&#9881;', label: 'Cài đặt hiển thị', href: 'pages/settings.html' }
+          { icon: 'bell', label: 'Thông báo', href: 'pages/notifications.html', badgeKey: 'unreadNotifs' },
+          { icon: 'user', label: 'Hồ sơ cá nhân', href: 'pages/profile.html' },
+          { icon: 'settings', label: 'Cài đặt hiển thị', href: 'pages/settings.html' }
         ]
       }
     ],
@@ -40,21 +61,21 @@
       {
         heading: 'Giảng dạy & Quản lý lớp',
         items: [
-          { icon: '&#8962;', label: 'Trang chủ', href: 'index.html' },
-          { icon: '&#128200;', label: 'Tiến trình lớp học', href: 'pages/teacher-dashboard.html' },
-          { icon: '&#127979;', label: 'Lớp học', href: 'pages/teacher-classes.html' },
-          { icon: '&#128218;', label: 'Tác phẩm & Sơ đồ SVG', href: 'pages/teacher-work-manage.html' },
-          { icon: '&#128209;', label: 'Khung dàn ý mẫu', href: 'pages/teacher-outline-build.html' },
-          { icon: '&#128228;', label: 'Giao bài & Kiểm tra định kì', href: 'pages/teacher-assignment.html' },
-          { icon: '&#9997;', label: 'Chấm bài & Rubric', href: 'pages/teacher-grading.html', badgeKey: 'pendingSubmissions' }
+          { icon: 'home', label: 'Trang chủ', href: 'index.html' },
+          { icon: 'chart', label: 'Tiến trình lớp học', href: 'pages/teacher-dashboard.html' },
+          { icon: 'school', label: 'Lớp học', href: 'pages/teacher-classes.html' },
+          { icon: 'books', label: 'Tác phẩm & Cảnh tương tác', href: 'pages/teacher-work-manage.html' },
+          { icon: 'clipboard', label: 'Khung dàn ý mẫu', href: 'pages/teacher-outline-build.html' },
+          { icon: 'upload', label: 'Giao bài & Kiểm tra định kì', href: 'pages/teacher-assignment.html' },
+          { icon: 'pen', label: 'Chấm bài & Rubric', href: 'pages/teacher-grading.html', badgeKey: 'pendingSubmissions' }
         ]
       },
       {
         heading: 'Công cụ & Cá nhân',
         items: [
-          { icon: '&#128276;', label: 'Thông báo', href: 'pages/notifications.html', badgeKey: 'unreadNotifs' },
-          { icon: '&#128100;', label: 'Hồ sơ cá nhân', href: 'pages/profile.html' },
-          { icon: '&#9881;', label: 'Cài đặt hiển thị', href: 'pages/settings.html' }
+          { icon: 'bell', label: 'Thông báo', href: 'pages/notifications.html', badgeKey: 'unreadNotifs' },
+          { icon: 'user', label: 'Hồ sơ cá nhân', href: 'pages/profile.html' },
+          { icon: 'settings', label: 'Cài đặt hiển thị', href: 'pages/settings.html' }
         ]
       }
     ],
@@ -62,20 +83,21 @@
       {
         heading: 'Quản trị hệ thống',
         items: [
-          { icon: '&#8962;', label: 'Trang chủ', href: 'index.html' },
-          { icon: '&#128202;', label: 'Tổng quan & Tiến trình', href: 'pages/admin-dashboard.html' },
-          { icon: '&#127979;', label: 'Danh sách lớp học', href: 'pages/admin-classes.html' },
-          { icon: '&#128101;', label: 'Tài khoản & Hồ sơ', href: 'pages/admin-user-management.html' },
-          { icon: '&#9881;', label: 'Thể loại & Cập nhật Web', href: 'pages/admin-config.html' },
-          { icon: '&#128214;', label: 'Kho tác phẩm mẫu', href: 'pages/visitor-preview.html' }
+          { icon: 'home', label: 'Trang chủ', href: 'index.html' },
+          { icon: 'barChart', label: 'Tổng quan & Tiến trình', href: 'pages/admin-dashboard.html' },
+          { icon: 'school', label: 'Danh sách lớp học', href: 'pages/admin-classes.html' },
+          { icon: 'users', label: 'Tài khoản & Hồ sơ', href: 'pages/admin-user-management.html' },
+          { icon: 'settings', label: 'Thể loại & Cập nhật Web', href: 'pages/admin-config.html' },
+          { icon: 'bookOpen', label: 'Tác phẩm & Cảnh tương tác', href: 'pages/teacher-work-manage.html' },
+          { icon: 'shieldCheck', label: 'Kiểm duyệt cảnh', href: 'pages/admin-moderation.html', badgeKey: 'pendingProposals' }
         ]
       },
       {
         heading: 'Tài khoản cá nhân',
         items: [
-          { icon: '&#128276;', label: 'Thông báo', href: 'pages/notifications.html', badgeKey: 'unreadNotifs' },
-          { icon: '&#128100;', label: 'Hồ sơ cá nhân', href: 'pages/profile.html' },
-          { icon: '&#128736;', label: 'Cài đặt giao diện', href: 'pages/settings.html' }
+          { icon: 'bell', label: 'Thông báo', href: 'pages/notifications.html', badgeKey: 'unreadNotifs' },
+          { icon: 'user', label: 'Hồ sơ cá nhân', href: 'pages/profile.html' },
+          { icon: 'sliders', label: 'Cài đặt giao diện', href: 'pages/settings.html' }
         ]
       }
     ],
@@ -83,10 +105,10 @@
       {
         heading: 'Khám phá VănFlow',
         items: [
-          { icon: '&#8962;', label: 'Trang chủ', href: 'index.html' },
-          { icon: '&#128214;', label: 'Xem thử tác phẩm', href: 'pages/visitor-preview.html' },
-          { icon: '&#128273;', label: 'Đăng nhập', href: 'pages/login.html' },
-          { icon: '&#10133;', label: 'Đăng ký tài khoản', href: 'pages/register.html' }
+          { icon: 'home', label: 'Trang chủ', href: 'index.html' },
+          { icon: 'bookOpen', label: 'Xem thử tác phẩm', href: 'pages/visitor-preview.html' },
+          { icon: 'key', label: 'Đăng nhập', href: 'pages/login.html' },
+          { icon: 'userPlus', label: 'Đăng ký tài khoản', href: 'pages/register.html' }
         ]
       }
     ]
@@ -137,12 +159,14 @@
   }
 
   function isCurrentRoute(relativePath) {
-    const path = (global.location && global.location.pathname) || '';
-    const file = relativePath.split('/').pop();
-    if (relativePath === 'index.html') {
+    const rawPath = (global.location && global.location.pathname) || '';
+    const path = rawPath.split('#')[0].split('?')[0];
+    const cleanRel = String(relativePath || '').split('#')[0].split('?')[0];
+    const file = cleanRel.split('/').pop();
+    if (cleanRel === 'index.html') {
       return path === '/' || path.endsWith('/index.html') || (!path.includes('/pages/') && path.endsWith('/'));
     }
-    return path.endsWith('/' + relativePath) || path.endsWith('/' + file);
+    return path.endsWith('/' + cleanRel) || path.endsWith('/' + file);
   }
 
   function escapeHtml(str) {
@@ -242,7 +266,7 @@
     const isDark = getTheme() === 'dark';
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(isDark));
-      btn.innerHTML = isDark ? '&#9728;' : '&#9790;';
+      btn.innerHTML = isDark ? iconSvg('sun') : iconSvg('moon');
       btn.title = isDark ? 'Chuyển sang giao diện Giấy ấm' : 'Chuyển sang giao diện Dark Sepia';
     });
   }
@@ -353,10 +377,104 @@
     } catch (_) {}
   }
 
+  const SCENE_PROPOSALS_KEY = 'vanflow_scene_proposals';
+  const APPROVED_SCENES_KEY = 'vanflow_approved_scenes';
+  const PUBLIC_NOTIFS_KEY = 'vanflow_public_notifications';
+
+  function readJsonStorage(key, fallback) {
+    try {
+      const raw = global.localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed == null ? fallback : parsed;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function writeJsonStorage(key, value) {
+    try {
+      global.localStorage.setItem(key, JSON.stringify(value));
+    } catch (_) {}
+  }
+
+  function getSceneProposals() {
+    const arr = readJsonStorage(SCENE_PROPOSALS_KEY, []);
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function saveSceneProposals(list) {
+    writeJsonStorage(SCENE_PROPOSALS_KEY, Array.isArray(list) ? list : []);
+    global.dispatchEvent(new CustomEvent('vanflow:proposals-updated'));
+    global.dispatchEvent(new CustomEvent('vanflow:notifications-updated'));
+  }
+
+  function getApprovedScenesMap() {
+    const map = readJsonStorage(APPROVED_SCENES_KEY, {});
+    return (map && typeof map === 'object' && !Array.isArray(map)) ? map : {};
+  }
+
+  function saveApprovedSceneOverride(workId, sceneObj) {
+    if (!workId || !sceneObj || !sceneObj.id) return;
+    const map = getApprovedScenesMap();
+    const list = Array.isArray(map[workId]) ? map[workId].slice() : [];
+    const idx = list.findIndex(function (s) { return s && s.id === sceneObj.id; });
+    if (idx !== -1) {
+      list[idx] = sceneObj;
+    } else {
+      list.push(sceneObj);
+    }
+    map[workId] = list;
+    writeJsonStorage(APPROVED_SCENES_KEY, map);
+    global.dispatchEvent(new CustomEvent('vanflow:scenes-updated', { detail: { workId: workId } }));
+  }
+
+  function mergeApprovedScenesIntoWork(work) {
+    if (!work || !work.id) return work;
+    const map = getApprovedScenesMap();
+    const overrides = map[work.id];
+    if (!Array.isArray(overrides) || overrides.length === 0) return work;
+    const baseScenes = (work.interactiveLab && Array.isArray(work.interactiveLab.scenes))
+      ? work.interactiveLab.scenes.slice()
+      : [];
+    overrides.forEach(function (ov) {
+      if (!ov || !ov.id) return;
+      const idx = baseScenes.findIndex(function (s) { return s && s.id === ov.id; });
+      if (idx !== -1) {
+        baseScenes[idx] = ov;
+      } else {
+        baseScenes.push(ov);
+      }
+    });
+    if (!work.interactiveLab) work.interactiveLab = { scenes: [] };
+    work.interactiveLab.scenes = baseScenes;
+    return work;
+  }
+
+  function getPublicNotifications() {
+    const arr = readJsonStorage(PUBLIC_NOTIFS_KEY, []);
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function pushPublicNotification(notif) {
+    if (!notif || !notif.id) return;
+    const list = getPublicNotifications();
+    if (!list.some(function (n) { return n && n.id === notif.id; })) {
+      list.unshift(notif);
+      if (list.length > 50) list.length = 50;
+      writeJsonStorage(PUBLIC_NOTIFS_KEY, list);
+      global.dispatchEvent(new CustomEvent('vanflow:notifications-updated'));
+    }
+  }
+
   function isNotificationAllowedForRole(user, notif) {
     if (!user || !notif) return false;
     const role = user.role;
     const type = String(notif.type || 'system').toLowerCase();
+
+    if (notif.targetUserId && notif.targetUserId !== user.id) {
+      return false;
+    }
 
     if (notif.targetRole && notif.targetRole !== 'all' && notif.targetRole !== role) {
       return false;
@@ -455,6 +573,27 @@
       }
     });
 
+    getPublicNotifications().forEach(function (n) {
+      pushUnique(n);
+    });
+
+    if (user.role === 'admin') {
+      const pendingProps = getSceneProposals().filter(function (p) { return p && p.status === 'pending'; });
+      pendingProps.forEach(function (p) {
+        pushUnique({
+          id: 'proposal-pending-' + p.id,
+          userId: user.id,
+          targetRole: 'admin',
+          type: 'system',
+          title: 'Đề xuất cảnh mới chờ duyệt: ' + (p.workTitle || p.workId),
+          message: (p.submittedByName || 'Giảng viên') + ' vừa gửi đề xuất ' + (p.action === 'create' ? 'tạo mới' : 'chỉnh sửa') + ' "' + ((p.proposedData && p.proposedData.title) || p.sceneId) + '".',
+          link: 'pages/admin-moderation.html',
+          isRead: false,
+          createdAt: p.submittedAt || new Date().toISOString()
+        });
+      });
+    }
+
     if (user.role === 'student') {
       const studentCodes = Array.isArray(user.classCodes)
         ? user.classCodes.map(function (c) { return String(c).trim().toUpperCase(); })
@@ -508,7 +647,7 @@
             targetRole: 'student',
             type: 'grade',
             title: 'Đã có điểm chấm: ' + (task ? task.title : 'Bài nghị luận'),
-            message: 'Điểm tổng kết: ' + (s.score != null ? s.score : '—') + '/10. Xem nhận xét chi tiết của giáo viên.',
+            message: 'Điểm tổng kết: ' + (s.score != null ? s.score : '—') + '/10. Xem nhận xét chi tiết của giảng viên.',
             link: 'pages/student-writing.html',
             isRead: false,
             createdAt: s.gradedAt || new Date().toISOString()
@@ -529,8 +668,8 @@
           userId: user.id,
           targetRole: 'teacher',
           type: 'grading',
-          title: 'Có ' + pendingCount + ' bài viết của học sinh chờ chấm Rubric',
-          message: 'Học sinh thuộc lớp bạn phụ trách vừa nộp bài mới. Nhấn để mở phiếu chấm điểm.',
+          title: 'Có ' + pendingCount + ' bài viết của sinh viên chờ chấm Rubric',
+          message: 'Sinh viên thuộc lớp bạn phụ trách vừa nộp bài mới. Nhấn để mở phiếu chấm điểm.',
           link: 'pages/teacher-grading.html',
           isRead: false,
           createdAt: new Date().toISOString()
@@ -577,7 +716,7 @@
       readIds.push(notifId);
       saveLocalReadIds(uid, readIds);
     }
-    if (global.VanFlowAPI && typeof global.VanFlowAPI.update === 'function' && String(notifId).indexOf('auto-') !== 0 && String(notifId).indexOf('vf-release-') !== 0) {
+    if (global.VanFlowAPI && typeof global.VanFlowAPI.update === 'function' && !/^(auto-|vf-release-|proposal-|pub-)/.test(String(notifId))) {
       try {
         await global.VanFlowAPI.update('notifications', notifId, { isRead: true });
       } catch (_) {}
@@ -597,7 +736,7 @@
       if (readIds.indexOf(n.id) === -1) {
         readIds.push(n.id);
       }
-      if (!n.isRead && global.VanFlowAPI && typeof global.VanFlowAPI.update === 'function' && String(n.id).indexOf('auto-') !== 0 && String(n.id).indexOf('vf-release-') !== 0) {
+      if (!n.isRead && global.VanFlowAPI && typeof global.VanFlowAPI.update === 'function' && !/^(auto-|vf-release-|proposal-|pub-)/.test(String(n.id))) {
         try {
           await global.VanFlowAPI.update('notifications', n.id, { isRead: true });
         } catch (_) {}
@@ -613,14 +752,14 @@
   async function getSystemUpdates() {
     if (!global.VanFlowAPI || typeof global.VanFlowAPI.getAll !== 'function') {
       return [{
-        id: 'upd-210',
-        version: 'v2.1.0',
-        releaseDate: '2026-12-05',
-        title: 'Trợ lý AI Ngữ văn thông minh & Phân quyền Hồ sơ, Thông báo theo Vai trò',
+        id: 'upd-230',
+        version: 'v2.3.0',
+        releaseDate: '2026-12-17',
+        title: 'Trợ lý AI lai, Biên tập Cảnh tương tác & Kiểm duyệt QTV',
         highlights: [
-          'Tích hợp Trợ lý AI Ngữ văn hội thoại nhiều lượt, hỗ trợ phân tích tác phẩm, gợi ý mở bài và lập dàn ý.',
-          'Phân tách rạch ròi thông báo và sổ tay ghi chú riêng cho từng vai trò Học sinh, Giáo viên và Quản trị viên.',
-          'Cho phép từng tài khoản tự bật/tắt kênh thông báo muốn nhận trên trang Thông báo.'
+          'Trợ lý AI 3 tuyến thông minh (Tra cứu 0ms, Thời tiết Open-Meteo, Puter AI đa model) với chip gợi ý theo vai trò.',
+          'Phòng thí nghiệm Tâm lý tương tác đồng bộ cho cả Sinh viên, Giảng viên & QTV cùng công cụ nối dây motif đáp ứng mọi màn hình.',
+          'Quy trình Giảng viên đề xuất cảnh tương tác từ đoạn trích và Quản trị viên kiểm duyệt trước khi xuất bản công khai.'
         ],
         isLatest: true
       }];
@@ -761,6 +900,7 @@
     }
 
     const pendingSubmissionsCount = submissions.filter(function (s) { return s.status === 'submitted'; }).length;
+    const pendingProposalsCount = getSceneProposals().filter(function (p) { return p && p.status === 'pending'; }).length;
     const unreadNotifsCount = mergedNotifs.filter(function (n) { return !n.isRead; }).length;
 
     return {
@@ -771,6 +911,7 @@
         openTasks: openTasksCount,
         openExams: openExamsCount,
         pendingSubmissions: pendingSubmissionsCount,
+        pendingProposals: pendingProposalsCount,
         unreadNotifs: unreadNotifsCount
       }
     };
@@ -856,7 +997,7 @@
         return (
           '<a class="vf-side-link' + active + '" href="' + escapeHtml(resolveUrl(item.href)) + '">' +
             '<span class="vf-side-link-left">' +
-              '<span class="vf-side-icon" aria-hidden="true">' + item.icon + '</span>' +
+              '<span class="vf-side-icon" aria-hidden="true">' + iconSvg(item.icon) + '</span>' +
               '<span>' + escapeHtml(item.label) + '</span>' +
             '</span>' +
             badgeHtml +
@@ -875,8 +1016,8 @@
     sidebar.innerHTML =
       '<div class="vf-sidebar-brand">' +
         '<a class="brand-logo" href="' + escapeHtml(resolveUrl('index.html')) + '">' +
-          '<span class="brand-mark">V</span>' +
-          '<span>VănFlow<span class="brand-subtitle">Ngữ văn THPT</span></span>' +
+          '<span class="brand-mark-svg">' + logoMarkSvg(30) + '</span>' +
+          '<span>' + wordmarkHtml() + '<span class="brand-subtitle">Văn học &amp; Nghị luận</span></span>' +
         '</a>' +
         '<button type="button" class="version-pill" id="vf-sidebar-version" title="Xem nhật ký cập nhật">' + escapeHtml(currentVersion) + '</button>' +
       '</div>' +
@@ -884,11 +1025,11 @@
       '<div class="vf-sidebar-footer">' +
         '<div class="sidebar-ai-card">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.3rem;">' +
-            '<span style="font-size:0.75rem;font-weight:700;color:var(--accent-secondary);">&#10024; Trợ lý AI Ngữ văn</span>' +
+            '<span class="vf-inline-btn-icon" style="font-size:0.75rem;font-weight:700;color:var(--accent-secondary);">' + iconSvg('sparkles') + ' Trợ lý AI Văn học</span>' +
             '<span style="font-size:0.65rem;color:var(--text-muted);">Hỗ trợ 24/7</span>' +
           '</div>' +
           '<p style="font-size:0.72rem;color:var(--text-secondary);margin-bottom:0.6rem;line-height:1.4;">Phân tích tác phẩm, gợi ý mở bài &amp; lập dàn ý nghị luận.</p>' +
-          '<button type="button" class="btn btn-secondary btn-sm" style="width:100%;" id="vf-open-ai-sidebar">Mở Trợ lý AI Ngữ văn</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" style="width:100%;" id="vf-open-ai-sidebar">Mở Trợ lý AI Văn học</button>' +
         '</div>' +
       '</div>';
 
@@ -929,17 +1070,17 @@
     const unreadCount = data.badges.unreadNotifs;
 
     const leftBrandOrMenuHtml = hasLeftSidebar
-      ? '<button type="button" class="btn btn-outline btn-icon mobile-menu-btn" id="vf-sidebar-toggle" aria-label="Đóng hoặc mở thanh điều hướng" title="Đóng/mở thanh điều hướng">&#9776;</button>'
+      ? '<button type="button" class="btn btn-outline btn-icon mobile-menu-btn" id="vf-sidebar-toggle" aria-label="Đóng hoặc mở thanh điều hướng" title="Đóng/mở thanh điều hướng">' + iconSvg('menu') + '</button>'
       : '<a class="brand-logo" href="' + escapeHtml(resolveUrl('pages/login.html')) + '">' +
-          '<span class="brand-mark">V</span>' +
-          '<span>VănFlow<span class="brand-subtitle">Ngữ văn THPT <button type="button" class="version-pill" id="vf-header-version">' + escapeHtml(currentVersion) + '</button></span></span>' +
+          '<span class="brand-mark-svg">' + logoMarkSvg(30) + '</span>' +
+          '<span>' + wordmarkHtml() + '<span class="brand-subtitle">Văn học &amp; Nghị luận <button type="button" class="version-pill" id="vf-header-version">' + escapeHtml(currentVersion) + '</button></span></span>' +
         '</a>';
 
     const searchHtml =
       '<div class="vf-search-box" id="vf-genre-search-box">' +
         '<div class="vf-search-input-wrap">' +
-          '<span class="vf-search-icon" aria-hidden="true">&#128269;</span>' +
-          '<input type="text" class="vf-search-input" id="vf-genre-search-input" placeholder="Tìm kiếm theo thể loại..." autocomplete="off" aria-label="Tìm kiếm theo thể loại" />' +
+          '<span class="vf-search-icon" aria-hidden="true">' + iconSvg('search') + '</span>' +
+          '<input type="text" class="vf-search-input" id="vf-genre-search-input" placeholder="' + (global.innerWidth <= 640 ? 'Tìm kiếm...' : 'Tìm kiếm theo thể loại...') + '" autocomplete="off" aria-label="Tìm kiếm theo thể loại" />' +
           '<span class="vf-search-kbd">Ctrl K</span>' +
         '</div>' +
         '<div class="vf-search-dropdown" id="vf-genre-search-dropdown"></div>' +
@@ -948,14 +1089,14 @@
     const bellHtml = user
       ? '<div class="vf-popover-wrap" id="vf-notif-wrap">' +
           '<button type="button" class="vf-bell-btn" id="vf-bell-btn" aria-label="Thông báo" title="Thông báo theo vai trò">' +
-            '&#128276;' +
+            iconSvg('bell') +
             (unreadCount > 0 ? '<span class="vf-bell-badge" id="vf-bell-badge">' + unreadCount + '</span>' : '') +
           '</button>' +
           '<div class="vf-popover-menu" id="vf-notif-menu">' +
             '<div class="vf-popover-header">' +
               '<span>Thông báo (' + unreadCount + ' mới)</span>' +
               (unreadCount > 0
-                ? '<button type="button" class="vf-mark-all-btn" id="vf-mark-all-read-btn">&#10003; Đánh dấu tất cả đã đọc</button>'
+                ? '<button type="button" class="vf-mark-all-btn vf-inline-btn-icon" id="vf-mark-all-read-btn">' + iconSvg('check') + ' Đánh dấu tất cả đã đọc</button>'
                 : '<span style="font-size:0.7rem;color:var(--text-muted);font-weight:500;">Đã đọc hết</span>') +
             '</div>' +
             '<div class="vf-notif-list">' +
@@ -970,7 +1111,7 @@
                         '</a>' +
                         (!n.isRead
                           ? '<button type="button" class="vf-notif-read-btn" data-mark-read-id="' + escapeHtml(n.id) + '" title="Đánh dấu đã đọc">Đã đọc</button>'
-                          : '<span style="font-size:0.68rem;color:var(--text-muted);white-space:nowrap;">&#10003;</span>') +
+                          : '<span style="font-size:0.68rem;color:var(--text-muted);white-space:nowrap;">' + iconSvg('check') + '</span>') +
                       '</div>'
                     );
                   }).join('')) +
@@ -993,7 +1134,7 @@
             avatarHtml +
             '<span class="user-chip-name" style="font-weight:600;">' + escapeHtml(user.name) + '</span>' +
             '<span class="badge badge-' + escapeHtml(role) + '">' + escapeHtml(roleLabel) + '</span>' +
-            '<span style="font-size:0.7rem;color:var(--text-muted);">&#9662;</span>' +
+            '<span style="font-size:0.7rem;color:var(--text-muted);">' + iconSvg('chevronDown') + '</span>' +
           '</button>' +
           '<div class="vf-popover-menu" id="vf-account-menu">' +
             '<div class="vf-account-summary">' +
@@ -1020,7 +1161,7 @@
               '<a class="vf-dropdown-link" href="' + escapeHtml(resolveUrl('pages/notifications.html')) + '"><span>Cài đặt nhận thông báo</span><span>&rarr;</span></a>' +
               '<a class="vf-dropdown-link" href="' + escapeHtml(resolveUrl('pages/settings.html')) + '"><span>Cài đặt giao diện</span><span>&rarr;</span></a>' +
               '<button type="button" class="vf-dropdown-link" id="vf-menu-changelog"><span>Phiên bản &amp; Cập nhật</span><span class="version-pill">' + escapeHtml(currentVersion) + '</span></button>' +
-              '<button type="button" class="vf-dropdown-link" id="vf-logout-btn" style="color:var(--status-danger);font-weight:600;"><span>Đăng xuất</span><span>&#9211;</span></button>' +
+              '<button type="button" class="vf-dropdown-link" id="vf-logout-btn" style="color:var(--status-danger);font-weight:600;"><span>Đăng xuất</span><span>' + iconSvg('logout') + '</span></button>' +
             '</div>' +
           '</div>' +
         '</div>'
@@ -1235,10 +1376,10 @@
     footerHost.className = 'app-footer';
     footerHost.innerHTML =
       '<div class="container footer-inner">' +
-        '<div><strong>VănFlow</strong> — Nền tảng hỗ trợ dạy và học Ngữ văn THPT (CSE122)</div>' +
+        '<div><strong>VănFlow</strong> — Nền tảng hỗ trợ dạy và học Văn học &amp; Nghị luận (CSE122)</div>' +
         '<div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">' +
-          (showFooterAI ? '<button type="button" class="btn btn-secondary btn-sm" id="vf-footer-ai-btn">&#10024; Trợ lý AI Ngữ văn</button>' : '') +
-          '<span class="badge badge-info">Dữ liệu: ' + escapeHtml(modeLabel) + '</span>' +
+          (showFooterAI ? '<button type="button" class="btn btn-secondary btn-sm vf-inline-btn-icon" id="vf-footer-ai-btn">' + iconSvg('sparkles') + ' Trợ lý AI Văn học</button>' : '') +
+          '<span class="badge badge-info vf-inline-btn-icon">' + iconSvg('database') + ' Dữ liệu: ' + escapeHtml(modeLabel) + '</span>' +
           '<span class="badge badge-empty">Vai trò: ' + escapeHtml(role) + '</span>' +
         '</div>' +
       '</div>';
@@ -1570,7 +1711,7 @@
     if (!rag || !rag.works || !rag.works.length) return '';
     const blocks = rag.works.map(function (w) {
       const lines = [
-        '### Tác phẩm: ' + w.title + ' (' + (w.author || 'SGK Ngữ văn') + ' — ' + (w.period || '') + ')',
+        '### Tác phẩm: ' + w.title + ' (' + (w.author || 'SGK Văn học') + ' — ' + (w.period || '') + ')',
         '- Chủ đề cốt lõi: ' + (w.theme || 'Đang cập nhật'),
         '- Tóm tắt: ' + (w.summary || 'Đang cập nhật')
       ];
@@ -1621,7 +1762,7 @@
     if (/^(xin chao|chao|hello|hi|hey|alo|chao ban|chao ad|chao tro ly)[!.?\s]*$/.test(norm)) {
       return (
         'Chào ' + userName + '! Mình có thể hỗ trợ ngay các việc sau:\n' +
-        '• Phân tích tác phẩm & nhân vật trong chương trình Ngữ văn THPT (VD: Vợ chồng A Phủ, Vợ nhặt, Tây Tiến, Sóng, Đất Nước...)\n' +
+        '• Phân tích tác phẩm & nhân vật trong chương trình Văn học & Nghị luận (VD: Vợ chồng A Phủ, Vợ nhặt, Tây Tiến, Sóng, Đất Nước...)\n' +
         '• Lập dàn ý chi tiết 3 phần (Mở bài – Thân bài – Kết bài)\n' +
         '• Gợi ý mở bài gián tiếp, kết bài nâng cao và công thức trả lời câu hỏi Đọc hiểu – Biện pháp tu từ.\n\n' +
         'Bạn đang cần làm đề bài hay tác phẩm nào?'
@@ -1630,7 +1771,7 @@
 
     if (norm.indexOf('ban la ai') !== -1 || norm.indexOf('lam duoc gi') !== -1) {
       return (
-        'Mình là Trợ lý AI Ngữ văn tích hợp trên VănFlow. ' +
+        'Mình là Trợ lý AI Văn học tích hợp trên VănFlow. ' +
         'Bạn chỉ cần gõ tên tác phẩm, tên nhân vật hoặc dán trực tiếp đề bài, mình sẽ trích xuất luận điểm, dẫn chứng và dàn ý chuẩn để bạn chèn thẳng vào bài viết.'
       );
     }
@@ -1730,7 +1871,7 @@
     if (rag.works.length > 0) {
       const parts = rag.works.map(function (w) {
         let block =
-          'Tác phẩm: ' + w.title + ' — Tác giả: ' + (w.author || 'SGK Ngữ văn') + '\n' +
+          'Tác phẩm: ' + w.title + ' — Tác giả: ' + (w.author || 'SGK Văn học') + '\n' +
           '• Chủ đề cốt lõi: ' + (w.theme || 'Đang cập nhật') + '\n' +
           '• Giá trị nội dung & nghệ thuật: ' + (w.summary || 'Đang cập nhật');
         return block;
@@ -1870,7 +2011,7 @@
       'Dữ liệu tài khoản đang đăng nhập (cập nhật thời gian thực):',
       '- Họ tên: ' + (user.name || user.username || 'Người dùng'),
       '- Email: ' + (user.email || 'Chưa cập nhật'),
-      '- Vai trò: ' + (role === 'admin' ? 'Quản trị viên (Admin)' : role === 'teacher' ? 'Giáo viên' : 'Học sinh'),
+      '- Vai trò: ' + (role === 'admin' ? 'Quản trị viên (Admin)' : role === 'teacher' ? 'Giảng viên' : 'Sinh viên'),
       '- Lớp / Mã lớp: ' + (user.class || 'Chưa có') + ' (' + (classCodes.length ? classCodes.join(', ') : 'Chưa tham gia lớp nào') + ')'
     ];
 
@@ -2048,8 +2189,8 @@
 
         const systemInstruction =
           'Thời gian thực hiện tại: ' + dtInfo.fullText + '.\n' +
-          'Bạn là Trợ lý AI thông minh trên nền tảng học Ngữ văn VănFlow. ' +
-          'Khi người dùng hỏi về Ngữ văn THPT, tác phẩm, tâm lý nhân vật, hoặc bài tập/tiến độ cá nhân, hãy phân tích sâu sắc, bám sát Dữ liệu phân tích chuyên sâu từ kho VănFlow và Dữ liệu tài khoản đang đăng nhập bên dưới. ' +
+          'Bạn là Trợ lý AI thông minh trên nền tảng học Văn học VănFlow. ' +
+          'Khi người dùng hỏi về Văn học & Nghị luận, tác phẩm, tâm lý nhân vật, hoặc bài tập/tiến độ cá nhân, hãy phân tích sâu sắc, bám sát Dữ liệu phân tích chuyên sâu từ kho VănFlow và Dữ liệu tài khoản đang đăng nhập bên dưới. ' +
           'Khi người dùng hỏi các câu hỏi cơ bản ngoài việc học (kiến thức phổ thông, dịch thuật Anh-Việt, mẹo đời sống, công nghệ, trò chuyện thông thường), hãy trả lời tự nhiên, ngắn gọn, chính xác bằng tiếng Việt mà không từ chối máy móc.' +
           '\n\n' + userCtx +
           ragText +
@@ -2106,10 +2247,54 @@
     return fallbackReply;
   }
 
+  function getRoleAIChips(role) {
+    if (role === 'teacher') {
+      return [
+        { label: 'Bài nộp chờ chấm của lớp', prompt: 'Bài nộp nào của lớp tôi đang chờ chấm điểm?' },
+        { label: 'Thống kê tiến độ lớp phụ trách', prompt: 'Thống kê tiến độ học tập của lớp tôi đang phụ trách' },
+        { label: 'Gợi ý câu hỏi thảo luận tác phẩm đang mở', prompt: 'Gợi ý 3 câu hỏi thảo luận chuyên sâu cho tác phẩm đang mở' },
+        { label: 'Thời tiết hôm nay', prompt: 'Thời tiết hôm nay thế nào?' }
+      ];
+    }
+    if (role === 'admin') {
+      return [
+        { label: 'Đề xuất cảnh đang chờ duyệt', prompt: 'Hiện có bao nhiêu đề xuất cảnh tương tác đang chờ QTV duyệt?' },
+        { label: 'Tổng quan tài khoản & lớp học', prompt: 'Cho tôi báo cáo tổng quan tài khoản và lớp học trên VănFlow' },
+        { label: 'Thời tiết hôm nay', prompt: 'Thời tiết hôm nay thế nào?' }
+      ];
+    }
+    return [
+      { label: 'Bài tập & hạn nộp của tôi', prompt: 'Bài tập và hạn nộp của tôi hiện tại thế nào?' },
+      { label: 'Tiến độ đọc 14 tác phẩm', prompt: 'Tiến độ đọc 14 tác phẩm của tôi hiện tại ra sao?' },
+      { label: 'Thời tiết hôm nay', prompt: 'Thời tiết hôm nay thế nào?' },
+      { label: 'Phân tích tác phẩm đang mở', prompt: 'Phân tích sâu tác phẩm đang mở theo các lớp tâm lý' }
+    ];
+  }
+
+  function renderAIChips(drawer) {
+    const chipsBox = drawer ? drawer.querySelector('.vf-ai-chips') : document.querySelector('#vf-ai-drawer .vf-ai-chips');
+    if (!chipsBox) return;
+    const role = global.VanFlowAuth ? global.VanFlowAuth.getCurrentRole() : 'student';
+    const chips = getRoleAIChips(role);
+    chipsBox.innerHTML = chips.map(function (c) {
+      return '<button type="button" class="vf-ai-chip" data-ai-prompt="' + escapeHtml(c.prompt) + '">' + escapeHtml(c.label) + '</button>';
+    }).join('');
+    chipsBox.querySelectorAll('[data-ai-prompt]').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        const input = document.getElementById('vf-ai-input');
+        if (!input) return;
+        input.value = chip.getAttribute('data-ai-prompt');
+        const form = document.getElementById('vf-ai-form');
+        if (form) form.dispatchEvent(new Event('submit'));
+      });
+    });
+  }
+
   function ensureAIDrawer() {
     let drawer = document.getElementById('vf-ai-drawer');
     if (drawer) {
       syncAiSessionWithUser();
+      renderAIChips(drawer);
       return drawer;
     }
 
@@ -2122,14 +2307,14 @@
     drawer = document.createElement('aside');
     drawer.id = 'vf-ai-drawer';
     drawer.className = 'vf-ai-drawer';
-    drawer.setAttribute('aria-label', 'Trợ lý AI Ngữ văn');
+    drawer.setAttribute('aria-label', 'Trợ lý AI Văn học');
     drawer.style.cssText = 'position:fixed;top:0;right:0;bottom:0;height:100dvh;max-height:100dvh;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;z-index:1200;';
 
     drawer.innerHTML =
       '<div class="vf-ai-header" style="flex-shrink:0;padding:0.85rem 1rem;flex-direction:column;align-items:stretch;gap:0.45rem;">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">' +
           '<div style="min-width:0;">' +
-            '<div style="font-weight:700;font-size:0.95rem;line-height:1.3;">&#10024; Trợ lý AI Ngữ văn VănFlow</div>' +
+            '<div class="vf-inline-btn-icon" style="font-weight:700;font-size:0.95rem;line-height:1.3;">' + iconSvg('sparkles') + ' Trợ lý AI Văn học VănFlow</div>' +
             '<div style="font-size:0.72rem;opacity:0.92;" id="vf-local-ai-status">Sẵn sàng hỗ trợ 3 tuyến thông minh</div>' +
           '</div>' +
           '<button type="button" class="modal-close" id="vf-ai-close" style="color:#fff;flex-shrink:0;">&times;</button>' +
@@ -2145,15 +2330,10 @@
       '<div class="vf-ai-messages" id="vf-ai-messages" style="flex:1;min-height:0;overflow-y:auto;">' +
         '<div class="vf-ai-msg is-bot">' + escapeHtml(buildAiGreetingText()) + '</div>' +
       '</div>' +
-      '<div class="vf-ai-chips" style="flex-shrink:0;">' +
-        '<button type="button" class="vf-ai-chip" data-ai-prompt="Bài tập và hạn nộp của tôi hiện tại thế nào?">Bài tập &amp; hạn nộp của tôi</button>' +
-        '<button type="button" class="vf-ai-chip" data-ai-prompt="Tiến độ đọc 14 tác phẩm của tôi hiện tại ra sao?">Tiến độ đọc 14 tác phẩm</button>' +
-        '<button type="button" class="vf-ai-chip" data-ai-prompt="Thời tiết hôm nay thế nào?">Thời tiết hôm nay</button>' +
-        '<button type="button" class="vf-ai-chip" data-ai-prompt="Phân tích sâu tác phẩm đang mở theo các lớp tâm lý">Phân tích tác phẩm đang mở</button>' +
-      '</div>' +
+      '<div class="vf-ai-chips" style="flex-shrink:0;"></div>' +
       '<form class="vf-ai-form" id="vf-ai-form" style="flex-shrink:0;">' +
-        '<input type="text" class="form-control" id="vf-ai-input" placeholder="Nhập câu hỏi Ngữ văn, bài tập, thời tiết hoặc kiến thức..." autocomplete="off" />' +
-        '<button type="submit" class="btn btn-primary btn-sm" id="vf-ai-send">Gửi</button>' +
+        '<input type="text" class="form-control" id="vf-ai-input" placeholder="Nhập câu hỏi Văn học, bài tập, thời tiết hoặc kiến thức..." autocomplete="off" />' +
+        '<button type="submit" class="btn btn-primary btn-sm vf-inline-btn-icon" id="vf-ai-send">' + iconSvg('send') + ' Gửi</button>' +
       '</form>';
 
     document.body.appendChild(drawer);
@@ -2193,13 +2373,7 @@
       }
     });
 
-    drawer.querySelectorAll('[data-ai-prompt]').forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        const input = document.getElementById('vf-ai-input');
-        input.value = chip.getAttribute('data-ai-prompt');
-        document.getElementById('vf-ai-form').dispatchEvent(new Event('submit'));
-      });
-    });
+    renderAIChips(drawer);
 
     document.getElementById('vf-ai-form').addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -2262,8 +2436,9 @@
 
   function toggleAIDrawer() {
     const drawer = ensureAIDrawer();
-    drawer.classList.toggle('is-open');
-    if (drawer.classList.contains('is-open')) {
+    const isOpen = drawer.classList.toggle('is-open');
+    document.body.classList.toggle('is-ai-drawer-open', isOpen);
+    if (isOpen) {
       const inp = document.getElementById('vf-ai-input');
       if (inp) inp.focus();
     }
@@ -2272,9 +2447,30 @@
   function openAIDrawer() {
     const drawer = ensureAIDrawer();
     drawer.classList.add('is-open');
+    document.body.classList.add('is-ai-drawer-open');
     const inp = document.getElementById('vf-ai-input');
     if (inp) inp.focus();
   }
+
+  document.addEventListener('focusin', function (e) {
+    if (global.innerWidth <= 768 && e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+      document.body.classList.add('is-mobile-input-focused');
+    }
+  });
+  document.addEventListener('focusout', function (e) {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+      global.setTimeout(function () {
+        const active = document.activeElement;
+        if (!active || (active.tagName !== 'INPUT' && active.tagName !== 'TEXTAREA')) {
+          document.body.classList.remove('is-mobile-input-focused');
+        }
+      }, 80);
+    }
+  });
+  global.addEventListener('resize', function () {
+    const si = document.getElementById('vf-genre-search-input');
+    if (si) si.placeholder = global.innerWidth <= 640 ? 'Tìm kiếm...' : 'Tìm kiếm theo thể loại...';
+  });
 
   global.toggleAIDrawer = toggleAIDrawer;
   global.openAIDrawer = openAIDrawer;
@@ -2313,7 +2509,7 @@
     if (state === 'empty') {
       return (
         '<div class="state-panel state-empty" data-vf-state-overlay>' +
-          '<div class="state-panel-icon" aria-hidden="true">&#128214;</div>' +
+          '<div class="state-panel-icon" aria-hidden="true">' + iconSvg('bookOpen') + '</div>' +
           '<span class="badge badge-empty" style="margin-bottom:0.75rem;">Không có dữ liệu</span>' +
           '<h3>Chưa có dữ liệu hiển thị</h3>' +
           '<p class="page-desc">' + escapeHtml(customMessage || 'Hiện tại chưa có dữ liệu khớp với bộ lọc hiện tại.') + '</p>' +
@@ -2326,7 +2522,7 @@
 
     return (
       '<div class="state-panel state-error" data-vf-state-overlay>' +
-        '<div class="state-panel-icon" aria-hidden="true">&#9888;</div>' +
+        '<div class="state-panel-icon" aria-hidden="true">' + iconSvg('alert') + '</div>' +
         '<span class="badge badge-error" style="margin-bottom:0.75rem;">Lỗi kết nối</span>' +
         '<h3>Không thể tải dữ liệu</h3>' +
         '<p class="page-desc">' + escapeHtml(customMessage || 'Đã xảy ra sự cố khi truy vấn dữ liệu.') + '</p>' +
@@ -2406,8 +2602,8 @@
           '<div class="demo-switcher-title">Chuyển nhanh vai trò (1-Click)</div>' +
           '<div class="demo-pill-group">' +
             '<button type="button" class="demo-pill" data-demo-role="guest">Khách</button>' +
-            '<button type="button" class="demo-pill" data-demo-role="student">Học sinh</button>' +
-            '<button type="button" class="demo-pill" data-demo-role="teacher">Giáo viên</button>' +
+            '<button type="button" class="demo-pill" data-demo-role="student">Sinh viên</button>' +
+            '<button type="button" class="demo-pill" data-demo-role="teacher">Giảng viên</button>' +
             '<button type="button" class="demo-pill" data-demo-role="admin">Admin</button>' +
           '</div>' +
         '</div>' +
@@ -2426,7 +2622,7 @@
         '</div>' +
       '</div>' +
       '<button type="button" class="demo-switcher-toggle" id="vf-switcher-toggle">' +
-        '<span>&#9881; Demo Tools</span>' +
+        '<span class="vf-inline-btn-icon">' + iconSvg('settings') + ' Demo Tools</span>' +
         '<span class="badge badge-empty" id="vf-switcher-badge">Khách</span>' +
       '</button>';
 
@@ -2514,6 +2710,11 @@
     renderHeader();
     renderFooter();
     syncSwitcherState();
+    const drawer = document.getElementById('vf-ai-drawer');
+    if (drawer) renderAIChips(drawer);
+  });
+  global.addEventListener('vanflow:notifications-updated', function () {
+    renderHeader();
   });
 
   if (document.readyState === 'loading') {
@@ -2657,6 +2858,13 @@
     saveNotificationPreferences: saveNotificationPreferences,
     getWorkLabProgress: getWorkLabProgress,
     calculateWorkProgress: calculateWorkProgress,
+    getSceneProposals: getSceneProposals,
+    saveSceneProposals: saveSceneProposals,
+    getApprovedScenesMap: getApprovedScenesMap,
+    saveApprovedSceneOverride: saveApprovedSceneOverride,
+    mergeApprovedScenesIntoWork: mergeApprovedScenesIntoWork,
+    getPublicNotifications: getPublicNotifications,
+    pushPublicNotification: pushPublicNotification,
     escapeHtml: escapeHtml
   };
 })(window);

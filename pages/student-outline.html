@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Xây dựng Cây Dàn Ý — VănFlow</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
   <style>
     .outline-3col {
       display: grid;
@@ -57,10 +58,10 @@
         <div>
           <span class="page-kicker">Tư duy nghị luận 3 phần</span>
           <h1>Xây dựng Cây Dàn Ý</h1>
-          <p class="page-desc">Sắp xếp luận điểm Thân bài bằng kéo thả, gắn dẫn chứng văn bản, hỏi Trợ lý AI Ngữ văn và kiểm tra độ chặt chẽ realtime.</p>
+          <p class="page-desc">Sắp xếp luận điểm Thân bài bằng kéo thả, gắn dẫn chứng văn bản, hỏi Trợ lý AI Văn học và kiểm tra độ chặt chẽ realtime.</p>
         </div>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-          <button id="vf-outline-ai-tutor-btn" type="button" class="btn btn-outline">&#10024; Hỏi Trợ lý AI đề này</button>
+          <button id="vf-outline-ai-tutor-btn" type="button" class="btn btn-outline"><svg class="vf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/></svg> Hỏi Trợ lý AI đề này</button>
           <button id="vf-ai1-btn" type="button" class="btn btn-secondary">AI Gợi ý dàn ý (AI-1)</button>
         </div>
       </div>
@@ -94,12 +95,12 @@
               <input id="ol-title" type="text" class="form-control" placeholder="Ví dụ: Sức sống tiềm tàng của Mị">
             </div>
             <div class="form-group">
-              <label class="form-label" for="ol-topic">Đề bài nghị luận (hoặc đề mở của giáo viên)</label>
+              <label class="form-label" for="ol-topic">Đề bài nghị luận (hoặc đề mở của giảng viên)</label>
               <textarea id="ol-topic" class="form-textarea" style="min-height:84px;" placeholder="Nhập đề bài cần lập dàn ý..."></textarea>
             </div>
 
             <div style="padding-top:var(--space-3);border-top:1px solid var(--border-subtle);">
-              <strong style="font-size:0.85rem;display:block;margin-bottom:0.5rem;">Khung gợi ý của giáo viên</strong>
+              <strong style="font-size:0.85rem;display:block;margin-bottom:0.5rem;">Khung gợi ý của giảng viên</strong>
               <div id="vf-teacher-outline-ref" style="font-size:0.86rem;color:var(--text-secondary);"></div>
               <button id="vf-load-sample-btn" type="button" class="btn btn-outline btn-sm" style="margin-top:0.65rem;width:100%;">Nạp khung mẫu vào cây</button>
             </div>
@@ -176,8 +177,9 @@
   </div>
 
   <script src="../js/api.js"></script>
-  <script src="../js/auth.js"></script>
-  <script src="../js/main.js"></script>
+  <script src="../js/auth.js?v=2.3.0-ui1"></script>
+  <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
   <script src="../js/modules/outline-builder.js"></script>
   <script>
     (function () {

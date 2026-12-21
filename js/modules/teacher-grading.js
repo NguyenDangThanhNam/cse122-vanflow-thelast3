@@ -544,7 +544,7 @@
                         currentAiReport = null;
                         setAiSteps(1);
                         essayBody.innerHTML = escapeHtml(getSubmissionText(sub));
-                        aiOutput.innerHTML = '<span style="color:var(--text-muted);">Đã từ chối gợi ý AI-2. Giáo viên tiếp tục chấm thủ công.</span>';
+                        aiOutput.innerHTML = '<span style="color:var(--text-muted);">Đã từ chối gợi ý AI-2. Giảng viên tiếp tục chấm thủ công.</span>';
                         notify('Đã từ chối đề xuất AI-2.', 'info');
                     });
                 }, 550);

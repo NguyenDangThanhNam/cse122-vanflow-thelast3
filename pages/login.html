@@ -5,12 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Đăng nhập — VănFlow</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
 </head>
 
 <body data-base-path="../" data-page="login">
@@ -19,7 +20,7 @@
 
     <main class="app-main container" data-state-container>
       <div style="max-width:940px;margin:0 auto 1.5rem;text-align:center;">
-        <span class="page-kicker">Cổng xác thực hệ thống Ngữ văn THPT</span>
+        <span class="page-kicker">Cổng xác thực hệ thống Văn học & Nghị luận</span>
         <h1 style="margin-bottom:0.35rem;">Đăng nhập vào không gian VănFlow</h1>
         <p class="page-desc" style="margin:0 auto;">Vui lòng đăng nhập để vào lớp học mã mời, theo dõi tiến trình làm bài hoặc quản trị hệ thống.</p>
       </div>
@@ -73,13 +74,13 @@
             <div class="grid" style="gap:var(--space-3);">
               <button type="button" class="btn btn-outline" data-quick-login="student"
                 style="justify-content:space-between;">
-                <span>Học sinh (Phạm Ngọc Bảo Anh)</span>
-                <span class="badge badge-student">Học sinh</span>
+                <span>Sinh viên (Phạm Ngọc Bảo Anh)</span>
+                <span class="badge badge-student">Sinh viên</span>
               </button>
               <button type="button" class="btn btn-outline" data-quick-login="teacher"
                 style="justify-content:space-between;">
-                <span>Giáo viên (Cô Trần Thị Thanh Mai)</span>
-                <span class="badge badge-teacher">Giáo viên</span>
+                <span>Giảng viên (Cô Trần Thị Thanh Mai)</span>
+                <span class="badge badge-teacher">Giảng viên</span>
               </button>
               <button type="button" class="btn btn-outline" data-quick-login="admin"
                 style="justify-content:space-between;">
@@ -101,9 +102,10 @@
   </div>
 
   <script src="../js/api.js"></script>
-  <script src="../js/auth.js"></script>
-  <script src="../js/main.js"></script>
-  <script src="../js/modules/visitor-auth.js"></script>
+  <script src="../js/auth.js?v=2.3.0-ui1"></script>
+  <script src="../js/icons.js?v=2.3.0-light2"></script>
+    <script src="../js/main.js?v=2.3.0-light2"></script>
+  <script src="../js/modules/visitor-auth.js?v=2.3.0-ui1"></script>
 </body>
 
 </html>
