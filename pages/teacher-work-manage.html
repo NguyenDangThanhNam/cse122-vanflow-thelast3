@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quản lý Tác phẩm &amp; Dựng Sơ đồ SVG — VănFlow</title>
-    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0-m3">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.2-m3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-m3">
-    <link rel="stylesheet" href="../css/style.css?v=2.3.0-m3">
-    <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-m3">
+    <link rel="stylesheet" href="../css/tokens.css?v=2.3.2-m3">
+    <link rel="stylesheet" href="../css/style.css?v=2.3.2-m3">
+    <link rel="stylesheet" href="../css/responsive.css?v=2.3.2-m3">
 </head>
 
 <body data-base-path="../" data-page="teacher-work-manage">
@@ -176,6 +176,101 @@
                     </div>
                 </div>
             </section>
+
+            <!-- Teacher SVG Knowledge Map Editor & workNodes / characters CRUD -->
+            <section id="vf-svg-editor-section" class="card vf-u-187">
+                <div class="card-header vf-u-47">
+                    <div>
+                        <h2 class="card-title">Biên tập &amp; Xem trước Sơ đồ SVG (Đồng bộ 3 vai trò)</h2>
+                        <span class="form-hint vf-u-16">Bật “Kéo node” rồi bấm “Lưu bố cục SVG chung” để lưu tọa độ cho Học sinh &amp; QTV, hoặc thêm/sửa/xóa node, liên kết và nhân vật.</span>
+                    </div>
+                    <div class="vf-u-29">
+                        <span id="vf-twm-svg-work-badge" class="badge badge-info">—</span>
+                        <button type="button" id="vf-twm-new-node-btn" class="btn btn-primary btn-sm">+ Thêm node</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="vf-twm-svg-grid">
+                        <div id="vf-twm-svg-mount"></div>
+                        <div class="vf-twm-side-box">
+                            <div class="vf-u-8">
+                                <strong>Danh sách Node SVG</strong>
+                                <span id="vf-twm-node-count" class="badge badge-empty">0 node</span>
+                            </div>
+                            <div id="vf-twm-node-list" class="vf-twm-node-list"></div>
+
+                            <form id="vf-twm-node-form" novalidate>
+                                <input type="hidden" id="tn-id">
+                                <div class="form-group vf-u-11">
+                                    <label class="form-label" for="tn-label">Tên node *</label>
+                                    <input id="tn-label" type="text" class="form-control" placeholder="VD: Đêm tình mùa xuân" required>
+                                </div>
+                                <div class="grid grid-2 vf-u-37">
+                                    <div class="form-group vf-u-11">
+                                        <label class="form-label" for="tn-type">Loại node</label>
+                                        <select id="tn-type" class="form-select">
+                                            <option value="character">Nhân vật</option>
+                                            <option value="event">Biến cố</option>
+                                            <option value="detail">Chi tiết</option>
+                                            <option value="theme">Chủ đề</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group vf-u-11">
+                                        <label class="form-label" for="tn-stage">Giai đoạn</label>
+                                        <input id="tn-stage" type="text" class="form-control" placeholder="Khởi nguồn / Cao trào...">
+                                    </div>
+                                </div>
+                                <div class="grid grid-2 vf-u-37">
+                                    <div class="form-group vf-u-11">
+                                        <label class="form-label" for="tn-step">Thứ tự bước</label>
+                                        <input id="tn-step" type="number" min="1" class="form-control" value="1">
+                                    </div>
+                                    <div class="form-group vf-u-11">
+                                        <label class="form-label" for="tn-mode">Chế độ</label>
+                                        <select id="tn-mode" class="form-select">
+                                            <option value="all">Tất cả</option>
+                                            <option value="character">Tuyến nhân vật</option>
+                                            <option value="argument">Mạch luận điểm</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group vf-u-11">
+                                    <label class="form-label" for="tn-detail">Mô tả ngắn</label>
+                                    <textarea id="tn-detail" class="form-textarea vf-u-199" placeholder="Ý nghĩa của node trong tác phẩm..."></textarea>
+                                </div>
+                                <div class="form-group vf-u-11">
+                                    <label class="form-label" for="tn-quote">Dẫn chứng (quoteRef)</label>
+                                    <input id="tn-quote" type="text" class="form-control" placeholder="Câu trích nguyên văn trong tác phẩm...">
+                                </div>
+                                <div class="form-group vf-u-11">
+                                    <label class="form-label" for="tn-conn-target">Thêm liên kết từ node này tới</label>
+                                    <div class="vf-u-29">
+                                        <select id="tn-conn-target" class="form-select vf-u-43"></select>
+                                        <select id="tn-conn-reltype" class="form-select">
+                                            <option value="cause">Nhân quả</option>
+                                            <option value="conflict">Đối lập</option>
+                                            <option value="support">Nâng đỡ</option>
+                                            <option value="symbol">Biểu tượng</option>
+                                        </select>
+                                    </div>
+                                    <input id="tn-conn-label" type="text" class="form-control" placeholder="Nhãn quan hệ (VD: Thức tỉnh khát vọng)">
+                                </div>
+                                <div class="vf-u-29">
+                                    <button type="submit" class="btn btn-primary btn-sm vf-u-43">Lưu Node</button>
+                                    <button type="button" id="vf-twm-del-node-btn" class="btn btn-outline btn-sm" hidden>Xóa node</button>
+                                </div>
+                            </form>
+
+                            <hr>
+                            <div class="vf-u-8">
+                                <strong>Nhân vật tác phẩm</strong>
+                                <button type="button" id="vf-twm-add-char-btn" class="btn btn-outline btn-sm">+ Nhân vật</button>
+                            </div>
+                            <div id="vf-twm-char-list" class="vf-twm-char-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </main>
 
         <footer id="app-footer" class="app-footer"></footer>
@@ -266,11 +361,12 @@
         </div>
     </div>
 
-    <script src="../js/api.js?v=2.3.0-m3"></script>
-    <script src="../js/auth.js?v=2.3.0-m3"></script>
-    <script src="../js/icons.js?v=2.3.0-m3"></script>
-    <script src="../js/main.js?v=2.3.0-m3"></script>
-    <script src="../js/modules/teacher-manage.js?v=2.3.0-m3"></script>
+    <script src="../js/api.js?v=2.3.2-m3"></script>
+    <script src="../js/auth.js?v=2.3.2-m3"></script>
+    <script src="../js/icons.js?v=2.3.2-m3"></script>
+    <script src="../js/main.js?v=2.3.2-m3"></script>
+    <script src="../js/modules/svg-map-engine.js?v=2.3.2-m3"></script>
+    <script src="../js/modules/teacher-manage.js?v=2.3.2-m3"></script>
 </body>
 
 </html>

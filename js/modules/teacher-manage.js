@@ -935,6 +935,7 @@
                 if (previewLink) previewLink.href = './student-work-view.html?workId=' + encodeURIComponent(currentWorkId);
                 renderWorksTable();
                 renderSceneEditor();
+                if (typeof renderSvgEditorPanel === 'function') renderSvgEditorPanel();
             });
         }
 
@@ -1033,6 +1034,229 @@
         renderSceneEditor();
         global.addEventListener('vanflow:proposals-updated', renderSceneEditor);
         global.addEventListener('vanflow:scenes-updated', renderSceneEditor);
+
+        // =====================================================================
+        // Shared SVG Knowledge Map Editor & workNodes / characters CRUD
+        // =====================================================================
+        const twmSvgMount = document.getElementById('vf-twm-svg-mount');
+        const twmWorkBadge = document.getElementById('vf-twm-svg-work-badge');
+        const twmNodeCount = document.getElementById('vf-twm-node-count');
+        const twmNodeList = document.getElementById('vf-twm-node-list');
+        const twmNodeForm = document.getElementById('vf-twm-node-form');
+        const twmNewNodeBtn = document.getElementById('vf-twm-new-node-btn');
+        const twmDelNodeBtn = document.getElementById('vf-twm-del-node-btn');
+        const twmCharList = document.getElementById('vf-twm-char-list');
+        const twmAddCharBtn = document.getElementById('vf-twm-add-char-btn');
+
+        const tnId = document.getElementById('tn-id');
+        const tnLabel = document.getElementById('tn-label');
+        const tnType = document.getElementById('tn-type');
+        const tnStage = document.getElementById('tn-stage');
+        const tnStep = document.getElementById('tn-step');
+        const tnMode = document.getElementById('tn-mode');
+        const tnDetail = document.getElementById('tn-detail');
+        const tnQuote = document.getElementById('tn-quote');
+        const tnConnTarget = document.getElementById('tn-conn-target');
+        const tnConnRelType = document.getElementById('tn-conn-reltype');
+        const tnConnLabel = document.getElementById('tn-conn-label');
+
+        let twmMapInstance = null;
+
+        async function notifyWorkNodesSync(wid) {
+            global.dispatchEvent(new CustomEvent('vanflow:worknodes-updated', { detail: { workId: wid } }));
+            await renderSvgEditorPanel();
+        }
+
+        function fillNodeForm(nd) {
+            if (!twmNodeForm) return;
+            if (!nd) {
+                tnId.value = '';
+                tnLabel.value = '';
+                tnType.value = 'event';
+                tnStage.value = 'Diễn biến';
+                tnStep.value = String((allNodes.filter(function (x) { return x.workId === currentWorkId; }).length) + 1);
+                tnMode.value = 'all';
+                tnDetail.value = '';
+                tnQuote.value = '';
+                if (tnConnTarget) tnConnTarget.value = '';
+                if (tnConnLabel) tnConnLabel.value = '';
+                if (twmDelNodeBtn) twmDelNodeBtn.hidden = true;
+                return;
+            }
+            tnId.value = nd.id;
+            tnLabel.value = nd.label || '';
+            tnType.value = nd.type || 'event';
+            tnStage.value = nd.stage || '';
+            tnStep.value = nd.stepOrder != null ? String(nd.stepOrder) : '1';
+            tnMode.value = nd.mode || 'all';
+            tnDetail.value = nd.detail || '';
+            tnQuote.value = nd.quoteRef || '';
+            if (tnConnTarget) tnConnTarget.value = '';
+            if (tnConnLabel) tnConnLabel.value = '';
+            if (twmDelNodeBtn) twmDelNodeBtn.hidden = false;
+        }
+
+        async function renderSvgEditorPanel() {
+            if (!twmSvgMount || !currentWorkId) return;
+            try {
+                const res = await Promise.all([
+                    global.VanFlowAPI.getAll('workNodes'),
+                    global.VanFlowAPI.getAll('characters')
+                ]);
+                allNodes = res[0] || [];
+                allChars = res[1] || [];
+            } catch (_) {}
+
+            const work = getCurrentWork();
+            if (twmWorkBadge) twmWorkBadge.textContent = work ? work.title : currentWorkId;
+            if (previewLink) previewLink.href = './student-work-view.html?workId=' + encodeURIComponent(currentWorkId);
+
+            const workNodes = allNodes.filter(function (n) { return n.workId === currentWorkId; });
+            const workChars = allChars.filter(function (c) { return c.workId === currentWorkId; });
+            if (twmNodeCount) twmNodeCount.textContent = workNodes.length + ' node';
+
+            if (twmNodeList) {
+                twmNodeList.innerHTML = workNodes.length
+                    ? workNodes.map(function (n) {
+                        return '<div class="vf-twm-item-row">' +
+                            '<span><strong>' + escapeHtml(n.label) + '</strong> <small>(' + escapeHtml(n.type) + ')</small></span>' +
+                            '<button type="button" class="btn btn-outline btn-sm" data-twm-edit-node="' + escapeHtml(n.id) + '">Sửa</button>' +
+                            '</div>';
+                    }).join('')
+                    : '<p class="form-hint">Chưa có node nào. Bấm "+ Thêm node".</p>';
+                twmNodeList.querySelectorAll('[data-twm-edit-node]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const nid = btn.getAttribute('data-twm-edit-node');
+                        const found = workNodes.find(function (x) { return x.id === nid; });
+                        fillNodeForm(found);
+                        if (twmMapInstance && found) twmMapInstance.selectNode(found.id, { center: true, notify: false });
+                    });
+                });
+            }
+
+            if (tnConnTarget) {
+                tnConnTarget.innerHTML = '<option value="">-- Không thêm liên kết --</option>' +
+                    workNodes.map(function (n) {
+                        return '<option value="' + escapeHtml(n.id) + '">' + escapeHtml(n.label) + '</option>';
+                    }).join('');
+            }
+
+            if (twmCharList) {
+                twmCharList.innerHTML = workChars.length
+                    ? workChars.map(function (c) {
+                        return '<div class="vf-twm-item-row">' +
+                            '<span><strong>' + escapeHtml(c.name) + '</strong> <small>(' + escapeHtml(c.roleType || 'nhân vật') + ')</small></span>' +
+                            '<button type="button" class="btn btn-ghost btn-sm" data-twm-del-char="' + escapeHtml(c.id) + '">Xóa</button>' +
+                            '</div>';
+                    }).join('')
+                    : '<p class="form-hint">Chưa có nhân vật.</p>';
+                twmCharList.querySelectorAll('[data-twm-del-char]').forEach(function (btn) {
+                    btn.addEventListener('click', async function () {
+                        const cid = btn.getAttribute('data-twm-del-char');
+                        await global.VanFlowAPI.remove('characters', cid);
+                        notify('Đã xóa nhân vật.', 'info');
+                        await notifyWorkNodesSync(currentWorkId);
+                    });
+                });
+            }
+
+            if (global.VanFlowSvgMap) {
+                if (!twmMapInstance) {
+                    twmMapInstance = global.VanFlowSvgMap.mount(twmSvgMount, {
+                        workId: currentWorkId,
+                        role: 'teacher',
+                        editable: true,
+                        onSelectNode: function (nd) {
+                            if (nd) fillNodeForm(nd);
+                        }
+                    });
+                } else {
+                    twmMapInstance.setWork(currentWorkId);
+                }
+            }
+        }
+
+        if (twmNewNodeBtn) {
+            twmNewNodeBtn.addEventListener('click', function () {
+                fillNodeForm(null);
+                if (tnLabel) tnLabel.focus();
+            });
+        }
+
+        if (twmDelNodeBtn) {
+            twmDelNodeBtn.addEventListener('click', async function () {
+                const nid = tnId ? tnId.value.trim() : '';
+                if (!nid) return;
+                await global.VanFlowAPI.remove('workNodes', nid);
+                fillNodeForm(null);
+                notify('Đã xóa node SVG.', 'info');
+                await notifyWorkNodesSync(currentWorkId);
+            });
+        }
+
+        if (twmNodeForm) {
+            twmNodeForm.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                if (!currentWorkId) return;
+                const labelVal = tnLabel ? tnLabel.value.trim() : '';
+                if (!labelVal) { notify('Vui lòng nhập tên node.', 'warning'); return; }
+                const existingId = tnId ? tnId.value.trim() : '';
+                const existing = existingId ? allNodes.find(function (n) { return n.id === existingId; }) : null;
+                const conns = existing && Array.isArray(existing.connections) ? existing.connections.slice() : [];
+                const targetId = tnConnTarget ? tnConnTarget.value : '';
+                if (targetId && targetId !== existingId && !conns.some(function (c) { return c.targetId === targetId; })) {
+                    conns.push({
+                        targetId: targetId,
+                        relationLabel: (tnConnLabel ? tnConnLabel.value.trim() : '') || 'Liên kết',
+                        relationType: (tnConnRelType ? tnConnRelType.value : '') || 'cause'
+                    });
+                }
+                const payload = {
+                    workId: currentWorkId,
+                    label: labelVal,
+                    type: tnType ? tnType.value : 'event',
+                    stage: tnStage ? tnStage.value.trim() : 'Diễn biến',
+                    stepOrder: Number(tnStep ? tnStep.value : 1) || 1,
+                    mode: tnMode ? tnMode.value : 'all',
+                    detail: tnDetail ? tnDetail.value.trim() : '',
+                    quoteRef: tnQuote ? tnQuote.value.trim() : '',
+                    connections: conns
+                };
+                if (existing) {
+                    await global.VanFlowAPI.update('workNodes', existing.id, payload);
+                    notify('Đã cập nhật node SVG.', 'success');
+                } else {
+                    const countW = allNodes.filter(function (n) { return n.workId === currentWorkId; }).length;
+                    payload.x = Math.min(880, 140 + (countW % 4) * 230);
+                    payload.y = 190 + (countW % 2) * 80;
+                    await global.VanFlowAPI.create('workNodes', payload);
+                    notify('Đã thêm node SVG mới.', 'success');
+                }
+                fillNodeForm(null);
+                await notifyWorkNodesSync(currentWorkId);
+            });
+        }
+
+        if (twmAddCharBtn) {
+            twmAddCharBtn.addEventListener('click', async function () {
+                if (!currentWorkId) return;
+                const cname = global.prompt('Nhập tên nhân vật:');
+                if (!cname || !cname.trim()) return;
+                const crole = global.prompt('Vai trò (VD: Nhân vật chính / Phụ / Phản diện):', 'Nhân vật chính') || 'Nhân vật chính';
+                const ctraits = global.prompt('Đặc điểm nổi bật:', '') || '';
+                await global.VanFlowAPI.create('characters', {
+                    workId: currentWorkId,
+                    name: cname.trim(),
+                    roleType: crole.trim(),
+                    traits: ctraits.trim(),
+                    description: ctraits.trim()
+                });
+                notify('Đã thêm nhân vật "' + cname.trim() + '".', 'success');
+                await notifyWorkNodesSync(currentWorkId);
+            });
+        }
+
+        renderSvgEditorPanel();
     }
 
     /* ========================================================================
