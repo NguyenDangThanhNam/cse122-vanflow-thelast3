@@ -48,6 +48,7 @@
     if (!global.VanFlowAuth.requireRole(['student'])) return;
 
     const user = global.VanFlowAuth.getCurrentUser();
+    const taskStatusFilter = document.getElementById('wr-status-filter');
     const taskSelect = document.getElementById('wr-task-select');
     const titleEl = document.getElementById('wr-task-title');
     const promptEl = document.getElementById('wr-task-prompt');
@@ -62,6 +63,7 @@
     const wordEl = document.getElementById('wr-word-count');
     const paraEl = document.getElementById('wr-para-count');
     const lockHintEl = document.getElementById('wr-lock-hint');
+    const deleteDraftBtn = document.getElementById('wr-delete-draft-btn');
     const draftBtn = document.getElementById('wr-save-draft-btn');
     const submitBtn = document.getElementById('wr-submit-btn');
 
@@ -83,6 +85,13 @@
       outlines = res[1] || [];
       submissions = res[2] || [];
     } catch (err) {
+      if (promptEl) {
+        promptEl.innerHTML =
+          '<div class="state-panel state-error"><p>' + escapeHtml(err.message) + '</p>' +
+          '<button type="button" class="btn btn-primary btn-sm" id="wr-retry-btn">Thử tải lại</button></div>';
+        const rb = document.getElementById('wr-retry-btn');
+        if (rb) rb.addEventListener('click', initEssayEditor);
+      }
       notify(err.message, 'error');
       return;
     }
@@ -100,7 +109,7 @@
           '<a class="btn btn-primary btn-sm" href="./student-classes.html">Vào mục Lớp học để nhập mã tham gia &rarr;</a>';
       }
       if (lockHintEl) {
-        lockHintEl.textContent = 'Hãy tham gia lớp học bằng mã mời từ giảng viên để mở khóa khung viết bài.';
+        lockHintEl.textContent = 'Hãy tham gia lớp học bằng mã mời từ Giáo viên để mở khóa khung viết bài.';
       }
       editorEl.readOnly = true;
       draftBtn.disabled = true;
@@ -108,14 +117,35 @@
       return;
     }
 
-    taskSelect.innerHTML = tasks.map(function (t) {
-      return '<option value="' + escapeHtml(t.id) + '">' + escapeHtml(t.title) + ' (' + escapeHtml(t.classTarget) + ')</option>';
-    }).join('');
+    function populateFilteredTaskSelect(preferredTaskId) {
+      const filterMode = taskStatusFilter ? taskStatusFilter.value : 'all';
+      const filteredTasks = tasks.filter(function (t) {
+        const sub = submissions.find(function (s) { return s.taskId === t.id; });
+        const st = sub ? sub.status : 'todo';
+        if (filterMode === 'todo') return st === 'todo';
+        if (filterMode === 'draft') return st === 'draft';
+        if (filterMode === 'done') return st === 'submitted' || st === 'late' || st === 'graded';
+        return true;
+      });
+
+      if (filteredTasks.length === 0) {
+        taskSelect.innerHTML = '<option value="">Không có đề bài khớp bộ lọc</option>';
+        return null;
+      }
+
+      taskSelect.innerHTML = filteredTasks.map(function (t) {
+        return '<option value="' + escapeHtml(t.id) + '">' + escapeHtml(t.title) + ' (' + escapeHtml(t.classTarget) + ')</option>';
+      }).join('');
+
+      const chosen = filteredTasks.find(function (t) { return t.id === preferredTaskId; }) || filteredTasks[0];
+      if (chosen) taskSelect.value = chosen.id;
+      return chosen;
+    }
 
     let initialTask = tasks.find(function (t) { return t.id === reqTaskId; })
       || tasks.find(function (t) { return t.workId === reqWorkId; })
       || tasks[0];
-    if (initialTask) taskSelect.value = initialTask.id;
+    populateFilteredTaskSelect(initialTask ? initialTask.id : '');
 
     let activeSubmission = null;
 
@@ -169,9 +199,41 @@
         }).join('');
     }
 
+    function renderEmptyFilteredTask() {
+      activeSubmission = null;
+      if (titleEl) titleEl.textContent = 'Không có đề bài khớp bộ lọc';
+      if (promptEl) promptEl.innerHTML = '<div class="state-panel state-empty"><p class="page-desc">Không có bài tập nào thuộc trạng thái đang chọn. Hãy đổi lại bộ lọc sang "Tất cả đề được giao".</p></div>';
+      if (deadlineEl) deadlineEl.textContent = '—';
+      if (maxEl) maxEl.textContent = '10';
+      if (taskStatusEl) {
+        taskStatusEl.className = 'badge badge-empty';
+        taskStatusEl.textContent = 'Trống';
+      }
+      if (subStatusEl) {
+        subStatusEl.className = 'badge badge-empty';
+        subStatusEl.textContent = 'Không có đề';
+      }
+      if (outlineRefBox) outlineRefBox.innerHTML = '<p class="page-desc">Chọn một đề bài hợp lệ để hiển thị dàn ý tham chiếu.</p>';
+      editorEl.value = '';
+      editorEl.readOnly = true;
+      editorEl.classList.remove('is-invalid');
+      updateCounters();
+      draftBtn.disabled = true;
+      submitBtn.disabled = true;
+      if (deleteDraftBtn) deleteDraftBtn.hidden = true;
+      if (gradedPanel) {
+        gradedPanel.hidden = true;
+        gradedPanel.style.display = 'none';
+      }
+      if (lockHintEl) lockHintEl.textContent = 'Không có đề bài nào khớp bộ lọc hiện tại.';
+    }
+
     function renderTask(taskId) {
       const task = tasks.find(function (t) { return t.id === taskId; });
-      if (!task) return;
+      if (!task) {
+        renderEmptyFilteredTask();
+        return;
+      }
 
       titleEl.textContent = task.title;
       promptEl.textContent = task.promptDetail;
@@ -197,11 +259,14 @@
       updateCounters();
 
       const status = activeSubmission ? activeSubmission.status : 'none';
-      const isLocked = status === 'submitted' || status === 'graded' || isTaskClosed;
+      const isLocked = status === 'submitted' || status === 'late' || status === 'graded' || isTaskClosed;
 
       editorEl.readOnly = isLocked;
       draftBtn.disabled = isLocked;
       submitBtn.disabled = isLocked;
+      if (deleteDraftBtn) {
+        deleteDraftBtn.hidden = !(status === 'draft' && !isTaskClosed);
+      }
 
       if (status === 'draft') {
         subStatusEl.className = 'badge badge-draft';
@@ -209,6 +274,10 @@
         lockHintEl.textContent = isTaskClosed
           ? 'Đề bài đã đóng hạn nộp, không thể chỉnh sửa thêm.'
           : 'Bạn có thể chỉnh sửa và lưu nháp trước khi nộp chính thức.';
+      } else if (status === 'late') {
+        subStatusEl.className = 'badge badge-warning';
+        subStatusEl.textContent = 'Đã nộp (Nộp muộn)';
+        lockHintEl.textContent = 'Bài đã được nộp muộn, khóa chỉnh sửa và đang chờ giáo viên chấm điểm.';
       } else if (status === 'submitted') {
         subStatusEl.className = activeSubmission && activeSubmission.isLate ? 'badge badge-warning' : 'badge badge-submitted';
         subStatusEl.textContent = activeSubmission && activeSubmission.isLate ? 'Đã nộp (Nộp muộn)' : 'Đã nộp chính thức';
@@ -216,7 +285,7 @@
       } else if (status === 'graded') {
         subStatusEl.className = 'badge badge-graded';
         subStatusEl.textContent = activeSubmission && activeSubmission.isLate ? 'Đã chấm điểm (Nộp muộn)' : 'Đã chấm điểm';
-        lockHintEl.textContent = 'Giảng viên đã chấm điểm và phản hồi bài viết này.';
+        lockHintEl.textContent = 'Giáo viên đã chấm điểm và phản hồi bài viết này.';
       } else {
         subStatusEl.className = 'badge badge-empty';
         subStatusEl.textContent = 'Chưa làm';
@@ -235,7 +304,7 @@
         gradedPanel.style.display = '';
         gradedPanel.innerHTML =
           '<div class="card-header">' +
-          '<h2 class="card-title">Kết quả chấm bài từ giảng viên</h2>' +
+          '<h2 class="card-title">Kết quả chấm bài từ Giáo viên</h2>' +
           '<span class="badge badge-graded">Tổng điểm: ' + escapeHtml(sc.total) + '/10</span>' +
           '</div>' +
           '<div class="card-body">' +
@@ -265,7 +334,7 @@
       }
 
       if (targetStatus === 'submitted') {
-        const confirmed = global.confirm('Sau khi nộp chính thức, bài viết sẽ bị khóa chỉnh sửa để giảng viên chấm điểm. Bạn chắc chắn muốn nộp?');
+        const confirmed = global.confirm('Sau khi nộp chính thức, bài viết sẽ bị khóa chỉnh sửa để Giáo viên chấm điểm. Bạn chắc chắn muốn nộp?');
         if (!confirmed) return;
       }
 
@@ -323,8 +392,35 @@
 
     editorEl.addEventListener('input', updateCounters);
     taskSelect.addEventListener('change', function () {
-      renderTask(taskSelect.value);
+      if (taskSelect.value) renderTask(taskSelect.value);
     });
+    if (taskStatusFilter) {
+      taskStatusFilter.addEventListener('change', function () {
+        const picked = populateFilteredTaskSelect(taskSelect.value);
+        if (picked) {
+          renderTask(picked.id);
+        } else {
+          renderEmptyFilteredTask();
+        }
+      });
+    }
+    if (deleteDraftBtn) {
+      deleteDraftBtn.addEventListener('click', async function () {
+        if (!activeSubmission || activeSubmission.status !== 'draft') return;
+        const ok = global.confirm('Bạn muốn xóa bản nháp bài viết này?');
+        if (!ok) return;
+        try {
+          await global.VanFlowAPI.remove('essaySubmissions', activeSubmission.id);
+          submissions = submissions.filter(function (s) { return s.id !== activeSubmission.id; });
+          activeSubmission = null;
+          populateFilteredTaskSelect(taskSelect.value);
+          renderTask(taskSelect.value);
+          notify('Đã xóa bản nháp bài viết.', 'info');
+        } catch (err) {
+          notify(err.message || 'Không thể xóa bản nháp.', 'error');
+        }
+      });
+    }
     draftBtn.addEventListener('click', function () { saveSubmission('draft'); });
     submitBtn.addEventListener('click', function () { saveSubmission('submitted'); });
 
