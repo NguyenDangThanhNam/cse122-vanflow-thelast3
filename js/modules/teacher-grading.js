@@ -427,6 +427,7 @@
             validateAndComputeTotal(false);
 
             if (aiAllowed && aiOutput) {
+                if (aiRunBtn) aiRunBtn.disabled = false;
                 aiOutput.innerHTML = 'Đã nạp bài viết (' + wc + ' từ). Bấm <strong>“Chạy AI-2”</strong> để phân tích sơ bộ.';
             }
 
@@ -514,6 +515,7 @@
             }
             const tsk = taskMap[sub.taskId];
 
+            const runSubId = sub.id;
             aiRunBtn.disabled = true;
             setAiSteps(1);
             aiOutput.innerHTML =
@@ -523,6 +525,7 @@
                 '</div>';
 
             global.setTimeout(function () {
+                if (selectedSubId !== runSubId) return;
                 let report = null;
                 try {
                     report = runAi2Analysis(sub, tsk, sysConfig);
@@ -686,9 +689,7 @@
         if (searchInput) searchInput.addEventListener('input', renderSubmissionList);
 
         renderSubmissionList();
-        if (selectedSubId) {
-            selectSubmission(selectedSubId);
-        }
+        selectSubmission(selectedSubId);
     }
 
     if (document.readyState === 'loading') {

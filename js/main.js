@@ -2471,7 +2471,9 @@
           botBubble.textContent = reply;
         }
 
-        if (reply && reply.length > 40 && document.body.contains(botBubble)) {
+        const trimmedReply = typeof reply === 'string' ? reply.trim() : '';
+        const isErrorReply = /^(?:đã xảy ra lỗi|không thể kết nối|bạn đã đóng cửa sổ đăng nhập|bạn chưa hoàn tất đăng nhập)/i.test(trimmedReply);
+        if (trimmedReply && !isErrorReply && document.body.contains(botBubble)) {
           const resultTextNode = document.createElement('div');
           resultTextNode.className = 'vf-ai-result-text';
           resultTextNode.textContent = reply;
