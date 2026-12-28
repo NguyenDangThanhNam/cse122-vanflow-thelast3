@@ -4561,6 +4561,12 @@ body[data-page="visitor-preview"] .app-main {
   cursor: pointer;
 }
 
+.vf-sme-empty[hidden],
+.vf-sme-step-pill[hidden],
+.vf-sme-tooltip[hidden] {
+  display: none !important;
+}
+
 .vf-sme-empty {
   position: absolute;
   inset: 0;
