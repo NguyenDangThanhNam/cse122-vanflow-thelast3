@@ -3,7 +3,7 @@
 - **Học phần:** Phát triển Ứng dụng Web cơ bản (CSE122)
 - **Nhóm thực hiện:** TheLast3 (hiện còn 2 thành viên: Nguyễn Đăng Thành Nam — SV1, Bùi Thành Đạt — SV2)
 - **Kho mã nguồn:** https://github.com/NguyenDangThanhNam/cse122-vanflow-thelast3
-- **Trang Demo (GitHub Pages):** https://nguyendangthanhnam.github.io/cse122-vanflow-thelast3/ *(đã deploy; xác nhận lại nếu dùng domain khác)*
+- **Trang Demo (GitHub Pages):** https://nguyendangthanhnam.github.io/cse122-vanflow-thelast3/
 
 > **Ghi chú nhân sự:** Thành viên Hoàng Gia Lương đã hủy học phần trước Mốc 3. Toàn bộ chức năng và màn hình vai trò Giáo viên vẫn được giữ nguyên và đã được 2 thành viên còn lại (SV1 & SV2) tiếp nhận đầy đủ.
 
