@@ -5,58 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Giao bài &amp; Kiểm tra định kì — VănFlow</title>
-    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0-m3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
-  <style>
-    .teacher-subnav {
-      display: flex;
-      gap: var(--space-2);
-      flex-wrap: wrap;
-      margin-bottom: var(--space-5);
-      padding: var(--space-2);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-    }
-
-    .ta-mode-tabs {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-bottom: var(--space-5);
-    }
-
-    .ta-workspace {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
-      gap: var(--space-5);
-      align-items: start;
-    }
-
-    .ta-item-card {
-      padding: 0.95rem 1rem;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface-alt);
-      border: 1px solid var(--border-subtle);
-      margin-bottom: 0.75rem;
-    }
-
-    .ta-item-card.is-expired {
-      border-color: var(--status-danger);
-      opacity: 0.88;
-    }
-
-    @media (max-width: 1024px) {
-      .ta-workspace {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-m3">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-m3">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-m3">
 </head>
 
 <body data-base-path="../" data-page="teacher-assignment">
@@ -64,7 +19,7 @@
     <header id="app-header" class="app-header"></header>
 
     <main class="app-main container" data-state-container>
-      <nav class="teacher-subnav" aria-label="Điều hướng phân hệ Giảng viên">
+      <nav class="teacher-subnav" aria-label="Điều hướng phân hệ Giáo viên">
         <a class="btn btn-ghost btn-sm" href="./teacher-dashboard.html">Tổng quan lớp</a>
         <a class="btn btn-ghost btn-sm" href="./teacher-work-manage.html">Tác phẩm &amp; Cảnh tương tác</a>
         <a class="btn btn-ghost btn-sm" href="./teacher-outline-build.html">Dàn ý mẫu</a>
@@ -78,7 +33,7 @@
           <h1>Giao bài tập &amp; Kiểm tra Giữa / Cuối kì</h1>
           <p class="page-desc">Thiết lập đề kiểm tra định kì có thời lượng làm bài và hạn nộp chính xác đến từng phút; hệ thống tự động khóa khi quá hạn.</p>
         </div>
-        <div id="ta-clock-pill" class="badge badge-info" style="font-variant-numeric:tabular-nums;">--:--:--</div>
+        <div id="ta-clock-pill" class="badge badge-info vf-u-113">--:--:--</div>
       </div>
 
       <!-- Mode Switch Tabs -->
@@ -96,7 +51,7 @@
           </div>
           <div class="card-body">
             <form id="form-create-exam" novalidate>
-              <div id="ex-term-duration-row" class="grid grid-2" style="gap:var(--space-3);">
+              <div id="ex-term-duration-row" class="grid grid-2 vf-u-37">
                 <div class="form-group" id="ex-term-group">
                   <label class="form-label" for="ex-term">Kỳ kiểm tra</label>
                   <select id="ex-term" class="form-select">
@@ -115,7 +70,7 @@
                 <input id="ex-title" type="text" class="form-control" placeholder="VD: Kiểm tra Giữa kì I — Phân tích nhân vật Mị trong đêm tình mùa xuân" required>
               </div>
 
-              <div class="grid grid-2" style="gap:var(--space-3);">
+              <div class="grid grid-2 vf-u-37">
                 <div class="form-group">
                   <label class="form-label" for="ex-class-select">Lớp áp dụng *</label>
                   <select id="ex-class-select" class="form-select" required>
@@ -124,11 +79,11 @@
                 </div>
                 <div class="form-group" id="ex-code-group">
                   <label class="form-label" for="ex-exam-code">Mã bài thi (examCode) *</label>
-                  <input id="ex-exam-code" type="text" class="form-control" placeholder="VD: GK1-12A1" style="text-transform:uppercase;" required>
+                  <input id="ex-exam-code" type="text" class="form-control vf-u-27" placeholder="VD: GK1-12A1" required>
                 </div>
               </div>
 
-              <div class="grid grid-2" style="gap:var(--space-3);">
+              <div class="grid grid-2 vf-u-37">
                 <div class="form-group">
                   <label class="form-label" for="ex-deadline">Hạn nộp bài (Ngày + Giờ : Phút)</label>
                   <input id="ex-deadline" type="datetime-local" class="form-control" required>
@@ -139,10 +94,10 @@
                 </div>
               </div>
 
-              <div class="form-group" style="display:flex;align-items:center;gap:0.55rem;padding:0.65rem 0.85rem;background:var(--bg-surface-alt);border:1px solid var(--border-subtle);border-radius:var(--radius-md);">
-                <input id="ex-auto-lock" type="checkbox" checked style="width:18px;height:18px;accent-color:var(--accent-primary);cursor:pointer;">
-                <label for="ex-auto-lock" style="margin:0;font-size:0.88rem;font-weight:600;cursor:pointer;">Tự khóa khi quá hạn</label>
-                <span style="font-size:0.76rem;color:var(--text-muted);margin-left:auto;">Bỏ chọn để cho phép nộp muộn</span>
+              <div class="form-group vf-u-167">
+                <input class="vf-u-168" id="ex-auto-lock" type="checkbox" checked>
+                <label class="vf-u-169" for="ex-auto-lock">Tự khóa khi quá hạn</label>
+                <span class="vf-u-170">Bỏ chọn để cho phép nộp muộn</span>
               </div>
 
               <div class="form-group">
@@ -154,10 +109,10 @@
 
               <div class="form-group">
                 <label class="form-label" for="ex-prompt" id="ex-prompt-label">Nội dung đề kiểm tra &amp; Yêu cầu làm bài</label>
-                <textarea id="ex-prompt" class="form-textarea" style="min-height:130px;" placeholder="Nhập ngữ liệu đọc hiểu và câu lệnh nghị luận văn học..." required></textarea>
+                <textarea id="ex-prompt" class="form-textarea vf-u-171" placeholder="Nhập ngữ liệu đọc hiểu và câu lệnh nghị luận văn học..." required></textarea>
               </div>
 
-              <button id="ta-submit-btn" type="submit" class="btn btn-primary" style="width:100%;">Đăng bài kiểm tra lên lớp ngay</button>
+              <button id="ta-submit-btn" type="submit" class="btn btn-primary vf-u-54">Đăng bài kiểm tra lên lớp ngay</button>
             </form>
           </div>
         </div>
@@ -168,7 +123,7 @@
             <span id="ex-list-count" class="badge badge-info">0 bài</span>
           </div>
           <div class="card-body" id="ex-published-list">
-            <p class="page-desc" style="margin:0;text-align:center;padding:1.25rem 0;">Đang tải danh sách...</p>
+            <p class="page-desc vf-u-172">Đang tải danh sách...</p>
           </div>
         </div>
       </section>
@@ -177,10 +132,10 @@
     <footer id="app-footer" class="app-footer"></footer>
   </div>
 
-  <script src="../js/api.js"></script>
-  <script src="../js/auth.js?v=2.3.0-ui1"></script>
-  <script src="../js/icons.js?v=2.3.0-light2"></script>
-    <script src="../js/main.js?v=2.3.0-light2"></script>
+  <script src="../js/api.js?v=2.3.0-m3"></script>
+  <script src="../js/auth.js?v=2.3.0-m3"></script>
+  <script src="../js/icons.js?v=2.3.0-m3"></script>
+    <script src="../js/main.js?v=2.3.0-m3"></script>
   <script>
     (function () {
       function pad(n) {

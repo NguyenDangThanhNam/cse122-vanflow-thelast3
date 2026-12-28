@@ -155,7 +155,7 @@
             const openTasksCount = myTasks.filter(function (t) { return t.status === 'open'; }).length;
 
             statsGrid.innerHTML =
-                '<div class="stat-card"><div class="stat-label">Tổng số sinh viên</div><div class="stat-value">' + students.length + '</div><div class="stat-meta">Lớp: ' + escapeHtml(classDisplay) + '</div></div>' +
+                '<div class="stat-card"><div class="stat-label">Tổng số Học sinh</div><div class="stat-value">' + students.length + '</div><div class="stat-meta">Lớp: ' + escapeHtml(classDisplay) + '</div></div>' +
                 '<div class="stat-card"><div class="stat-label">Bài tập đang mở</div><div class="stat-value">' + openTasksCount + '</div><div class="stat-meta">Tổng ' + myTasks.length + ' đề đã giao</div></div>' +
                 '<div class="stat-card"><div class="stat-label">Bài viết chờ chấm</div><div class="stat-value" style="color:var(--accent-primary);">' + pendingSubs.length + '</div><div class="stat-meta">Cần phản hồi điểm</div></div>' +
                 '<div class="stat-card"><div class="stat-label">Điểm trung bình lớp</div><div class="stat-value" style="color:var(--accent-secondary);">' + escapeHtml(classAvg) + '</div><div class="stat-meta">Thang điểm 10 (' + gradedSubs.length + ' bài đã chấm)</div></div>';
@@ -238,7 +238,7 @@
             }
         } finally {
             if (statsGrid.querySelector('.skeleton')) {
-                statsGrid.innerHTML = '<div class="stat-card"><div class="stat-label">Tổng số sinh viên</div><div class="stat-value">0</div></div>';
+                statsGrid.innerHTML = '<div class="stat-card"><div class="stat-label">Tổng số Học sinh</div><div class="stat-value">0</div></div>';
             }
         }
     }
@@ -308,7 +308,7 @@
         if (roleBanner) {
             roleBanner.textContent = isAdmin
                 ? 'Chế độ QTV: Xuất bản trực tiếp lên kho công khai'
-                : 'Chế độ Giảng viên: Lưu & gửi đề xuất chờ QTV duyệt';
+                : 'Chế độ Giáo viên: Lưu & gửi đề xuất chờ QTV duyệt';
         }
         if (seSubmitBtn) {
             seSubmitBtn.textContent = isAdmin ? 'Xuất bản trực tiếp' : 'Lưu & gửi QTV duyệt';
@@ -1015,7 +1015,7 @@
                 action: isCreate ? 'create' : 'update',
                 status: 'pending',
                 submittedById: currentUser ? currentUser.id : 'teacher',
-                submittedByName: (currentUser && currentUser.name) || 'Giảng viên',
+                submittedByName: (currentUser && currentUser.name) || 'Giáo viên',
                 submittedAt: new Date().toISOString(),
                 changeSummary: (seChangeSummary ? seChangeSummary.value.trim() : '') || (isCreate ? 'Đề xuất tạo cảnh mới' : 'Đề xuất cập nhật nội dung cảnh'),
                 previousData: prevScene,
@@ -1304,7 +1304,7 @@
                     const created = await global.VanFlowAPI.create('outlines', payload);
                     outlines.push(created);
                     loadOutlineIntoEditor(created);
-                    notify('Đã tạo dàn ý mẫu mới cho sinh viên tham khảo!', 'success');
+                    notify('Đã tạo dàn ý mẫu mới cho Học sinh tham khảo!', 'success');
                 }
             } catch (err) {
                 notify(err.message, 'error');
@@ -1538,7 +1538,7 @@
             });
 
             if (filteredRows.length === 0) {
-                trackStudentsBody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:1.5rem;color:var(--text-muted);">Không có sinh viên nào khớp bộ lọc.</td></tr>';
+                trackStudentsBody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:1.5rem;color:var(--text-muted);">Không có Học sinh nào khớp bộ lọc.</td></tr>';
                 return;
             }
 

@@ -435,9 +435,10 @@
 
         if (togglePromptBtn && promptBox) {
             togglePromptBtn.addEventListener('click', function () {
-                const open = promptBox.style.display !== 'none';
-                promptBox.style.display = open ? 'none' : 'block';
-                togglePromptBtn.textContent = open ? 'Xem đề bài' : 'Ẩn đề bài';
+                const isHidden = promptBox.hidden || promptBox.style.display === 'none' || global.getComputedStyle(promptBox).display === 'none';
+                promptBox.hidden = !isHidden;
+                promptBox.style.display = isHidden ? 'block' : 'none';
+                togglePromptBtn.textContent = isHidden ? 'Ẩn đề bài' : 'Xem đề bài';
             });
         }
 
@@ -462,93 +463,163 @@
             });
         }
 
-        // AI-2 Preliminary Grading Execution
-        if (aiRunBtn) {
-            aiRunBtn.addEventListener('click', function () {
-                if (!aiAllowed) return;
-                const sub = submissions.find(function (s) { return s.id === selectedSubId; });
-                if (!sub) {
-                    notify('Vui lòng chọn một bài nộp trước khi chạy AI-2.', 'warning');
+        // AI-2 Preliminary Grading Execution (with Failure & Fallback Flow)
+        function renderAi2Fallback(reasonText, sub) {
+            aiRunBtn.disabled = false;
+            setAiSteps(1);
+            aiOutput.innerHTML =
+                '<div class="vf-ai-fallback-box" role="alert">' +
+                '<strong>AI-2 chưa thể chấm sơ bộ tự động:</strong> ' + escapeHtml(reasonText) +
+                '<div class="vf-ai-fallback-actions">' +
+                '<button type="button" id="vf-ai2-retry" class="btn btn-outline btn-sm">Thử lại</button>' +
+                '<button type="button" id="vf-ai2-manual" class="btn btn-primary btn-sm">Dùng thủ công</button>' +
+                '<button type="button" id="vf-ai2-skip" class="btn btn-ghost btn-sm">Bỏ qua</button>' +
+                '<button type="button" id="vf-ai2-report-err" class="btn btn-ghost btn-sm">Báo cáo</button>' +
+                '</div>' +
+                '</div>';
+            const retryBtn = document.getElementById('vf-ai2-retry');
+            const manualBtn = document.getElementById('vf-ai2-manual');
+            const skipBtn = document.getElementById('vf-ai2-skip');
+            const reportBtn = document.getElementById('vf-ai2-report-err');
+            if (retryBtn) retryBtn.addEventListener('click', function () { executeAi2Run(); });
+            if (manualBtn) manualBtn.addEventListener('click', function () {
+                if (rbContent) rbContent.focus();
+                notify('Đã chuyển sang chấm điểm thủ công trên phiếu Rubric.', 'info');
+            });
+            if (skipBtn) skipBtn.addEventListener('click', function () {
+                aiOutput.innerHTML = '<span>Đã bỏ qua gợi ý AI-2. Giáo viên tiếp tục chấm thủ công.</span>';
+            });
+            if (reportBtn) reportBtn.addEventListener('click', function () {
+                try {
+                    const reports = JSON.parse(global.localStorage.getItem('vanflow_ai_error_reports') || '[]');
+                    reports.push({ module: 'AI-2', submissionId: sub ? sub.id : '', error: reasonText, at: new Date().toISOString() });
+                    global.localStorage.setItem('vanflow_ai_error_reports', JSON.stringify(reports.slice(-30)));
+                } catch (_) {}
+                notify('Đã ghi nhận báo cáo sự cố AI-2.', 'info');
+            });
+        }
+
+        function executeAi2Run() {
+            if (!aiAllowed) return;
+            const sub = submissions.find(function (s) { return s.id === selectedSubId; });
+            if (!sub) {
+                notify('Vui lòng chọn một bài nộp trước khi chạy AI-2.', 'warning');
+                return;
+            }
+            const rawEssayText = getSubmissionText(sub).trim();
+            if (countWords(rawEssayText) < 10) {
+                renderAi2Fallback('Bài nộp quá ngắn (dưới 10 từ), không đủ dữ liệu để AI-2 phân tích Rubric tin cậy.', sub);
+                notify('Bài nộp quá ngắn để chạy AI-2.', 'warning');
+                return;
+            }
+            const tsk = taskMap[sub.taskId];
+
+            aiRunBtn.disabled = true;
+            setAiSteps(1);
+            aiOutput.innerHTML =
+                '<div class="vf-ai-loading-inline">' +
+                '<span class="spinner"></span>' +
+                '<span><strong>Processing:</strong> Đang phân tích cấu trúc đoạn, trích dẫn và tần suất lặp từ...</span>' +
+                '</div>';
+
+            global.setTimeout(function () {
+                let report = null;
+                try {
+                    report = runAi2Analysis(sub, tsk, sysConfig);
+                    if (!report || !report.scores) {
+                        throw new Error('Không thể tổng hợp điểm Rubric từ văn bản bài làm.');
+                    }
+                } catch (err) {
+                    renderAi2Fallback((err && err.message) ? err.message : 'Phát sinh lỗi khi phân tích bài viết.', sub);
+                    notify('AI-2 gặp sự cố khi phân tích bài viết.', 'error');
                     return;
                 }
-                const tsk = taskMap[sub.taskId];
 
-                aiRunBtn.disabled = true;
-                setAiSteps(1);
+                currentAiReport = report;
+                aiRunBtn.disabled = false;
+                setAiSteps(4);
+                aiSteps.forEach(function (el) { if (el) el.classList.add('is-done'); });
+
+                // Highlight repeated words inside the essay viewer
+                essayBody.innerHTML = highlightRepeatedTerms(getSubmissionText(sub), report.repeatedWords);
+
+                const warningsHtml = report.warnings.length
+                    ? '<ul>' +
+                    report.warnings.map(function (w) { return '<li>' + escapeHtml(w) + '</li>'; }).join('') +
+                    '</ul>'
+                    : '<p>✓ Không phát hiện lỗi lặp từ hay thiếu hụt dung lượng.</p>';
+
+                const explanationHtml =
+                    '<ul>' +
+                    report.strengths.map(function (st) { return '<li>' + escapeHtml(st) + '</li>'; }).join('') +
+                    '</ul>';
+
                 aiOutput.innerHTML =
-                    '<div style="display:flex;align-items:center;gap:0.6rem;padding:0.4rem 0;">' +
-                    '<span class="spinner" style="width:18px;height:18px;border-width:2px;"></span>' +
-                    '<span><strong>Processing:</strong> Đang phân tích cấu trúc đoạn, trích dẫn và tần suất lặp từ...</span>' +
+                    '<div class="vf-ai-explain-box">' +
+                    '<div><strong>Kết quả đề xuất: ' + report.scores.total.toFixed(2) + ' / 10 điểm</strong></div>' +
+                    '<div>• Nội dung &amp; Lập luận: <strong>' + report.scores.content.toFixed(2) + '/4.0</strong><br>' +
+                    '• Kết cấu &amp; Mạch lạc: <strong>' + report.scores.structure.toFixed(2) + '/3.0</strong><br>' +
+                    '• Diễn đạt &amp; Sáng tạo: <strong>' + report.scores.expression.toFixed(2) + '/3.0</strong></div>' +
+                    '</div>' +
+                    '<div><strong>Cảnh báo độ dài &amp; lặp từ:</strong>' + warningsHtml + '</div>' +
+                    '<div><strong>Giải thích đề xuất (Explanation):</strong>' + explanationHtml + '</div>' +
+                    '<div class="vf-ai-fallback-actions">' +
+                    '<button type="button" id="vf-ai2-accept" class="btn btn-primary btn-sm">Chấp nhận áp điểm</button>' +
+                    '<button type="button" id="vf-ai2-edit" class="btn btn-outline btn-sm">Chỉnh sửa</button>' +
+                    '<button type="button" id="vf-ai2-retry-ok" class="btn btn-outline btn-sm">Thử lại</button>' +
+                    '<button type="button" id="vf-ai2-reject" class="btn btn-ghost btn-sm">Từ chối / Dùng thủ công</button>' +
+                    '<button type="button" id="vf-ai2-report-ok" class="btn btn-ghost btn-sm">Báo cáo</button>' +
                     '</div>';
 
-                global.setTimeout(function () {
-                    const report = runAi2Analysis(sub, tsk, sysConfig);
-                    currentAiReport = report;
-                    aiRunBtn.disabled = false;
-                    setAiSteps(4);
-                    aiSteps.forEach(function (el) { if (el) el.classList.add('is-done'); });
+                document.getElementById('vf-ai2-accept').addEventListener('click', function () {
+                    if (!currentAiReport) return;
+                    rbContent.value = currentAiReport.scores.content;
+                    rbStructure.value = currentAiReport.scores.structure;
+                    rbExpression.value = currentAiReport.scores.expression;
+                    validateAndComputeTotal(false);
+                    if (!feedbackInput.value.trim()) {
+                        feedbackInput.value = currentAiReport.strengths.concat(currentAiReport.warnings).join(' ');
+                    }
+                    notify('Đã áp dụng điểm đề xuất từ AI-2 vào phiếu Rubric.', 'success');
+                });
 
-                    // Highlight repeated words inside the essay viewer
-                    essayBody.innerHTML = highlightRepeatedTerms(getSubmissionText(sub), report.repeatedWords);
+                document.getElementById('vf-ai2-edit').addEventListener('click', function () {
+                    if (!currentAiReport) return;
+                    rbContent.value = currentAiReport.scores.content;
+                    rbStructure.value = currentAiReport.scores.structure;
+                    rbExpression.value = currentAiReport.scores.expression;
+                    validateAndComputeTotal(false);
+                    rbContent.focus();
+                    rbContent.select();
+                    notify('Đã nạp điểm AI-2, mời thầy/cô điều chỉnh trực tiếp trên các ô Rubric.', 'info');
+                });
 
-                    const warningsHtml = report.warnings.length
-                        ? '<ul style="margin:0.35rem 0;padding-left:1.1rem;color:var(--status-warning);">' +
-                        report.warnings.map(function (w) { return '<li>' + escapeHtml(w) + '</li>'; }).join('') +
-                        '</ul>'
-                        : '<p style="margin:0.35rem 0;color:var(--status-success);">✓ Không phát hiện lỗi lặp từ hay thiếu hụt dung lượng.</p>';
+                document.getElementById('vf-ai2-retry-ok').addEventListener('click', function () {
+                    executeAi2Run();
+                });
 
-                    const explanationHtml =
-                        '<ul style="margin:0.35rem 0 0.65rem;padding-left:1.1rem;">' +
-                        report.strengths.map(function (st) { return '<li>' + escapeHtml(st) + '</li>'; }).join('') +
-                        '</ul>';
+                document.getElementById('vf-ai2-reject').addEventListener('click', function () {
+                    currentAiReport = null;
+                    setAiSteps(1);
+                    essayBody.innerHTML = escapeHtml(getSubmissionText(sub));
+                    aiOutput.innerHTML = '<span>Đã từ chối gợi ý AI-2. Giáo viên tiếp tục chấm thủ công.</span>';
+                    if (rbContent) rbContent.focus();
+                    notify('Đã từ chối đề xuất AI-2.', 'info');
+                });
 
-                    aiOutput.innerHTML =
-                        '<div style="padding:0.55rem;background:var(--bg-surface);border-radius:var(--radius-sm);border:1px solid var(--border-subtle);margin-bottom:0.5rem;">' +
-                        '<div style="font-weight:700;color:var(--text-primary);margin-bottom:0.25rem;">Kết quả đề xuất: ' + report.scores.total.toFixed(2) + ' / 10 điểm</div>' +
-                        '<div style="font-size:0.76rem;">• Nội dung &amp; Lập luận: <strong>' + report.scores.content.toFixed(2) + '/4.0</strong><br>' +
-                        '• Kết cấu &amp; Mạch lạc: <strong>' + report.scores.structure.toFixed(2) + '/3.0</strong><br>' +
-                        '• Diễn đạt &amp; Sáng tạo: <strong>' + report.scores.expression.toFixed(2) + '/3.0</strong></div>' +
-                        '</div>' +
-                        '<div><strong>Cảnh báo độ dài &amp; lặp từ:</strong>' + warningsHtml + '</div>' +
-                        '<div><strong>Giải thích đề xuất (Explanation):</strong>' + explanationHtml + '</div>' +
-                        '<div style="display:flex;gap:0.35rem;flex-wrap:wrap;">' +
-                        '<button type="button" id="vf-ai2-accept" class="btn btn-primary btn-sm">Chấp nhận áp điểm</button>' +
-                        '<button type="button" id="vf-ai2-edit" class="btn btn-outline btn-sm">Chỉnh sửa</button>' +
-                        '<button type="button" id="vf-ai2-reject" class="btn btn-ghost btn-sm" style="color:var(--status-danger);">Từ chối</button>' +
-                        '</div>';
+                document.getElementById('vf-ai2-report-ok').addEventListener('click', function () {
+                    try {
+                        const reports = JSON.parse(global.localStorage.getItem('vanflow_ai_error_reports') || '[]');
+                        reports.push({ module: 'AI-2', submissionId: sub.id, suggestedTotal: report.scores.total, note: 'Giáo viên báo cáo đề xuất cần hiệu chỉnh', at: new Date().toISOString() });
+                        global.localStorage.setItem('vanflow_ai_error_reports', JSON.stringify(reports.slice(-30)));
+                    } catch (_) {}
+                    notify('Đã ghi nhận phản hồi về kết quả AI-2.', 'info');
+                });
+            }, 550);
+        }
 
-                    document.getElementById('vf-ai2-accept').addEventListener('click', function () {
-                        if (!currentAiReport) return;
-                        rbContent.value = currentAiReport.scores.content;
-                        rbStructure.value = currentAiReport.scores.structure;
-                        rbExpression.value = currentAiReport.scores.expression;
-                        validateAndComputeTotal(false);
-                        if (!feedbackInput.value.trim()) {
-                            feedbackInput.value = currentAiReport.strengths.concat(currentAiReport.warnings).join(' ');
-                        }
-                        notify('Đã áp dụng điểm đề xuất từ AI-2 vào phiếu Rubric.', 'success');
-                    });
-
-                    document.getElementById('vf-ai2-edit').addEventListener('click', function () {
-                        if (!currentAiReport) return;
-                        rbContent.value = currentAiReport.scores.content;
-                        rbStructure.value = currentAiReport.scores.structure;
-                        rbExpression.value = currentAiReport.scores.expression;
-                        validateAndComputeTotal(false);
-                        rbContent.focus();
-                        rbContent.select();
-                        notify('Đã nạp điểm AI-2, mời thầy/cô điều chỉnh trực tiếp trên các ô Rubric.', 'info');
-                    });
-
-                    document.getElementById('vf-ai2-reject').addEventListener('click', function () {
-                        currentAiReport = null;
-                        setAiSteps(1);
-                        essayBody.innerHTML = escapeHtml(getSubmissionText(sub));
-                        aiOutput.innerHTML = '<span style="color:var(--text-muted);">Đã từ chối gợi ý AI-2. Giảng viên tiếp tục chấm thủ công.</span>';
-                        notify('Đã từ chối đề xuất AI-2.', 'info');
-                    });
-                }, 550);
-            });
+        if (aiRunBtn) {
+            aiRunBtn.addEventListener('click', executeAi2Run);
         }
 
         // Publish Final Grade
