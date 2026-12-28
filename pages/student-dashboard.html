@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tổng quan Học tập — VănFlow</title>
-    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.3-m3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.3-m3">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.3-m3">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.3-m3">
 </head>
 <body data-base-path="../" data-page="student-dashboard">
   <div class="app-shell">
@@ -22,9 +22,9 @@
           <span class="page-kicker">Không gian học tập</span>
           <h1>Tổng quan Học tập</h1>
           <p class="page-desc">Theo dõi bài tập viết theo lớp mã mời, điểm trắc nghiệm và truy cập nhanh kho tác phẩm Văn học.</p>
-          <div id="vf-student-class-banner" style="margin-top:0.5rem;display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;"></div>
+          <div class="vf-u-111" id="vf-student-class-banner"></div>
         </div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <div class="vf-u-29">
           <a class="btn btn-outline" href="./student-progress.html">Xem tiến trình chi tiết</a>
           <a class="btn btn-outline" href="./student-work-view.html">Kho tác phẩm</a>
           <a class="btn btn-primary" href="./student-quiz.html">Làm trắc nghiệm</a>
@@ -32,21 +32,33 @@
       </div>
 
       <!-- Overview Stats -->
-      <section id="vf-student-stats" class="grid grid-4" style="margin-bottom:var(--space-6);">
+      <section id="vf-student-stats" class="grid grid-4 vf-u-1">
         <div class="skeleton skeleton-card"></div>
         <div class="skeleton skeleton-card"></div>
         <div class="skeleton skeleton-card"></div>
         <div class="skeleton skeleton-card"></div>
       </section>
 
-      <div class="grid grid-2" style="align-items:start;">
+      <div class="grid grid-2 vf-u-83">
         <!-- Writing Tasks -->
         <section class="card">
           <div class="card-header">
             <h2 class="card-title">Bài tập viết được giao</h2>
             <span class="badge badge-info">Theo mã lớp</span>
           </div>
-          <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
+          <div class="card-body">
+            <div class="vf-student-toolbar">
+              <input id="vf-sd-task-search" type="search" class="form-control" placeholder="Tìm tên đề bài, mã lớp...">
+              <select id="vf-sd-status-filter" class="form-select">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="todo">Chưa làm</option>
+                <option value="draft">Bản nháp</option>
+                <option value="submitted">Đã nộp / Chờ chấm</option>
+                <option value="graded">Đã chấm điểm</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrapper vf-u-34">
             <table class="data-table">
               <thead>
                 <tr>
@@ -81,11 +93,11 @@
     <footer id="app-footer" class="app-footer"></footer>
   </div>
 
-  <script src="../js/api.js"></script>
-  <script src="../js/auth.js?v=2.3.0-ui1"></script>
-  <script src="../js/icons.js?v=2.3.0-light2"></script>
-    <script src="../js/main.js?v=2.3.0-light2"></script>
-  <script src="../js/modules/student-basic.js"></script>
+  <script src="../js/api.js?v=2.3.3-m3"></script>
+  <script src="../js/auth.js?v=2.3.3-m3"></script>
+  <script src="../js/icons.js?v=2.3.3-m3"></script>
+    <script src="../js/main.js?v=2.3.3-m3"></script>
+  <script src="../js/modules/student-basic.js?v=2.3.3-m3"></script>
   <script>
     (function () {
       function renderStudentClassBadges() {
@@ -98,7 +110,7 @@
         if (!codes.length) {
           host.innerHTML =
             '<span class="badge badge-warning">Chưa tham gia lớp mã mời</span>' +
-            '<a href="./profile.html" style="font-size:0.78rem;font-weight:600;">+ Nhập mã lớp ngay &rarr;</a>';
+            '<a href="./student-classes.html" style="font-size:0.78rem;font-weight:600;">+ Nhập mã lớp ngay &rarr;</a>';
         } else {
           host.innerHTML =
             '<span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Lớp đã tham gia:</span>' +
