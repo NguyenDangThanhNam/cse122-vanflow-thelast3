@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quản lý Người dùng &amp; Hồ sơ — VănFlow</title>
-    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.1-m3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
-    <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
-    <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
+    <link rel="stylesheet" href="../css/tokens.css?v=2.3.1-m3">
+    <link rel="stylesheet" href="../css/style.css?v=2.3.1-m3">
+    <link rel="stylesheet" href="../css/responsive.css?v=2.3.1-m3">
 </head>
 
 <body data-base-path="../" data-page="admin-user-management">
@@ -23,30 +23,30 @@
                 <div>
                     <span class="page-kicker">Phân quyền &amp; Kiểm tra hồ sơ</span>
                     <h1>Quản Lý Tài Khoản &amp; Hồ Sơ Người Dùng</h1>
-                    <p class="page-desc">Tạo tài khoản mới, phân bổ vai trò (Sinh viên, Giảng viên, Admin), xem chi tiết hồ sơ cá nhân từng người dùng và vô hiệu hóa/kích hoạt lại tài khoản.</p>
+                    <p class="page-desc">Tạo tài khoản mới, phân bổ vai trò (Học sinh, Giáo viên, Admin), xem chi tiết hồ sơ cá nhân từng người dùng và vô hiệu hóa/kích hoạt lại tài khoản.</p>
                 </div>
-                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                <div class="vf-u-29">
                     <button id="vf-au-inspect-select-btn" type="button" class="btn btn-outline">Xem hồ sơ chi tiết</button>
                     <button id="vf-au-add-btn" type="button" class="btn btn-primary">+ Tạo tài khoản mới</button>
                 </div>
             </div>
 
             <section class="card">
-                <div class="card-header" style="flex-wrap:wrap;">
-                    <div style="display:flex;align-items:center;gap:0.5rem;">
+                <div class="card-header vf-u-47">
+                    <div class="vf-u-48">
                         <h2 class="card-title">Danh sách tài khoản</h2>
                         <span id="vf-au-count-badge" class="badge badge-info">0 tài khoản</span>
                     </div>
-                    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                        <input id="vf-au-search" type="search" class="form-control" placeholder="Tìm họ tên, email..."
-                            style="width:220px;">
-                        <select id="vf-au-role-filter" class="form-select" style="width:165px;">
+                    <div class="vf-u-29">
+                        <input id="vf-au-search" type="search" class="form-control vf-u-49" placeholder="Tìm họ tên, email..."
+                           >
+                        <select id="vf-au-role-filter" class="form-select vf-u-50">
                             <option value="">Tất cả vai trò</option>
-                            <option value="student">Sinh viên (Student)</option>
-                            <option value="teacher">Giảng viên (Teacher)</option>
+                            <option value="student">Học sinh (Student)</option>
+                            <option value="teacher">Giáo viên (Teacher)</option>
                             <option value="admin">Quản trị (Admin)</option>
                         </select>
-                        <select id="vf-au-status-filter" class="form-select" style="width:170px;">
+                        <select id="vf-au-status-filter" class="form-select vf-u-51">
                             <option value="">Tất cả trạng thái</option>
                             <option value="active">Đang hoạt động</option>
                             <option value="disabled">Đã vô hiệu hóa</option>
@@ -54,7 +54,7 @@
                     </div>
                 </div>
 
-                <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
+                <div class="table-wrapper vf-u-34">
                     <table class="data-table">
                         <thead>
                             <tr>
@@ -128,16 +128,16 @@
                         <span id="err-au-password" class="form-error"></span>
                     </div>
 
-                    <div class="grid grid-2" style="gap:var(--space-3);">
-                        <div class="form-group" style="margin-bottom:0;">
+                    <div class="grid grid-2 vf-u-37">
+                        <div class="form-group vf-u-26">
                             <label class="form-label" for="au-role">Vai trò *</label>
                             <select id="au-role" class="form-select">
-                                <option value="student">Sinh viên (student)</option>
-                                <option value="teacher">Giảng viên (teacher)</option>
+                                <option value="student">Học sinh (student)</option>
+                                <option value="teacher">Giáo viên (teacher)</option>
                                 <option value="admin">Quản trị viên (admin)</option>
                             </select>
                         </div>
-                        <div class="form-group" style="margin-bottom:0;">
+                        <div class="form-group vf-u-26">
                             <label class="form-label" for="au-class">Lớp học / Lớp dạy</label>
                             <input id="au-class" type="text" class="form-control"
                                 placeholder="Vd: 12A1 hoặc 12A1, 12A2">
@@ -161,7 +161,7 @@
                 <button type="button" class="modal-close" data-close-confirm-modal aria-label="Đóng">&times;</button>
             </div>
             <div class="modal-body">
-                <p id="vf-confirm-user-msg" style="margin:0;"></p>
+                <p class="vf-u-16" id="vf-confirm-user-msg"></p>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline" data-close-confirm-modal>Hủy bỏ</button>
@@ -170,11 +170,11 @@
         </div>
     </div>
 
-    <script src="../js/api.js"></script>
-    <script src="../js/auth.js?v=2.3.0-ui1"></script>
-    <script src="../js/icons.js?v=2.3.0-light2"></script>
-    <script src="../js/main.js?v=2.3.0-light2"></script>
-    <script src="../js/modules/admin.js?v=2.3.0-ui1"></script>
+    <script src="../js/api.js?v=2.3.1-m3"></script>
+    <script src="../js/auth.js?v=2.3.1-m3"></script>
+    <script src="../js/icons.js?v=2.3.1-m3"></script>
+    <script src="../js/main.js?v=2.3.1-m3"></script>
+    <script src="../js/modules/admin.js?v=2.3.1-m3"></script>
     <script>
       (function () {
         async function showAllUserProfilesModal(filterEmail) {
@@ -184,7 +184,7 @@
           if (!api || !auth) return;
 
           const users = await api.getAll('users');
-          const submissions = await api.getAll('submissions');
+          const submissions = await api.getAll('essaySubmissions');
           const works = await api.getAll('works');
           const list = filterEmail
             ? users.filter(function (u) { return u.email === filterEmail; })
