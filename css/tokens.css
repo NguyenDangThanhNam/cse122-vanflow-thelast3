@@ -23,15 +23,18 @@
   --text-inverse: #FFFFFF;
 
   /* Brand & Literary Accents */
-  --accent-primary: #EA580C;         /* CTA Cam tươi sạch */
+  --accent-primary: #EA580C;
+  /* CTA Cam tươi sạch */
   --accent-primary-hover: #C2410C;
   --accent-primary-soft: #FFEDD5;
 
-  --accent-secondary: #0F766E;       /* Xanh ngọc AI / Tiến độ */
+  --accent-secondary: #0F766E;
+  /* Xanh ngọc AI / Tiến độ */
   --accent-secondary-hover: #0D9488;
   --accent-secondary-soft: #CCFBF1;
 
-  --accent-cobalt: #1D4ED8;          /* Cobalt Link / Focus / Tab */
+  --accent-cobalt: #1D4ED8;
+  /* Cobalt Link / Focus / Tab */
   --accent-cobalt-hover: #1E40AF;
   --accent-cobalt-soft: #DBEAFE;
 
@@ -62,13 +65,20 @@
   --font-sans: "Be Vietnam Pro", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
 
-  --text-xs: 0.75rem;      /* 12px */
-  --text-sm: 0.875rem;     /* 14px */
-  --text-base: 1rem;       /* 16px */
-  --text-lg: 1.125rem;     /* 18px */
-  --text-xl: 1.25rem;      /* 20px */
-  --text-2xl: 1.5rem;      /* 24px */
-  --text-3xl: 1.875rem;    /* 30px */
+  --text-xs: 0.75rem;
+  /* 12px */
+  --text-sm: 0.875rem;
+  /* 14px */
+  --text-base: 1rem;
+  /* 16px */
+  --text-lg: 1.125rem;
+  /* 18px */
+  --text-xl: 1.25rem;
+  /* 20px */
+  --text-2xl: 1.5rem;
+  /* 24px */
+  --text-3xl: 1.875rem;
+  /* 30px */
 
   --leading-tight: 1.25;
   --leading-normal: 1.6;

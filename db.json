@@ -14,7 +14,7 @@
                       "dob":  "1995-04-12",
                       "gender":  "Nam",
                       "school":  "Hệ thống Giáo dục VănFlow",
-                      "bio":  "Quản trị viên kỹ thuật và điều phối kho học liệu Văn học \u0026 Nghị luận.",
+                      "bio":  "Quản trị viên kỹ thuật và điều phối kho học liệu Ngữ văn THPT.",
                       "essayAvg":  null,
                       "studyMinutes":  420,
                       "streakDays":  15,
@@ -25,7 +25,8 @@
                       "lastLoginAt":  "2026-12-05T14:00:00Z",
                       "classCodes":  [
 
-                                     ]
+                                     ],
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "usr-teacher-1",
@@ -45,7 +46,7 @@
                       "dob":  "1988-11-20",
                       "gender":  "Nữ",
                       "school":  "THPT Chuyên Chu Văn An",
-                      "bio":  "Tổ trưởng chuyên môn Văn học khối 12. Đam mê khơi gợi tư duy phản biện văn học.",
+                      "bio":  "Tổ trưởng chuyên môn Ngữ văn khối 12. Đam mê khơi gợi tư duy phản biện văn học.",
                       "essayAvg":  null,
                       "studyMinutes":  960,
                       "streakDays":  22,
@@ -53,7 +54,8 @@
 
                                       ],
                       "createdAt":  "2026-08-20T08:30:00Z",
-                      "lastLoginAt":  "2026-12-05T13:30:00Z"
+                      "lastLoginAt":  "2026-12-05T13:30:00Z",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "usr-teacher-2",
@@ -73,7 +75,7 @@
                       "dob":  "1990-06-15",
                       "gender":  "Nam",
                       "school":  "THPT Phan Đình Phùng",
-                      "bio":  "Giảng viên Văn học \u0026 Nghị luận. Chuyên đề Văn học hiện đại và Nghị luận xã hội.",
+                      "bio":  "Giáo viên Ngữ văn THPT. Chuyên đề Văn học hiện đại và Nghị luận xã hội.",
                       "essayAvg":  null,
                       "studyMinutes":  740,
                       "streakDays":  9,
@@ -81,7 +83,8 @@
 
                                       ],
                       "createdAt":  "2026-08-22T09:15:00Z",
-                      "lastLoginAt":  "2026-12-04T21:15:00Z"
+                      "lastLoginAt":  "2026-12-04T21:15:00Z",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "usr-student-1",
@@ -119,7 +122,8 @@
                                           }
                                       ],
                       "createdAt":  "2026-09-01T07:45:00Z",
-                      "lastLoginAt":  "2026-12-05T14:10:00Z"
+                      "lastLoginAt":  "2026-12-05T14:10:00Z",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "usr-student-2",
@@ -151,7 +155,8 @@
                                           }
                                       ],
                       "createdAt":  "2026-09-01T08:00:00Z",
-                      "lastLoginAt":  "2026-12-05T12:40:00Z"
+                      "lastLoginAt":  "2026-12-05T12:40:00Z",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "usr-student-3",
@@ -178,7 +183,8 @@
 
                                       ],
                       "createdAt":  "2026-09-02T10:10:00Z",
-                      "lastLoginAt":  "2026-12-05T14:05:00Z"
+                      "lastLoginAt":  "2026-12-05T14:05:00Z",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "usr-student-4",
@@ -205,7 +211,8 @@
 
                                       ],
                       "createdAt":  "2026-09-03T14:20:00Z",
-                      "lastLoginAt":  "2026-12-03T18:50:00Z"
+                      "lastLoginAt":  "2026-12-03T18:50:00Z",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "usr-student-5",
@@ -232,7 +239,8 @@
 
                                       ],
                       "createdAt":  "2026-09-05T11:00:00Z",
-                      "lastLoginAt":  "2026-11-15T09:00:00Z"
+                      "lastLoginAt":  "2026-11-15T09:00:00Z",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   }
               ],
     "classes":  [
@@ -259,7 +267,7 @@
                     {
                         "id":  "cls-3",
                         "code":  "VF-12A3",
-                        "name":  "Lớp 12A3 - Văn học Cơ bản",
+                        "name":  "Lớp 12A3 - Ngữ văn Cơ bản",
                         "teacherId":  "usr-teacher-2",
                         "teacherName":  "Thầy Lê Hoàng Nam",
                         "description":  "Hệ thống hóa kiến thức tác phẩm và luyện đề trắc nghiệm.",
@@ -269,7 +277,7 @@
                     {
                         "id":  "cls-4",
                         "code":  "VF-11A1",
-                        "name":  "Lớp 11A1 - Nền tảng Văn học",
+                        "name":  "Lớp 11A1 - Nền tảng Ngữ văn",
                         "teacherId":  "usr-teacher-2",
                         "teacherName":  "Thầy Lê Hoàng Nam",
                         "description":  "Tiếp cận văn học trung đại và ký hiện đại.",
@@ -312,7 +320,7 @@
                               "id":  "ntf-4",
                               "userId":  "usr-teacher-1",
                               "type":  "deadline",
-                              "title":  "Sinh viên Đặng Đức Huy vừa nộp bài",
+                              "title":  "Học sinh Đặng Đức Huy vừa nộp bài",
                               "message":  "Bài nộp cho đề \u0027Nghị luận: Sức sống tiềm tàng của nhân vật Mị\u0027 đang chờ chấm.",
                               "link":  "pages/teacher-grading.html",
                               "isRead":  false,
@@ -350,7 +358,7 @@
                               "highlights":  [
                                                  "Phòng thí nghiệm văn học tương tác (Kính lúp soi nội tâm, công tắc giả định biến đổi chi tiết và nối mạch motif) cho 14 tác phẩm trọng tâm.",
                                                  "Bổ sung tác phẩm Chí Phèo (Nam Cao) với đầy đủ 5 cảnh phân tích diễn biến tâm lý.",
-                                                 "Cô lập dữ liệu chặt chẽ theo từng tài khoản và mã lớp mời; chặn truy cập chéo trang giảng viên."
+                                                 "Cô lập dữ liệu chặt chẽ theo từng tài khoản và mã lớp mời; chặn truy cập chéo trang Giáo viên."
                                              ],
                               "isLatest":  false
                           },
@@ -361,7 +369,7 @@
                               "title":  "Nâng cấp Không gian học tập Editorial, Trợ lý AI \u0026 Lớp học Mã mời",
                               "highlights":  [
                                                  "Giao diện Sidebar + Topbar chuẩn hiện đại, hỗ trợ chuyển đổi Sáng (Giấy ấm) và Tối (Dark Sepia).",
-                                                 "Quản lý lớp học khép kín theo mã mời (VD: VF-12A1); giảng viên chỉ quản lý sinh viên thuộc lớp mình tạo.",
+                                                 "Quản lý lớp học khép kín theo mã mời (VD: VF-12A1); Giáo viên chỉ quản lý Học sinh thuộc lớp mình tạo.",
                                                  "Trợ lý AI Văn học hỗ trợ hỏi đáp bài tập và tự động dựng dàn ý chi tiết đẩy thẳng vào trình soạn thảo.",
                                                  "Đa dạng hóa bài tập (Viết luận, Lập dàn ý, Trắc nghiệm, Điền khuyết, Nối nhân vật) kèm bộ đếm thời gian.",
                                                  "Nâng cấp Hồ sơ cá nhân: đổi ảnh đại diện, tự động tạo avatar 2 chữ cái cuối, theo dõi trạng thái Online/Offline."
@@ -374,7 +382,7 @@
                               "releaseDate":  "2026-11-20",
                               "title":  "Tích hợp Sơ đồ nhân vật SVG tương tác \u0026 Ngân hàng tác phẩm văn học",
                               "highlights":  [
-                                                 "Bổ sung 14 tác phẩm trọng tâm thuộc 6 thể loại Văn học \u0026 Nghị luận.",
+                                                 "Bổ sung 14 tác phẩm trọng tâm thuộc 6 thể loại Ngữ văn THPT.",
                                                  "Tích hợp neo chú thích nghệ thuật trực tiếp trong văn bản tác phẩm."
                                              ],
                               "isLatest":  false
@@ -528,37 +536,49 @@
                        "id":  "gen-1",
                        "name":  "Truyện ngắn",
                        "description":  "Thể loại tự sự cỡ nhỏ phản ánh lát cắt đời sống, tập trung khắc họa tình huống truyện và chiều sâu tâm lý nhân vật.",
-                       "status":  "active"
+                       "status":  "active",
+                       "createdAt":  "2026-11-15T08:00:00Z",
+                       "updatedAt":  "2026-12-28T06:00:00Z"
                    },
                    {
                        "id":  "gen-2",
                        "name":  "Thơ trữ tình",
                        "description":  "Tác phẩm thơ giàu nhịp điệu, hình ảnh biểu cảm, thể hiện trực tiếp thế giới nội tâm và cảm xúc thẩm mỹ của chủ thể trữ tình.",
-                       "status":  "active"
+                       "status":  "active",
+                       "createdAt":  "2026-11-15T08:00:00Z",
+                       "updatedAt":  "2026-12-28T06:00:00Z"
                    },
                    {
                        "id":  "gen-3",
                        "name":  "Ký - Tùy bút",
                        "description":  "Thể văn xuôi kết hợp giữa tính xác thực của đời sống hiện thực với cái tôi phóng khoáng, uyên bác và giàu chất thơ.",
-                       "status":  "active"
+                       "status":  "active",
+                       "createdAt":  "2026-11-15T08:00:00Z",
+                       "updatedAt":  "2026-12-28T06:00:00Z"
                    },
                    {
                        "id":  "gen-4",
                        "name":  "Kịch",
                        "description":  "Tác phẩm văn học viết cho sân khấu, xây dựng xung đột kịch tính thông qua hệ thống đối thoại và hành động nhân vật.",
-                       "status":  "active"
+                       "status":  "active",
+                       "createdAt":  "2026-11-15T08:00:00Z",
+                       "updatedAt":  "2026-12-28T06:00:00Z"
                    },
                    {
                        "id":  "gen-5",
                        "name":  "Nghị luận văn học",
                        "description":  "Hệ thống văn bản chính luận và bình luận văn chương sử dụng lý lẽ sắc bén kết hợp dẫn chứng nghệ thuật để làm sáng tỏ luận điểm.",
-                       "status":  "active"
+                       "status":  "active",
+                       "createdAt":  "2026-11-15T08:00:00Z",
+                       "updatedAt":  "2026-12-28T06:00:00Z"
                    },
                    {
                        "id":  "gen-6",
                        "name":  "Văn học trung đại",
                        "description":  "Kho tàng tác phẩm chữ Hán và chữ Nôm mang đậm tinh thần yêu nước, nhân đạo và niêm luật ước lệ tượng trưng cổ điển.",
-                       "status":  "active"
+                       "status":  "active",
+                       "createdAt":  "2026-11-15T08:00:00Z",
+                       "updatedAt":  "2026-12-28T06:00:00Z"
                    }
                ],
     "works":  [
@@ -869,7 +889,8 @@
                                                             }
                                                         ]
                                          },
-                      "fullTextUrl":  ""
+                      "fullTextUrl":  "",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "wk-2",
@@ -1148,7 +1169,8 @@
                                                             }
                                                         ]
                                          },
-                      "fullTextUrl":  ""
+                      "fullTextUrl":  "",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "wk-3",
@@ -1417,7 +1439,8 @@
                                                             }
                                                         ]
                                          },
-                      "fullTextUrl":  ""
+                      "fullTextUrl":  "",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "wk-4",
@@ -1686,7 +1709,8 @@
                                                             }
                                                         ]
                                          },
-                      "fullTextUrl":  ""
+                      "fullTextUrl":  "",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "wk-5",
@@ -1965,7 +1989,8 @@
                                                             }
                                                         ]
                                          },
-                      "fullTextUrl":  ""
+                      "fullTextUrl":  "",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "wk-6",
@@ -2234,7 +2259,8 @@
                                                             }
                                                         ]
                                          },
-                      "fullTextUrl":  ""
+                      "fullTextUrl":  "",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "wk-7",
@@ -2503,7 +2529,8 @@
                                                             }
                                                         ]
                                          },
-                      "fullTextUrl":  ""
+                      "fullTextUrl":  "",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "wk-8",
@@ -2782,7 +2809,8 @@
                                                             }
                                                         ]
                                          },
-                      "fullTextUrl":  ""
+                      "fullTextUrl":  "",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "wk-9",
@@ -3051,7 +3079,8 @@
                                                             }
                                                         ]
                                          },
-                      "fullTextUrl":  ""
+                      "fullTextUrl":  "",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "wk-10",
@@ -3320,7 +3349,8 @@
                                                             }
                                                         ]
                                          },
-                      "fullTextUrl":  ""
+                      "fullTextUrl":  "",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "wk-11",
@@ -3589,7 +3619,8 @@
                                                             }
                                                         ]
                                          },
-                      "fullTextUrl":  ""
+                      "fullTextUrl":  "",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "wk-12",
@@ -3858,7 +3889,8 @@
                                                             }
                                                         ]
                                          },
-                      "fullTextUrl":  ""
+                      "fullTextUrl":  "",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "wk-13",
@@ -4137,7 +4169,8 @@
                                                             }
                                                         ]
                                          },
-                      "fullTextUrl":  ""
+                      "fullTextUrl":  "",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   },
                   {
                       "id":  "wk-14",
@@ -4420,7 +4453,8 @@
                                                             }
                                                         ]
                                          },
-                      "fullTextUrl":  ""
+                      "fullTextUrl":  "",
+                      "updatedAt":  "2026-12-28T06:00:00Z"
                   }
               ],
     "characters":  [
@@ -4430,7 +4464,9 @@
                            "name":  "Mị",
                            "roleType":  "Nhân vật chính",
                            "traits":  "Xinh đẹp, hiếu thảo, cam chịu rồi trỗi dậy phản kháng mãnh liệt",
-                           "description":  "Cô gái Mèo bị bắt về làm con dâu gạt nợ nhà thống lý Pá Tra; từ trạng thái tê liệt tinh thần dần hồi sinh qua tiếng sáo đêm tình và hành động cắt dây cởi trói cứu A Phủ."
+                           "description":  "Cô gái Mèo bị bắt về làm con dâu gạt nợ nhà thống lý Pá Tra; từ trạng thái tê liệt tinh thần dần hồi sinh qua tiếng sáo đêm tình và hành động cắt dây cởi trói cứu A Phủ.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
                        },
                        {
                            "id":  "chr-2",
@@ -4438,7 +4474,9 @@
                            "name":  "A Phủ",
                            "roleType":  "Nhân vật chính",
                            "traits":  "Gan góc, khỏe mạnh, thẳng thắn, yêu tự do",
-                           "description":  "Chàng trai mồ côi nghèo khổ dám đánh con quan; bị phạt trói đứng chờ chết nhưng sau khi được Mị giải thoát đã giác ngộ và trở thành du kích ở Phiềng Sa."
+                           "description":  "Chàng trai mồ côi nghèo khổ dám đánh con quan; bị phạt trói đứng chờ chết nhưng sau khi được Mị giải thoát đã giác ngộ và trở thành du kích ở Phiềng Sa.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
                        },
                        {
                            "id":  "chr-3",
@@ -4446,7 +4484,9 @@
                            "name":  "Người đàn bà hàng chài",
                            "roleType":  "Nhân vật chính",
                            "traits":  "Nhẫn nhục, sâu sắc, giàu đức hy sinh và tình mẫu tử",
-                           "description":  "Ẩn sau vẻ ngoài thô kệch, cam chịu là sự thấu hiểu lẽ đời sâu xa; chị chấp nhận nỗi đau riêng để bảo vệ các con trên chiếc thuyền mưu sinh."
+                           "description":  "Ẩn sau vẻ ngoài thô kệch, cam chịu là sự thấu hiểu lẽ đời sâu xa; chị chấp nhận nỗi đau riêng để bảo vệ các con trên chiếc thuyền mưu sinh.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
                        },
                        {
                            "id":  "chr-4",
@@ -4454,7 +4494,9 @@
                            "name":  "Nghệ sĩ Phùng",
                            "roleType":  "Nhân vật phụ",
                            "traits":  "Nhạy cảm trước cái đẹp, trung thực, giàu trăn trở",
-                           "description":  "Người trực tiếp chứng kiến nghịch lý giữa bức ảnh cảnh đắt trời cho và bi kịch đằng sau màn sương, đại diện cho hành trình nhận thức lại về nghệ thuật."
+                           "description":  "Người trực tiếp chứng kiến nghịch lý giữa bức ảnh cảnh đắt trời cho và bi kịch đằng sau màn sương, đại diện cho hành trình nhận thức lại về nghệ thuật.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
                        },
                        {
                            "id":  "chr-5",
@@ -4462,7 +4504,9 @@
                            "name":  "Người lính Tây Tiến",
                            "roleType":  "Hình tượng nghệ thuật",
                            "traits":  "Hào hoa, lãng mạn, kiên cường, coi cái chết nhẹ tựa lông hồng",
-                           "description":  "Tập thể thanh niên trí thức Hà Nội hành quân qua miền Tây Bắc khắc nghiệt nhưng vẫn giữ trọn tâm hồn mơ mộng và khí phách bi tráng."
+                           "description":  "Tập thể thanh niên trí thức Hà Nội hành quân qua miền Tây Bắc khắc nghiệt nhưng vẫn giữ trọn tâm hồn mơ mộng và khí phách bi tráng.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
                        },
                        {
                            "id":  "chr-6",
@@ -4470,7 +4514,9 @@
                            "name":  "Hình tượng Sóng",
                            "roleType":  "Hình tượng nghệ thuật",
                            "traits":  "Đối cực, vận động không ngừng, thủy chung",
-                           "description":  "Ẩn dụ sóng đôi cùng cái tôi trữ tình \u0027em\u0027 để diễn tả những cung bậc phức tạp, mãnh liệt và khát khao bất tử hóa tình yêu."
+                           "description":  "Ẩn dụ sóng đôi cùng cái tôi trữ tình \u0027em\u0027 để diễn tả những cung bậc phức tạp, mãnh liệt và khát khao bất tử hóa tình yêu.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
                        },
                        {
                            "id":  "chr-7",
@@ -4478,7 +4524,9 @@
                            "name":  "Anh cu Tràng",
                            "roleType":  "Nhân vật chính",
                            "traits":  "Nghèo khổ, chất phác, lạc quan, giàu lòng trắc ẩn",
-                           "description":  "Dân xóm ngụ cư liều lĩnh cưu mang một người đàn bà giữa nạn đói, qua đó bộc lộ vẻ đẹp nhân hậu và tinh thần hướng về tương lai."
+                           "description":  "Dân xóm ngụ cư liều lĩnh cưu mang một người đàn bà giữa nạn đói, qua đó bộc lộ vẻ đẹp nhân hậu và tinh thần hướng về tương lai.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
                        },
                        {
                            "id":  "chr-8",
@@ -4486,7 +4534,119 @@
                            "name":  "Ông lái đò Sông Đà",
                            "roleType":  "Nhân vật chính",
                            "traits":  "Từng trải, mưu trí, dũng cảm, phong thái nghệ sĩ",
-                           "description":  "Người lao động suốt mười năm xuôi ngược trên dòng Đà giang, biến cuộc vượt thác sinh tử thành nghệ thuật chế ngự thiên nhiên."
+                           "description":  "Người lao động suốt mười năm xuôi ngược trên dòng Đà giang, biến cuộc vượt thác sinh tử thành nghệ thuật chế ngự thiên nhiên.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
+                       },
+                       {
+                           "id":  "ch-9",
+                           "name":  "Sông Hương",
+                           "traits":  "Phóng khoáng ở thượng nguồn, dịu dàng thơ mộng giữa lòng Huế, thủy chung trong lịch sử",
+                           "workId":  "wk-7",
+                           "roleType":  "Hình tượng trung tâm",
+                           "description":  "Dòng sông được nhân hóa như một cô gái Di-gan rồi người tình dịu dàng, gắn bó máu thịt với văn hóa cố đô.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
+                       },
+                       {
+                           "id":  "ch-10",
+                           "name":  "Hồn Trương Ba",
+                           "traits":  "Thanh cao, tự trọng, khao khát sống trọn vẹn là chính mình",
+                           "workId":  "wk-8",
+                           "roleType":  "Nhân vật chính",
+                           "description":  "Bi kịch bị giam cầm trong thân xác hàng thịt dung tục, cuối cùng chọn cái chết để giữ sự trong sạch của tâm hồn.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
+                       },
+                       {
+                           "id":  "ch-11",
+                           "name":  "Xác Hàng Thịt",
+                           "traits":  "Thô lỗ, bản năng, thực dụng",
+                           "workId":  "wk-8",
+                           "roleType":  "Nhân vật đối lập",
+                           "description":  "Đại diện cho sức mạnh lấn át của phần xác tầm thường đối với linh hồn thanh cao.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
+                       },
+                       {
+                           "id":  "ch-12",
+                           "name":  "Vũ Như Tô",
+                           "traits":  "Kiến trúc sư thiên tài, say mê cái đẹp tuyệt đối, bi kịch xa rời nhân dân",
+                           "workId":  "wk-9",
+                           "roleType":  "Nhân vật chính",
+                           "description":  "Người nghệ sĩ mang hoài bão xây Cửu Trùng Đài tráng lệ nhưng mâu thuẫn gay gắt với lợi ích sinh tồn của dân chúng.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
+                       },
+                       {
+                           "id":  "ch-13",
+                           "name":  "Đan Thiềm",
+                           "traits":  "Biệt nhỡn liên tài, tỉnh táo, hết lòng vì cái đẹp",
+                           "workId":  "wk-9",
+                           "roleType":  "Nhân vật phụ tiêu biểu",
+                           "description":  "Người tri kỷ khuyến khích tài năng của Vũ Như Tô và sẵn sàng bảo vệ ông trước cơn giận dữ của quân nổi loạn.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
+                       },
+                       {
+                           "id":  "ch-14",
+                           "name":  "Chủ tịch Hồ Chí Minh",
+                           "traits":  "Tầm vóc lịch sử, lập luận sắc bén, giàu tình cảm yêu nước",
+                           "workId":  "wk-10",
+                           "roleType":  "Chủ thể chính luận",
+                           "description":  "Người thay mặt dân tộc Việt Nam tuyên bố nền độc lập tự do trước toàn thể quốc dân và thế giới.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
+                       },
+                       {
+                           "id":  "ch-15",
+                           "name":  "Nhà phê bình Hoài Thanh",
+                           "traits":  "Tinh tế, uyên bác, thấm đẫm cảm xúc thẩm mỹ",
+                           "workId":  "wk-11",
+                           "roleType":  "Chủ thể nghị luận",
+                           "description":  "Người tổng kết tinh thần thơ mới qua sự đối sánh sắc sảo giữa chữ \"ta\" truyền thống và chữ \"tôi\" hiện đại.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
+                       },
+                       {
+                           "id":  "ch-16",
+                           "name":  "Thúy Kiều",
+                           "traits":  "Hiếu thảo, thủy chung, giàu đức hi sinh, đau đớn tột cùng",
+                           "workId":  "wk-12",
+                           "roleType":  "Nhân vật chính",
+                           "description":  "Trong đêm trao duyên, Kiều nén nỗi đau tan vỡ tình yêu đầu đời để nhờ em gái Thúy Vân trả nghĩa Kim Trọng.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
+                       },
+                       {
+                           "id":  "ch-17",
+                           "name":  "Từ Hải",
+                           "traits":  "Phi thường, khí phách ngang tàng, trọng nghĩa khí",
+                           "workId":  "wk-13",
+                           "roleType":  "Nhân vật anh hùng",
+                           "description":  "Bậc trượng phu có chí lớn \"chọc trời khuấy nước\", tri kỷ tri âm của Thúy Kiều.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
+                       },
+                       {
+                           "id":  "ch-18",
+                           "name":  "Chí Phèo",
+                           "traits":  "Bị lưu manh hóa, cô độc tận cùng, khao khát lương thiện",
+                           "workId":  "wk-14",
+                           "roleType":  "Nhân vật chính",
+                           "description":  "Từ anh canh điền hiền lành bị nhà tù thực dân biến thành con quỷ dữ làng Vũ Đại, thức tỉnh nhờ bát cháo hành Thị Nở.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
+                       },
+                       {
+                           "id":  "ch-19",
+                           "name":  "Thị Nở \u0026 Bá Kiến",
+                           "traits":  "Tình người mộc mạc đối lập cường hào xảo quyệt",
+                           "workId":  "wk-14",
+                           "roleType":  "Tuyến nhân vật đối lập",
+                           "description":  "Thị Nở đánh thức nhân tính của Chí Phèo; Bá Kiến là đại diện cho thế lực phong kiến đẩy Chí vào bi kịch.",
+                           "createdAt":  "2026-11-15T08:00:00Z",
+                           "updatedAt":  "2026-12-28T06:00:00Z"
                        }
                    ],
     "workNodes":  [
@@ -4511,7 +4671,9 @@
                                           ],
                           "stage":  "Khởi nguồn",
                           "stepOrder":  1,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-2",
@@ -4534,7 +4696,9 @@
                                           ],
                           "stage":  "Diễn biến",
                           "stepOrder":  2,
-                          "mode":  "character"
+                          "mode":  "character",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-1a",
@@ -4553,7 +4717,9 @@
                                           ],
                           "stage":  "Cao trào",
                           "stepOrder":  3,
-                          "mode":  "argument"
+                          "mode":  "argument",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-1b",
@@ -4569,7 +4735,9 @@
                                           ],
                           "stage":  "Kết cục",
                           "stepOrder":  4,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-3",
@@ -4592,7 +4760,9 @@
                                           ],
                           "stage":  "Khởi nguồn",
                           "stepOrder":  1,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-4",
@@ -4615,7 +4785,9 @@
                                           ],
                           "stage":  "Diễn biến",
                           "stepOrder":  2,
-                          "mode":  "character"
+                          "mode":  "character",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-3a",
@@ -4634,7 +4806,9 @@
                                           ],
                           "stage":  "Cao trào",
                           "stepOrder":  3,
-                          "mode":  "argument"
+                          "mode":  "argument",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-3b",
@@ -4653,7 +4827,9 @@
                                           ],
                           "stage":  "Kết cục",
                           "stepOrder":  4,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-5",
@@ -4672,7 +4848,9 @@
                                           ],
                           "stage":  "Khởi nguồn",
                           "stepOrder":  1,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-5a",
@@ -4691,7 +4869,9 @@
                                           ],
                           "stage":  "Diễn biến",
                           "stepOrder":  2,
-                          "mode":  "character"
+                          "mode":  "character",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-5b",
@@ -4710,7 +4890,9 @@
                                           ],
                           "stage":  "Cao trào",
                           "stepOrder":  3,
-                          "mode":  "argument"
+                          "mode":  "argument",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-5c",
@@ -4726,7 +4908,9 @@
                                           ],
                           "stage":  "Kết cục",
                           "stepOrder":  4,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-6",
@@ -4745,7 +4929,9 @@
                                           ],
                           "stage":  "Khởi nguồn",
                           "stepOrder":  1,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-6a",
@@ -4764,7 +4950,9 @@
                                           ],
                           "stage":  "Diễn biến",
                           "stepOrder":  2,
-                          "mode":  "character"
+                          "mode":  "character",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-6b",
@@ -4783,7 +4971,9 @@
                                           ],
                           "stage":  "Cao trào",
                           "stepOrder":  3,
-                          "mode":  "argument"
+                          "mode":  "argument",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-6c",
@@ -4799,7 +4989,9 @@
                                           ],
                           "stage":  "Kết cục",
                           "stepOrder":  4,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-7",
@@ -4815,7 +5007,9 @@
                                           ],
                           "stage":  "Khởi nguồn",
                           "stepOrder":  1,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-7a",
@@ -4834,7 +5028,9 @@
                                           ],
                           "stage":  "Diễn biến",
                           "stepOrder":  2,
-                          "mode":  "character"
+                          "mode":  "character",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-7b",
@@ -4853,7 +5049,9 @@
                                           ],
                           "stage":  "Cao trào",
                           "stepOrder":  3,
-                          "mode":  "argument"
+                          "mode":  "argument",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-7c",
@@ -4872,7 +5070,9 @@
                                           ],
                           "stage":  "Kết cục",
                           "stepOrder":  4,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-8",
@@ -4891,7 +5091,9 @@
                                           ],
                           "stage":  "Khởi nguồn",
                           "stepOrder":  1,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-8a",
@@ -4910,7 +5112,9 @@
                                           ],
                           "stage":  "Diễn biến",
                           "stepOrder":  2,
-                          "mode":  "character"
+                          "mode":  "character",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-8b",
@@ -4929,7 +5133,9 @@
                                           ],
                           "stage":  "Cao trào",
                           "stepOrder":  3,
-                          "mode":  "argument"
+                          "mode":  "argument",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-8c",
@@ -4945,7 +5151,9 @@
                                           ],
                           "stage":  "Kết cục",
                           "stepOrder":  4,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-9",
@@ -4964,7 +5172,9 @@
                                           ],
                           "stage":  "Khởi nguồn",
                           "stepOrder":  1,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-9a",
@@ -4983,7 +5193,9 @@
                                           ],
                           "stage":  "Diễn biến",
                           "stepOrder":  2,
-                          "mode":  "character"
+                          "mode":  "character",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-9b",
@@ -5002,7 +5214,9 @@
                                           ],
                           "stage":  "Cao trào",
                           "stepOrder":  3,
-                          "mode":  "argument"
+                          "mode":  "argument",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-9c",
@@ -5018,7 +5232,9 @@
                                           ],
                           "stage":  "Kết cục",
                           "stepOrder":  4,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-10",
@@ -5037,7 +5253,9 @@
                                           ],
                           "stage":  "Khởi nguồn",
                           "stepOrder":  1,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-10a",
@@ -5056,7 +5274,9 @@
                                           ],
                           "stage":  "Diễn biến",
                           "stepOrder":  2,
-                          "mode":  "character"
+                          "mode":  "character",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-10b",
@@ -5075,7 +5295,9 @@
                                           ],
                           "stage":  "Cao trào",
                           "stepOrder":  3,
-                          "mode":  "argument"
+                          "mode":  "argument",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-10c",
@@ -5091,7 +5313,9 @@
                                           ],
                           "stage":  "Kết cục",
                           "stepOrder":  4,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-11",
@@ -5110,7 +5334,9 @@
                                           ],
                           "stage":  "Khởi nguồn",
                           "stepOrder":  1,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-11a",
@@ -5129,7 +5355,9 @@
                                           ],
                           "stage":  "Diễn biến",
                           "stepOrder":  2,
-                          "mode":  "character"
+                          "mode":  "character",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-11b",
@@ -5148,7 +5376,9 @@
                                           ],
                           "stage":  "Cao trào",
                           "stepOrder":  3,
-                          "mode":  "argument"
+                          "mode":  "argument",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-11c",
@@ -5164,7 +5394,9 @@
                                           ],
                           "stage":  "Kết cục",
                           "stepOrder":  4,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-12",
@@ -5183,7 +5415,9 @@
                                           ],
                           "stage":  "Khởi nguồn",
                           "stepOrder":  1,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-12a",
@@ -5202,7 +5436,9 @@
                                           ],
                           "stage":  "Diễn biến",
                           "stepOrder":  2,
-                          "mode":  "character"
+                          "mode":  "character",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-12b",
@@ -5221,7 +5457,9 @@
                                           ],
                           "stage":  "Cao trào",
                           "stepOrder":  3,
-                          "mode":  "argument"
+                          "mode":  "argument",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-12c",
@@ -5237,7 +5475,9 @@
                                           ],
                           "stage":  "Kết cục",
                           "stepOrder":  4,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-13",
@@ -5256,7 +5496,9 @@
                                           ],
                           "stage":  "Khởi nguồn",
                           "stepOrder":  1,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-13a",
@@ -5275,7 +5517,9 @@
                                           ],
                           "stage":  "Diễn biến",
                           "stepOrder":  2,
-                          "mode":  "character"
+                          "mode":  "character",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-13b",
@@ -5294,7 +5538,9 @@
                                           ],
                           "stage":  "Cao trào",
                           "stepOrder":  3,
-                          "mode":  "argument"
+                          "mode":  "argument",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-13c",
@@ -5310,7 +5556,9 @@
                                           ],
                           "stage":  "Kết cục",
                           "stepOrder":  4,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-14",
@@ -5329,7 +5577,9 @@
                                           ],
                           "stage":  "Khởi nguồn",
                           "stepOrder":  1,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-14a",
@@ -5348,7 +5598,9 @@
                                           ],
                           "stage":  "Diễn biến",
                           "stepOrder":  2,
-                          "mode":  "character"
+                          "mode":  "character",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-14b",
@@ -5367,7 +5619,9 @@
                                           ],
                           "stage":  "Cao trào",
                           "stepOrder":  3,
-                          "mode":  "argument"
+                          "mode":  "argument",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-14c",
@@ -5383,7 +5637,9 @@
                                           ],
                           "stage":  "Kết cục",
                           "stepOrder":  4,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-15",
@@ -5402,7 +5658,9 @@
                                           ],
                           "stage":  "Khởi nguồn",
                           "stepOrder":  1,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-15a",
@@ -5421,7 +5679,9 @@
                                           ],
                           "stage":  "Diễn biến",
                           "stepOrder":  2,
-                          "mode":  "character"
+                          "mode":  "character",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-15b",
@@ -5440,7 +5700,9 @@
                                           ],
                           "stage":  "Cao trào",
                           "stepOrder":  3,
-                          "mode":  "argument"
+                          "mode":  "argument",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-15c",
@@ -5456,7 +5718,9 @@
                                           ],
                           "stage":  "Kết cục",
                           "stepOrder":  4,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-16",
@@ -5479,7 +5743,9 @@
                                           ],
                           "stage":  "Khởi nguồn",
                           "stepOrder":  1,
-                          "mode":  "character"
+                          "mode":  "character",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-16a",
@@ -5498,7 +5764,9 @@
                                           ],
                           "stage":  "Diễn biến",
                           "stepOrder":  2,
-                          "mode":  "character"
+                          "mode":  "character",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-16b",
@@ -5517,7 +5785,9 @@
                                           ],
                           "stage":  "Diễn biến",
                           "stepOrder":  3,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-16c",
@@ -5536,7 +5806,9 @@
                                           ],
                           "stage":  "Cao trào",
                           "stepOrder":  4,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       },
                       {
                           "id":  "node-16d",
@@ -5552,7 +5824,9 @@
                                           ],
                           "stage":  "Kết cục",
                           "stepOrder":  5,
-                          "mode":  "both"
+                          "mode":  "both",
+                          "createdAt":  "2026-11-15T08:00:00Z",
+                          "updatedAt":  "2026-12-28T06:00:00Z"
                       }
                   ],
     "outlines":  [
@@ -5593,7 +5867,9 @@
                                                             ],
                                               "evidenceQuote":  "A Phủ cho tôi đi! Ở đây thì chết mất."
                                           }
-                                      ]
+                                      ],
+                         "createdAt":  "2026-11-15T08:00:00Z",
+                         "updatedAt":  "2026-12-28T06:00:00Z"
                      },
                      {
                          "id":  "out-2",
@@ -5630,7 +5906,9 @@
                                                             ],
                                               "evidenceQuote":  "Không thể nhìn đời một cách đơn giản, xuôi chiều."
                                           }
-                                      ]
+                                      ],
+                         "createdAt":  "2026-11-15T08:00:00Z",
+                         "updatedAt":  "2026-12-28T06:00:00Z"
                      },
                      {
                          "id":  "out-3",
@@ -5667,7 +5945,9 @@
                                                             ],
                                               "evidenceQuote":  "Tây Tiến người đi không hẹn ước."
                                           }
-                                      ]
+                                      ],
+                         "createdAt":  "2026-11-15T08:00:00Z",
+                         "updatedAt":  "2026-12-28T06:00:00Z"
                      },
                      {
                          "id":  "out-4",
@@ -5704,7 +5984,9 @@
                                                             ],
                                               "evidenceQuote":  "Làm sao được tan ra thành trăm con sóng nhỏ."
                                           }
-                                      ]
+                                      ],
+                         "createdAt":  "2026-11-15T08:00:00Z",
+                         "updatedAt":  "2026-12-28T06:00:00Z"
                      },
                      {
                          "id":  "out-5",
@@ -5741,7 +6023,9 @@
                                                             ],
                                               "evidenceQuote":  "Trong óc Tràng vẫn thấy đám người đói và lá cờ đỏ bay phấp phới."
                                           }
-                                      ]
+                                      ],
+                         "createdAt":  "2026-11-15T08:00:00Z",
+                         "updatedAt":  "2026-12-28T06:00:00Z"
                      },
                      {
                          "id":  "out-6",
@@ -5778,7 +6062,9 @@
                                                             ],
                                               "evidenceQuote":  "Thứ vàng mười của tâm hồn Tây Bắc."
                                           }
-                                      ]
+                                      ],
+                         "createdAt":  "2026-11-15T08:00:00Z",
+                         "updatedAt":  "2026-12-28T06:00:00Z"
                      }
                  ],
     "writingTasks":  [
@@ -5796,7 +6082,9 @@
                              "maxScore":  10,
                              "status":  "open",
                              "type":  "assignment",
-                             "examCode":  null
+                             "examCode":  null,
+                             "createdAt":  "2026-11-15T08:00:00Z",
+                             "updatedAt":  "2026-12-28T06:00:00Z"
                          },
                          {
                              "id":  "tsk-2",
@@ -5812,7 +6100,9 @@
                              "maxScore":  10,
                              "status":  "open",
                              "type":  "assignment",
-                             "examCode":  null
+                             "examCode":  null,
+                             "createdAt":  "2026-11-15T08:00:00Z",
+                             "updatedAt":  "2026-12-28T06:00:00Z"
                          },
                          {
                              "id":  "tsk-3",
@@ -5828,7 +6118,9 @@
                              "maxScore":  10,
                              "status":  "open",
                              "type":  "assignment",
-                             "examCode":  null
+                             "examCode":  null,
+                             "createdAt":  "2026-11-15T08:00:00Z",
+                             "updatedAt":  "2026-12-28T06:00:00Z"
                          },
                          {
                              "id":  "tsk-4",
@@ -5844,7 +6136,9 @@
                              "maxScore":  10,
                              "status":  "open",
                              "type":  "assignment",
-                             "examCode":  null
+                             "examCode":  null,
+                             "createdAt":  "2026-11-15T08:00:00Z",
+                             "updatedAt":  "2026-12-28T06:00:00Z"
                          },
                          {
                              "id":  "tsk-5",
@@ -5860,7 +6154,9 @@
                              "maxScore":  10,
                              "status":  "closed",
                              "type":  "assignment",
-                             "examCode":  null
+                             "examCode":  null,
+                             "createdAt":  "2026-11-15T08:00:00Z",
+                             "updatedAt":  "2026-12-28T06:00:00Z"
                          },
                          {
                              "id":  "tsk-6",
@@ -5876,7 +6172,9 @@
                              "maxScore":  10,
                              "status":  "closed",
                              "type":  "assignment",
-                             "examCode":  null
+                             "examCode":  null,
+                             "createdAt":  "2026-11-15T08:00:00Z",
+                             "updatedAt":  "2026-12-28T06:00:00Z"
                          },
                          {
                              "id":  "tsk-exam-1",
@@ -5889,7 +6187,9 @@
                              "durationMinutes":  45,
                              "deadline":  "2026-12-30",
                              "status":  "open",
-                             "prompt":  "Phân tích sức sống tiềm tàng và khát vọng tự do của nhân vật Mị trong đêm tình mùa xuân ở Hồng Ngài."
+                             "prompt":  "Phân tích sức sống tiềm tàng và khát vọng tự do của nhân vật Mị trong đêm tình mùa xuân ở Hồng Ngài.",
+                             "createdAt":  "2026-11-15T08:00:00Z",
+                             "updatedAt":  "2026-12-28T06:00:00Z"
                          },
                          {
                              "id":  "tsk-exam-2",
@@ -5902,7 +6202,9 @@
                              "durationMinutes":  60,
                              "deadline":  "2026-12-31",
                              "status":  "open",
-                             "prompt":  "Cảm nhận về bức tranh thiên nhiên miền Tây Bắc hùng vĩ, dữ dội và hình tượng người lính Tây Tiến trong 14 câu thơ đầu."
+                             "prompt":  "Cảm nhận về bức tranh thiên nhiên miền Tây Bắc hùng vĩ, dữ dội và hình tượng người lính Tây Tiến trong 14 câu thơ đầu.",
+                             "createdAt":  "2026-11-15T08:00:00Z",
+                             "updatedAt":  "2026-12-28T06:00:00Z"
                          }
                      ],
     "essaySubmissions":  [
@@ -5926,7 +6228,9 @@
                                                    "Lập luận chặt chẽ",
                                                    "Giàu chất văn"
                                                ],
-                                 "classCode":  "VF-12A1"
+                                 "classCode":  "VF-12A1",
+                                 "createdAt":  "2026-11-20T19:45:00Z",
+                                 "updatedAt":  "2026-12-28T06:00:00Z"
                              },
                              {
                                  "id":  "sub-2",
@@ -5941,7 +6245,9 @@
                                  "quickTags":  [
 
                                                ],
-                                 "classCode":  "VF-12A1"
+                                 "classCode":  "VF-12A1",
+                                 "createdAt":  "2026-11-29T21:10:00Z",
+                                 "updatedAt":  "2026-12-28T06:00:00Z"
                              },
                              {
                                  "id":  "sub-3",
@@ -5962,7 +6268,9 @@
                                                    "Sâu sắc",
                                                    "Đúng trọng tâm"
                                                ],
-                                 "classCode":  "VF-12A1"
+                                 "classCode":  "VF-12A1",
+                                 "createdAt":  "2026-11-22T15:30:00Z",
+                                 "updatedAt":  "2026-12-28T06:00:00Z"
                              },
                              {
                                  "id":  "sub-4",
@@ -5977,7 +6285,9 @@
                                  "quickTags":  [
 
                                                ],
-                                 "classCode":  "VF-12A3"
+                                 "classCode":  "VF-12A3",
+                                 "createdAt":  "2026-11-15T08:00:00Z",
+                                 "updatedAt":  "2026-12-28T06:00:00Z"
                              },
                              {
                                  "id":  "sub-5",
@@ -5998,7 +6308,9 @@
                                                    "Đúng hướng",
                                                    "Cần mở rộng dẫn chứng"
                                                ],
-                                 "classCode":  "VF-12A3"
+                                 "classCode":  "VF-12A3",
+                                 "createdAt":  "2026-11-26T20:00:00Z",
+                                 "updatedAt":  "2026-12-28T06:00:00Z"
                              },
                              {
                                  "id":  "sub-6",
@@ -6013,7 +6325,9 @@
                                  "quickTags":  [
 
                                                ],
-                                 "classCode":  "VF-12A2"
+                                 "classCode":  "VF-12A2",
+                                 "createdAt":  "2026-11-30T10:15:00Z",
+                                 "updatedAt":  "2026-12-28T06:00:00Z"
                              }
                          ],
     "quizResults":  [
@@ -6028,7 +6342,9 @@
                                                    "character":  90,
                                                    "artDevice":  85
                                                },
-                            "completedAt":  "2026-11-18T14:20:00Z"
+                            "completedAt":  "2026-11-18T14:20:00Z",
+                            "createdAt":  "2026-11-18T14:20:00Z",
+                            "updatedAt":  "2026-12-28T06:00:00Z"
                         },
                         {
                             "id":  "qz-2",
@@ -6041,7 +6357,9 @@
                                                    "character":  80,
                                                    "artDevice":  75
                                                },
-                            "completedAt":  "2026-11-21T16:45:00Z"
+                            "completedAt":  "2026-11-21T16:45:00Z",
+                            "createdAt":  "2026-11-21T16:45:00Z",
+                            "updatedAt":  "2026-12-28T06:00:00Z"
                         },
                         {
                             "id":  "qz-3",
@@ -6054,7 +6372,9 @@
                                                    "character":  70,
                                                    "artDevice":  65
                                                },
-                            "completedAt":  "2026-11-23T09:10:00Z"
+                            "completedAt":  "2026-11-23T09:10:00Z",
+                            "createdAt":  "2026-11-23T09:10:00Z",
+                            "updatedAt":  "2026-12-28T06:00:00Z"
                         },
                         {
                             "id":  "qz-4",
@@ -6067,7 +6387,9 @@
                                                    "character":  100,
                                                    "artDevice":  100
                                                },
-                            "completedAt":  "2026-11-24T11:30:00Z"
+                            "completedAt":  "2026-11-24T11:30:00Z",
+                            "createdAt":  "2026-11-24T11:30:00Z",
+                            "updatedAt":  "2026-12-28T06:00:00Z"
                         },
                         {
                             "id":  "qz-5",
@@ -6080,7 +6402,9 @@
                                                    "character":  60,
                                                    "artDevice":  50
                                                },
-                            "completedAt":  "2026-11-25T19:00:00Z"
+                            "completedAt":  "2026-11-25T19:00:00Z",
+                            "createdAt":  "2026-11-25T19:00:00Z",
+                            "updatedAt":  "2026-12-28T06:00:00Z"
                         },
                         {
                             "id":  "qz-6",
@@ -6093,7 +6417,9 @@
                                                    "character":  88,
                                                    "artDevice":  92
                                                },
-                            "completedAt":  "2026-11-27T20:15:00Z"
+                            "completedAt":  "2026-11-27T20:15:00Z",
+                            "createdAt":  "2026-11-27T20:15:00Z",
+                            "updatedAt":  "2026-12-28T06:00:00Z"
                         }
                     ]
 }

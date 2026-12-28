@@ -15,7 +15,17 @@
   }
 }
 
-/* Tablet & Small Laptop (<= 1024px) */
+/* Tablet & Small Laptop (<= 1200px / 1024px) */
+@media (max-width: 1200px) {
+  .grading-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sub-queue-list {
+    max-height: 280px;
+  }
+}
+
 @media (max-width: 1024px) {
   .grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -25,6 +35,13 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .cfg-grid,
+  .svg-builder-grid,
+  .outline-3col,
+  .ta-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .header-nav {
     gap: var(--space-1);
   }
@@ -32,6 +49,15 @@
   .nav-link {
     padding: 0.4rem 0.65rem;
     font-size: var(--text-xs);
+  }
+}
+
+@media (max-width: 960px) {
+  .notif-layout,
+  .exam-grid,
+  .writing-layout,
+  .ob-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -159,6 +185,25 @@
 
   .user-chip-name {
     display: none;
+  }
+
+  .vf-editor-grid,
+  .vf-proposal-diff,
+  .work-split-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work-mobile-tabs {
+    display: flex;
+  }
+
+  .work-split-col.is-tab-hidden {
+    display: none;
+  }
+
+  .genre-work-side {
+    align-items: flex-start;
+    width: 100%;
   }
 }
 
