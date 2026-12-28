@@ -5,13 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hồ sơ cá nhân — VănFlow</title>
-    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.3-m3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.3-m3">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.3-m3">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.3-m3">
 </head>
 
 <body data-base-path="../" data-page="profile">
@@ -25,44 +25,44 @@
           <h1>Hồ sơ cá nhân</h1>
           <p class="page-desc" id="prof-subtitle">Quản lý ảnh đại diện, trạng thái hoạt động, thông tin định danh và mật khẩu bảo mật.</p>
         </div>
-        <span id="prof-role-badge" class="badge badge-student">Sinh viên</span>
+        <span id="prof-role-badge" class="badge badge-student">Học sinh</span>
       </div>
 
-      <div class="grid grid-2" style="align-items:start;">
+      <div class="grid grid-2 vf-u-83">
         <!-- Left Column: Identity, Avatar, Presence & Account Form -->
-        <div style="display:flex;flex-direction:column;gap:var(--space-5);">
+        <div class="vf-u-36">
           <section class="card">
             <div class="card-header">
               <h2 class="card-title">Định danh &amp; Ảnh đại diện</h2>
               <span id="prof-created-at" class="badge badge-info">Ngày tạo TK: —</span>
             </div>
             <div class="card-body">
-              <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;flex-wrap:wrap;">
+              <div class="vf-u-84">
                 <div id="prof-avatar-preview"></div>
-                <div style="flex:1;min-width:200px;">
-                  <div id="prof-display-name" style="font-weight:700;font-size:1.1rem;margin-bottom:0.2rem;">—</div>
-                  <div id="prof-display-email" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.5rem;">—</div>
-                  <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-                    <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                <div class="vf-u-85">
+                  <div class="vf-u-86" id="prof-display-name">—</div>
+                  <div class="vf-u-87" id="prof-display-email">—</div>
+                  <div class="vf-u-88">
+                    <label class="btn btn-outline btn-sm vf-u-89">
                       Tải ảnh Avatar
-                      <input type="file" id="prof-avatar-file" accept="image/*" style="display:none;">
+                      <input class="vf-u-90" type="file" id="prof-avatar-file" accept="image/*">
                     </label>
                     <button type="button" id="prof-avatar-reset" class="btn btn-ghost btn-sm">Dùng 2 chữ cái cuối</button>
                   </div>
                 </div>
               </div>
 
-              <div class="form-group" style="margin-bottom:0;">
+              <div class="form-group vf-u-26">
                 <label class="form-label">Trạng thái hoạt động hiển thị</label>
-                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;">
-                  <button type="button" class="vf-presence-opt" data-prof-presence="online" style="padding:0.5rem;">
-                    <span style="color:var(--presence-online);">&#9679;</span> Online
+                <div class="vf-u-91">
+                  <button type="button" class="vf-presence-opt vf-u-92" data-prof-presence="online">
+                    <span class="vf-u-93">&#9679;</span> Online
                   </button>
-                  <button type="button" class="vf-presence-opt" data-prof-presence="busy" style="padding:0.5rem;">
-                    <span style="color:var(--presence-busy);">&#9679;</span> Bận học/dạy
+                  <button type="button" class="vf-presence-opt vf-u-92" data-prof-presence="busy">
+                    <span class="vf-u-94">&#9679;</span> Bận học/dạy
                   </button>
-                  <button type="button" class="vf-presence-opt" data-prof-presence="offline" style="padding:0.5rem;">
-                    <span style="color:var(--presence-offline);">&#9679;</span> Ẩn (Offline)
+                  <button type="button" class="vf-presence-opt vf-u-92" data-prof-presence="offline">
+                    <span class="vf-u-95">&#9679;</span> Ẩn (Offline)
                   </button>
                 </div>
               </div>
@@ -80,7 +80,7 @@
                   <input id="prof-email" type="email" class="form-control" disabled>
                 </div>
 
-                <div class="grid grid-2" style="gap:var(--space-3);">
+                <div class="grid grid-2 vf-u-37">
                   <div class="form-group">
                     <label class="form-label" for="prof-name">Họ và tên</label>
                     <input id="prof-name" type="text" class="form-control" required>
@@ -92,10 +92,10 @@
                   </div>
                 </div>
 
-                <hr style="border:none;border-top:1px solid var(--border-subtle);margin:var(--space-4) 0;">
+                <hr class="vf-u-96">
 
-                <h3 style="font-size:1rem;margin-bottom:var(--space-3);">Đổi mật khẩu (tùy chọn)</h3>
-                <div class="grid grid-2" style="gap:var(--space-3);">
+                <h3 class="vf-u-97">Đổi mật khẩu (tùy chọn)</h3>
+                <div class="grid grid-2 vf-u-37">
                   <div class="form-group">
                     <label class="form-label" for="prof-new-pass">Mật khẩu mới</label>
                     <input id="prof-new-pass" type="password" class="form-control" placeholder="Để trống nếu giữ nguyên">
@@ -108,7 +108,7 @@
                   </div>
                 </div>
 
-                <div style="display:flex;justify-content:flex-end;gap:var(--space-3);margin-top:var(--space-3);">
+                <div class="vf-u-98">
                   <a class="btn btn-outline" href="./settings.html">Cài đặt giao diện</a>
                   <button type="submit" class="btn btn-primary">Lưu thay đổi hồ sơ</button>
                 </div>
@@ -118,7 +118,7 @@
         </div>
 
         <!-- Right Column: Dynamically Rendered Per Role (Student / Teacher / Admin) -->
-        <div style="display:flex;flex-direction:column;gap:var(--space-5);">
+        <div class="vf-u-36">
           <section class="card" id="prof-role-context-card">
             <div class="card-header">
               <h2 class="card-title" id="prof-role-card-title">Lớp học &amp; Mã mời</h2>
@@ -135,13 +135,13 @@
               <span class="badge badge-info" id="prof-notebook-badge">Ghi nhớ nhanh</span>
             </div>
             <div class="card-body">
-              <div class="form-group" style="margin-bottom:0.65rem;">
-                <textarea id="prof-note-input" class="form-textarea" style="min-height:84px;" placeholder="Nhập nội dung ghi chú..."></textarea>
+              <div class="form-group vf-u-11">
+                <textarea id="prof-note-input" class="form-textarea vf-u-99" placeholder="Nhập nội dung ghi chú..."></textarea>
               </div>
-              <div style="display:flex;justify-content:flex-end;margin-bottom:1rem;">
+              <div class="vf-u-100">
                 <button type="button" id="prof-add-note-btn" class="btn btn-primary btn-sm">+ Lưu ghi chú</button>
               </div>
-              <div id="prof-notes-list" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
+              <div class="vf-u-101" id="prof-notes-list"></div>
             </div>
           </section>
         </div>
@@ -151,11 +151,11 @@
     <footer id="app-footer" class="app-footer"></footer>
   </div>
 
-  <script src="../js/api.js"></script>
-  <script src="../js/auth.js?v=2.3.0-ui1"></script>
-  <script src="../js/icons.js?v=2.3.0-light2"></script>
-    <script src="../js/main.js?v=2.3.0-light2"></script>
-  <script src="../js/modules/student-basic.js"></script>
+  <script src="../js/api.js?v=2.3.3-m3"></script>
+  <script src="../js/auth.js?v=2.3.3-m3"></script>
+  <script src="../js/icons.js?v=2.3.3-m3"></script>
+    <script src="../js/main.js?v=2.3.3-m3"></script>
+  <script src="../js/modules/student-basic.js?v=2.3.3-m3"></script>
   <script>
     (function () {
       const NOTEBOOK_CONFIG_BY_ROLE = {
@@ -173,7 +173,7 @@
           placeholder: 'Ghi chú tiến độ giảng dạy các lớp, lưu ý chấm bài Rubric hoặc ý tưởng ra đề kiểm tra...',
           btnText: '+ Lưu ghi chú giảng dạy',
           emptyText: 'Chưa có ghi chú giảng dạy nào.',
-          savedToast: 'Đã lưu ghi chú vào sổ tay giảng viên.'
+          savedToast: 'Đã lưu ghi chú vào sổ tay Giáo viên.'
         },
         admin: {
           title: 'Nhật ký vận hành & Kiểm duyệt hệ thống',
@@ -237,7 +237,7 @@
           }
 
           // Đồng bộ thẳng vào session và kho dữ liệu localStorage để reload không mất
-          ['vanflow_current_user', 'vanflow_user', 'vanflow_session'].forEach(function (k) {
+          ['vanflow_current_user'].forEach(function (k) {
             try {
               const raw = localStorage.getItem(k);
               if (raw) {
@@ -252,7 +252,7 @@
           });
 
           try {
-            const rawDb = localStorage.getItem('vanflow_db');
+            const rawDb = localStorage.getItem((api && api.STORAGE_KEY) || 'vanflow_db_v1');
             if (rawDb) {
               const db = JSON.parse(rawDb);
               if (db && Array.isArray(db.users)) {
@@ -260,7 +260,7 @@
                 if (idx !== -1) {
                   db.users[idx].avatar = dataUrl;
                   db.users[idx].avatarUrl = dataUrl;
-                  localStorage.setItem('vanflow_db', JSON.stringify(db));
+                  localStorage.setItem(((api && api.STORAGE_KEY) || 'vanflow_db_v1'), JSON.stringify(db));
                 }
               }
             }
@@ -366,7 +366,7 @@
           let works = [];
           if (api && api.getAll) {
             try {
-              classrooms = await api.getAll('classrooms');
+              classrooms = await api.getAll('classes');
               users = await api.getAll('users');
               works = await api.getAll('works');
             } catch (_) {}
@@ -407,33 +407,33 @@
 
           // CASE 2: TEACHER
           if (freshUser.role === 'teacher') {
-            document.getElementById('prof-kicker').textContent = 'Hồ sơ Giảng viên bộ môn';
-            document.getElementById('prof-subtitle').textContent = 'Quản lý thông tin giảng viên, danh sách lớp phụ trách và mã mời cấp cho sinh viên.';
+            document.getElementById('prof-kicker').textContent = 'Hồ sơ Giáo viên bộ môn';
+            document.getElementById('prof-subtitle').textContent = 'Quản lý thông tin Giáo viên, danh sách lớp phụ trách và mã mời cấp cho Học sinh.';
             cardTitle.textContent = 'Lớp học phụ trách & Mã mời';
             cardBadge.className = 'badge badge-teacher';
-            cardBadge.textContent = 'Giảng viên chủ quản';
+            cardBadge.textContent = 'Giáo viên chủ quản';
 
             const myClasses = classrooms.filter(function (c) { return c.teacherId === freshUser.id; });
             const listHtml = !myClasses.length
-              ? '<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.85rem;">Bạn chưa tạo mã lớp riêng nào. Nhấn nút bên dưới để tạo lớp và cấp mã cho sinh viên.</div>'
+              ? '<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.85rem;">Bạn chưa tạo mã lớp riêng nào. Nhấn nút bên dưới để tạo lớp và cấp mã cho Học sinh.</div>'
               : myClasses.map(function (c) {
                   const memberCount = users.filter(function (u) {
-                    return u.role === 'student' && Array.isArray(u.classCodes) && u.classCodes.indexOf(c.inviteCode) !== -1;
+                    return u.role === 'student' && Array.isArray(u.classCodes) && u.classCodes.indexOf((c.code || c.inviteCode || '')) !== -1;
                   }).length;
                   return (
                     '<div style="padding:0.7rem 0.85rem;border-radius:var(--radius-md);background:var(--bg-surface-alt);border:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">' +
                       '<div>' +
                         '<strong>' + ui.escapeHtml(c.name) + '</strong>' +
-                        '<div style="font-size:0.75rem;color:var(--text-muted);">Mã mời: <code>' + ui.escapeHtml(c.inviteCode) + '</code> • ' + memberCount + ' sinh viên</div>' +
+                        '<div style="font-size:0.75rem;color:var(--text-muted);">Mã mời: <code>' + ui.escapeHtml((c.code || c.inviteCode || '')) + '</code> • ' + memberCount + ' Học sinh</div>' +
                       '</div>' +
-                      '<button type="button" class="btn btn-outline btn-sm" data-copy-invite="' + ui.escapeHtml(c.inviteCode) + '">Sao chép mã</button>' +
+                      '<button type="button" class="btn btn-outline btn-sm" data-copy-invite="' + ui.escapeHtml((c.code || c.inviteCode || '')) + '">Sao chép mã</button>' +
                     '</div>'
                   );
                 }).join('');
 
             cardBody.innerHTML =
               '<p class="page-desc" style="font-size:0.84rem;margin-bottom:0.85rem;">' +
-                'Chia sẻ <strong>Mã mời lớp học</strong> bên dưới để sinh viên nhập vào hồ sơ và mở khóa bài tập riêng của lớp.' +
+                'Chia sẻ <strong>Mã mời lớp học</strong> bên dưới để Học sinh nhập vào hồ sơ và mở khóa bài tập riêng của lớp.' +
               '</p>' +
               listHtml +
               '<div style="margin-top:0.75rem;">' +
@@ -467,7 +467,7 @@
           const joinedListHtml = !codes.length
             ? '<div style="font-size:0.84rem;color:var(--text-muted);">Chưa có lớp học nào. Hãy vào mục <strong>Lớp học</strong> trên thanh điều hướng để nhập mã mời tham gia.</div>'
             : codes.map(function (code) {
-                const cls = classrooms.find(function (c) { return String(c.code || c.inviteCode || '').toUpperCase() === String(code).toUpperCase(); });
+                const cls = classrooms.find(function (c) { return String(c.code || (c.code || c.inviteCode || '') || '').toUpperCase() === String(code).toUpperCase(); });
                 return (
                   '<div style="padding:0.7rem 0.85rem;border-radius:var(--radius-md);background:var(--bg-surface-alt);border:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">' +
                     '<div><strong>' + ui.escapeHtml(cls ? cls.name : 'Lớp ' + code) + '</strong><div style="font-size:0.75rem;color:var(--text-muted);">Mã lớp: <code>' + ui.escapeHtml(code) + '</code></div></div>' +
