@@ -47,6 +47,9 @@
     const meterBadge = document.getElementById('vf-meter-badge');
     const saveBtn = document.getElementById('vf-save-outline-btn');
     const toWritingBtn = document.getElementById('vf-to-writing-btn');
+    const savedSelect = document.getElementById('ol-saved-select');
+    const newOutlineBtn = document.getElementById('ol-new-btn');
+    const deleteOutlineBtn = document.getElementById('ol-delete-btn');
 
     if (!workSelect || !meterBox || !user) return;
 
@@ -60,7 +63,11 @@
       works = res[0] || [];
       allOutlines = res[1] || [];
     } catch (err) {
-      notify(err.message, 'error');
+      meterBox.innerHTML =
+        '<div class="state-panel state-error"><p>' + escapeHtml(err.message) + '</p>' +
+        '<button type="button" class="btn btn-primary btn-sm" id="vf-ol-retry-btn">Thử tải lại</button></div>';
+      const retryBtn = document.getElementById('vf-ol-retry-btn');
+      if (retryBtn) retryBtn.addEventListener('click', initOutlineBuilder);
       return;
     }
 
@@ -86,6 +93,25 @@
       }) || null;
     }
 
+    function syncSavedOutlinesDropdown() {
+      if (!savedSelect) return;
+      const mySaved = allOutlines.filter(function (o) { return o.createdBy === user.id; });
+      if (!mySaved.length) {
+        savedSelect.innerHTML = '<option value="">— Chưa có dàn ý cá nhân đã lưu —</option>';
+        if (deleteOutlineBtn) deleteOutlineBtn.hidden = true;
+        return;
+      }
+      savedSelect.innerHTML =
+        '<option value="">— Chọn dàn ý đã lưu (' + mySaved.length + ') —</option>' +
+        mySaved.map(function (o) {
+          const w = works.find(function (item) { return item.id === o.workId; });
+          const label = (o.title || 'Dàn ý') + (w ? ' (' + w.title + ')' : '');
+          return '<option value="' + escapeHtml(o.id) + '">' + escapeHtml(label) + '</option>';
+        }).join('');
+      savedSelect.value = currentOutlineId || '';
+      if (deleteOutlineBtn) deleteOutlineBtn.hidden = !currentOutlineId;
+    }
+
     function loadWorkContext(workId) {
       currentWorkId = workId;
       const teacherRef = getTeacherRefOutline(workId);
@@ -93,14 +119,14 @@
 
       if (refBox) {
         if (!teacherRef) {
-          refBox.innerHTML = '<p style="margin:0;">Chưa có dàn ý gợi ý cho tác phẩm này.</p>';
+          refBox.innerHTML = '<p class="page-desc">Chưa có dàn ý gợi ý cho tác phẩm này.</p>';
         } else {
           refBox.innerHTML =
-            '<p style="font-weight:600;color:var(--text-primary);margin-bottom:0.4rem;">' + escapeHtml(teacherRef.title) + '</p>' +
-            '<ul style="margin:0;padding-left:1.1rem;">' +
+            '<p><strong>' + escapeHtml(teacherRef.title) + '</strong></p>' +
+            '<ul>' +
             (teacherRef.sections || []).map(function (s) {
               const pName = s.part === 'intro' ? 'Mở' : s.part === 'body' ? 'Thân' : 'Kết';
-              return '<li style="margin-bottom:0.25rem;"><strong>[' + pName + ']</strong> ' + escapeHtml(s.point) + '</li>';
+              return '<li><strong>[' + pName + ']</strong> ' + escapeHtml(s.point) + '</li>';
             }).join('') +
             '</ul>';
         }
@@ -117,6 +143,7 @@
         topicInput.value = teacherRef ? teacherRef.promptTopic : '';
         sections = createStarterSections();
       }
+      syncSavedOutlinesDropdown();
     }
 
     function updateCoherenceMeter() {
@@ -366,12 +393,64 @@
         const updated = await global.VanFlowAPI.update('outlines', currentOutlineId, payload);
         const idx = allOutlines.findIndex(function (o) { return o.id === currentOutlineId; });
         if (idx !== -1) allOutlines[idx] = updated;
+        syncSavedOutlinesDropdown();
         return updated;
       }
       const created = await global.VanFlowAPI.create('outlines', payload);
       currentOutlineId = created.id;
       allOutlines.push(created);
+      syncSavedOutlinesDropdown();
       return created;
+    }
+
+    if (savedSelect) {
+      savedSelect.addEventListener('change', function () {
+        const pickedId = savedSelect.value;
+        if (!pickedId) return;
+        const found = allOutlines.find(function (o) { return o.id === pickedId && o.createdBy === user.id; });
+        if (!found) return;
+        currentOutlineId = found.id;
+        currentWorkId = found.workId;
+        workSelect.value = found.workId;
+        titleInput.value = found.title || '';
+        topicInput.value = found.promptTopic || '';
+        sections = JSON.parse(JSON.stringify(found.sections || createStarterSections()));
+        syncSavedOutlinesDropdown();
+        renderTree();
+        notify('Đã nạp dàn ý đã lưu.', 'info', 1600);
+      });
+    }
+
+    if (newOutlineBtn) {
+      newOutlineBtn.addEventListener('click', function () {
+        currentOutlineId = null;
+        titleInput.value = '';
+        topicInput.value = '';
+        sections = createStarterSections();
+        syncSavedOutlinesDropdown();
+        renderTree();
+        titleInput.focus();
+        notify('Đã khởi tạo khung dàn ý mới.', 'info', 1600);
+      });
+    }
+
+    if (deleteOutlineBtn) {
+      deleteOutlineBtn.addEventListener('click', async function () {
+        if (!currentOutlineId) return;
+        const ok = global.confirm('Bạn chắc chắn muốn xóa dàn ý cá nhân này?');
+        if (!ok) return;
+        try {
+          await global.VanFlowAPI.remove('outlines', currentOutlineId);
+          allOutlines = allOutlines.filter(function (o) { return o.id !== currentOutlineId; });
+          try { global.localStorage.removeItem(ACTIVE_OUTLINE_KEY + '_' + user.id); } catch (_) {}
+          currentOutlineId = null;
+          loadWorkContext(workSelect.value);
+          renderTree();
+          notify('Đã xóa dàn ý cá nhân.', 'info');
+        } catch (err) {
+          notify(err.message || 'Không thể xóa dàn ý.', 'error');
+        }
+      });
     }
 
     if (saveBtn) {
@@ -422,96 +501,168 @@
     }
 
     if (ai1Btn && ai1Modal && ai1Body && ai1Footer) {
-      ai1Btn.addEventListener('click', function () {
+      function openAi1Step1(prefillPrompt) {
         const work = works.find(function (w) { return w.id === workSelect.value; });
         const ref = getTeacherRefOutline(workSelect.value);
         ai1Modal.classList.add('is-open');
 
         ai1Body.innerHTML =
-          '<span class="badge badge-info" style="margin-bottom:0.5rem;">Bước 1/3 • Input đề bài</span>' +
+          '<span class="badge badge-info">Bước 1/3 • Input &amp; Validation đề bài</span>' +
           '<div class="form-group">' +
           '<label class="form-label" for="vf-ai1-prompt">Đề bài nghị luận (' + escapeHtml(work ? work.title : '') + ')</label>' +
-          '<textarea id="vf-ai1-prompt" class="form-textarea">' + escapeHtml(topicInput.value || (ref ? ref.promptTopic : 'Phân tích giá trị nội dung và nghệ thuật tác phẩm.')) + '</textarea>' +
+          '<textarea id="vf-ai1-prompt" class="form-textarea">' + escapeHtml(prefillPrompt != null ? prefillPrompt : (topicInput.value || (ref ? ref.promptTopic : 'Phân tích giá trị nội dung và nghệ thuật tác phẩm.'))) + '</textarea>' +
+          '<span id="err-ai1-prompt" class="form-error"></span>' +
           '</div>';
         ai1Footer.innerHTML =
-          '<button type="button" class="btn btn-outline" id="vf-ai1-reject-1">Từ chối</button>' +
+          '<button type="button" class="btn btn-outline" id="vf-ai1-reject-1">Bỏ qua</button>' +
           '<button type="button" class="btn btn-primary" id="vf-ai1-run">Tạo gợi ý dàn ý</button>';
 
         document.getElementById('vf-ai1-reject-1').addEventListener('click', closeAi1);
-        document.getElementById('vf-ai1-run').addEventListener('click', async function () {
-          const promptVal = document.getElementById('vf-ai1-prompt').value.trim();
-
-          ai1Body.innerHTML =
-            '<div class="state-panel state-loading" style="margin:0;border:none;">' +
-            '<div class="state-panel-icon"><div class="spinner"></div></div>' +
-            '<span class="badge badge-loading" style="margin-bottom:0.5rem;">Bước 2/3 • Processing</span>' +
-            '<p class="page-desc">AI-1 đang phân tách đề bài và đề xuất hệ thống luận điểm + dẫn chứng...</p>' +
-            '</div>';
-          ai1Footer.innerHTML = '';
-
-          let aiExtraHtml = '';
-          if (global.VanFlowUI && typeof global.VanFlowUI.askLiteratureAI === 'function') {
-            try {
-              const aiText = await global.VanFlowUI.askLiteratureAI(
-                'Hãy gợi ý ngắn gọn các luận điểm chính và dẫn chứng tiêu biểu cho đề bài "' + promptVal + '" về tác phẩm "' + (work ? work.title : '') + '".'
-              );
-              if (aiText) {
-                aiExtraHtml =
-                  '<div style="margin-top:0.75rem;padding:0.75rem;background:var(--bg-surface-alt);border-left:3px solid var(--accent-secondary);border-radius:var(--radius-sm);font-size:0.84rem;white-space:pre-line;">' +
-                  '<strong style="color:var(--accent-secondary);">Phân tích gợi ý từ Trợ lý AI:</strong>\n' + escapeHtml(aiText) +
-                  '</div>';
-              }
-            } catch (_) {}
+        document.getElementById('vf-ai1-run').addEventListener('click', function () {
+          const promptEl = document.getElementById('vf-ai1-prompt');
+          const errPromptEl = document.getElementById('err-ai1-prompt');
+          const promptVal = promptEl ? promptEl.value.trim() : '';
+          if (promptVal.length < 8) {
+            if (errPromptEl) errPromptEl.textContent = 'Vui lòng nhập đề bài nghị luận cụ thể (tối thiểu 8 ký tự).';
+            if (promptEl) promptEl.focus();
+            return;
           }
-
-          const suggested = ref && ref.sections ? JSON.parse(JSON.stringify(ref.sections)) : [
-            { id: 'ai-' + Date.now() + '-1', part: 'intro', point: 'Dẫn dắt từ đề tài đến tác phẩm ' + (work ? work.title : ''), subPoints: ['Nêu vấn đề nghị luận'], evidenceQuote: '' },
-            { id: 'ai-' + Date.now() + '-2', part: 'body', point: 'Phân tích luận điểm trọng tâm theo đề bài', subPoints: ['Làm rõ nghệ thuật xây dựng hình tượng'], evidenceQuote: work ? work.theme : '' },
-            { id: 'ai-' + Date.now() + '-3', part: 'conclusion', point: 'Đánh giá khái quát và bài học nhân văn', subPoints: ['Liên hệ thực tiễn'], evidenceQuote: '' }
-          ];
-
-          const partLabels = { intro: 'MỞ BÀI', body: 'THÂN BÀI', conclusion: 'KẾT BÀI' };
-          ai1Body.innerHTML =
-            '<span class="badge badge-graded" style="margin-bottom:0.75rem;">Bước 3/3 • Result &amp; Giải thích</span>' +
-            '<div class="card" style="margin-bottom:0.85rem;"><div class="card-body">' +
-            '<p style="font-weight:600;margin-bottom:0.5rem;">Khung luận điểm đề xuất cho: “' + escapeHtml(promptVal) + '”</p>' +
-            '<ul style="margin:0;padding-left:1.2rem;">' +
-            suggested.map(function (s) {
-              return '<li style="margin-bottom:0.35rem;"><strong>[' + escapeHtml(partLabels[s.part] || s.part.toUpperCase()) + ']</strong> ' + escapeHtml(s.point) +
-                (s.evidenceQuote ? '<br><span style="font-size:0.82rem;color:var(--accent-secondary);">Dẫn chứng: “' + escapeHtml(s.evidenceQuote) + '”</span>' : '') +
-                '</li>';
-            }).join('') +
-            '</ul>' +
-            aiExtraHtml +
-            '</div></div>' +
-            '<div style="padding:0.75rem;background:var(--bg-surface-alt);border-left:3px solid var(--accent-primary);border-radius:var(--radius-sm);">' +
-            '<strong style="font-size:0.85rem;color:var(--accent-primary);">Giải thích cấu trúc:</strong>' +
-            '<p style="margin:0.25rem 0 0;font-size:0.86rem;color:var(--text-secondary);">Dàn ý đi theo trình tự Diễn dịch – Phân tích – Khái quát (Mở → Thân → Kết), đảm bảo mỗi luận điểm Thân bài có dẫn chứng trực tiếp từ văn bản.</p>' +
-            '</div>';
-
-          ai1Footer.innerHTML =
-            '<button type="button" class="btn btn-outline" id="vf-ai1-reject">Từ chối</button>' +
-            '<button type="button" class="btn btn-outline" id="vf-ai1-edit">Chỉnh sửa</button>' +
-            '<button type="button" class="btn btn-primary" id="vf-ai1-accept">Chấp nhận đổ vào cây</button>';
-
-          document.getElementById('vf-ai1-reject').addEventListener('click', closeAi1);
-          document.getElementById('vf-ai1-edit').addEventListener('click', function () {
-            topicInput.value = promptVal;
-            sections = suggested;
-            renderTree();
-            closeAi1();
-            const firstInput = document.querySelector('#vf-part-body input[data-field="point"]');
-            if (firstInput) firstInput.focus();
-            notify('Đã nạp dàn ý để bạn chỉnh sửa chi tiết.', 'info');
-          });
-          document.getElementById('vf-ai1-accept').addEventListener('click', function () {
-            topicInput.value = promptVal;
-            sections = suggested;
-            renderTree();
-            closeAi1();
-            notify('Đã áp dụng dàn ý gợi ý vào cây tương tác!', 'success');
-          });
+          if (errPromptEl) errPromptEl.textContent = '';
+          runAi1Suggestion(promptVal, work, ref);
         });
+      }
+
+      async function runAi1Suggestion(promptVal, work, ref) {
+        ai1Body.innerHTML =
+          '<div class="state-panel state-loading">' +
+          '<div class="state-panel-icon"><div class="spinner"></div></div>' +
+          '<span class="badge badge-loading">Bước 2/3 • Processing</span>' +
+          '<p class="page-desc">AI-1 đang phân tách đề bài và đề xuất hệ thống luận điểm + dẫn chứng...</p>' +
+          '</div>';
+        ai1Footer.innerHTML = '';
+
+        let aiExtraHtml = '';
+        let aiErrorMsg = '';
+        if (global.VanFlowUI && typeof global.VanFlowUI.askLiteratureAI === 'function') {
+          try {
+            const aiText = await global.VanFlowUI.askLiteratureAI(
+              'Hãy gợi ý ngắn gọn các luận điểm chính và dẫn chứng tiêu biểu cho đề bài "' + promptVal + '" về tác phẩm "' + (work ? work.title : '') + '".'
+            );
+            if (aiText && String(aiText).trim()) {
+              aiExtraHtml =
+                '<div class="vf-ai-explain-box">' +
+                '<strong>Phân tích gợi ý từ Trợ lý AI:</strong>\n' + escapeHtml(aiText) +
+                '</div>';
+            } else {
+              aiErrorMsg = 'Trợ lý AI trả về kết quả trống hoặc không đủ độ tin cậy cho đề bài này.';
+            }
+          } catch (err) {
+            aiErrorMsg = (err && err.message) ? err.message : 'Không thể kết nối tới dịch vụ AI mở rộng.';
+          }
+        } else {
+          aiErrorMsg = 'Dịch vụ Trợ lý AI mở rộng hiện chưa sẵn sàng.';
+        }
+
+        const suggested = ref && ref.sections ? JSON.parse(JSON.stringify(ref.sections)) : [
+          { id: 'ai-' + Date.now() + '-1', part: 'intro', point: 'Dẫn dắt từ đề tài đến tác phẩm ' + (work ? work.title : ''), subPoints: ['Nêu vấn đề nghị luận'], evidenceQuote: '' },
+          { id: 'ai-' + Date.now() + '-2', part: 'body', point: 'Phân tích luận điểm trọng tâm theo đề bài', subPoints: ['Làm rõ nghệ thuật xây dựng hình tượng'], evidenceQuote: work ? work.theme : '' },
+          { id: 'ai-' + Date.now() + '-3', part: 'conclusion', point: 'Đánh giá khái quát và bài học nhân văn', subPoints: ['Liên hệ thực tiễn'], evidenceQuote: '' }
+        ];
+
+        const fallbackBoxHtml = aiErrorMsg
+          ? '<div class="vf-ai-fallback-box" role="alert">' +
+              '<strong>Cảnh báo AI-1 (Chế độ dự phòng SGK):</strong> ' + escapeHtml(aiErrorMsg) +
+              ' Hệ thống đã chuyển sang khung dàn ý chuẩn SGK bên dưới để bạn không bị gián đoạn.' +
+              '<div class="vf-ai-fallback-actions">' +
+                '<button type="button" class="btn btn-outline btn-sm" id="vf-ai1-retry">Thử lại</button>' +
+                '<button type="button" class="btn btn-outline btn-sm" id="vf-ai1-reedit-prompt">Chỉnh sửa đề</button>' +
+                '<button type="button" class="btn btn-outline btn-sm" id="vf-ai1-manual">Dùng thủ công</button>' +
+                '<button type="button" class="btn btn-ghost btn-sm" id="vf-ai1-skip">Bỏ qua</button>' +
+                '<button type="button" class="btn btn-ghost btn-sm" id="vf-ai1-report">Báo cáo</button>' +
+              '</div>' +
+            '</div>'
+          : '';
+
+        const partLabels = { intro: 'MỞ BÀI', body: 'THÂN BÀI', conclusion: 'KẾT BÀI' };
+        ai1Body.innerHTML =
+          '<span class="badge ' + (aiErrorMsg ? 'badge-warning' : 'badge-graded') + '">Bước 3/3 • Result &amp; Giải thích</span>' +
+          fallbackBoxHtml +
+          '<div class="card"><div class="card-body">' +
+          '<p><strong>Khung luận điểm đề xuất cho: “' + escapeHtml(promptVal) + '”</strong></p>' +
+          '<ul>' +
+          suggested.map(function (s) {
+            return '<li><strong>[' + escapeHtml(partLabels[s.part] || s.part.toUpperCase()) + ']</strong> ' + escapeHtml(s.point) +
+              (s.evidenceQuote ? '<br><em>Dẫn chứng: “' + escapeHtml(s.evidenceQuote) + '”</em>' : '') +
+              '</li>';
+          }).join('') +
+          '</ul>' +
+          aiExtraHtml +
+          '</div></div>' +
+          '<div class="vf-ai-explain-box">' +
+          '<strong>Giải thích cấu trúc:</strong>' +
+          '<p>Dàn ý đi theo trình tự Diễn dịch – Phân tích – Khái quát (Mở → Thân → Kết), đảm bảo mỗi luận điểm Thân bài có dẫn chứng trực tiếp từ văn bản.</p>' +
+          '</div>';
+
+        ai1Footer.innerHTML =
+          '<button type="button" class="btn btn-ghost" id="vf-ai1-reject">Từ chối</button>' +
+          '<button type="button" class="btn btn-outline" id="vf-ai1-edit">Chỉnh sửa</button>' +
+          '<button type="button" class="btn btn-primary" id="vf-ai1-accept">Chấp nhận đổ vào cây</button>';
+
+        if (aiErrorMsg) {
+          const retryBtn = document.getElementById('vf-ai1-retry');
+          const reeditBtn = document.getElementById('vf-ai1-reedit-prompt');
+          const manualBtn = document.getElementById('vf-ai1-manual');
+          const skipBtn = document.getElementById('vf-ai1-skip');
+          const reportBtn = document.getElementById('vf-ai1-report');
+          if (retryBtn) retryBtn.addEventListener('click', function () { runAi1Suggestion(promptVal, work, ref); });
+          if (reeditBtn) reeditBtn.addEventListener('click', function () { openAi1Step1(promptVal); });
+          if (manualBtn) manualBtn.addEventListener('click', function () {
+            closeAi1();
+            if (titleInput) titleInput.focus();
+            notify('Đã chuyển sang chế độ lập dàn ý thủ công.', 'info');
+          });
+          if (skipBtn) skipBtn.addEventListener('click', closeAi1);
+          if (reportBtn) reportBtn.addEventListener('click', function () {
+            try {
+              const reports = JSON.parse(global.localStorage.getItem('vanflow_ai_error_reports') || '[]');
+              reports.push({ module: 'AI-1', workId: work ? work.id : '', prompt: promptVal, error: aiErrorMsg, at: new Date().toISOString() });
+              global.localStorage.setItem('vanflow_ai_error_reports', JSON.stringify(reports.slice(-30)));
+            } catch (_) {}
+            notify('Đã ghi nhận báo cáo sự cố AI-1 để cải thiện chất lượng.', 'info');
+          });
+        }
+
+        document.getElementById('vf-ai1-reject').addEventListener('click', closeAi1);
+        document.getElementById('vf-ai1-edit').addEventListener('click', function () {
+          topicInput.value = promptVal;
+          sections = suggested;
+          renderTree();
+          closeAi1();
+          const firstInput = document.querySelector('#vf-part-body input[data-field="point"]');
+          if (firstInput) firstInput.focus();
+          notify('Đã nạp dàn ý để bạn chỉnh sửa chi tiết.', 'info');
+        });
+        document.getElementById('vf-ai1-accept').addEventListener('click', async function () {
+          topicInput.value = promptVal;
+          if (!titleInput.value.trim()) {
+            titleInput.value = 'Dàn ý AI-1: ' + (work ? work.title : 'Nghị luận');
+          }
+          sections = suggested;
+          renderTree();
+          try {
+            const saved = await persistOutline();
+            global.localStorage.setItem(ACTIVE_OUTLINE_KEY + '_' + user.id, JSON.stringify(saved));
+            closeAi1();
+            notify('Đã áp dụng & lưu dàn ý gợi ý AI-1 vào cây tương tác!', 'success');
+          } catch (saveErr) {
+            closeAi1();
+            notify('Đã đổ dàn ý vào cây nhưng chưa lưu tự động được (' + (saveErr && saveErr.message ? saveErr.message : 'lỗi lưu trữ') + '). Hãy bấm "Lưu dàn ý".', 'warning');
+          }
+        });
+      }
+
+      ai1Btn.addEventListener('click', function () {
+        openAi1Step1(null);
       });
     }
 
