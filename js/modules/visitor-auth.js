@@ -226,12 +226,25 @@
     const metaEl = document.getElementById('vf-preview-meta');
     const excerptEl = document.getElementById('vf-preview-excerpt');
     const labRoot = document.getElementById('vf-preview-lab-root');
+    const vpSvgPanel = document.getElementById('vf-vp-svg-panel');
+    const vpSvgEl = document.getElementById('vf-vp-svg');
+    const vpSvgWrap = document.getElementById('vf-vp-svg-stage-wrap');
+    const vpTooltip = document.getElementById('vf-vp-svg-tooltip');
+    const vpNodeDetail = document.getElementById('vf-vp-node-detail');
+    const vpTabSvg = document.getElementById('vf-vp-tab-svg');
+    const vpTabLab = document.getElementById('vf-vp-tab-lab');
 
     if (!workSelect || !excerptEl || !labRoot) return;
 
     let works = [];
+    let allNodes = [];
     try {
-      works = (await global.VanFlowAPI.getAll('works')) || [];
+      const res = await Promise.all([
+        global.VanFlowAPI.getAll('works'),
+        global.VanFlowAPI.getAll('workNodes')
+      ]);
+      works = res[0] || [];
+      allNodes = res[1] || [];
     } catch (err) {
       excerptEl.innerHTML = '<p class="form-error">' + escapeHtml(err.message) + '</p>';
       return;
@@ -421,6 +434,159 @@
         }
         mStart.addEventListener('click', function () { onPick('start'); });
         mEnd.addEventListener('click', function () { onPick('end'); });
+      }
+      if (vpTabSvg) vpTabSvg.onclick = function () { setVisitorTab('svg', work); };
+      if (vpTabLab) vpTabLab.onclick = function () { setVisitorTab('lab', work); };
+      setVisitorTab('svg', work);
+    }
+
+    function renderVisitorSvgMap(work) {
+      if (!vpSvgEl) return;
+      const nodes = allNodes.filter(function (n) { return n.workId === work.id; });
+      if (!nodes.length) {
+        vpSvgEl.innerHTML = '<text x="510" y="230" text-anchor="middle" fill="var(--text-muted)" font-size="14">Chưa có dữ liệu node SVG cho tác phẩm này.</text>';
+        return;
+      }
+      const nodeById = {};
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      nodes.forEach(function (n) {
+        nodeById[n.id] = n;
+        if (n.x < minX) minX = n.x;
+        if (n.y < minY) minY = n.y;
+        if (n.x > maxX) maxX = n.x;
+        if (n.y > maxY) maxY = n.y;
+      });
+      const padX = 110, padY = 85;
+      const vbX = Math.floor(minX - padX);
+      const vbY = Math.floor(minY - padY);
+      const vbW = Math.max(420, Math.ceil((maxX - minX) + padX * 2));
+      const vbH = Math.max(260, Math.ceil((maxY - minY) + padY * 2));
+      vpSvgEl.setAttribute('viewBox', vbX + ' ' + vbY + ' ' + vbW + ' ' + vbH);
+      vpSvgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+
+      function styleFor(type) {
+        if (type === 'character') return { color: '#C2410C', tint: 'rgba(194,65,12,0.16)', label: 'Nhân vật' };
+        if (type === 'event') return { color: '#0F766E', tint: 'rgba(15,118,110,0.16)', label: 'Biến cố' };
+        if (type === 'detail') return { color: '#D97706', tint: 'rgba(217,119,6,0.16)', label: 'Chi tiết' };
+        return { color: '#1D4ED8', tint: 'rgba(29,78,216,0.16)', label: 'Chủ đề' };
+      }
+
+      let edgesHtml = '';
+      nodes.forEach(function (src) {
+        (src.connections || []).forEach(function (c) {
+          const dst = nodeById[c.targetId];
+          if (!dst) return;
+          const c1x = src.x + (dst.x - src.x) * 0.45;
+          const c2x = dst.x - (dst.x - src.x) * 0.45;
+          const d = 'M ' + src.x + ' ' + src.y + ' C ' + c1x.toFixed(1) + ' ' + src.y + ', ' + c2x.toFixed(1) + ' ' + dst.y + ', ' + dst.x + ' ' + dst.y;
+          const lx = (src.x + dst.x) / 2;
+          const ly = (src.y + dst.y) / 2 - 10;
+          const txt = String(c.relationLabel || '');
+          const pw = Math.max(70, Math.min(170, txt.length * 6.5 + 16));
+          edgesHtml +=
+            '<g class="vf-svg-edge" data-edge-src="' + escapeHtml(src.id) + '" data-edge-dst="' + escapeHtml(dst.id) + '">' +
+            '<path d="' + d + '" fill="none" stroke="var(--border-strong)" stroke-width="2.2" marker-end="url(#vf-vp-arrow)" />' +
+            (txt ? '<rect x="' + (lx - pw / 2).toFixed(1) + '" y="' + (ly - 10).toFixed(1) + '" width="' + pw.toFixed(1) + '" height="20" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" />' +
+              '<text class="vf-edge-label" x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle" fill="var(--text-secondary)" font-size="10.5" font-weight="600">' + escapeHtml(txt) + '</text>' : '') +
+            '</g>';
+        });
+      });
+
+      let nodesHtml = '';
+      nodes.forEach(function (n) {
+        const st = styleFor(n.type);
+        nodesHtml +=
+          '<g class="vf-svg-node" data-svg-node="' + escapeHtml(n.id) + '" style="cursor:pointer;">' +
+          '<circle cx="' + n.x + '" cy="' + n.y + '" r="34" fill="var(--bg-surface)" stroke="' + st.color + '" stroke-width="2.4" />' +
+          '<circle cx="' + n.x + '" cy="' + n.y + '" r="34" fill="' + st.tint + '" />' +
+          '<circle cx="' + n.x + '" cy="' + n.y + '" r="7" fill="' + st.color + '" />' +
+          '<text x="' + n.x + '" y="' + (n.y + 52) + '" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="700">' + escapeHtml(n.label) + '</text>' +
+          '</g>';
+      });
+
+      vpSvgEl.innerHTML =
+        '<defs><marker id="vf-vp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--border-strong)" /></marker></defs>' +
+        edgesHtml + nodesHtml;
+
+      function posTip(ev) {
+        if (!vpTooltip || !vpSvgWrap || !ev) return;
+        const r = vpSvgWrap.getBoundingClientRect();
+        let x = (ev.clientX - r.left) + 12;
+        let y = (ev.clientY - r.top) + 12;
+        if (x + 240 > r.width) x = Math.max(8, (ev.clientX - r.left) - 240);
+        if (y + 90 > r.height) y = Math.max(8, (ev.clientY - r.top) - 90);
+        vpTooltip.style.left = x.toFixed(0) + 'px';
+        vpTooltip.style.top = y.toFixed(0) + 'px';
+      }
+
+      vpSvgEl.querySelectorAll('.vf-svg-node').forEach(function (g) {
+        const id = g.getAttribute('data-svg-node');
+        const nd = nodeById[id];
+        const st = styleFor(nd && nd.type);
+        g.addEventListener('mouseenter', function (ev) {
+          if (!vpTooltip || !nd) return;
+          vpTooltip.innerHTML =
+            '<div class="vf-svg-tt-title">' + escapeHtml(nd.label) + '</div>' +
+            '<div class="vf-svg-tt-meta"><span class="badge badge-info">' + escapeHtml(st.label) + '</span>' +
+            (nd.stage ? '<span class="badge badge-empty">' + escapeHtml(nd.stage) + '</span>' : '') + '</div>' +
+            '<p class="vf-svg-tt-desc">' + escapeHtml(String(nd.detail || '').slice(0, 120)) + '</p>';
+          vpTooltip.hidden = false;
+          posTip(ev);
+        });
+        g.addEventListener('mousemove', posTip);
+        g.addEventListener('mouseleave', function () { if (vpTooltip) vpTooltip.hidden = true; });
+        g.addEventListener('click', function () {
+          if (vpNodeDetail && nd) {
+            vpNodeDetail.innerHTML =
+              '<strong>' + escapeHtml(nd.label) + '</strong> <span class="badge badge-info">' + escapeHtml(st.label) + '</span>' +
+              '<p class="page-desc">' + escapeHtml(nd.detail || '') + '</p>' +
+              (nd.quoteRef ? '<div class="vf-svg-tt-quote">“' + escapeHtml(nd.quoteRef) + '”</div>' : '');
+          }
+          excerptEl.querySelectorAll('.literary-anchor').forEach(function (sp) {
+            sp.classList.toggle('is-highlighted', sp.getAttribute('data-node-id') === id);
+          });
+        });
+      });
+
+      vpSvgEl.querySelectorAll('.vf-svg-edge').forEach(function (eg) {
+        const sNd = nodeById[eg.getAttribute('data-edge-src')];
+        const dNd = nodeById[eg.getAttribute('data-edge-dst')];
+        const lbl = eg.querySelector('.vf-edge-label');
+        eg.addEventListener('mouseenter', function (ev) {
+          if (!vpTooltip || !sNd || !dNd) return;
+          vpTooltip.innerHTML =
+            '<div class="vf-svg-tt-title">' + escapeHtml(sNd.label) + ' &rarr; ' + escapeHtml(dNd.label) + '</div>' +
+            '<p class="vf-svg-tt-desc">' + escapeHtml(lbl ? lbl.textContent : 'Quan hệ liên kết') + '</p>';
+          vpTooltip.hidden = false;
+          posTip(ev);
+        });
+        eg.addEventListener('mousemove', posTip);
+        eg.addEventListener('mouseleave', function () { if (vpTooltip) vpTooltip.hidden = true; });
+      });
+    }
+
+    function setVisitorTab(mode, work) {
+      const useLab = mode === 'lab';
+      if (vpTabSvg) {
+        vpTabSvg.classList.toggle('btn-primary', !useLab);
+        vpTabSvg.classList.toggle('btn-outline', useLab);
+        vpTabSvg.setAttribute('aria-selected', String(!useLab));
+      }
+      if (vpTabLab) {
+        vpTabLab.classList.toggle('btn-primary', useLab);
+        vpTabLab.classList.toggle('btn-outline', !useLab);
+        vpTabLab.setAttribute('aria-selected', String(useLab));
+      }
+      if (vpSvgPanel) vpSvgPanel.hidden = useLab;
+      if (labRoot) labRoot.hidden = !useLab;
+      if (work) {
+        excerptEl.innerHTML = work.content || '<p>' + escapeHtml(work.summary || '') + '</p>';
+        if (useLab) {
+          const sc1 = work.interactiveLab && work.interactiveLab.scenes && work.interactiveLab.scenes[0];
+          if (sc1) highlightSceneOneAnchor(sc1.excerptAnchorText);
+        } else {
+          renderVisitorSvgMap(work);
+        }
       }
     }
 

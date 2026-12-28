@@ -5,13 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Xem thử Tác phẩm &amp; Phòng thí nghiệm Tâm lý — VănFlow</title>
-    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0-m3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-m3">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-m3">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-m3">
 </head>
 
 <body data-base-path="../" data-page="visitor-preview">
@@ -25,18 +25,18 @@
           <h1 id="vf-preview-title">Đọc trích đoạn &amp; Phòng thí nghiệm Tâm lý</h1>
           <p id="vf-preview-meta" class="page-desc">Chọn tác phẩm mẫu để trải nghiệm Cảnh 1 của Phòng thí nghiệm Tâm lý tương tác trực tiếp trên văn bản.</p>
         </div>
-        <div style="min-width:260px;">
+        <div class="vf-u-139">
           <label for="vf-preview-work-select" class="form-label">Chọn tác phẩm xem thử</label>
           <select id="vf-preview-work-select" class="form-select"></select>
         </div>
       </div>
 
-      <div class="grid grid-2" style="align-items:start;">
+      <div class="grid grid-2 vf-u-83">
         <!-- Left: Literary Excerpt -->
         <section class="card">
           <div class="card-header">
             <h2 class="card-title">Trích đoạn văn bản</h2>
-            <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+            <div class="vf-u-206">
               <a id="vf-preview-fulltext-btn" class="btn btn-outline btn-sm vf-inline-btn-icon" href="#" target="_blank" rel="noopener noreferrer" hidden>Đọc toàn văn</a>
               <span class="badge badge-info">Nhấn cụm gạch chân</span>
             </div>
@@ -50,14 +50,23 @@
           </div>
         </section>
 
-        <!-- Right: Scene 1 Interactive Lab Preview -->
+        <!-- Right: Interactive SVG Map (Default) & Scene 1 Interactive Lab Preview -->
         <section class="card">
-          <div class="card-header">
-            <h2 class="card-title">Phòng thí nghiệm Tâm lý (Bản xem thử)</h2>
-            <span class="badge badge-info">Dùng thử Cảnh 1</span>
+          <div id="vf-vp-mode-tabs" class="vf-right-mode-tabs" role="tablist" aria-label="Chế độ xem thử tác phẩm">
+            <button type="button" id="vf-vp-tab-svg" class="btn btn-primary btn-sm" role="tab" aria-selected="true">Sơ đồ SVG tương tác</button>
+            <button type="button" id="vf-vp-tab-lab" class="btn btn-outline btn-sm" role="tab" aria-selected="false">Phòng thí nghiệm cảnh (Cảnh 1)</button>
           </div>
           <div class="card-body">
-            <div id="vf-preview-lab-root">
+            <div id="vf-vp-svg-panel">
+              <div class="vf-svg-stage-wrap" id="vf-vp-svg-stage-wrap">
+                <svg id="vf-vp-svg" class="vf-u-154" viewBox="0 0 1020 460" aria-label="Sơ đồ SVG tác phẩm mẫu"></svg>
+                <div id="vf-vp-svg-tooltip" class="vf-svg-floating-tooltip" hidden></div>
+              </div>
+              <div id="vf-vp-node-detail" class="vf-u-55">
+                <p class="page-desc">Di chuột vào node hoặc đường nối để xem tooltip nổi; nhấn vào node để xem chi tiết.</p>
+              </div>
+            </div>
+            <div id="vf-preview-lab-root" hidden>
               <div class="skeleton skeleton-card"></div>
             </div>
 
@@ -76,8 +85,8 @@
               </div>
             </div>
           </div>
-          <div class="card-footer" style="flex-wrap:wrap;">
-            <span style="font-size:0.85rem;color:var(--text-secondary);">Đăng nhập tài khoản <strong>Sinh viên</strong>
+          <div class="card-footer vf-u-47">
+            <span class="vf-u-103">Đăng nhập tài khoản <strong>Học sinh</strong>
               để mở khóa lập dàn ý &amp; nộp bài viết.</span>
             <a class="btn btn-primary btn-sm" href="./login.html">Đăng nhập ngay</a>
           </div>
@@ -88,11 +97,11 @@
     <footer id="app-footer" class="app-footer"></footer>
   </div>
 
-  <script src="../js/api.js?v=2.3.0"></script>
-  <script src="../js/auth.js?v=2.3.0-ui1"></script>
-  <script src="../js/icons.js?v=2.3.0-light2"></script>
-    <script src="../js/main.js?v=2.3.0-light2"></script>
-  <script src="../js/modules/visitor-auth.js?v=2.3.0-ui1"></script>
+  <script src="../js/api.js?v=2.3.0-m3"></script>
+  <script src="../js/auth.js?v=2.3.0-m3"></script>
+  <script src="../js/icons.js?v=2.3.0-m3"></script>
+    <script src="../js/main.js?v=2.3.0-m3"></script>
+  <script src="../js/modules/visitor-auth.js?v=2.3.0-m3"></script>
 </body>
 
 </html>

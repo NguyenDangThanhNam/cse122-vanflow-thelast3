@@ -5,61 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Danh sách Tác phẩm theo Thể loại — VănFlow</title>
-    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0-m3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
-  <style>
-    .genre-works-stack {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-    }
-
-    .genre-work-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-5);
-      padding: var(--space-5);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      text-decoration: none;
-      color: inherit;
-      transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
-      flex-wrap: wrap;
-    }
-
-    .genre-work-row:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent-primary);
-      box-shadow: var(--shadow-md);
-    }
-
-    .genre-work-main {
-      flex: 1;
-      min-width: 260px;
-    }
-
-    .genre-work-side {
-      min-width: 200px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.5rem;
-    }
-
-    @media (max-width: 768px) {
-      .genre-work-side {
-        align-items: flex-start;
-        width: 100%;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-m3">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-m3">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-m3">
 </head>
 
 <body data-base-path="../" data-page="genre-works">
@@ -73,8 +25,8 @@
           <h1 id="gw-title">Tác phẩm theo thể loại</h1>
           <p id="gw-desc" class="page-desc">Chọn một tác phẩm bên dưới để đọc ngữ liệu và tương tác trên sơ đồ SVG.</p>
         </div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
-          <select id="gw-genre-select" class="form-select" style="min-width:210px;"></select>
+        <div class="vf-u-56">
+          <select id="gw-genre-select" class="form-select vf-u-57"></select>
           <a href="../index.html" class="btn btn-outline">Về trang chủ</a>
         </div>
       </div>
@@ -88,10 +40,10 @@
     <footer id="app-footer" class="app-footer"></footer>
   </div>
 
-  <script src="../js/api.js"></script>
-  <script src="../js/auth.js?v=2.3.0-ui1"></script>
-  <script src="../js/icons.js?v=2.3.0-light2"></script>
-    <script src="../js/main.js?v=2.3.0-light2"></script>
+  <script src="../js/api.js?v=2.3.0-m3"></script>
+  <script src="../js/auth.js?v=2.3.0-m3"></script>
+  <script src="../js/icons.js?v=2.3.0-m3"></script>
+    <script src="../js/main.js?v=2.3.0-m3"></script>
   <script>
     (function () {
       document.addEventListener('DOMContentLoaded', async function () {

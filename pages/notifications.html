@@ -5,81 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Thông báo &amp; Cài đặt kênh nhận — VănFlow</title>
-    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0-m3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
-  <style>
-    .notif-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-      gap: var(--space-5);
-      align-items: start;
-    }
-
-    .notif-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: var(--space-4);
-      padding-bottom: var(--space-3);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .notif-filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .notif-card-item {
-      padding: 0.95rem 1.05rem;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface-alt);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.85rem;
-      transition: border-color var(--transition-fast), background var(--transition-fast);
-    }
-
-    .notif-card-item.is-unread {
-      border-color: var(--accent-primary);
-      background: var(--accent-primary-soft);
-    }
-
-    .notif-card-item:hover {
-      border-color: var(--border-strong);
-    }
-
-    .notif-pref-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.8rem;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface-alt);
-      border: 1px solid var(--border-subtle);
-      cursor: pointer;
-    }
-
-    .notif-pref-row:hover {
-      border-color: var(--border-strong);
-    }
-
-    @media (max-width: 960px) {
-      .notif-layout {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-m3">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-m3">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-m3">
 </head>
 
 <body data-base-path="../" data-page="notifications">
@@ -93,36 +25,36 @@
           <h1>Thông báo &amp; Cài đặt kênh nhận</h1>
           <p class="page-desc" id="notif-role-desc">Theo dõi bài tập được giao, kết quả chấm điểm Rubric và cập nhật hệ thống theo đúng vai trò của bạn.</p>
         </div>
-        <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
-          <span id="notif-role-badge" class="badge badge-student">Sinh viên</span>
+        <div class="vf-u-69">
+          <span id="notif-role-badge" class="badge badge-student">Học sinh</span>
           <button type="button" class="btn btn-primary btn-sm" id="notif-mark-all-btn"><svg class="vf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Đánh dấu tất cả đã đọc</button>
         </div>
       </div>
 
       <!-- Summary KPIs -->
-      <div class="grid grid-4" style="margin-bottom:var(--space-5);">
+      <div class="grid grid-4 vf-u-5">
         <div class="card">
-          <div class="card-body" style="padding:1rem 1.15rem;">
-            <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:700;">Tổng thông báo</div>
-            <div id="stat-notif-total" style="font-size:1.5rem;font-weight:700;font-family:var(--font-serif);margin-top:0.2rem;">0</div>
+          <div class="card-body vf-u-70">
+            <div class="vf-u-71">Tổng thông báo</div>
+            <div class="vf-u-72" id="stat-notif-total">0</div>
           </div>
         </div>
         <div class="card">
-          <div class="card-body" style="padding:1rem 1.15rem;">
-            <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:700;">Chưa đọc</div>
-            <div id="stat-notif-unread" style="font-size:1.5rem;font-weight:700;font-family:var(--font-serif);color:var(--accent-primary);margin-top:0.2rem;">0</div>
+          <div class="card-body vf-u-70">
+            <div class="vf-u-71">Chưa đọc</div>
+            <div class="vf-u-73" id="stat-notif-unread">0</div>
           </div>
         </div>
         <div class="card">
-          <div class="card-body" style="padding:1rem 1.15rem;">
-            <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:700;">Đã đọc</div>
-            <div id="stat-notif-read" style="font-size:1.5rem;font-weight:700;font-family:var(--font-serif);color:var(--status-success);margin-top:0.2rem;">0</div>
+          <div class="card-body vf-u-70">
+            <div class="vf-u-71">Đã đọc</div>
+            <div class="vf-u-74" id="stat-notif-read">0</div>
           </div>
         </div>
         <div class="card">
-          <div class="card-body" style="padding:1rem 1.15rem;">
-            <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:700;">Kênh thông báo bật</div>
-            <div id="stat-notif-channels" style="font-size:1.5rem;font-weight:700;font-family:var(--font-serif);color:var(--accent-secondary);margin-top:0.2rem;">0 / 0</div>
+          <div class="card-body vf-u-70">
+            <div class="vf-u-71">Kênh thông báo bật</div>
+            <div class="vf-u-75" id="stat-notif-channels">0 / 0</div>
           </div>
         </div>
       </div>
@@ -130,7 +62,7 @@
       <div class="notif-layout">
         <!-- Left Column: Notification Feed with Filters & Search -->
         <section class="card">
-          <div class="card-header" style="flex-wrap:wrap;gap:0.5rem;">
+          <div class="card-header vf-u-76">
             <h2 class="card-title">Danh sách thông báo</h2>
             <span class="badge badge-info" id="notif-scope-badge">Theo lớp &amp; vai trò</span>
           </div>
@@ -141,15 +73,15 @@
                 <button type="button" class="btn btn-outline btn-sm" data-status-filter="unread">Chưa đọc (<span id="pill-count-unread">0</span>)</button>
                 <button type="button" class="btn btn-outline btn-sm" data-status-filter="read">Đã đọc (<span id="pill-count-read">0</span>)</button>
               </div>
-              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;flex:1;justify-content:flex-end;min-width:240px;">
-                <select id="notif-type-filter" class="form-select" style="max-width:190px;padding:0.35rem 0.65rem;font-size:0.82rem;">
+              <div class="vf-u-77">
+                <select id="notif-type-filter" class="form-select vf-u-78">
                   <option value="all">Tất cả phân loại</option>
                 </select>
-                <input id="notif-search-input" type="search" class="form-control" placeholder="Tìm tiêu đề, nội dung..." style="max-width:210px;padding:0.35rem 0.65rem;font-size:0.82rem;">
+                <input id="notif-search-input" type="search" class="form-control vf-u-79" placeholder="Tìm tiêu đề, nội dung...">
               </div>
             </div>
 
-            <div id="notif-feed-list" style="display:flex;flex-direction:column;gap:0.65rem;">
+            <div class="vf-u-80" id="notif-feed-list">
               <div class="skeleton skeleton-row"></div>
               <div class="skeleton skeleton-row"></div>
               <div class="skeleton skeleton-row"></div>
@@ -158,17 +90,17 @@
         </section>
 
         <!-- Right Column: Channel Preferences + Role Scope Details -->
-        <div style="display:flex;flex-direction:column;gap:var(--space-5);">
+        <div class="vf-u-36">
           <section class="card">
             <div class="card-header">
               <h2 class="card-title">Tùy chọn nhận thông báo</h2>
               <button type="button" class="btn btn-ghost btn-sm" id="notif-reset-prefs-btn">Mặc định</button>
             </div>
             <div class="card-body">
-              <p class="page-desc" style="font-size:0.84rem;margin-bottom:1rem;">
+              <p class="page-desc vf-u-81">
                 Cài đặt được lưu riêng cho tài khoản hiện tại. Tắt kênh nào thì chuông và danh sách sẽ tự ẩn loại tin đó.
               </p>
-              <div id="notif-prefs-container" style="display:flex;flex-direction:column;gap:0.65rem;"></div>
+              <div class="vf-u-80" id="notif-prefs-container"></div>
             </div>
           </section>
 
@@ -177,7 +109,7 @@
               <h2 class="card-title">Phạm vi lọc thông báo</h2>
               <span class="badge badge-active">Bảo mật vai trò</span>
             </div>
-            <div class="card-body" id="notif-scope-detail" style="font-size:0.84rem;color:var(--text-secondary);line-height:1.55;">
+            <div class="card-body vf-u-82" id="notif-scope-detail">
               Đang kiểm tra phạm vi tài khoản...
             </div>
           </section>
@@ -188,10 +120,10 @@
     <footer id="app-footer" class="app-footer"></footer>
   </div>
 
-  <script src="../js/api.js"></script>
-  <script src="../js/auth.js?v=2.3.0-ui1"></script>
-  <script src="../js/icons.js?v=2.3.0-light2"></script>
-    <script src="../js/main.js?v=2.3.0-light2"></script>
+  <script src="../js/api.js?v=2.3.0-m3"></script>
+  <script src="../js/auth.js?v=2.3.0-m3"></script>
+  <script src="../js/icons.js?v=2.3.0-m3"></script>
+    <script src="../js/main.js?v=2.3.0-m3"></script>
   <script>
     (function () {
       let statusFilter = 'all';
@@ -200,11 +132,11 @@
 
       const ROLE_NOTIFICATION_CONFIG = {
         student: {
-          kicker: 'Trung tâm thông báo Sinh viên',
+          kicker: 'Trung tâm thông báo Học sinh',
           desc: 'Chỉ hiển thị bài tập thuộc các lớp bạn đã tham gia bằng mã mời, kết quả chấm điểm và thông báo hệ thống.',
           channels: [
-            { key: 'deadline', label: 'Bài tập mới & Hạn nộp', desc: 'Nhắc khi giảng viên giao đề mới hoặc sắp đến hạn nộp bài của lớp.' },
-            { key: 'grade', label: 'Điểm số & Nhận xét Rubric', desc: 'Báo ngay khi bài nghị luận của bạn được giảng viên chấm điểm.' },
+            { key: 'deadline', label: 'Bài tập mới & Hạn nộp', desc: 'Nhắc khi Giáo viên giao đề mới hoặc sắp đến hạn nộp bài của lớp.' },
+            { key: 'grade', label: 'Điểm số & Nhận xét Rubric', desc: 'Báo ngay khi bài nghị luận của bạn được Giáo viên chấm điểm.' },
             { key: 'system', label: 'Cập nhật nền tảng VănFlow', desc: 'Thông báo tính năng mới và thay đổi hệ thống.' }
           ],
           typeOptions: [
@@ -215,11 +147,11 @@
           ]
         },
         teacher: {
-          kicker: 'Trung tâm thông báo Giảng viên',
-          desc: 'Theo dõi số lượng bài viết sinh viên mới nộp chờ chấm Rubric và các cập nhật công cụ giảng dạy.',
+          kicker: 'Trung tâm thông báo Giáo viên',
+          desc: 'Theo dõi số lượng bài viết Học sinh mới nộp chờ chấm Rubric và các cập nhật công cụ giảng dạy.',
           channels: [
-            { key: 'grading', label: 'Bài nộp mới chờ chấm', desc: 'Thông báo khi sinh viên trong các lớp bạn phụ trách nộp bài.' },
-            { key: 'system', label: 'Cập nhật nền tảng VănFlow', desc: 'Thông báo tính năng mới dành cho phân hệ giảng viên.' }
+            { key: 'grading', label: 'Bài nộp mới chờ chấm', desc: 'Thông báo khi Học sinh trong các lớp bạn phụ trách nộp bài.' },
+            { key: 'system', label: 'Cập nhật nền tảng VănFlow', desc: 'Thông báo tính năng mới dành cho phân hệ Giáo viên.' }
           ],
           typeOptions: [
             { value: 'all', label: 'Tất cả phân loại' },
@@ -345,14 +277,14 @@
               : '<div style="color:var(--status-warning);margin-bottom:0.6rem;">Bạn chưa nhập mã lớp nào. Vào trang Hồ sơ để tham gia lớp học.</div>') +
             '<a href="./profile.html" class="btn btn-outline btn-sm">Quản lý mã lớp trong Hồ sơ &rarr;</a>';
         } else if (role === 'teacher') {
-          scopeBadge.textContent = 'Phân hệ Giảng viên';
+          scopeBadge.textContent = 'Phân hệ Giáo viên';
           scopeDetail.innerHTML =
-            '<p style="margin-bottom:0.5rem;">Giảng viên <strong>' + ui.escapeHtml(user.name) + '</strong> chỉ nhận thông báo liên quan đến bài nộp của sinh viên thuộc đề bài bạn phụ trách và cập nhật hệ thống.</p>' +
+            '<p style="margin-bottom:0.5rem;">Giáo viên <strong>' + ui.escapeHtml(user.name) + '</strong> chỉ nhận thông báo liên quan đến bài nộp của Học sinh thuộc đề bài bạn phụ trách và cập nhật hệ thống.</p>' +
             '<a href="./teacher-grading.html" class="btn btn-outline btn-sm">Mở khu vực Chấm bài Rubric &rarr;</a>';
         } else {
           scopeBadge.textContent = 'Phân hệ Quản trị';
           scopeDetail.innerHTML =
-            '<p style="margin-bottom:0.5rem;">Quản trị viên <strong>' + ui.escapeHtml(user.name) + '</strong> nhận cảnh báo bảo mật tài khoản và báo cáo vận hành toàn hệ thống (tự động ẩn thông báo bài tập sinh viên).</p>' +
+            '<p style="margin-bottom:0.5rem;">Quản trị viên <strong>' + ui.escapeHtml(user.name) + '</strong> nhận cảnh báo bảo mật tài khoản và báo cáo vận hành toàn hệ thống (tự động ẩn thông báo bài tập Học sinh).</p>' +
             '<a href="./admin-user-management.html" class="btn btn-outline btn-sm">Kiểm tra danh sách tài khoản &rarr;</a>';
         }
 
