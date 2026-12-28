@@ -328,7 +328,10 @@
               statusFilter = 'all';
               typeFilter = 'all';
               searchKeyword = '';
-              document.getElementById('notif-search-input').value = '';
+              const searchEl = document.getElementById('notif-search-input');
+              if (searchEl) searchEl.value = '';
+              const typeEl = document.getElementById('notif-type-filter');
+              if (typeEl) typeEl.value = 'all';
               syncStatusPills();
               renderNotificationPage();
             });
