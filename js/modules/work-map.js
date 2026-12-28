@@ -1,6 +1,6 @@
 /**
  * VănFlow Stage 4 Module: Interactive Work Map & AI-3 Summary (js/modules/work-map.js)
- * Requires role: ['student']
+ * Requires role: ['student', 'teacher', 'admin']
  */
 (function (global) {
   'use strict';
@@ -48,7 +48,11 @@
   async function mergeInteractiveLabFromSeed(worksList) {
     if (!Array.isArray(worksList) || !worksList.length) return worksList;
     try {
-      let resp = await global.fetch('../db.json');
+      const resolvedDbUrl = (global.VanFlowAuth && typeof global.VanFlowAuth.resolvePath === 'function')
+        ? global.VanFlowAuth.resolvePath('db.json')
+        : '../db.json';
+      let resp = await global.fetch(resolvedDbUrl);
+      if (!resp.ok) resp = await global.fetch('../db.json');
       if (!resp.ok) resp = await global.fetch('./db.json');
       if (!resp.ok) return worksList;
       const seed = await resp.json();
@@ -112,7 +116,8 @@
     const savedNoteBox = document.getElementById('vf-saved-ai-note');
     const savedNoteText = document.getElementById('vf-saved-ai-note-text');
 
-    if (!workSelect || !excerptEl || !svgEl) return;
+    const sharedSvgMountCheck = document.getElementById('vf-student-svg-mount');
+    if (!workSelect || !excerptEl || (!svgEl && !sharedSvgMountCheck)) return;
     applyReadingFontSize(excerptEl);
 
     let works = [];
@@ -131,7 +136,11 @@
       allNodes = res[1] || [];
       allChars = res[2] || [];
     } catch (err) {
-      excerptEl.innerHTML = '<p class="form-error">' + escapeHtml(err.message) + '</p>';
+      excerptEl.innerHTML =
+        '<div class="state-panel state-error"><p>' + escapeHtml(err.message) + '</p>' +
+        '<button type="button" class="btn btn-primary btn-sm" id="vf-wm-retry-btn">Thử tải lại</button></div>';
+      const retryBtn = document.getElementById('vf-wm-retry-btn');
+      if (retryBtn) retryBtn.addEventListener('click', initWorkMapPage);
       return;
     }
 
@@ -151,6 +160,7 @@
     const zoomOutBtn = document.getElementById('vf-zoom-out-btn');
 
     function applyViewBox() {
+      if (!svgEl) return;
       svgEl.setAttribute('viewBox', vb.x.toFixed(1) + ' ' + vb.y.toFixed(1) + ' ' + vb.w.toFixed(1) + ' ' + vb.h.toFixed(1));
     }
 
@@ -212,6 +222,7 @@
     }
 
     function renderSvgMap(workId) {
+      if (!svgEl) return;
       const nodes = getFilteredNodes(workId);
       const nodeById = {};
       nodes.forEach(function (n) { nodeById[n.id] = n; });
@@ -323,17 +334,84 @@
 
       applyViewBox();
 
-      svgEl.querySelectorAll('[data-svg-node]').forEach(function (g) {
+      const floatingTooltip = document.getElementById('vf-svg-floating-tooltip');
+      const stageWrap = document.getElementById('vf-svg-stage-wrap');
+
+      function positionFloatingTooltip(ev) {
+        if (!floatingTooltip || !stageWrap || !ev) return;
+        const rect = stageWrap.getBoundingClientRect();
+        const ttW = floatingTooltip.offsetWidth || 240;
+        const ttH = floatingTooltip.offsetHeight || 96;
+        let x = (ev.clientX - rect.left) + 14;
+        let y = (ev.clientY - rect.top) + 14;
+        if (x + ttW > rect.width - 8) x = Math.max(8, (ev.clientX - rect.left) - ttW - 14);
+        if (y + ttH > rect.height - 8) y = Math.max(8, (ev.clientY - rect.top) - ttH - 14);
+        floatingTooltip.style.left = x.toFixed(0) + 'px';
+        floatingTooltip.style.top = y.toFixed(0) + 'px';
+      }
+
+      function showNodeTooltip(ev, nd) {
+        if (!nd) return;
+        const stInfo = getNodeStyle(nd.type);
+        if (tooltipEl) {
+          tooltipEl.textContent = (nd.stage ? nd.stage + ': ' : '') + nd.label;
+          tooltipEl.className = 'badge badge-info';
+        }
+        if (floatingTooltip) {
+          const shortDesc = String(nd.detail || '').length > 130 ? String(nd.detail).slice(0, 127) + '...' : String(nd.detail || '');
+          const shortQuote = nd.quoteRef ? ('“' + String(nd.quoteRef).slice(0, 90) + (String(nd.quoteRef).length > 90 ? '...' : '') + '”') : '';
+          floatingTooltip.innerHTML =
+            '<div class="vf-svg-tt-title">' + escapeHtml(nd.label) + '</div>' +
+            '<div class="vf-svg-tt-meta">' +
+              '<span class="badge badge-info">' + escapeHtml(stInfo.label) + '</span>' +
+              (nd.stage ? '<span class="badge badge-empty">' + escapeHtml(nd.stage) + '</span>' : '') +
+            '</div>' +
+            (shortDesc ? '<p class="vf-svg-tt-desc">' + escapeHtml(shortDesc) + '</p>' : '') +
+            (shortQuote ? '<div class="vf-svg-tt-quote">' + escapeHtml(shortQuote) + '</div>' : '');
+          floatingTooltip.hidden = false;
+          positionFloatingTooltip(ev);
+        }
+      }
+
+      function showEdgeTooltip(ev, srcNd, dstNd, relLabel) {
+        if (!floatingTooltip || !srcNd || !dstNd) return;
+        floatingTooltip.innerHTML =
+          '<div class="vf-svg-tt-title">' + escapeHtml(srcNd.label) + ' &rarr; ' + escapeHtml(dstNd.label) + '</div>' +
+          '<div class="vf-svg-tt-meta"><span class="badge badge-info">Quan hệ liên kết</span></div>' +
+          '<p class="vf-svg-tt-desc">' + escapeHtml(relLabel || 'Liên kết diễn biến trong tác phẩm') + '</p>';
+        floatingTooltip.hidden = false;
+        positionFloatingTooltip(ev);
+      }
+
+      function hideFloatingTooltip() {
+        if (floatingTooltip) floatingTooltip.hidden = true;
+      }
+
+      svgEl.querySelectorAll('.vf-svg-node').forEach(function (g) {
         const id = g.getAttribute('data-svg-node');
-        g.addEventListener('mouseenter', function () {
-          const nd = nodeById[id];
-          if (tooltipEl && nd) {
-            tooltipEl.textContent = (nd.stage ? nd.stage + ': ' : '') + nd.label;
-            tooltipEl.className = 'badge badge-info';
-          }
+        g.addEventListener('mouseenter', function (ev) {
+          showNodeTooltip(ev, nodeById[id]);
         });
+        g.addEventListener('mousemove', positionFloatingTooltip);
+        g.addEventListener('mouseleave', hideFloatingTooltip);
         g.addEventListener('click', function () {
+          hideFloatingTooltip();
           highlightSync(id, true, false);
+        });
+      });
+
+      svgEl.querySelectorAll('.vf-svg-edge').forEach(function (eg) {
+        const srcId = eg.getAttribute('data-edge-src');
+        const dstId = eg.getAttribute('data-edge-dst');
+        const labelNode = eg.querySelector('.vf-edge-label');
+        const relText = labelNode ? labelNode.textContent : '';
+        eg.addEventListener('mouseenter', function (ev) {
+          showEdgeTooltip(ev, nodeById[srcId], nodeById[dstId], relText);
+        });
+        eg.addEventListener('mousemove', positionFloatingTooltip);
+        eg.addEventListener('mouseleave', hideFloatingTooltip);
+        eg.addEventListener('click', function () {
+          if (srcId) highlightSync(srcId, true, false);
         });
       });
 
@@ -343,6 +421,7 @@
     }
 
     function applySvgHighlight(nodeId) {
+      if (!svgEl) return;
       const nodes = getFilteredNodes(activeWorkId);
       const connectedIds = new Set([nodeId]);
       nodes.forEach(function (n) {
@@ -486,21 +565,6 @@
         const next = Math.max(prev, Math.min(100, Math.round(pct)));
         global.localStorage.setItem('vanflow_scroll_pct_' + getCurrentUserId() + '_' + workId, String(next));
       } catch (_) { }
-    }
-
-    function getLabActionsDoneCount(workId) {
-      try {
-        const raw = global.localStorage.getItem('vanflow_lab_actions_' + getCurrentUserId() + '_' + workId);
-        if (!raw) return 0;
-        const obj = JSON.parse(raw);
-        let cnt = 0;
-        if (obj.xray) cnt++;
-        if (obj.swap) cnt++;
-        if (obj.motif) cnt++;
-        return cnt;
-      } catch (_) {
-        return 0;
-      }
     }
 
     function recordLabAction(actionKey) {
@@ -1212,6 +1276,33 @@
       });
     }
 
+    let sharedSvgInstance = null;
+    const sharedSvgMount = document.getElementById('vf-student-svg-mount');
+
+    function mountSharedSvgForWork(work) {
+      if (!sharedSvgMount || !global.VanFlowSvgMap || !work) return;
+      const curUser = (global.VanFlowAuth && global.VanFlowAuth.getCurrentUser) ? global.VanFlowAuth.getCurrentUser() : null;
+      const role = curUser && curUser.role ? curUser.role : 'student';
+      if (!sharedSvgInstance) {
+        sharedSvgInstance = global.VanFlowSvgMap.mount(sharedSvgMount, {
+          workId: work.id,
+          role: role,
+          getUserId: getCurrentUserId,
+          onSelectNode: function (nd) {
+            if (!nd) return;
+            selectedNodeId = nd.id;
+            excerptEl.querySelectorAll('.literary-anchor').forEach(function (span) {
+              const hit = span.getAttribute('data-node-id') === nd.id;
+              span.classList.toggle('is-highlighted', hit);
+              if (hit) span.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+          }
+        });
+      } else {
+        sharedSvgInstance.setWork(work.id);
+      }
+    }
+
     function renderWork(workId) {
       activeWorkId = workId;
       selectedNodeId = null;
@@ -1222,7 +1313,8 @@
       if (titleEl) titleEl.textContent = work.title;
       if (metaEl) metaEl.textContent = work.author + ' • ' + work.period;
       if (summaryEl) summaryEl.textContent = work.summary;
-      excerptEl.innerHTML = work.content || '<p>' + escapeHtml(work.summary) + '</p>';
+      const _prevScrollTop = excerptEl.scrollTop;
+        excerptEl.innerHTML = work.content || '<p>' + escapeHtml(work.summary) + '</p>';
       if (goOutlineLink) goOutlineLink.href = './student-outline.html?workId=' + encodeURIComponent(work.id);
 
       const fullTextBtn = document.getElementById('vf-work-fulltext-btn');
@@ -1247,47 +1339,76 @@
       }
 
       const hasLab = Boolean(work.interactiveLab && Array.isArray(work.interactiveLab.scenes) && work.interactiveLab.scenes.length > 0 && labMount);
-      if (hasLab) {
+      const tabSvgBtn = document.getElementById('vf-tab-svg-btn');
+      const tabLabBtn = document.getElementById('vf-tab-lab-btn');
+
+      if (tabLabBtn) {
+        tabLabBtn.hidden = !hasLab;
+      }
+
+      function activateRightTab(mode) {
+        const useLab = mode === 'lab' && hasLab;
+        if (tabSvgBtn) {
+          tabSvgBtn.classList.toggle('btn-primary', !useLab);
+          tabSvgBtn.classList.toggle('btn-outline', useLab);
+          tabSvgBtn.setAttribute('aria-selected', String(!useLab));
+        }
+        if (tabLabBtn) {
+          tabLabBtn.classList.toggle('btn-primary', useLab);
+          tabLabBtn.classList.toggle('btn-outline', !useLab);
+          tabLabBtn.setAttribute('aria-selected', String(useLab));
+        }
+
+        const _prevScrollTop = excerptEl.scrollTop;
+        excerptEl.innerHTML = work.content || '<p>' + escapeHtml(work.summary) + '</p>';
+
+        if (useLab) {
+          excerptEl.querySelectorAll('.literary-anchor').forEach(function (span) {
+            const parent = span.parentNode;
+            if (!parent) return;
+            while (span.firstChild) parent.insertBefore(span.firstChild, span);
+            parent.removeChild(span);
+          });
+          excerptEl.normalize();
+
+          if (legacyPanel) legacyPanel.hidden = true;
+          labMount.hidden = false;
+          labMount.innerHTML = buildLabSkeletonHtml();
+          labState.scenes = work.interactiveLab.scenes;
+          injectLeftColumnAnchors(excerptEl, labState.scenes);
+          renderLabScene(0);
+          excerptEl.scrollTop = _prevScrollTop;
+          return;
+        }
+
+        if (legacyPanel) legacyPanel.hidden = false;
+        if (labMount) {
+          labMount.hidden = true;
+          labMount.innerHTML = '';
+        }
+
+        if (sharedSvgMount && global.VanFlowSvgMap) { mountSharedSvgForWork(work); } else { renderSvgMap(work.id); }
+
         excerptEl.querySelectorAll('.literary-anchor').forEach(function (span) {
-          const parent = span.parentNode;
-          if (!parent) return;
-          while (span.firstChild) {
-            parent.insertBefore(span.firstChild, span);
-          }
-          parent.removeChild(span);
+          span.addEventListener('click', function () {
+            const nid = span.getAttribute('data-node-id');
+            if (nid) { if (sharedSvgInstance) { sharedSvgInstance.selectNode(nid, { center: true, notify: true }); } else { highlightSync(nid, false, true); } }
+          });
         });
-        excerptEl.normalize();
 
-        if (legacyPanel) legacyPanel.hidden = true;
-        labMount.hidden = false;
-        labMount.innerHTML = buildLabSkeletonHtml();
-        labState.scenes = work.interactiveLab.scenes;
-        injectLeftColumnAnchors(excerptEl, labState.scenes);
-        renderLabScene(0);
-        return;
+        const firstNode = getFilteredNodes(work.id)[0];
+        if (firstNode) {
+          highlightSync(firstNode.id, false, false);
+        } else if (detailEl) {
+          detailEl.innerHTML = '<p class="page-desc">Tác phẩm chưa có dữ liệu node bản đồ.</p>';
+        }
       }
 
-      if (legacyPanel) legacyPanel.hidden = false;
-      if (labMount) {
-        labMount.hidden = true;
-        labMount.innerHTML = '';
-      }
+      if (tabSvgBtn) tabSvgBtn.onclick = function () { activateRightTab('svg'); };
+      if (tabLabBtn) tabLabBtn.onclick = function () { activateRightTab('lab'); };
 
-      renderSvgMap(work.id);
-
-      excerptEl.querySelectorAll('.literary-anchor').forEach(function (span) {
-        span.addEventListener('click', function () {
-          const nid = span.getAttribute('data-node-id');
-          if (nid) highlightSync(nid, false, true);
-        });
-      });
-
-      const firstNode = getFilteredNodes(work.id)[0];
-      if (firstNode) {
-        highlightSync(firstNode.id, false, false);
-      } else if (detailEl) {
-        detailEl.innerHTML = '<p class="page-desc">Tác phẩm chưa có dữ liệu node bản đồ.</p>';
-      }
+      // Default tab is Interactive SVG Map (BTL-08 Mục 11 & 22)
+      activateRightTab('svg');
     }
 
     if (modeSelect) {
@@ -1329,14 +1450,14 @@
       });
     }
 
-    svgEl.addEventListener('mousedown', function (e) {
+    if (svgEl) svgEl.addEventListener('mousedown', function (e) {
       if (e.target.closest && e.target.closest('[data-svg-node]')) return;
       isPanning = true;
       panStart = { x: e.clientX, y: e.clientY };
       svgEl.style.cursor = 'grabbing';
     });
     global.addEventListener('mousemove', function (e) {
-      if (!isPanning) return;
+      if (!isPanning || !svgEl) return;
       const rect = svgEl.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const dx = (e.clientX - panStart.x) * (vb.w / rect.width);
@@ -1349,7 +1470,7 @@
     global.addEventListener('mouseup', function () {
       if (isPanning) {
         isPanning = false;
-        svgEl.style.cursor = 'grab';
+        if (svgEl) svgEl.style.cursor = 'grab';
       }
     });
 
@@ -1415,103 +1536,210 @@
       });
     }
 
-    if (aiBtn && modal && modalBody && modalFooter) {
-      aiBtn.addEventListener('click', function () {
-        const work = works.find(function (w) { return w.id === activeWorkId; });
-        if (!work) return;
+    const deleteNoteBtn = document.getElementById('vf-delete-ai-note-btn');
+    if (deleteNoteBtn) {
+      deleteNoteBtn.addEventListener('click', function () {
+        try {
+          global.localStorage.removeItem('vanflow_ai_notes_' + getCurrentUserId() + '_' + activeWorkId);
+        } catch (_) {}
+        loadSavedNote(activeWorkId);
+        notify('Đã xóa ghi chú tóm tắt AI-3 của tác phẩm này.', 'info');
+      });
+    }
 
+    if (aiBtn && modal && modalBody && modalFooter) {
+      function openAi3Step1(work, prevFocus, prevCustomQ) {
         modal.classList.add('is-open');
         modalBody.innerHTML =
-          '<span class="badge badge-info" style="margin-bottom:0.5rem;">Bước 1/3 • Input</span>' +
-          '<p style="margin-bottom:0.75rem;">Chọn trọng tâm tóm tắt cho tác phẩm <strong>' + escapeHtml(work.title) + '</strong>:</p>' +
+          '<span class="badge badge-info">Bước 1/3 • Input &amp; Validation</span>' +
+          '<p>Chọn trọng tâm tóm tắt cho tác phẩm <strong>' + escapeHtml(work.title) + '</strong>:</p>' +
+          '<div class="form-group">' +
+          '<label class="form-label" for="vf-ai3-focus">Chế độ phân tích</label>' +
           '<select id="vf-ai3-focus" class="form-select">' +
-          '<option value="full">Toàn diện (Chủ đề + Hệ thống nhân vật)</option>' +
-          '<option value="characters">Trọng tâm Nhân vật &amp; Hình tượng</option>' +
-          '<option value="theme">Trọng tâm Tư tưởng &amp; Giá trị nhân đạo</option>' +
-          '</select>';
+          '<option value="full"' + (prevFocus === 'full' ? ' selected' : '') + '>Toàn diện (Chủ đề + Hệ thống nhân vật)</option>' +
+          '<option value="characters"' + (prevFocus === 'characters' ? ' selected' : '') + '>Trọng tâm Nhân vật &amp; Hình tượng</option>' +
+          '<option value="theme"' + (prevFocus === 'theme' ? ' selected' : '') + '>Trọng tâm Tư tưởng &amp; Giá trị nhân đạo</option>' +
+          '</select>' +
+          '</div>' +
+          '<div class="form-group">' +
+          '<label class="form-label" for="vf-ai3-custom-q">Yêu cầu làm rõ thêm (tùy chọn)</label>' +
+          '<input id="vf-ai3-custom-q" type="text" class="form-control" value="' + escapeHtml(prevCustomQ || '') + '" placeholder="VD: Làm rõ nghệ thuật xây dựng tình huống truyện (tối thiểu 5 ký tự nếu nhập)...">' +
+          '<span id="err-ai3-input" class="form-error"></span>' +
+          '</div>';
         modalFooter.innerHTML =
-          '<button type="button" class="btn btn-outline" id="vf-ai3-cancel">Đóng</button>' +
+          '<button type="button" class="btn btn-outline" id="vf-ai3-cancel">Bỏ qua</button>' +
           '<button type="button" class="btn btn-primary" id="vf-ai3-run">Phân tích ngay</button>';
 
         document.getElementById('vf-ai3-cancel').addEventListener('click', closeAiModal);
-        document.getElementById('vf-ai3-run').addEventListener('click', async function () {
+        document.getElementById('vf-ai3-run').addEventListener('click', function () {
           const focusMode = document.getElementById('vf-ai3-focus').value;
-          const focusLabels = {
-            full: 'Toàn diện',
-            characters: 'Nhân vật & Hình tượng',
-            theme: 'Tư tưởng & Giá trị nhân đạo'
-          };
+          const customQEl = document.getElementById('vf-ai3-custom-q');
+          const errAi3El = document.getElementById('err-ai3-input');
+          const customQ = customQEl ? customQEl.value.trim() : '';
 
-          modalBody.innerHTML =
-            '<div class="state-panel state-loading" style="margin:0;border:none;">' +
-            '<div class="state-panel-icon"><div class="spinner"></div></div>' +
-            '<span class="badge badge-loading" style="margin-bottom:0.5rem;">Bước 2/3 • Processing</span>' +
-            '<p class="page-desc">AI-3 đang tổng hợp chủ đề và hệ thống nhân vật từ ngữ liệu...</p>' +
-            '</div>';
-          modalFooter.innerHTML = '';
-
-          let aiSummaryNote = '';
-          if (global.VanFlowUI && typeof global.VanFlowUI.askLiteratureAI === 'function') {
-            try {
-              aiSummaryNote = await global.VanFlowUI.askLiteratureAI(
-                'Tóm tắt ngắn gọn (3–4 gạch đầu dòng) tác phẩm "' + work.title + '" theo trọng tâm: ' + (focusLabels[focusMode] || 'Toàn diện') + '.'
-              );
-            } catch (_) {}
+          if (customQ && (customQ.length < 5 || customQ.length > 220)) {
+            if (errAi3El) errAi3El.textContent = 'Yêu cầu bổ sung phải từ 5 đến 220 ký tự (hoặc để trống).';
+            if (customQEl) customQEl.focus();
+            return;
           }
-
-          const chars = allChars.filter(function (c) { return c.workId === work.id; });
-          const charListHtml = chars.map(function (c) {
-            return '<li><strong>' + escapeHtml(c.name) + '</strong> (' + escapeHtml(c.roleType) + '): ' + escapeHtml(c.traits) + '</li>';
-          }).join('');
-
-          const summaryText = aiSummaryNote || (work.theme + ' — ' + work.summary);
-
-          let resultSections = '';
-          if (focusMode !== 'characters') {
-            resultSections +=
-              '<h3 style="font-size:1.05rem;">Chủ đề cốt lõi (' + escapeHtml(focusLabels[focusMode] || 'Toàn diện') + ')</h3>' +
-              '<p style="margin-bottom:' + (focusMode === 'full' ? '0.75rem' : '0') + ';">' + escapeHtml(work.theme) + '</p>';
-          }
-          if (focusMode !== 'theme') {
-            resultSections +=
-              '<h3 style="font-size:1.05rem;">Hệ thống nhân vật / hình tượng</h3>' +
-              '<ul style="margin:0;padding-left:1.25rem;">' + (charListHtml || '<li>Đang cập nhật nhân vật.</li>') + '</ul>';
-          }
-          if (aiSummaryNote) {
-            resultSections +=
-              '<div style="margin-top:0.75rem;padding-top:0.65rem;border-top:1px solid var(--border-subtle);font-size:0.85rem;white-space:pre-line;">' +
-              '<strong>Tổng hợp từ Trợ lý AI:</strong>\n' + escapeHtml(aiSummaryNote) +
-              '</div>';
-          }
-
-          modalBody.innerHTML =
-            '<span class="badge badge-graded" style="margin-bottom:0.75rem;">Bước 3/3 • Result &amp; Explanation</span>' +
-            '<div class="card" style="margin-bottom:0.85rem;"><div class="card-body">' + resultSections + '</div></div>' +
-            '<div style="padding:0.75rem;background:var(--bg-surface-alt);border-left:3px solid var(--accent-secondary);border-radius:var(--radius-sm);">' +
-            '<strong style="font-size:0.85rem;color:var(--accent-secondary);">Giải thích cấu trúc tóm tắt:</strong>' +
-            '<p style="margin:0.25rem 0 0;font-size:0.86rem;color:var(--text-secondary);">Kết quả được trích xuất trực tiếp từ chủ đề tư tưởng, thuộc tính nhân vật và tổng hợp ngữ liệu của tác phẩm để phục vụ lập dàn ý nhanh.</p>' +
-            '</div>';
-
-          modalFooter.innerHTML =
-            '<button type="button" class="btn btn-outline" id="vf-ai3-close">Đóng</button>' +
-            '<button type="button" class="btn btn-primary" id="vf-ai3-accept">Chấp nhận lưu ghi chú</button>';
-
-          document.getElementById('vf-ai3-close').addEventListener('click', closeAiModal);
-          document.getElementById('vf-ai3-accept').addEventListener('click', function () {
-            try {
-              global.localStorage.setItem('vanflow_ai_notes_' + getCurrentUserId() + '_' + work.id, summaryText);
-            } catch (_) { }
-            loadSavedNote(work.id);
-            startReadingTimer(work.id);
-            if (typeof global.requestAnimationFrame === 'function') {
-              global.requestAnimationFrame(updateScrollProgress);
-            } else {
-              updateScrollProgress();
-            }
-            closeAiModal();
-            notify('Đã lưu ghi chú tóm tắt AI-3 cho tác phẩm.', 'success');
-          });
+          if (errAi3El) errAi3El.textContent = '';
+          runAi3Analysis(work, focusMode, customQ);
         });
+      }
+
+      async function runAi3Analysis(work, focusMode, customQ) {
+        const focusLabels = {
+          full: 'Toàn diện',
+          characters: 'Nhân vật & Hình tượng',
+          theme: 'Tư tưởng & Giá trị nhân đạo'
+        };
+
+        modalBody.innerHTML =
+          '<div class="state-panel state-loading">' +
+          '<div class="state-panel-icon"><div class="spinner"></div></div>' +
+          '<span class="badge badge-loading">Bước 2/3 • Processing</span>' +
+          '<p class="page-desc">AI-3 đang tổng hợp chủ đề, cảnh tâm lý và hệ thống nhân vật từ ngữ liệu...</p>' +
+          '</div>';
+        modalFooter.innerHTML = '';
+
+        let aiSummaryNote = '';
+        let aiErrorMsg = '';
+        if (global.VanFlowUI && typeof global.VanFlowUI.askLiteratureAI === 'function') {
+          try {
+            const extraClause = customQ ? (' Tập trung giải đáp thêm: ' + customQ) : '';
+            const resText = await global.VanFlowUI.askLiteratureAI(
+              'Tóm tắt ngắn gọn (3–4 gạch đầu dòng) tác phẩm "' + work.title + '" theo trọng tâm: ' + (focusLabels[focusMode] || 'Toàn diện') + '.' + extraClause
+            );
+            if (resText && String(resText).trim()) {
+              aiSummaryNote = String(resText).trim();
+            } else {
+              aiErrorMsg = 'Trợ lý AI trả về kết quả trống cho yêu cầu này.';
+            }
+          } catch (err) {
+            aiErrorMsg = (err && err.message) ? err.message : 'Không thể kết nối tới dịch vụ AI mở rộng.';
+          }
+        } else {
+          aiErrorMsg = 'Dịch vụ Trợ lý AI mở rộng hiện chưa sẵn sàng.';
+        }
+
+        const chars = allChars.filter(function (c) { return c.workId === work.id; });
+        const charListHtml = chars.map(function (c) {
+          return '<li><strong>' + escapeHtml(c.name) + '</strong> (' + escapeHtml(c.roleType) + '): ' + escapeHtml(c.traits) + '</li>';
+        }).join('');
+
+        const summaryText = aiSummaryNote || (work.theme + ' — ' + work.summary);
+
+        let resultSections = '';
+        if (focusMode !== 'characters') {
+          resultSections +=
+            '<h3>Chủ đề cốt lõi (' + escapeHtml(focusLabels[focusMode] || 'Toàn diện') + ')</h3>' +
+            '<p>' + escapeHtml(work.theme) + '</p>';
+        }
+        if (focusMode !== 'theme') {
+          resultSections +=
+            '<h3>Hệ thống nhân vật / hình tượng</h3>' +
+            '<ul>' + (charListHtml || '<li>Đang cập nhật nhân vật.</li>') + '</ul>';
+        }
+        if (aiSummaryNote) {
+          resultSections +=
+            '<div class="vf-ai-explain-box">' +
+            '<strong>Tổng hợp từ Trợ lý AI:</strong>\n' + escapeHtml(aiSummaryNote) +
+            '</div>';
+        }
+
+        const fallbackBoxHtml = aiErrorMsg
+          ? '<div class="vf-ai-fallback-box" role="alert">' +
+              '<strong>Cảnh báo AI-3 (Chế độ dự phòng SGK):</strong> ' + escapeHtml(aiErrorMsg) +
+              ' Hệ thống đã tổng hợp trực tiếp từ dữ liệu chủ đề &amp; nhân vật SGK bên dưới.' +
+              '<div class="vf-ai-fallback-actions">' +
+                '<button type="button" class="btn btn-outline btn-sm" id="vf-ai3-retry">Thử lại</button>' +
+                '<button type="button" class="btn btn-outline btn-sm" id="vf-ai3-reedit-input">Chỉnh sửa yêu cầu</button>' +
+                '<button type="button" class="btn btn-outline btn-sm" id="vf-ai3-manual">Dùng thủ công</button>' +
+                '<button type="button" class="btn btn-ghost btn-sm" id="vf-ai3-skip">Bỏ qua</button>' +
+                '<button type="button" class="btn btn-ghost btn-sm" id="vf-ai3-report">Báo cáo</button>' +
+              '</div>' +
+            '</div>'
+          : '';
+
+        modalBody.innerHTML =
+          '<span class="badge ' + (aiErrorMsg ? 'badge-warning' : 'badge-graded') + '">Bước 3/3 • Result &amp; Explanation</span>' +
+          fallbackBoxHtml +
+          '<div class="card"><div class="card-body">' + resultSections + '</div></div>' +
+          '<div class="vf-ai-explain-box">' +
+          '<strong>Giải thích cấu trúc tóm tắt:</strong>' +
+          '<p>Kết quả được trích xuất trực tiếp từ chủ đề tư tưởng, thuộc tính nhân vật và các cảnh Phòng thí nghiệm tâm lý của tác phẩm để phục vụ lập dàn ý nhanh.</p>' +
+          '</div>' +
+          '<div id="vf-ai3-edit-wrap" class="form-group" hidden>' +
+          '<label class="form-label" for="vf-ai3-edit-textarea">Chỉnh sửa ghi chú trước khi lưu</label>' +
+          '<textarea id="vf-ai3-edit-textarea" class="form-textarea">' + escapeHtml(summaryText) + '</textarea>' +
+          '</div>';
+
+        modalFooter.innerHTML =
+          '<button type="button" class="btn btn-ghost" id="vf-ai3-reject">Từ chối</button>' +
+          '<button type="button" class="btn btn-outline" id="vf-ai3-edit">Chỉnh sửa</button>' +
+          '<button type="button" class="btn btn-primary" id="vf-ai3-accept">Chấp nhận &amp; Lưu ghi chú</button>';
+
+        if (aiErrorMsg) {
+          const retryBtn = document.getElementById('vf-ai3-retry');
+          const reeditBtn = document.getElementById('vf-ai3-reedit-input');
+          const manualBtn = document.getElementById('vf-ai3-manual');
+          const skipBtn = document.getElementById('vf-ai3-skip');
+          const reportBtn = document.getElementById('vf-ai3-report');
+          if (retryBtn) retryBtn.addEventListener('click', function () { runAi3Analysis(work, focusMode, customQ); });
+          if (reeditBtn) reeditBtn.addEventListener('click', function () { openAi3Step1(work, focusMode, customQ); });
+          if (manualBtn) manualBtn.addEventListener('click', function () {
+            const wrap = document.getElementById('vf-ai3-edit-wrap');
+            const ta = document.getElementById('vf-ai3-edit-textarea');
+            if (wrap) wrap.hidden = false;
+            if (ta) { ta.focus(); ta.select(); }
+            notify('Mời bạn tự chỉnh sửa ghi chú thủ công bên dưới rồi bấm Lưu.', 'info');
+          });
+          if (skipBtn) skipBtn.addEventListener('click', closeAiModal);
+          if (reportBtn) reportBtn.addEventListener('click', function () {
+            try {
+              const reports = JSON.parse(global.localStorage.getItem('vanflow_ai_error_reports') || '[]');
+              reports.push({ module: 'AI-3', workId: work.id, focusMode: focusMode, error: aiErrorMsg, at: new Date().toISOString() });
+              global.localStorage.setItem('vanflow_ai_error_reports', JSON.stringify(reports.slice(-30)));
+            } catch (_) {}
+            notify('Đã ghi nhận báo cáo sự cố AI-3.', 'info');
+          });
+        }
+
+        document.getElementById('vf-ai3-reject').addEventListener('click', function () {
+          closeAiModal();
+          notify('Đã từ chối bản tóm tắt AI-3.', 'info');
+        });
+        document.getElementById('vf-ai3-edit').addEventListener('click', function () {
+          const wrap = document.getElementById('vf-ai3-edit-wrap');
+          const ta = document.getElementById('vf-ai3-edit-textarea');
+          if (wrap) {
+            wrap.hidden = !wrap.hidden;
+            if (!wrap.hidden && ta) ta.focus();
+          }
+        });
+        document.getElementById('vf-ai3-accept').addEventListener('click', function () {
+          const wrap = document.getElementById('vf-ai3-edit-wrap');
+          const ta = document.getElementById('vf-ai3-edit-textarea');
+          const finalSummary = (wrap && !wrap.hidden && ta && ta.value.trim()) ? ta.value.trim() : summaryText;
+          try {
+            global.localStorage.setItem('vanflow_ai_notes_' + getCurrentUserId() + '_' + work.id, finalSummary);
+          } catch (_) { }
+          loadSavedNote(work.id);
+          startReadingTimer(work.id);
+          if (typeof global.requestAnimationFrame === 'function') {
+            global.requestAnimationFrame(updateScrollProgress);
+          } else {
+            updateScrollProgress();
+          }
+          closeAiModal();
+          notify('Đã lưu ghi chú tóm tắt AI-3 cho tác phẩm.', 'success');
+        });
+      }
+
+      aiBtn.addEventListener('click', function () {
+        const work = works.find(function (w) { return w.id === activeWorkId; });
+        if (!work) return;
+        openAi3Step1(work, 'full', '');
       });
     }
 
