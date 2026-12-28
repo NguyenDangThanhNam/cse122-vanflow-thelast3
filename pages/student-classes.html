@@ -5,13 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lớp học của tôi — VănFlow</title>
-    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0-m3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-m3">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-m3">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-m3">
 </head>
 
 <body data-base-path="../" data-page="student-classes">
@@ -23,38 +23,38 @@
         <div>
           <span class="page-kicker">Không gian lớp học</span>
           <h1>Lớp học &amp; Bài tập của tôi</h1>
-          <p class="page-desc">Tham gia lớp bằng mã mời của giảng viên, làm bài tập thường hoặc nhập mã bài thi để vào phòng kiểm tra.</p>
+          <p class="page-desc">Tham gia lớp bằng mã mời của Giáo viên, làm bài tập thường hoặc nhập mã bài thi để vào phòng kiểm tra.</p>
         </div>
       </div>
 
       <!-- Join Class Card (always accessible or primary when empty) -->
-      <section id="vf-sc-join-card" class="card" style="margin-bottom:var(--space-6);">
+      <section id="vf-sc-join-card" class="card vf-u-1">
         <div class="card-header">
           <h2 class="card-title">Tham gia lớp học bằng Mã mời</h2>
           <span id="vf-sc-status-badge" class="badge badge-info">Mã mời lớp</span>
         </div>
         <div class="card-body">
-          <div id="vf-sc-empty-notice" style="display:none;margin-bottom:0.85rem;padding:0.75rem 1rem;border-radius:var(--radius-md);background:var(--status-warning-bg);color:var(--status-warning);font-size:0.88rem;font-weight:600;">
-            Bạn chưa tham gia lớp học nào. Hãy nhập mã mời lớp do giảng viên cung cấp để mở khóa bài tập và đề kiểm tra.
+          <div class="vf-u-107" id="vf-sc-empty-notice" hidden>
+            Bạn chưa tham gia lớp học nào. Hãy nhập mã mời lớp do Giáo viên cung cấp để mở khóa bài tập và đề kiểm tra.
           </div>
-          <form id="vf-sc-join-form" style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;">
-            <input id="vf-sc-invite-input" type="text" class="form-control" placeholder="Nhập mã mời lớp (VD: VF-12A1)" style="max-width:320px;text-transform:uppercase;" required>
+          <form class="vf-u-108" id="vf-sc-join-form">
+            <input id="vf-sc-invite-input" type="text" class="form-control vf-u-109" placeholder="Nhập mã mời lớp (VD: VF-12A1)" required>
             <button type="submit" class="btn btn-primary">Tham gia lớp</button>
           </form>
         </div>
       </section>
 
       <!-- Joined Classes List -->
-      <section id="vf-sc-classes-list" style="display:flex;flex-direction:column;gap:var(--space-6);"></section>
+      <section class="vf-u-110" id="vf-sc-classes-list"></section>
     </main>
 
     <footer id="app-footer" class="app-footer"></footer>
   </div>
 
-  <script src="../js/api.js"></script>
-  <script src="../js/auth.js?v=2.3.0-ui1"></script>
-  <script src="../js/icons.js?v=2.3.0-light2"></script>
-    <script src="../js/main.js?v=2.3.0-light2"></script>
+  <script src="../js/api.js?v=2.3.0-m3"></script>
+  <script src="../js/auth.js?v=2.3.0-m3"></script>
+  <script src="../js/icons.js?v=2.3.0-m3"></script>
+    <script src="../js/main.js?v=2.3.0-m3"></script>
   <script>
     (function () {
       document.addEventListener('DOMContentLoaded', async function () {
@@ -83,14 +83,14 @@
           const myCodes = Array.isArray(freshUser.classCodes) ? freshUser.classCodes : [];
 
           if (!myCodes.length) {
-            emptyNotice.style.display = 'block';
+            emptyNotice.hidden = false; emptyNotice.style.display = 'block';
             statusBadge.textContent = 'Chưa có lớp';
             statusBadge.className = 'badge badge-warning';
             listEl.innerHTML = '';
             return;
           }
 
-          emptyNotice.style.display = 'none';
+          emptyNotice.hidden = true; emptyNotice.style.display = 'none';
           statusBadge.textContent = myCodes.length + ' lớp đã tham gia';
           statusBadge.className = 'badge badge-active';
 
@@ -175,7 +175,7 @@
                 '<div class="card-header" style="flex-wrap:wrap;gap:0.5rem;">' +
                   '<div>' +
                     '<h2 class="card-title">' + ui.escapeHtml(cls.name) + '</h2>' +
-                    '<div style="font-size:0.82rem;color:var(--text-secondary);">Giảng viên phụ trách: <strong>' + ui.escapeHtml(cls.teacherName || 'Chưa cập nhật') + '</strong> • Tổng sĩ số: <strong>' + memberCount + ' sinh viên</strong></div>' +
+                    '<div style="font-size:0.82rem;color:var(--text-secondary);">Giáo viên phụ trách: <strong>' + ui.escapeHtml(cls.teacherName || 'Chưa cập nhật') + '</strong> • Tổng sĩ số: <strong>' + memberCount + ' Học sinh</strong></div>' +
                   '</div>' +
                   '<span class="badge badge-info">Mã lớp: ' + ui.escapeHtml(upCode) + '</span>' +
                 '</div>' +
