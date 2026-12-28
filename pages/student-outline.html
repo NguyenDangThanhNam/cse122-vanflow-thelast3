@@ -4,50 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Xây dựng Cây Dàn Ý — VănFlow</title>
-    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0-m3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
-  <style>
-    .outline-3col {
-      display: grid;
-      grid-template-columns: 300px minmax(0, 1fr) 290px;
-      gap: var(--space-5);
-      align-items: start;
-    }
-    .outline-node-card {
-      padding: var(--space-4);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      margin-bottom: var(--space-3);
-      transition: border-color var(--transition-fast), opacity var(--transition-fast);
-    }
-    .outline-node-card.is-dragging {
-      opacity: 0.45;
-      border-style: dashed;
-      border-color: var(--accent-primary);
-    }
-    .outline-node-card.is-drag-over {
-      border-color: var(--accent-secondary);
-      box-shadow: 0 0 0 2px var(--accent-secondary-soft);
-    }
-    .drag-handle {
-      cursor: grab;
-      padding: 0.15rem 0.45rem;
-      border-radius: var(--radius-sm);
-      background: var(--bg-surface-alt);
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      user-select: none;
-    }
-    @media (max-width: 1024px) {
-      .outline-3col { grid-template-columns: minmax(0, 1fr); }
-    }
-  </style>
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-m3">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-m3">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-m3">
 </head>
 <body data-base-path="../" data-page="student-outline">
   <div class="app-shell">
@@ -58,25 +21,34 @@
         <div>
           <span class="page-kicker">Tư duy nghị luận 3 phần</span>
           <h1>Xây dựng Cây Dàn Ý</h1>
-          <p class="page-desc">Sắp xếp luận điểm Thân bài bằng kéo thả, gắn dẫn chứng văn bản, hỏi Trợ lý AI Văn học và kiểm tra độ chặt chẽ realtime.</p>
+          <p class="page-desc">Sắp xếp luận điểm Thân bài bằng kéo thả, gắn dẫn chứng văn bản, hỏi Trợ lý AI Ngữ văn và kiểm tra độ chặt chẽ realtime.</p>
         </div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <div class="vf-u-29">
           <button id="vf-outline-ai-tutor-btn" type="button" class="btn btn-outline"><svg class="vf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/></svg> Hỏi Trợ lý AI đề này</button>
           <button id="vf-ai1-btn" type="button" class="btn btn-secondary">AI Gợi ý dàn ý (AI-1)</button>
         </div>
       </div>
 
-      <div class="card vf-outline-progress-card" style="margin-bottom:var(--space-4);">
-        <div class="card-body" style="padding:var(--space-3) var(--space-4);">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.4rem;flex-wrap:wrap;">
-            <strong style="font-size:0.9rem;">Tiến độ lập dàn ý</strong>
+      <div class="card vf-outline-progress-card vf-u-15">
+        <div class="card-body vf-u-126">
+          <div class="vf-u-127">
+            <strong class="vf-u-128">Tiến độ lập dàn ý</strong>
             <span id="vf-ol-progress-pct" class="badge badge-info">0%</span>
           </div>
           <div class="progress-track">
-            <div id="vf-ol-progress-bar" class="progress-fill vf-dual-progress-fill is-emerald" style="width:0%;"></div>
+            <div id="vf-ol-progress-bar" class="progress-fill vf-dual-progress-fill is-emerald vf-u-12"></div>
           </div>
-          <p id="vf-ol-progress-hint" style="margin:0.4rem 0 0;font-size:0.78rem;color:var(--text-secondary);">Chọn tác phẩm &amp; nhập đề bài (20%) • Mở bài (20%) • Thân bài &ge; 2 luận điểm kèm dẫn chứng (40%) • Kết bài (20%).</p>
+          <p class="vf-u-129" id="vf-ol-progress-hint">Chọn tác phẩm &amp; nhập đề bài (20%) • Mở bài (20%) • Thân bài &ge; 2 luận điểm kèm dẫn chứng (40%) • Kết bài (20%).</p>
         </div>
+      </div>
+
+      <div class="vf-saved-outline-bar">
+        <strong>Dàn ý cá nhân đã lưu:</strong>
+        <select id="ol-saved-select" class="form-select vf-u-138">
+          <option value="">— Chưa có dàn ý đã lưu —</option>
+        </select>
+        <button id="ol-new-btn" type="button" class="btn btn-outline btn-sm">+ Tạo dàn ý mới</button>
+        <button id="ol-delete-btn" type="button" class="btn btn-ghost btn-sm" hidden>Xóa dàn ý này</button>
       </div>
 
       <div class="outline-3col">
@@ -95,14 +67,14 @@
               <input id="ol-title" type="text" class="form-control" placeholder="Ví dụ: Sức sống tiềm tàng của Mị">
             </div>
             <div class="form-group">
-              <label class="form-label" for="ol-topic">Đề bài nghị luận (hoặc đề mở của giảng viên)</label>
-              <textarea id="ol-topic" class="form-textarea" style="min-height:84px;" placeholder="Nhập đề bài cần lập dàn ý..."></textarea>
+              <label class="form-label" for="ol-topic">Đề bài nghị luận (hoặc đề mở của Giáo viên)</label>
+              <textarea id="ol-topic" class="form-textarea vf-u-99" placeholder="Nhập đề bài cần lập dàn ý..."></textarea>
             </div>
 
-            <div style="padding-top:var(--space-3);border-top:1px solid var(--border-subtle);">
-              <strong style="font-size:0.85rem;display:block;margin-bottom:0.5rem;">Khung gợi ý của giảng viên</strong>
-              <div id="vf-teacher-outline-ref" style="font-size:0.86rem;color:var(--text-secondary);"></div>
-              <button id="vf-load-sample-btn" type="button" class="btn btn-outline btn-sm" style="margin-top:0.65rem;width:100%;">Nạp khung mẫu vào cây</button>
+            <div class="vf-u-130">
+              <strong class="vf-u-131">Khung gợi ý của Giáo viên</strong>
+              <div class="vf-u-132" id="vf-teacher-outline-ref"></div>
+              <button id="vf-load-sample-btn" type="button" class="btn btn-outline btn-sm vf-u-133">Nạp khung mẫu vào cây</button>
             </div>
           </div>
         </aside>
@@ -115,18 +87,18 @@
           </div>
           <div class="card-body">
             <!-- Intro -->
-            <div style="margin-bottom:var(--space-5);">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
-                <h3 style="margin:0;font-size:1.05rem;color:var(--accent-secondary);">Mở bài</h3>
+            <div class="vf-u-5">
+              <div class="vf-u-134">
+                <h3 class="vf-u-135">Mở bài</h3>
                 <button type="button" class="btn btn-outline btn-sm" data-add-part="intro">+ Thêm ý Mở bài</button>
               </div>
               <div id="vf-part-intro"></div>
             </div>
 
             <!-- Body (Draggable) -->
-            <div style="margin-bottom:var(--space-5);">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
-                <h3 style="margin:0;font-size:1.05rem;color:var(--accent-primary);">Thân bài (Luận điểm → Luận cứ → Dẫn chứng)</h3>
+            <div class="vf-u-5">
+              <div class="vf-u-134">
+                <h3 class="vf-u-136">Thân bài (Luận điểm → Luận cứ → Dẫn chứng)</h3>
                 <button type="button" class="btn btn-outline btn-sm" data-add-part="body">+ Thêm Luận điểm</button>
               </div>
               <div id="vf-part-body"></div>
@@ -134,8 +106,8 @@
 
             <!-- Conclusion -->
             <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
-                <h3 style="margin:0;font-size:1.05rem;color:var(--accent-secondary);">Kết bài</h3>
+              <div class="vf-u-134">
+                <h3 class="vf-u-135">Kết bài</h3>
                 <button type="button" class="btn btn-outline btn-sm" data-add-part="conclusion">+ Thêm ý Kết bài</button>
               </div>
               <div id="vf-part-conclusion"></div>
@@ -152,7 +124,7 @@
           <div class="card-body">
             <div id="vf-coherence-meter"></div>
 
-            <div style="display:flex;flex-direction:column;gap:0.6rem;margin-top:var(--space-5);">
+            <div class="vf-u-137">
               <button id="vf-save-outline-btn" type="button" class="btn btn-primary">Lưu dàn ý</button>
               <button id="vf-to-writing-btn" type="button" class="btn btn-secondary">Chuyển sang viết bài &rarr;</button>
             </div>
@@ -176,11 +148,11 @@
     </div>
   </div>
 
-  <script src="../js/api.js"></script>
-  <script src="../js/auth.js?v=2.3.0-ui1"></script>
-  <script src="../js/icons.js?v=2.3.0-light2"></script>
-    <script src="../js/main.js?v=2.3.0-light2"></script>
-  <script src="../js/modules/outline-builder.js"></script>
+  <script src="../js/api.js?v=2.3.0-m3"></script>
+  <script src="../js/auth.js?v=2.3.0-m3"></script>
+  <script src="../js/icons.js?v=2.3.0-m3"></script>
+    <script src="../js/main.js?v=2.3.0-m3"></script>
+  <script src="../js/modules/outline-builder.js?v=2.3.0-m3"></script>
   <script>
     (function () {
       const btn = document.getElementById('vf-outline-ai-tutor-btn');
