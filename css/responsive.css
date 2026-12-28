@@ -300,3 +300,62 @@
     align-items: flex-start;
   }
 }
+
+
+/* ==========================================================================
+   Responsive SVG Map Engine (<=768px, <=430px, Touch Targets)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .vf-twm-svg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .vf-sme-secondary-inline {
+    display: none;
+  }
+
+  .vf-sme-more-details {
+    display: inline-block;
+  }
+
+  .vf-sme-minimap {
+    display: none;
+  }
+
+  .vf-sme-legend-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .vf-sme-legend-nodes,
+  .vf-sme-legend-rels {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  .vf-right-mode-tabs,
+  .vf-lab-scene-tabs,
+  .vf-lab-pov-row,
+  .mobile-work-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .vf-lab-xray-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (pointer: coarse) {
+  .vf-sme-btn,
+  .vf-sme-chip,
+  .vf-sme-nav-chip,
+  .vf-right-mode-tabs .btn {
+    min-height: 40px;
+  }
+}

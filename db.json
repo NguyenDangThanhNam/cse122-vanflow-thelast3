@@ -4662,11 +4662,13 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-2",
-                                                  "relationLabel":  "Thức tỉnh -\u003e Hành động"
+                                                  "relationLabel":  "Thức tỉnh -\u003e Hành động",
+                                                  "relationType":  "symbol"
                                               },
                                               {
                                                   "targetId":  "node-1a",
-                                                  "relationLabel":  "Xung đột"
+                                                  "relationLabel":  "Xung đột",
+                                                  "relationType":  "conflict"
                                               }
                                           ],
                           "stage":  "Khởi nguồn",
@@ -4687,11 +4689,13 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-1",
-                                                  "relationLabel":  "Đỉnh điểm sức sống"
+                                                  "relationLabel":  "Đỉnh điểm sức sống",
+                                                  "relationType":  "cause"
                                               },
                                               {
                                                   "targetId":  "node-1b",
-                                                  "relationLabel":  "Kết quả"
+                                                  "relationLabel":  "Kết quả",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Diễn biến",
@@ -4712,7 +4716,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-2",
-                                                  "relationLabel":  "Áp bức -\u003e Phản kháng"
+                                                  "relationLabel":  "Áp bức -\u003e Phản kháng",
+                                                  "relationType":  "conflict"
                                               }
                                           ],
                           "stage":  "Cao trào",
@@ -4751,11 +4756,13 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-4",
-                                                  "relationLabel":  "Tương phản hiện thực"
+                                                  "relationLabel":  "Tương phản hiện thực",
+                                                  "relationType":  "cause"
                                               },
                                               {
                                                   "targetId":  "node-3a",
-                                                  "relationLabel":  "Góc nhìn"
+                                                  "relationLabel":  "Góc nhìn",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Khởi nguồn",
@@ -4776,11 +4783,13 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-3",
-                                                  "relationLabel":  "Giải mã chiều sâu"
+                                                  "relationLabel":  "Giải mã chiều sâu",
+                                                  "relationType":  "cause"
                                               },
                                               {
                                                   "targetId":  "node-3b",
-                                                  "relationLabel":  "Chứng kiến"
+                                                  "relationLabel":  "Chứng kiến",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Diễn biến",
@@ -4801,7 +4810,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-4",
-                                                  "relationLabel":  "Thức tỉnh nhận thức"
+                                                  "relationLabel":  "Thức tỉnh nhận thức",
+                                                  "relationType":  "symbol"
                                               }
                                           ],
                           "stage":  "Cao trào",
@@ -4822,7 +4832,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-3a",
-                                                  "relationLabel":  "Tác động tâm lý"
+                                                  "relationLabel":  "Tác động tâm lý",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Kết cục",
@@ -4843,7 +4854,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-5a",
-                                                  "relationLabel":  "Thử thách"
+                                                  "relationLabel":  "Thử thách",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Khởi nguồn",
@@ -4864,7 +4876,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-5b",
-                                                  "relationLabel":  "Ký ức"
+                                                  "relationLabel":  "Ký ức",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Diễn biến",
@@ -4885,7 +4898,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-5c",
-                                                  "relationLabel":  "Hòa quyện"
+                                                  "relationLabel":  "Hòa quyện",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Cao trào",
@@ -4924,7 +4938,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-6a",
-                                                  "relationLabel":  "Khởi nguồn"
+                                                  "relationLabel":  "Khởi nguồn",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Khởi nguồn",
@@ -4945,7 +4960,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-6b",
-                                                  "relationLabel":  "Trăn trở"
+                                                  "relationLabel":  "Trăn trở",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Diễn biến",
@@ -4966,7 +4982,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-6c",
-                                                  "relationLabel":  "Thăng hoa"
+                                                  "relationLabel":  "Thăng hoa",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Cao trào",
@@ -5023,7 +5040,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-7b",
-                                                  "relationLabel":  "Đón nhận"
+                                                  "relationLabel":  "Đón nhận",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Diễn biến",
@@ -5044,7 +5062,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-7",
-                                                  "relationLabel":  "Thắp sáng"
+                                                  "relationLabel":  "Thắp sáng",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Cao trào",
@@ -5065,7 +5084,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-7a",
-                                                  "relationLabel":  "Bối cảnh"
+                                                  "relationLabel":  "Bối cảnh",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Kết cục",
@@ -5086,7 +5106,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-8a",
-                                                  "relationLabel":  "Chinh phục"
+                                                  "relationLabel":  "Chinh phục",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Khởi nguồn",
@@ -5107,7 +5128,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-8b",
-                                                  "relationLabel":  "Tương phản"
+                                                  "relationLabel":  "Tương phản",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Diễn biến",
@@ -5128,7 +5150,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-8c",
-                                                  "relationLabel":  "Tôn vinh"
+                                                  "relationLabel":  "Tôn vinh",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Cao trào",
@@ -5167,7 +5190,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-9a",
-                                                  "relationLabel":  "Hành trình"
+                                                  "relationLabel":  "Hành trình",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Khởi nguồn",
@@ -5188,7 +5212,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-9b",
-                                                  "relationLabel":  "Hội ngộ"
+                                                  "relationLabel":  "Hội ngộ",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Diễn biến",
@@ -5209,7 +5234,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-9c",
-                                                  "relationLabel":  "Lắng đọng"
+                                                  "relationLabel":  "Lắng đọng",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Cao trào",
@@ -5248,7 +5274,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-10a",
-                                                  "relationLabel":  "Hệ quả"
+                                                  "relationLabel":  "Hệ quả",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Khởi nguồn",
@@ -5269,7 +5296,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-10b",
-                                                  "relationLabel":  "Xung đột"
+                                                  "relationLabel":  "Xung đột",
+                                                  "relationType":  "conflict"
                                               }
                                           ],
                           "stage":  "Diễn biến",
@@ -5290,7 +5318,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-10c",
-                                                  "relationLabel":  "Giải thoát"
+                                                  "relationLabel":  "Giải thoát",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Cao trào",
@@ -5329,7 +5358,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-11a",
-                                                  "relationLabel":  "Mâu thuẫn"
+                                                  "relationLabel":  "Mâu thuẫn",
+                                                  "relationType":  "conflict"
                                               }
                                           ],
                           "stage":  "Khởi nguồn",
@@ -5350,7 +5380,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-11b",
-                                                  "relationLabel":  "Biến cố"
+                                                  "relationLabel":  "Biến cố",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Diễn biến",
@@ -5371,7 +5402,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-11c",
-                                                  "relationLabel":  "Kết cục"
+                                                  "relationLabel":  "Kết cục",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Cao trào",
@@ -5410,7 +5442,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-12a",
-                                                  "relationLabel":  "Đối chiếu"
+                                                  "relationLabel":  "Đối chiếu",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Khởi nguồn",
@@ -5431,7 +5464,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-12b",
-                                                  "relationLabel":  "Phủ định"
+                                                  "relationLabel":  "Phủ định",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Diễn biến",
@@ -5452,7 +5486,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-12c",
-                                                  "relationLabel":  "Tuyên bố"
+                                                  "relationLabel":  "Tuyên bố",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Cao trào",
@@ -5491,7 +5526,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-13a",
-                                                  "relationLabel":  "Phát hiện"
+                                                  "relationLabel":  "Phát hiện",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Khởi nguồn",
@@ -5512,7 +5548,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-13b",
-                                                  "relationLabel":  "Bi kịch"
+                                                  "relationLabel":  "Bi kịch",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Diễn biến",
@@ -5533,7 +5570,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-13c",
-                                                  "relationLabel":  "Kết tinh"
+                                                  "relationLabel":  "Kết tinh",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Cao trào",
@@ -5572,7 +5610,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-14a",
-                                                  "relationLabel":  "Trao kỷ vật"
+                                                  "relationLabel":  "Trao kỷ vật",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Khởi nguồn",
@@ -5593,7 +5632,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-14b",
-                                                  "relationLabel":  "Dự cảm"
+                                                  "relationLabel":  "Dự cảm",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Diễn biến",
@@ -5614,7 +5654,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-14c",
-                                                  "relationLabel":  "Tuyệt vọng"
+                                                  "relationLabel":  "Tuyệt vọng",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Cao trào",
@@ -5653,7 +5694,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-15a",
-                                                  "relationLabel":  "Hành động"
+                                                  "relationLabel":  "Hành động",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Khởi nguồn",
@@ -5674,7 +5716,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-15b",
-                                                  "relationLabel":  "Đối thoại"
+                                                  "relationLabel":  "Đối thoại",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Diễn biến",
@@ -5695,7 +5738,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-15c",
-                                                  "relationLabel":  "Lời hẹn ước"
+                                                  "relationLabel":  "Lời hẹn ước",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Cao trào",
@@ -5734,11 +5778,13 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-16a",
-                                                  "relationLabel":  "Bán rẻ nhân tính"
+                                                  "relationLabel":  "Bán rẻ nhân tính",
+                                                  "relationType":  "conflict"
                                               },
                                               {
                                                   "targetId":  "node-16b",
-                                                  "relationLabel":  "Thức tỉnh lương thiện"
+                                                  "relationLabel":  "Thức tỉnh lương thiện",
+                                                  "relationType":  "symbol"
                                               }
                                           ],
                           "stage":  "Khởi nguồn",
@@ -5759,7 +5805,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-16d",
-                                                  "relationLabel":  "Bi kịch kết thúc"
+                                                  "relationLabel":  "Bi kịch kết thúc",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Diễn biến",
@@ -5780,7 +5827,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-16c",
-                                                  "relationLabel":  "Trao tình thương"
+                                                  "relationLabel":  "Trao tình thương",
+                                                  "relationType":  "support"
                                               }
                                           ],
                           "stage":  "Diễn biến",
@@ -5801,7 +5849,8 @@
                           "connections":  [
                                               {
                                                   "targetId":  "node-16d",
-                                                  "relationLabel":  "Bị cự tuyệt"
+                                                  "relationLabel":  "Bị cự tuyệt",
+                                                  "relationType":  "cause"
                                               }
                                           ],
                           "stage":  "Cao trào",
