@@ -884,6 +884,34 @@
 
         renderGenresTable();
         loadSystemConfig();
+
+        // Admin SVG Knowledge Map Audit Panel
+        const auditSelect = document.getElementById('vf-admin-svg-work-select');
+        const auditMount = document.getElementById('vf-admin-svg-mount');
+        const auditEditLink = document.getElementById('vf-admin-svg-edit-link');
+        const auditViewLink = document.getElementById('vf-admin-svg-view-link');
+        if (auditSelect && auditMount && global.VanFlowSvgMap && works.length) {
+            auditSelect.innerHTML = works.map(function (w) {
+                return '<option value="' + escapeHtml(w.id) + '">' + escapeHtml(w.title) + ' — ' + escapeHtml(w.author) + '</option>';
+            }).join('');
+            const updateAuditLinks = function (wid) {
+                if (auditEditLink) auditEditLink.href = './teacher-work-manage.html?workId=' + encodeURIComponent(wid);
+                if (auditViewLink) auditViewLink.href = './student-work-view.html?workId=' + encodeURIComponent(wid);
+            };
+            const firstWid = works[0].id;
+            updateAuditLinks(firstWid);
+            const auditMap = global.VanFlowSvgMap.mount(auditMount, {
+                workId: firstWid,
+                role: 'admin',
+                auditMode: true,
+                readOnly: true
+            });
+            auditSelect.addEventListener('change', function () {
+                const wid = auditSelect.value;
+                updateAuditLinks(wid);
+                if (auditMap) auditMap.setWork(wid);
+            });
+        }
     }
 
     /* ========================================================================

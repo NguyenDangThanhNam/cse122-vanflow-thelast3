@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Danh mục Thể loại &amp; Cấu hình Hệ thống — VănFlow</title>
-    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0-m3">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.2-m3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-m3">
-    <link rel="stylesheet" href="../css/style.css?v=2.3.0-m3">
-    <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-m3">
+    <link rel="stylesheet" href="../css/tokens.css?v=2.3.2-m3">
+    <link rel="stylesheet" href="../css/style.css?v=2.3.2-m3">
+    <link rel="stylesheet" href="../css/responsive.css?v=2.3.2-m3">
 </head>
 
 <body data-base-path="../" data-page="admin-config">
@@ -149,6 +149,24 @@
                     </div>
                 </section>
             </div>
+
+            <!-- Admin SVG Map Quality Audit Panel -->
+            <section id="vf-admin-svg-audit-section" class="card vf-u-187">
+                <div class="card-header vf-u-47">
+                    <div>
+                        <h2 class="card-title">Kiểm định Sơ đồ SVG học liệu</h2>
+                        <span class="form-hint vf-u-16">Kiểm tra chất lượng node, liên kết, trích dẫn và chồng lấn tọa độ trên toàn bộ 14 tác phẩm.</span>
+                    </div>
+                    <div class="vf-admin-audit-links">
+                        <select id="vf-admin-svg-work-select" class="form-select vf-u-49"></select>
+                        <a id="vf-admin-svg-edit-link" class="btn btn-outline btn-sm" href="./teacher-work-manage.html">Mở trình biên tập &rarr;</a>
+                        <a id="vf-admin-svg-view-link" class="btn btn-secondary btn-sm" href="./student-work-view.html" target="_blank">Xem bản HS &rarr;</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="vf-admin-svg-mount"></div>
+                </div>
+            </section>
         </main>
 
         <footer id="app-footer" class="app-footer"></footer>
@@ -187,11 +205,12 @@
         </div>
     </div>
 
-    <script src="../js/api.js?v=2.3.0-m3"></script>
-    <script src="../js/auth.js?v=2.3.0-m3"></script>
-    <script src="../js/icons.js?v=2.3.0-m3"></script>
-    <script src="../js/main.js?v=2.3.0-m3"></script>
-    <script src="../js/modules/admin.js?v=2.3.0-m3"></script>
+    <script src="../js/api.js?v=2.3.2-m3"></script>
+    <script src="../js/auth.js?v=2.3.2-m3"></script>
+    <script src="../js/icons.js?v=2.3.2-m3"></script>
+    <script src="../js/main.js?v=2.3.2-m3"></script>
+    <script src="../js/modules/svg-map-engine.js?v=2.3.2-m3"></script>
+    <script src="../js/modules/admin.js?v=2.3.2-m3"></script>
     <script>
       (function () {
         document.getElementById('vf-release-form').addEventListener('submit', async function (e) {
