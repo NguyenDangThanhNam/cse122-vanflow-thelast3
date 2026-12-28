@@ -4,24 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trình Soạn Thảo Bài Viết — VănFlow</title>
-    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0-m3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
-  <style>
-    .writing-layout {
-      display: grid;
-      grid-template-columns: 340px minmax(0, 1fr);
-      gap: var(--space-5);
-      align-items: start;
-    }
-    @media (max-width: 960px) {
-      .writing-layout { grid-template-columns: minmax(0, 1fr); }
-    }
-  </style>
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-m3">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-m3">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-m3">
 </head>
 <body data-base-path="../" data-page="student-writing">
   <div class="app-shell">
@@ -34,24 +23,35 @@
           <h1>Soạn thảo &amp; Nộp bài viết</h1>
           <p class="page-desc">Chọn bài tập được giao, đối chiếu dàn ý bên cạnh và hoàn thiện bài văn theo đúng cấu trúc.</p>
         </div>
-        <div style="min-width:280px;">
-          <label for="wr-task-select" class="form-label">Chọn bài tập được giao</label>
-          <select id="wr-task-select" class="form-select"></select>
+        <div class="vf-filter-group">
+          <div>
+            <label for="wr-status-filter" class="form-label">Lọc trạng thái đề</label>
+            <select id="wr-status-filter" class="form-select">
+              <option value="all">Tất cả đề được giao</option>
+              <option value="todo">Chưa làm</option>
+              <option value="draft">Đang lưu nháp</option>
+              <option value="done">Đã nộp / Đã chấm</option>
+            </select>
+          </div>
+          <div class="vf-u-155">
+            <label for="wr-task-select" class="form-label">Chọn bài tập được giao</label>
+            <select id="wr-task-select" class="form-select"></select>
+          </div>
         </div>
       </div>
 
       <!-- Task Info Banner -->
-      <section class="card" style="margin-bottom:var(--space-5);">
-        <div class="card-body" style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;">
-          <div style="flex:1;min-width:240px;">
-            <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.35rem;flex-wrap:wrap;">
+      <section class="card vf-u-5">
+        <div class="card-body vf-u-156">
+          <div class="vf-u-157">
+            <div class="vf-u-158">
               <span id="wr-task-status" class="badge badge-open">Đang mở</span>
               <span id="wr-sub-status" class="badge badge-empty">Chưa làm</span>
             </div>
-            <h2 id="wr-task-title" style="font-size:1.25rem;margin-bottom:0.3rem;">Đề bài</h2>
-            <p id="wr-task-prompt" style="margin:0;color:var(--text-secondary);font-size:0.92rem;"></p>
+            <h2 class="vf-u-159" id="wr-task-title">Đề bài</h2>
+            <p class="vf-u-160" id="wr-task-prompt"></p>
           </div>
-          <div style="min-width:210px;font-size:0.85rem;color:var(--text-secondary);background:var(--bg-surface-alt);padding:0.75rem 1rem;border-radius:var(--radius-md);">
+          <div class="vf-u-161">
             <div><strong>Hạn nộp:</strong> <span id="wr-task-deadline">—</span></div>
             <div><strong>Thang điểm:</strong> <span id="wr-task-max">10</span> điểm</div>
             <div><strong>Tiêu chí:</strong> Nội dung (4) • Bố cục (3) • Diễn đạt (3)</div>
@@ -60,7 +60,7 @@
       </section>
 
       <!-- Graded Feedback Box -->
-      <section id="wr-graded-panel" class="card" style="margin-bottom:var(--space-5);border-left:4px solid var(--status-success);" hidden></section>
+      <section id="wr-graded-panel" class="card vf-u-162" hidden></section>
 
       <div class="writing-layout">
         <!-- Side Reference: Outline -->
@@ -69,7 +69,7 @@
             <h2 class="card-title">Dàn ý tham chiếu</h2>
             <a class="btn btn-ghost btn-sm" href="./student-outline.html">Sửa dàn ý</a>
           </div>
-          <div id="wr-outline-ref" class="card-body" style="font-size:0.88rem;">
+          <div id="wr-outline-ref" class="card-body vf-u-163">
             <p class="page-desc">Chưa có dàn ý nào được chọn.</p>
           </div>
         </aside>
@@ -78,22 +78,23 @@
         <section class="card">
           <div class="card-header">
             <h2 class="card-title">Bài làm của bạn</h2>
-            <div style="display:flex;gap:0.6rem;font-size:0.82rem;color:var(--text-muted);">
-              <span>Số từ: <strong id="wr-word-count" style="color:var(--text-primary);">0</strong></span>
+            <div class="vf-u-164">
+              <span>Số từ: <strong class="vf-u-122" id="wr-word-count">0</strong></span>
               <span>•</span>
-              <span>Số đoạn: <strong id="wr-para-count" style="color:var(--text-primary);">0</strong></span>
+              <span>Số đoạn: <strong class="vf-u-122" id="wr-para-count">0</strong></span>
             </div>
           </div>
           <div class="card-body">
             <div class="form-group">
-              <textarea id="wr-editor" class="form-textarea" style="min-height:340px;font-family:var(--font-serif);font-size:1.05rem;line-height:1.8;" placeholder="Viết bài nghị luận văn học của bạn tại đây (tối thiểu 50 từ để nộp chính thức)..."></textarea>
+              <textarea id="wr-editor" class="form-textarea vf-u-165" placeholder="Viết bài nghị luận văn học của bạn tại đây (tối thiểu 50 từ để nộp chính thức)..."></textarea>
               <span id="wr-editor-error" class="form-error"></span>
               <span class="form-hint">Mẹo: Triển khai rõ Mở bài, các luận điểm Thân bài kèm trích dẫn nguyên văn và Kết bài.</span>
             </div>
           </div>
-          <div class="card-footer" style="flex-wrap:wrap;">
-            <span id="wr-lock-hint" style="font-size:0.84rem;color:var(--text-muted);">Bạn có thể lưu nháp nhiều lần trước khi nộp chính thức.</span>
-            <div style="display:flex;gap:0.5rem;">
+          <div class="card-footer vf-u-47">
+            <span class="vf-u-166" id="wr-lock-hint">Bạn có thể lưu nháp nhiều lần trước khi nộp chính thức.</span>
+            <div class="vf-u-125">
+              <button id="wr-delete-draft-btn" type="button" class="btn btn-ghost" hidden>Xóa bản nháp</button>
               <button id="wr-save-draft-btn" type="button" class="btn btn-outline">Lưu nháp</button>
               <button id="wr-submit-btn" type="button" class="btn btn-primary">Nộp bài chính thức</button>
             </div>
@@ -105,10 +106,10 @@
     <footer id="app-footer" class="app-footer"></footer>
   </div>
 
-  <script src="../js/api.js"></script>
-  <script src="../js/auth.js?v=2.3.0-ui1"></script>
-  <script src="../js/icons.js?v=2.3.0-light2"></script>
-    <script src="../js/main.js?v=2.3.0-light2"></script>
-  <script src="../js/modules/essay-editor.js"></script>
+  <script src="../js/api.js?v=2.3.0-m3"></script>
+  <script src="../js/auth.js?v=2.3.0-m3"></script>
+  <script src="../js/icons.js?v=2.3.0-m3"></script>
+    <script src="../js/main.js?v=2.3.0-m3"></script>
+  <script src="../js/modules/essay-editor.js?v=2.3.0-m3"></script>
 </body>
 </html>
