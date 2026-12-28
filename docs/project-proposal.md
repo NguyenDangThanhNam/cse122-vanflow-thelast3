@@ -32,39 +32,38 @@ Quy tắc lát cắt dọc: Mỗi thành viên tự hoàn thiện trọn vẹn l
 
 2\. THÀNH VIÊN 2: HOÀNG GIA LƯƠNG (Vai trò Giáo viên)
 
-\- Vai trò phụ trách: Học sinh (5 màn hình chính).
-
-\- Danh sách tệp giao diện:
-
-&#x20; + pages/student-dashboard.html (Dashboard Học sinh)
-
-&#x20; + pages/student-work-view.html (Khám phá tác phẩm và Sơ đồ nhân vật)
-
-&#x20; + pages/student-outline.html (Lập dàn ý tương tác)
-
-&#x20; + pages/student-writing.html (Làm bài viết và Nộp bài)
-
-&#x20; + pages/student-quiz.html (Quiz ôn tập)
-
-\- Nhiệm vụ dùng chung: Xây dựng các màn hình xác thực và hồ sơ cá nhân (login.html, forgot-password.html, profile.html), kiểm thử chéo Pull Request của nhóm.
-
-
-
-3\. THÀNH VIÊN 3: BÙI THÀNH ĐẠT (Vai trò Học sinh)
-
 \- Vai trò phụ trách: Giáo viên (5 màn hình chính).
 
 \- Danh sách tệp giao diện:
 
 &#x20; + pages/teacher-dashboard.html (Dashboard Giáo viên)
 
-&#x20; + pages/teacher-work-manage.html (Quản lý tác phẩm và Bản đồ)
+&#x20; + pages/teacher-work-manage.html (Quản lý tác phẩm và Cảnh tương tác)
 
 &#x20; + pages/teacher-outline-build.html (Quản lý khung dàn ý)
 
-&#x20; + pages/teacher-assignment.html (Giao bài viết)
+&#x20; + pages/teacher-assignment.html (Giao bài viết & Kiểm tra)
 
 &#x20; + pages/teacher-grading.html (Chấm và phản hồi bài viết)
 
-\- Nhiệm vụ dùng chung: Hoàn thiện các màn hình thông báo, cài đặt (notifications.html, settings.html), tổng hợp tài liệu báo cáo và kiểm tra hiển thị Responsive trên toàn bộ các trang.
+\- Nhiệm vụ dùng chung: Hoàn thiện các màn hình cài đặt, thông báo (settings.html, notifications.html) và kiểm thử chéo Pull Request.
 
+
+
+3\. THÀNH VIÊN 3: BÙI THÀNH ĐẠT (Vai trò Học sinh)
+
+\- Vai trò phụ trách: Học sinh (5 màn hình chính và các trang mở rộng học tập).
+
+\- Danh sách tệp giao diện:
+
+&#x20; + pages/student-dashboard.html (Dashboard Học sinh)
+
+&#x20; + pages/student-work-view.html (Khám phá tác phẩm và Phòng thí nghiệm tâm lý)
+
+&#x20; + pages/student-outline.html (Lập dàn ý tương tác)
+
+&#x20; + pages/student-writing.html (Làm bài viết và Nộp bài)
+
+&#x20; + pages/student-quiz.html (Quiz ôn tập tác phẩm)
+
+\- Nhiệm vụ dùng chung: Xây dựng các màn hình xác thực và hồ sơ cá nhân (login.html, forgot-password.html, profile.html), kiểm thử chéo Pull Request của nhóm.

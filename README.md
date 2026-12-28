@@ -1,4 +1,4 @@
-VĂNFLOW - HỆ THỐNG HỖ TRỢ GIẢNG DẠY VÀ HỌC TẬP MÔN Văn học & Nghị luận
+VĂNFLOW - HỆ THỐNG HỖ TRỢ GIẢNG DẠY VÀ HỌC TẬP MÔN Ngữ văn THPT
 
 
 
@@ -12,15 +12,15 @@ Kho mã nguồn: https://github.com/NguyenDangThanhNam/cse122-vanflow-thelast3
 
 1\. GIỚI THIỆU DỰ ÁN
 
-VănFlow là ứng dụng Web Frontend đa vai trò hỗ trợ giảng dạy và học tập môn Văn học bậc THPT. Hệ thống giải quyết trực tiếp các khó khăn trong việc tiếp cận tác phẩm văn học dài và rèn luyện kỹ năng viết văn nghị luận:
+VănFlow là ứng dụng Web Frontend đa vai trò hỗ trợ giảng dạy và học tập chuyên ngành Ngữ văn THPT. Hệ thống giải quyết trực tiếp các khó khăn trong việc tiếp cận tác phẩm văn học dài và rèn luyện kỹ năng viết văn nghị luận:
 
 \- Trực quan hóa tác phẩm: Chuyển đổi nội dung văn bản thành bản đồ nhân vật và chuỗi sự kiện tương tác bằng DOM và SVG.
 
-\- Hỗ trợ lập dàn ý và viết bài: Cung cấp khung gợi ý luận điểm, luận cứ theo từng bước để sinh viên triển khai bài nghị luận mạch lạc.
+\- Hỗ trợ lập dàn ý và viết bài: Cung cấp khung gợi ý luận điểm, luận cứ theo từng bước để Học sinh triển khai bài nghị luận mạch lạc.
 
-\- Số hóa quy trình giao và chấm bài: Giảng viên đăng tải học liệu, giao đề có hạn nộp, chấm điểm và phản hồi trực tiếp trên hệ thống.
+\- Số hóa quy trình giao và chấm bài: Giáo viên đăng tải học liệu, giao đề có hạn nộp, chấm điểm và phản hồi trực tiếp trên hệ thống.
 
-\- Ôn tập nhanh: Hệ thống câu hỏi trắc nghiệm (Quiz) kèm giải thích chi tiết giúp sinh viên tự đánh giá mức độ hiểu bài.
+\- Ôn tập nhanh: Hệ thống câu hỏi trắc nghiệm (Quiz) kèm giải thích chi tiết giúp Học sinh tự đánh giá mức độ hiểu bài.
 
 
 
@@ -78,31 +78,31 @@ Vai trò Quản trị viên (Phụ trách: SV1 - Nguyễn Đăng Thành Nam)
 
 
 
-Vai trò Sinh viên (Phụ trách: SV2 - Hoàng Gia Lương)
+Vai trò Giáo viên (Phụ trách: SV2 - Hoàng Gia Lương)
 
-7\. Dashboard Sinh viên: pages/student-dashboard.html (Quyền: Đọc)
+7\. Dashboard Giáo viên: pages/teacher-dashboard.html (Quyền: Đọc)
 
-8\. Khám phá tác phẩm và Sơ đồ: pages/student-work-view.html (Quyền: Đọc)
+8\. Quản lý tác phẩm và Cảnh tương tác: pages/teacher-work-manage.html (Quyền: Tạo, Đọc, Sửa, Xóa)
 
-9\. Lập dàn ý tương tác: pages/student-outline.html (Quyền: Tạo, Đọc, Sửa)
+9\. Quản lý khung dàn ý: pages/teacher-outline-build.html (Quyền: Tạo, Đọc, Sửa, Xóa)
 
-10\. Làm bài viết và Nộp bài: pages/student-writing.html (Quyền: Tạo, Đọc)
+10\. Giao bài viết: pages/teacher-assignment.html (Quyền: Tạo, Đọc, Sửa)
 
-11\. Quiz ôn tập tác phẩm: pages/student-quiz.html (Quyền: Tạo, Đọc)
+11\. Chấm và phản hồi bài viết: pages/teacher-grading.html (Quyền: Đọc, Sửa)
 
 
 
-Vai trò Giảng viên (Phụ trách: SV3 - Bùi Thành Đạt)
+Vai trò Học sinh (Phụ trách: SV3 - Bùi Thành Đạt)
 
-12\. Dashboard Giảng viên: pages/teacher-dashboard.html (Quyền: Đọc)
+12\. Dashboard Học sinh: pages/student-dashboard.html (Quyền: Đọc)
 
-13\. Quản lý tác phẩm và Bản đồ: pages/teacher-work-manage.html (Quyền: Tạo, Đọc, Sửa, Xóa)
+13\. Khám phá tác phẩm và Phòng thí nghiệm tâm lý: pages/student-work-view.html (Quyền: Đọc)
 
-14\. Quản lý khung dàn ý: pages/teacher-outline-build.html (Quyền: Tạo, Đọc, Sửa, Xóa)
+14\. Lập dàn ý tương tác: pages/student-outline.html (Quyền: Tạo, Đọc, Sửa, Xóa)
 
-15\. Giao bài viết: pages/teacher-assignment.html (Quyền: Tạo, Đọc, Sửa)
+15\. Làm bài viết và Nộp bài: pages/student-writing.html (Quyền: Tạo, Đọc, Sửa)
 
-16\. Chấm và phản hồi bài viết: pages/teacher-grading.html (Quyền: Đọc, Sửa)
+16\. Quiz ôn tập tác phẩm: pages/student-quiz.html (Quyền: Tạo, Đọc)
 
 
 

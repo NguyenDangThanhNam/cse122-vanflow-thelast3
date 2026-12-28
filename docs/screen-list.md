@@ -20,7 +20,7 @@ Vai trò Khách (Phụ trách: SV1 - Nguyễn Đăng Thành Nam)
 
 &#x20;  - Quyền CRUD: Đọc (R)
 
-&#x20;  - Chức năng: Giới thiệu hệ thống VănFlow, danh mục thể loại và các tác phẩm Ngữ văn nổi bật.
+&#x20;  - Chức năng: Giới thiệu hệ thống VănFlow, danh mục thể loại và các tác phẩm Văn học nổi bật.
 
 2\. Preview tác phẩm mẫu
 
@@ -100,7 +100,7 @@ Vai trò Học sinh (Phụ trách: Bùi Thành Đạt)
 
 &#x20;   - Quyền CRUD: Tạo, Đọc (C/R)
 
-&#x20;   - Chức năng: Soạn thảo bài viết theo đề giáo viên giao, nộp bài trước hạn và xem điểm kèm nhận xét.
+&#x20;   - Chức năng: Soạn thảo bài viết theo đề Giáo viên giao, nộp bài trước hạn và xem điểm kèm nhận xét.
 
 11\. Quiz ôn tập tác phẩm
 
@@ -120,7 +120,7 @@ Vai trò Giáo viên (Phụ trách: Hoàng Gia Lương)
 
 &#x20;   - Quyền CRUD: Đọc (R)
 
-&#x20;   - Chức năng: Tổng quan sĩ số lớp phụ trách, danh sách bài nộp chờ chấm và phổ điểm viết của học sinh.
+&#x20;   - Chức năng: Tổng quan sĩ số lớp phụ trách, danh sách bài nộp chờ chấm và phổ điểm viết của Học sinh.
 
 13\. Quản lý tác phẩm và Bản đồ
 
@@ -136,7 +136,7 @@ Vai trò Giáo viên (Phụ trách: Hoàng Gia Lương)
 
 &#x20;   - Quyền CRUD: Tạo, Đọc, Sửa, Xóa/Lưu trữ (C/R/U/D)
 
-&#x20;   - Chức năng: Tạo đề bài và thiết kế cấu trúc khung dàn ý mẫu hỗ trợ học sinh làm bài.
+&#x20;   - Chức năng: Tạo đề bài và thiết kế cấu trúc khung dàn ý mẫu hỗ trợ Học sinh làm bài.
 
 15\. Giao bài viết
 
@@ -152,7 +152,7 @@ Vai trò Giáo viên (Phụ trách: Hoàng Gia Lương)
 
 &#x20;   - Quyền CRUD: Đọc, Sửa (R/U)
 
-&#x20;   - Chức năng: Đọc bài làm của học sinh, chấm điểm theo thang điểm và ghi nhận xét chi tiết.
+&#x20;   - Chức năng: Đọc bài làm của Học sinh, chấm điểm theo thang điểm và ghi nhận xét chi tiết.
 
 
 
