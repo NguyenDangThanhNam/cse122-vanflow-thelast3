@@ -5,46 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Danh mục Thể loại &amp; Cấu hình Hệ thống — VănFlow</title>
-    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0-m3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
-    <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
-    <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
-    <style>
-        .cfg-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
-            gap: var(--space-5);
-            align-items: start;
-        }
-
-        .switch-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: var(--space-3);
-            padding: 0.75rem;
-            background: var(--bg-surface-alt);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            margin-bottom: 0.65rem;
-        }
-
-        .switch-row input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            accent-color: var(--accent-primary);
-            cursor: pointer;
-        }
-
-        @media (max-width: 1024px) {
-            .cfg-grid {
-                grid-template-columns: minmax(0, 1fr);
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-m3">
+    <link rel="stylesheet" href="../css/style.css?v=2.3.0-m3">
+    <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-m3">
 </head>
 
 <body data-base-path="../" data-page="admin-config">
@@ -63,13 +30,13 @@
 
             <div class="cfg-grid">
                 <!-- Left Column: Literary Genres CRUD + Version Release Publisher -->
-                <div style="display:flex;flex-direction:column;gap:var(--space-5);">
+                <div class="vf-u-36">
                     <section class="card">
                         <div class="card-header">
                             <h2 class="card-title">Danh mục thể loại văn học</h2>
                             <span id="vf-gn-count" class="badge badge-info">0 thể loại</span>
                         </div>
-                        <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
+                        <div class="table-wrapper vf-u-34">
                             <table class="data-table">
                                 <thead>
                                     <tr>
@@ -99,7 +66,7 @@
                         </div>
                         <div class="card-body">
                             <form id="vf-release-form">
-                                <div class="grid grid-2" style="gap:var(--space-3);">
+                                <div class="grid grid-2 vf-u-37">
                                     <div class="form-group">
                                         <label class="form-label" for="rel-version">Số phiên bản mới *</label>
                                         <input id="rel-version" type="text" class="form-control" placeholder="Ví dụ: v2.3.0" required>
@@ -111,9 +78,9 @@
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label" for="rel-highlights">Nội dung thay đổi (mỗi dòng 1 ý) *</label>
-                                    <textarea id="rel-highlights" class="form-textarea" style="min-height:86px;" placeholder="Bổ sung ngân hàng đề luyện tập&#10;Tối ưu tốc độ tải sơ đồ nhân vật SVG" required></textarea>
+                                    <textarea id="rel-highlights" class="form-textarea vf-u-38" placeholder="Bổ sung ngân hàng đề luyện tập&#10;Tối ưu tốc độ tải sơ đồ nhân vật SVG" required></textarea>
                                 </div>
-                                <div style="display:flex;justify-content:flex-end;">
+                                <div class="vf-u-39">
                                     <button type="submit" class="btn btn-secondary">Phát hành phiên bản &amp; Gửi thông báo</button>
                                 </div>
                             </form>
@@ -149,31 +116,31 @@
 
                             <div class="switch-row">
                                 <div>
-                                    <label for="cfg-ai-enabled"
-                                        style="font-weight:600;font-size:0.88rem;cursor:pointer;display:block;">Bật tính
+                                    <label class="vf-u-40" for="cfg-ai-enabled"
+                                       >Bật tính
                                         năng AI toàn hệ thống</label>
-                                    <span style="font-size:0.76rem;color:var(--text-muted);">Cho phép dùng Trợ lý AI Văn học &amp; Gợi ý dàn ý.</span>
+                                    <span class="vf-u-41">Cho phép dùng Trợ lý AI Ngữ văn &amp; Gợi ý dàn ý.</span>
                                 </div>
                                 <input id="cfg-ai-enabled" type="checkbox" checked>
                             </div>
 
                             <div class="switch-row">
                                 <div>
-                                    <label for="cfg-ai-grading"
-                                        style="font-weight:600;font-size:0.88rem;cursor:pointer;display:block;">Cho phép
-                                        AI hỗ trợ chấm sơ bộ cho Giảng viên</label>
-                                    <span style="font-size:0.76rem;color:var(--text-muted);">Hiển thị phân tích lặp từ
+                                    <label class="vf-u-40" for="cfg-ai-grading"
+                                       >Cho phép
+                                        AI hỗ trợ chấm sơ bộ cho Giáo viên</label>
+                                    <span class="vf-u-41">Hiển thị phân tích lặp từ
                                         và đề xuất điểm Rubric.</span>
                                 </div>
                                 <input id="cfg-ai-grading" type="checkbox" checked>
                             </div>
 
-                            <p id="vf-cfg-saved-at"
-                                style="font-size:0.76rem;color:var(--text-muted);margin-bottom:var(--space-4);">Chưa có
+                            <p class="vf-u-42" id="vf-cfg-saved-at"
+                               >Chưa có
                                 thay đổi mới.</p>
 
-                            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                                <button type="submit" class="btn btn-primary" style="flex:1;">Lưu cấu hình hệ
+                            <div class="vf-u-29">
+                                <button type="submit" class="btn btn-primary vf-u-43">Lưu cấu hình hệ
                                     thống</button>
                                 <button id="vf-cfg-reset-btn" type="button" class="btn btn-outline">Khôi phục mặc
                                     định</button>
@@ -206,9 +173,9 @@
                         <span id="err-gn-name" class="form-error"></span>
                     </div>
 
-                    <div class="form-group" style="margin-bottom:0;">
+                    <div class="form-group vf-u-26">
                         <label class="form-label" for="gn-desc">Mô tả đặc trưng thể loại</label>
-                        <textarea id="gn-desc" class="form-textarea" style="min-height:92px;"
+                        <textarea id="gn-desc" class="form-textarea vf-u-44"
                             placeholder="Nêu đặc điểm nghệ thuật, thi pháp của thể loại này..."></textarea>
                     </div>
                 </div>
@@ -220,11 +187,11 @@
         </div>
     </div>
 
-    <script src="../js/api.js"></script>
-    <script src="../js/auth.js?v=2.3.0-ui1"></script>
-    <script src="../js/icons.js?v=2.3.0-light2"></script>
-    <script src="../js/main.js?v=2.3.0-light2"></script>
-    <script src="../js/modules/admin.js?v=2.3.0-ui1"></script>
+    <script src="../js/api.js?v=2.3.0-m3"></script>
+    <script src="../js/auth.js?v=2.3.0-m3"></script>
+    <script src="../js/icons.js?v=2.3.0-m3"></script>
+    <script src="../js/main.js?v=2.3.0-m3"></script>
+    <script src="../js/modules/admin.js?v=2.3.0-m3"></script>
     <script>
       (function () {
         document.getElementById('vf-release-form').addEventListener('submit', async function (e) {

@@ -5,15 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chi tiết Lớp học — VănFlow Admin</title>
-    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=2.3.0-m3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/style.css?v=2.3.0-light2">
-  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-light2">
+  <link rel="stylesheet" href="../css/tokens.css?v=2.3.0-m3">
+  <link rel="stylesheet" href="../css/style.css?v=2.3.0-m3">
+  <link rel="stylesheet" href="../css/responsive.css?v=2.3.0-m3">
 </head>
 
 <body data-base-path="../" data-page="admin-class-detail">
@@ -25,57 +25,57 @@
         <div>
           <span class="page-kicker">Quản trị lớp học (Chỉ quyền quản trị, khóa quyền chuyên môn)</span>
           <h1 id="acd-title">Chi tiết Lớp học</h1>
-          <p id="acd-subtitle" class="page-desc">Xem sĩ số, danh sách sinh viên, lịch sử nộp bài, bảng điểm và điều phối
+          <p id="acd-subtitle" class="page-desc">Xem sĩ số, danh sách Học sinh, lịch sử nộp bài, bảng điểm và điều phối
             nhân sự lớp.</p>
         </div>
         <a href="./admin-classes.html" class="btn btn-outline">&larr; Danh sách lớp học</a>
       </div>
 
       <!-- Class Settings & Teacher Reassignment -->
-      <section class="card" style="margin-bottom:var(--space-6);">
+      <section class="card vf-u-1">
         <div class="card-header">
           <h2 class="card-title">Thông tin &amp; Điều phối lớp học</h2>
           <span id="acd-status-badge" class="badge badge-active">Đang mở</span>
         </div>
         <div class="card-body">
-          <form id="acd-edit-form" class="grid grid-3" style="gap:var(--space-4);align-items:end;">
-            <div class="form-group" style="margin-bottom:0;">
+          <form id="acd-edit-form" class="grid grid-3 vf-u-25">
+            <div class="form-group vf-u-26">
               <label class="form-label" for="acd-name">Tên lớp học</label>
               <input id="acd-name" type="text" class="form-control" required>
             </div>
-            <div class="form-group" style="margin-bottom:0;">
+            <div class="form-group vf-u-26">
               <label class="form-label" for="acd-code">Mã mời lớp</label>
-              <input id="acd-code" type="text" class="form-control" style="text-transform:uppercase;" required>
+              <input id="acd-code" type="text" class="form-control vf-u-27" required>
             </div>
-            <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label" for="acd-teacher">Giảng viên phụ trách</label>
+            <div class="form-group vf-u-26">
+              <label class="form-label" for="acd-teacher">Giáo viên phụ trách</label>
               <select id="acd-teacher" class="form-select"></select>
             </div>
-            <div
-              style="grid-column:1/-1;display:flex;gap:0.65rem;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+            <div class="vf-u-28"
+             >
               <button type="submit" class="btn btn-primary">Lưu thay đổi lớp học</button>
-              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <div class="vf-u-29">
                 <button type="button" id="acd-toggle-lock-btn" class="btn btn-outline">Khóa / Mở khóa lớp</button>
-                <button type="button" id="acd-delete-btn" class="btn btn-outline"
-                  style="color:var(--status-danger);border-color:var(--status-danger);">Xóa lớp học</button>
+                <button type="button" id="acd-delete-btn" class="btn btn-outline vf-u-30"
+                 >Xóa lớp học</button>
               </div>
             </div>
           </form>
         </div>
       </section>
 
-      <div class="grid grid-2" style="gap:var(--space-6);align-items:start;">
+      <div class="grid grid-2 vf-u-31">
         <!-- Student Roster + Add/Kick -->
         <section class="card">
           <div class="card-header">
-            <h2 class="card-title">Danh sách sinh viên (<span id="acd-student-count">0</span>)</h2>
+            <h2 class="card-title">Danh sách Học sinh (<span id="acd-student-count">0</span>)</h2>
           </div>
           <div class="card-body">
-            <form id="acd-add-student-form" style="display:flex;gap:0.5rem;margin-bottom:1rem;">
+            <form class="vf-u-32" id="acd-add-student-form">
               <select id="acd-add-student-select" class="form-select"></select>
-              <button type="submit" class="btn btn-secondary" style="white-space:nowrap;">+ Thêm HS</button>
+              <button type="submit" class="btn btn-secondary vf-u-33">+ Thêm HS</button>
             </form>
-            <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
+            <div class="table-wrapper vf-u-34">
               <table class="data-table">
                 <thead>
                   <tr>
@@ -96,11 +96,11 @@
             <h2 class="card-title">Lịch sử nộp bài &amp; Bảng điểm</h2>
             <span class="badge badge-info">Chỉ xem</span>
           </div>
-          <div class="table-wrapper" style="border:none;border-radius:0;box-shadow:none;">
+          <div class="table-wrapper vf-u-34">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Sinh viên</th>
+                  <th>Học sinh</th>
                   <th>Bài tập / Đề</th>
                   <th>Trạng thái</th>
                   <th>Điểm</th>
@@ -116,10 +116,10 @@
     <footer id="app-footer" class="app-footer"></footer>
   </div>
 
-  <script src="../js/api.js"></script>
-  <script src="../js/auth.js?v=2.3.0-ui1"></script>
-  <script src="../js/icons.js?v=2.3.0-light2"></script>
-    <script src="../js/main.js?v=2.3.0-light2"></script>
+  <script src="../js/api.js?v=2.3.0-m3"></script>
+  <script src="../js/auth.js?v=2.3.0-m3"></script>
+  <script src="../js/icons.js?v=2.3.0-m3"></script>
+    <script src="../js/main.js?v=2.3.0-m3"></script>
   <script>
     (function () {
       document.addEventListener('DOMContentLoaded', async function () {
@@ -176,14 +176,14 @@
           document.getElementById('acd-student-count').textContent = enrolledStudents.length;
           const addSel = document.getElementById('acd-add-student-select');
           addSel.innerHTML = !otherStudents.length
-            ? '<option value="">-- Không còn sinh viên khả dụng --</option>'
+            ? '<option value="">-- Không còn Học sinh khả dụng --</option>'
             : otherStudents.map(function (s) {
               return '<option value="' + ui.escapeHtml(s.id) + '">' + ui.escapeHtml(s.name) + ' (' + ui.escapeHtml(s.email) + ')</option>';
             }).join('');
 
           const stBody = document.getElementById('acd-students-tbody');
           stBody.innerHTML = !enrolledStudents.length
-            ? '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);">Chưa có sinh viên trong lớp.</td></tr>'
+            ? '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);">Chưa có Học sinh trong lớp.</td></tr>'
             : enrolledStudents.map(function (s) {
               return (
                 '<tr>' +
@@ -198,7 +198,7 @@
             btn.addEventListener('click', async function () {
               const uid = btn.getAttribute('data-uid');
               await auth.leaveClassByCode(upCode, uid);
-              ui.toast('Đã kick sinh viên khỏi lớp (lịch sử bài nộp vẫn được giữ nguyên).', 'info');
+              ui.toast('Đã kick Học sinh khỏi lớp (lịch sử bài nộp vẫn được giữ nguyên).', 'info');
               await loadAndRender();
             });
           });

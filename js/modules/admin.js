@@ -101,7 +101,7 @@
             '<div class="stat-card">' +
             '<div class="stat-label">Tổng người dùng</div>' +
             '<div class="stat-value">' + users.length + '</div>' +
-            '<div class="stat-meta">' + students.length + ' SV • ' + teachers.length + ' GV • ' + admins.length + ' Admin</div>' +
+            '<div class="stat-meta">' + students.length + ' HS • ' + teachers.length + ' GV • ' + admins.length + ' Admin</div>' +
             '</div>' +
             '<div class="stat-card">' +
             '<div class="stat-label">Tổng tác phẩm</div>' +
@@ -125,8 +125,8 @@
         // 1. User Role Distribution Chart
         const totalU = Math.max(1, users.length);
         const roleSeries = [
-            { label: 'Sinh viên (Student)', count: students.length, color: 'var(--status-info)' },
-            { label: 'Giảng viên (Teacher)', count: teachers.length, color: 'var(--accent-secondary)' },
+            { label: 'Học sinh (Student)', count: students.length, color: 'var(--status-info)' },
+            { label: 'Giáo viên (Teacher)', count: teachers.length, color: 'var(--accent-secondary)' },
             { label: 'Quản trị viên (Admin)', count: admins.length, color: 'var(--accent-primary)' }
         ];
 
@@ -198,8 +198,8 @@
                 logs.push({
                     time: s.gradedAt,
                     badge: '<span class="badge badge-graded">Công bố điểm</span>',
-                    actor: gv ? gv.name : 'Giảng viên',
-                    detail: 'Chấm điểm ' + (s.scores ? s.scores.total : '—') + '/10 cho sinh viên ' + (st ? st.name : s.studentId) + '.'
+                    actor: gv ? gv.name : 'Giáo viên',
+                    detail: 'Chấm điểm ' + (s.scores ? s.scores.total : '—') + '/10 cho Học sinh ' + (st ? st.name : s.studentId) + '.'
                 });
             }
         });
@@ -223,7 +223,7 @@
                 logs.push({
                     time: t.createdAt,
                     badge: '<span class="badge badge-teacher">Giao đề bài</span>',
-                    actor: gv ? gv.name : 'Giảng viên',
+                    actor: gv ? gv.name : 'Giáo viên',
                     detail: 'Tạo bài tập “' + t.title + '” cho lớp ' + t.classTarget + '.'
                 });
             }
@@ -308,7 +308,7 @@
                     '<div>' +
                     '<strong>' + escapeHtml(p.workTitle || p.workId) + '</strong> • ' + escapeHtml(next.title || p.sceneId) + ' ' +
                     '<span class="badge badge-info">' + (p.action === 'create' ? 'Tạo mới' : 'Chỉnh sửa') + '</span> ' + statusBadge +
-                    '<div class="form-hint" style="margin:0.25rem 0 0;">Người gửi: <strong>' + escapeHtml(p.submittedByName || 'Giảng viên') + '</strong> • ' + formatDateTime(p.submittedAt) + (p.changeSummary ? ' • Tóm tắt: ' + escapeHtml(p.changeSummary) : '') + '</div>' +
+                    '<div class="form-hint" style="margin:0.25rem 0 0;">Người gửi: <strong>' + escapeHtml(p.submittedByName || 'Giáo viên') + '</strong> • ' + formatDateTime(p.submittedAt) + (p.changeSummary ? ' • Tóm tắt: ' + escapeHtml(p.changeSummary) : '') + '</div>' +
                     '</div>' +
                     '</div>' +
                     '<div class="vf-proposal-diff">' +
@@ -361,7 +361,7 @@
                         targetRole: 'all',
                         type: 'system',
                         title: 'Cập nhật cảnh tương tác: ' + (prop.workTitle || prop.workId),
-                        message: 'QTV đã duyệt đề xuất của ' + (prop.submittedByName || 'Giảng viên') + ' cho "' + (prop.proposedData.title || prop.sceneId) + '"' + (prop.changeSummary ? ' (' + prop.changeSummary + ')' : '') + '.',
+                        message: 'QTV đã duyệt đề xuất của ' + (prop.submittedByName || 'Giáo viên') + ' cho "' + (prop.proposedData.title || prop.sceneId) + '"' + (prop.changeSummary ? ' (' + prop.changeSummary + ')' : '') + '.',
                         link: 'pages/student-work-view.html?workId=' + encodeURIComponent(prop.workId),
                         isRead: false,
                         createdAt: new Date().toISOString()
@@ -377,7 +377,7 @@
                     const reasonEl = listHost.querySelector('[data-reject-reason="' + pid + '"]');
                     const reason = reasonEl ? reasonEl.value.trim() : '';
                     if (!reason) {
-                        notify('Vui lòng nhập lý do từ chối để giảng viên chỉnh sửa lại.', 'warning');
+                        notify('Vui lòng nhập lý do từ chối để Giáo viên chỉnh sửa lại.', 'warning');
                         if (reasonEl) reasonEl.focus();
                         return;
                     }
@@ -399,7 +399,7 @@
                         isRead: false,
                         createdAt: new Date().toISOString()
                     });
-                    notify('Đã từ chối đề xuất và gửi phản hồi cho giảng viên.', 'info');
+                    notify('Đã từ chối đề xuất và gửi phản hồi cho Giáo viên.', 'info');
                     renderModerationQueue();
                 });
             });
@@ -466,8 +466,8 @@
 
         function roleBadgeHtml(role) {
             if (role === 'admin') return '<span class="badge badge-admin">Quản trị viên</span>';
-            if (role === 'teacher') return '<span class="badge badge-teacher">Giảng viên</span>';
-            return '<span class="badge badge-student">Sinh viên</span>';
+            if (role === 'teacher') return '<span class="badge badge-teacher">Giáo viên</span>';
+            return '<span class="badge badge-student">Học sinh</span>';
         }
 
         function renderUsersTable() {
