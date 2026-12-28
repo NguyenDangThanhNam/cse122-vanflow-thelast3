@@ -14,8 +14,8 @@
 
   const ROLE_LABELS = {
     guest: 'Khách',
-    student: 'Sinh viên',
-    teacher: 'Giảng viên',
+    student: 'Học sinh',
+    teacher: 'Giáo viên',
     admin: 'Quản trị viên'
   };
 
@@ -99,12 +99,36 @@
     );
   }
 
+  function normalizeUserSession(parsed) {
+    if (!parsed || !parsed.id) return null;
+    const norm = (global.VanFlowAPI && typeof global.VanFlowAPI.normalizeClassText === 'function')
+      ? global.VanFlowAPI.normalizeClassText
+      : function (s) {
+          return String(s || '')
+            .replace(/VF-12A1/g, 'VF-12A1').replace(/VF-12A2/g, 'VF-12A2').replace(/VF-12A3/g, 'VF-12A3').replace(/VF-11A1/g, 'VF-11A1')
+            .replace(/\b12A1\b/g, '12A1').replace(/\b12A2\b/g, '12A2').replace(/\b12A3\b/g, '12A3').replace(/\b11A1\b/g, '11A1');
+        };
+    let changed = false;
+    if (typeof parsed.class === 'string') {
+      const nc = norm(parsed.class);
+      if (nc !== parsed.class) { parsed.class = nc; changed = true; }
+    }
+    if (Array.isArray(parsed.classCodes)) {
+      const nArr = parsed.classCodes.map(norm);
+      if (nArr.join(',') !== parsed.classCodes.join(',')) { parsed.classCodes = nArr; changed = true; }
+    }
+    if (changed) {
+      try { global.localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(parsed)); } catch (_) {}
+    }
+    return parsed;
+  }
+
   function getCurrentUser() {
     try {
       const raw = global.localStorage.getItem(AUTH_STORAGE_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
-      return parsed && parsed.id ? parsed : null;
+      return normalizeUserSession(parsed);
     } catch (_) {
       return null;
     }
@@ -301,12 +325,12 @@
   async function joinClassByCode(inviteCode) {
     const code = String(inviteCode || '').trim().toUpperCase();
     if (!code) {
-      throw new Error('Vui lòng nhập mã lớp do giảng viên cung cấp.');
+      throw new Error('Vui lòng nhập mã lớp do Giáo viên cung cấp.');
     }
 
     const current = getCurrentUser();
     if (!current || current.role !== 'student') {
-      throw new Error('Chỉ tài khoản Sinh viên mới có thể tham gia lớp bằng mã mời.');
+      throw new Error('Chỉ tài khoản Học sinh mới có thể tham gia lớp bằng mã mời.');
     }
 
     const classes = await global.VanFlowAPI.getAll('classes');
