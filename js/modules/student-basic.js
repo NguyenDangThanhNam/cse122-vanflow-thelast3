@@ -172,6 +172,7 @@
       try {
         const updated = await global.VanFlowAPI.update('users', fullUser.id, patch);
         global.VanFlowAuth.setCurrentUser(updated);
+        const _dn = document.getElementById('prof-display-name'); if (_dn) _dn.textContent = updated.name || nameInput.value.trim();
         newPassInput.value = '';
         confirmPassInput.value = '';
         notify('Đã cập nhật hồ sơ cá nhân thành công.', 'success');
@@ -277,7 +278,7 @@
             badge: 'badge-submitted',
             title: t.title,
             detail: 'Lớp áp dụng: ' + t.classTarget + ' • Hạn nộp: ' + formatDate(t.deadline),
-            href: './student-essay.html?taskId=' + encodeURIComponent(t.id) + '&workId=' + encodeURIComponent(t.workId)
+            href: './student-writing.html?taskId=' + encodeURIComponent(t.id) + '&workId=' + encodeURIComponent(t.workId)
           });
         }
       });
@@ -290,8 +291,8 @@
             kind: 'Đã chấm điểm',
             badge: 'badge-graded',
             title: 'Bài viết đã có điểm: ' + scoreText,
-            detail: s.teacherFeedback || 'Giảng viên đã nhận xét bài viết của bạn.',
-            href: './student-essay.html?taskId=' + encodeURIComponent(s.taskId)
+            detail: s.teacherFeedback || 'Giáo viên đã nhận xét bài viết của bạn.',
+            href: './student-writing.html?taskId=' + encodeURIComponent(s.taskId)
           });
         }
       });
@@ -301,13 +302,13 @@
         if (t.teacherId === user.id) myTaskIds[t.id] = true;
       });
       subs.forEach(function (s) {
-        if (s.status === 'submitted' && myTaskIds[s.taskId]) {
+        if ((s.status === 'submitted' || s.status === 'late') && myTaskIds[s.taskId]) {
           notifications.push({
             id: 'notif-submit-' + s.id,
             kind: 'Bài nộp mới',
             badge: 'badge-submitted',
-            title: 'Sinh viên đã nộp bài (' + (s.wordCount || 0) + ' từ)',
-            detail: 'Mã bài nộp: ' + s.id + ' • Đang chờ giảng viên chấm điểm.',
+            title: 'Học sinh đã nộp bài (' + (s.wordCount || 0) + ' từ)',
+            detail: 'Mã bài nộp: ' + s.id + ' • Đang chờ Giáo viên chấm điểm.',
             href: './teacher-grading.html?submissionId=' + encodeURIComponent(s.id)
           });
         }
@@ -411,6 +412,8 @@
     const statsGrid = document.getElementById('vf-student-stats');
     const tasksBody = document.getElementById('vf-student-tasks-body');
     const chartBox = document.getElementById('vf-score-chart');
+    const taskSearchInput = document.getElementById('vf-sd-task-search');
+    const statusFilterSelect = document.getElementById('vf-sd-status-filter');
     if (!statsGrid || !tasksBody || !user) return;
 
     let works = [];
@@ -432,7 +435,14 @@
       subs = res[2] || [];
       quizzes = res[3] || [];
     } catch (err) {
-      tasksBody.innerHTML = '<tr><td colspan="4">' + escapeHtml(err.message) + '</td></tr>';
+      const msg = escapeHtml(err.message || 'Không thể tải dữ liệu tổng quan học tập.');
+      statsGrid.innerHTML =
+        '<div class="state-panel state-error"><p>' + msg + '</p>' +
+        '<button type="button" class="btn btn-primary btn-sm" id="vf-sd-retry-btn">Thử tải lại</button></div>';
+      tasksBody.innerHTML = '<tr><td colspan="4">' + msg + '</td></tr>';
+      if (chartBox) chartBox.innerHTML = '<p class="page-desc">' + msg + '</p>';
+      const retryBtn = document.getElementById('vf-sd-retry-btn');
+      if (retryBtn) retryBtn.addEventListener('click', initStudentDashboard);
       return;
     }
 
@@ -440,7 +450,7 @@
     subs.forEach(function (s) { subByTask[s.taskId] = s; });
 
     const submittedCount = subs.filter(function (s) {
-      return s.status === 'submitted' || s.status === 'graded';
+      return s.status === 'submitted' || s.status === 'late' || s.status === 'graded';
     }).length;
 
     const gradedSubs = subs.filter(function (s) {
@@ -460,10 +470,39 @@
       '<div class="stat-card"><div class="stat-label">Điểm viết TB</div><div class="stat-value">' + escapeHtml(avgEssay) + '</div><div class="stat-meta">Thang điểm 10</div></div>' +
       '<div class="stat-card"><div class="stat-label">Điểm Quiz TB</div><div class="stat-value">' + escapeHtml(avgQuiz) + '</div><div class="stat-meta">' + quizzes.length + ' lượt làm bài</div></div>';
 
-    if (tasks.length === 0) {
-      tasksBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:1.5rem;">Lớp ' + escapeHtml(user.class || '') + ' hiện chưa có bài tập nghị luận nào.</td></tr>';
-    } else {
-      tasksBody.innerHTML = tasks.map(function (t) {
+    function renderFilteredTasks() {
+      if (tasks.length === 0) {
+        tasksBody.innerHTML =
+          '<tr><td colspan="4"><div class="state-panel state-empty">' +
+          '<p class="page-desc">Lớp ' + escapeHtml(user.class || 'hiện tại') + ' chưa có bài tập nghị luận nào.</p>' +
+          '<a class="btn btn-primary btn-sm" href="./student-classes.html">Quản lý lớp học &amp; mã mời &rarr;</a>' +
+          '</div></td></tr>';
+        return;
+      }
+
+      const q = (taskSearchInput ? taskSearchInput.value : '').trim().toLowerCase();
+      const stFilter = statusFilterSelect ? statusFilterSelect.value : 'all';
+
+      const filtered = tasks.filter(function (t) {
+        const sub = subByTask[t.id];
+        const curStatus = sub ? sub.status : 'todo';
+        if (stFilter === 'todo' && curStatus !== 'todo') return false;
+        if (stFilter === 'draft' && curStatus !== 'draft') return false;
+        if (stFilter === 'submitted' && curStatus !== 'submitted' && curStatus !== 'late') return false;
+        if (stFilter === 'graded' && curStatus !== 'graded') return false;
+        if (q) {
+          const hay = (String(t.title || '') + ' ' + String(t.classTarget || '') + ' ' + String(t.classCode || '')).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tasksBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:1.25rem;">Không có bài tập nào khớp điều kiện tìm kiếm / bộ lọc.</td></tr>';
+        return;
+      }
+
+      tasksBody.innerHTML = filtered.map(function (t) {
         const sub = subByTask[t.id];
         let badgeHtml = '<span class="badge badge-empty">Chưa làm</span>';
         let actionLabel = 'Viết bài';
@@ -480,13 +519,13 @@
               : '<span class="badge badge-submitted">Chờ chấm</span>';
             actionLabel = 'Xem bài';
           } else if (sub.status === 'graded') {
-            badgeHtml = '<span class="badge badge-graded" style="white-space:nowrap;">Đã chấm (' + (sub.scores ? Number(sub.scores.total).toFixed(2) + ' / 10' : '—') + ')</span>';
+            badgeHtml = '<span class="badge badge-graded">Đã chấm (' + (sub.scores ? Number(sub.scores.total).toFixed(2) + ' / 10' : '—') + ')</span>';
             actionLabel = 'Xem nhận xét';
           }
         }
         return (
           '<tr>' +
-          '<td><strong>' + escapeHtml(t.title) + '</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">Lớp ' + escapeHtml(t.classTarget) + '</span></td>' +
+          '<td><strong>' + escapeHtml(t.title) + '</strong><br><span class="form-hint">Lớp ' + escapeHtml(t.classTarget) + '</span></td>' +
           '<td>' + formatDate(t.deadline) + '</td>' +
           '<td>' + badgeHtml + '</td>' +
           '<td><a class="btn btn-outline btn-sm" href="./student-writing.html?taskId=' + encodeURIComponent(t.id) + '&workId=' + encodeURIComponent(t.workId) + '">' + escapeHtml(actionLabel) + '</a></td>' +
@@ -494,6 +533,10 @@
         );
       }).join('');
     }
+
+    if (taskSearchInput) taskSearchInput.addEventListener('input', renderFilteredTasks);
+    if (statusFilterSelect) statusFilterSelect.addEventListener('change', renderFilteredTasks);
+    renderFilteredTasks();
 
     if (chartBox) {
       if (gradedSubs.length === 0) {
@@ -708,6 +751,35 @@
         hintKeywords: 'Thể 5 chữ • Ngắt nhịp linh hoạt • Âm hưởng sóng',
         explain: 'Thể thơ năm chữ đều đặn, uyển chuyển mô phỏng nhịp sóng biển vỗ bờ không dứt.'
       }
+    ],
+    'wk-14': [
+      {
+        q: 'Tiếng chửi mở đầu truyện ngắn "Chí Phèo" thể hiện bi kịch gì sâu sắc nhất của nhân vật?',
+        options: ['Sự ngông nghênh coi thường pháp luật', 'Nỗi cô độc tuyệt đối khi bị gạt ra ngoài xã hội loài người', 'Mâu thuẫn đất đai với hàng xóm', 'Thói quen uống rượu giải sầu'],
+        answer: 1,
+        skill: 'character',
+        hintQuote: 'Hắn vừa đi vừa chửi... Nhưng cũng không ai ra điều.',
+        hintKeywords: 'Tiếng chửi • Im lặng tuyệt đối • Bị cự tuyệt quyền làm người',
+        explain: 'Chửi mà không ai thèm đáp lại chứng tỏ Chí Phèo bị cả làng Vũ Đại coi như không tồn tại trong cộng đồng người.'
+      },
+      {
+        q: 'Chi tiết "bát cháo hành" của Thị Nở mang ý nghĩa nghệ thuật nổi bật nào?',
+        options: ['Biểu tượng của tình người mộc mạc đánh thức bản tính lương thiện trong Chí Phèo', 'Món ăn quý hiếm ở làng Vũ Đại', 'Sự thương hại bề trên', 'Kế hoạch của Bá Kiến'],
+        answer: 0,
+        skill: 'artDevice',
+        hintQuote: 'Đời hắn chưa bao giờ được săn sóc bởi một bàn tay đàn bà; bát cháo hành ăn rất ngon làm lòng hắn thành trẻ con.',
+        hintKeywords: 'Bát cháo hành • Tình thương • Thức tỉnh nhân tính',
+        explain: 'Hương vị cháo hành là hơi ấm tình người đầu tiên giúp Chí Phèo khao khát làm hòa với mọi người.'
+      },
+      {
+        q: 'Câu hỏi tuyệt vọng "Ai cho tao lương thiện?" kết tinh giá trị tư tưởng nào của Nam Cao?',
+        options: ['Giá trị hiện thực phê phán và chủ nghĩa nhân đạo sâu sắc', 'Tinh thần lạc quan lãng mạn', 'Nghệ thuật miêu tả thiên nhiên', 'Khuynh hướng sử thi'],
+        answer: 0,
+        skill: 'reading',
+        hintQuote: 'Tao muốn làm người lương thiện! Không được! Ai cho tao lương thiện?',
+        hintKeywords: 'Bi kịch bị cự tuyệt • Tố cáo xã hội thực dân phong kiến • Nhân đạo',
+        explain: 'Câu hỏi vừa tố cáo xã hội bế tắc đẩy con người vào đường cùng, vừa khẳng định khát vọng lương thiện bất diệt.'
+      }
     ]
   };
 
@@ -715,37 +787,99 @@
     if (!global.VanFlowAuth.requireRole(['student'])) return;
 
     const workSelect = document.getElementById('vf-quiz-work-select');
+    const skillFilter = document.getElementById('vf-quiz-skill-filter');
     const questionsWrap = document.getElementById('vf-quiz-questions');
     const submitBtn = document.getElementById('vf-quiz-submit');
     const resultPanel = document.getElementById('vf-quiz-result');
+    const historyBody = document.getElementById('vf-quiz-history-body');
+    const historyCount = document.getElementById('vf-quiz-history-count');
     if (!workSelect || !questionsWrap || !submitBtn) return;
 
     let works = [];
+    let activeQuestions = [];
     let isSubmitted = false;
 
     try {
       works = await global.VanFlowAPI.getAll('works');
     } catch (err) {
-      questionsWrap.innerHTML = '<div class="state-panel state-error"><p>' + escapeHtml(err.message) + '</p></div>';
+      questionsWrap.innerHTML =
+        '<div class="state-panel state-error"><p>' + escapeHtml(err.message) + '</p>' +
+        '<button type="button" class="btn btn-primary btn-sm" id="vf-quiz-retry-btn">Thử tải lại</button></div>';
+      const retryBtn = document.getElementById('vf-quiz-retry-btn');
+      if (retryBtn) retryBtn.addEventListener('click', initStudentQuiz);
       return;
     }
+
+    const workMap = {};
+    works.forEach(function (w) { workMap[w.id] = w; });
 
     const availableWorks = works.filter(function (w) { return Boolean(QUIZ_BANK[w.id]); });
     workSelect.innerHTML = availableWorks.map(function (w) {
       return '<option value="' + escapeHtml(w.id) + '">' + escapeHtml(w.title) + ' — ' + escapeHtml(w.author) + '</option>';
     }).join('');
 
+    async function renderQuizHistory() {
+      if (!historyBody) return;
+      const curUser = global.VanFlowAuth.getCurrentUser();
+      if (!curUser) return;
+      try {
+        const list = await global.VanFlowAPI.getAll('quizResults', { studentId: curUser.id });
+        const sorted = (list || []).slice().sort(function (a, b) {
+          return new Date(b.completedAt || 0) - new Date(a.completedAt || 0);
+        });
+        if (historyCount) historyCount.textContent = sorted.length + ' lượt';
+        if (!sorted.length) {
+          historyBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:1.25rem;">Chưa có lịch sử làm bài trắc nghiệm nào.</td></tr>';
+          return;
+        }
+        historyBody.innerHTML = sorted.slice(0, 8).map(function (r) {
+          const w = workMap[r.workId];
+          const corr = r.correctCount != null ? r.correctCount : Math.round(((Number(r.score) || 0) / 10) * (Number(r.totalQuestions) || 5));
+          return (
+            '<tr>' +
+            '<td><strong>' + escapeHtml(w ? w.title : r.workId) + '</strong></td>' +
+            '<td><span class="badge badge-graded">' + escapeHtml(r.score) + '/10 điểm</span> (' + corr + '/' + escapeHtml(r.totalQuestions || 5) + ' câu)</td>' +
+            '<td>' + formatDate(r.completedAt) + '</td>' +
+            '<td><button type="button" class="btn btn-ghost btn-sm" data-del-quiz="' + escapeHtml(r.id) + '">Xóa</button></td>' +
+            '</tr>'
+          );
+        }).join('');
+        historyBody.querySelectorAll('[data-del-quiz]').forEach(function (btn) {
+          btn.addEventListener('click', async function () {
+            const qid = btn.getAttribute('data-del-quiz');
+            try {
+              await global.VanFlowAPI.remove('quizResults', qid);
+              notify('Đã xóa lượt làm trắc nghiệm khỏi lịch sử.', 'info');
+              renderQuizHistory();
+            } catch (e) {
+              notify(e.message, 'error');
+            }
+          });
+        });
+      } catch (_) {}
+    }
+
     function renderQuiz(workId) {
-      const questions = QUIZ_BANK[workId] || [];
+      const rawQuestions = QUIZ_BANK[workId] || [];
+      const selectedSkill = skillFilter ? skillFilter.value : 'all';
+      activeQuestions = selectedSkill === 'all'
+        ? rawQuestions
+        : rawQuestions.filter(function (item) { return item.skill === selectedSkill; });
+      const questions = activeQuestions;
       isSubmitted = false;
       submitBtn.textContent = 'Nộp bài & Chấm điểm';
-      submitBtn.disabled = false;
+      submitBtn.disabled = questions.length === 0;
       if (resultPanel) resultPanel.hidden = true;
+
+      if (questions.length === 0) {
+        questionsWrap.innerHTML = '<div class="state-panel state-empty"><p class="page-desc">Không có câu hỏi nào thuộc nhóm kỹ năng đang lọc ở tác phẩm này.</p></div>';
+        return;
+      }
 
       questionsWrap.innerHTML = questions.map(function (item, idx) {
         const optsHtml = item.options.map(function (opt, oIdx) {
           return (
-            '<label style="display:flex;align-items:center;gap:0.6rem;padding:0.55rem 0.75rem;border:1px solid var(--border-subtle);border-radius:var(--radius-md);cursor:pointer;">' +
+            '<label class="vf-quiz-opt-label">' +
             '<input type="radio" name="quiz-q-' + idx + '" value="' + oIdx + '"> ' +
             '<span>' + escapeHtml(opt) + '</span>' +
             '</label>'
@@ -759,14 +893,14 @@
           '<button type="button" class="btn btn-outline btn-sm" data-toggle-hint="' + idx + '">Gợi ý soi ngữ cảnh</button>' +
           '</div>' +
           '<div class="card-body">' +
-          '<p style="font-weight:600;margin-bottom:0.85rem;">' + escapeHtml(item.q) + '</p>' +
-          '<div class="grid" style="gap:0.5rem;">' + optsHtml + '</div>' +
-          '<div id="quiz-hint-' + idx + '" style="margin-top:0.85rem;padding:0.75rem;background:var(--bg-surface-alt);border-left:3px solid var(--accent-secondary);border-radius:0 var(--radius-sm) var(--radius-sm) 0;" hidden>' +
-          '<div style="font-size:0.75rem;font-weight:700;color:var(--accent-secondary);margin-bottom:0.25rem;">NGỮ CẢNH NGUYÊN VĂN</div>' +
-          '<div style="font-family:var(--font-serif);margin-bottom:0.35rem;">“' + escapeHtml(item.hintQuote) + '”</div>' +
-          '<div style="font-size:0.8rem;color:var(--text-muted);">Từ khóa: ' + escapeHtml(item.hintKeywords) + '</div>' +
+          '<p><strong>' + escapeHtml(item.q) + '</strong></p>' +
+          '<div class="grid">' + optsHtml + '</div>' +
+          '<div id="quiz-hint-' + idx + '" class="vf-quiz-hint-box" hidden>' +
+          '<div><strong>NGỮ CẢNH NGUYÊN VĂN</strong></div>' +
+          '<div>“' + escapeHtml(item.hintQuote) + '”</div>' +
+          '<div class="form-hint">Từ khóa: ' + escapeHtml(item.hintKeywords) + '</div>' +
           '</div>' +
-          '<div id="quiz-explain-' + idx + '" style="margin-top:0.85rem;" hidden></div>' +
+          '<div id="quiz-explain-' + idx + '" hidden></div>' +
           '</div>' +
           '</article>'
         );
@@ -784,10 +918,15 @@
     workSelect.addEventListener('change', function () {
       renderQuiz(workSelect.value);
     });
+    if (skillFilter) {
+      skillFilter.addEventListener('change', function () {
+        renderQuiz(workSelect.value);
+      });
+    }
 
     submitBtn.addEventListener('click', async function () {
       const workId = workSelect.value;
-      const questions = QUIZ_BANK[workId] || [];
+      const questions = activeQuestions || [];
       if (!questions.length) return;
 
       if (isSubmitted) {
@@ -837,9 +976,9 @@
         }
       });
 
-      const pctReading = skillTotals.reading ? Math.round((skillCorrect.reading / skillTotals.reading) * 100) : 100;
-      const pctChar = skillTotals.character ? Math.round((skillCorrect.character / skillTotals.character) * 100) : 100;
-      const pctArt = skillTotals.artDevice ? Math.round((skillCorrect.artDevice / skillTotals.artDevice) * 100) : 100;
+      const pctReading = skillTotals.reading ? Math.round((skillCorrect.reading / skillTotals.reading) * 100) : null;
+      const pctChar = skillTotals.character ? Math.round((skillCorrect.character / skillTotals.character) * 100) : null;
+      const pctArt = skillTotals.artDevice ? Math.round((skillCorrect.artDevice / skillTotals.artDevice) * 100) : null;
       const score10 = Math.round((correctCount / questions.length) * 10);
 
       if (resultPanel) {
@@ -862,6 +1001,7 @@
             workId: workId,
             studentId: user.id,
             score: score10,
+            correctCount: correctCount,
             totalQuestions: questions.length,
             skillBreakdown: {
               reading: pctReading,
@@ -871,6 +1011,7 @@
             completedAt: new Date().toISOString()
           });
           notify('Đã lưu kết quả trắc nghiệm (' + score10 + '/10)!', 'success');
+          renderQuizHistory();
         } catch (err) {
           notify('Chấm xong nhưng chưa lưu được: ' + err.message, 'warning');
         }
@@ -883,9 +1024,11 @@
     if (availableWorks[0]) {
       renderQuiz(availableWorks[0].id);
     }
+    renderQuizHistory();
   }
 
   function renderSkillBar(label, pct, color) {
+    if (pct === null || pct === undefined) return '<div style="margin-bottom:0.85rem;color:var(--text-muted);font-size:0.85rem;display:flex;justify-content:space-between;"><span>' + escapeHtml(label) + '</span><span>— (không thuộc bộ lọc)</span></div>';
     return (
       '<div style="margin-bottom:0.85rem;">' +
       '<div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:600;margin-bottom:0.25rem;">' +
